@@ -4,7 +4,7 @@ labels: [fehler]
 body:
   - type: input
     id: app
-    attributes: { label: Welche App oder Seite?, placeholder: "z. B. Fadenpendel, Klasse 7" }
+    attributes: { label: Welche App oder Seite?, placeholder: "z. B. Schaltungen bauen, Klasse 8" }
     validations: { required: true }
   - type: dropdown
     id: art

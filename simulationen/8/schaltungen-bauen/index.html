@@ -63,6 +63,13 @@
         <div class="field" id="eigFeld"><label for="wert" id="wertLabel">Wert</label><input id="wert" type="text" inputmode="decimal" autocomplete="off"><p class="muted" id="wertFehler" role="status"></p></div>
         <div class="aktionen"><button class="btn ghost" type="button" id="drehen">Batterie umdrehen</button><button class="btn ghost" type="button" id="entf">Bauteil entfernen</button></div>
       </div>
+      <h2>Größe des Rasters</h2>
+      <div class="zweispaltig">
+        <div class="field"><label for="breite">Breite (Punkte)</label><input id="breite" type="number" min="3" max="16" step="1" inputmode="numeric" value="8"></div>
+        <div class="field"><label for="hoehe">Höhe (Punkte)</label><input id="hoehe" type="number" min="3" max="10" step="1" inputmode="numeric" value="5"></div>
+      </div>
+      <p class="muted">Breite 3 bis 16, Höhe 3 bis 10. Die Größe steht in der Adresse: Mit „Link zeigen“ und dem QR-Code lässt sich ein verändertes Raster direkt teilen.</p>
+      <p class="muted" id="rasterInfo" role="status"></p>
       <h2>Voreinstellung für neue Bauteile</h2>
       <div class="field"><label for="vorB">Neue Batterie in V</label><input id="vorB" type="text" inputmode="decimal" value="6" autocomplete="off"></div>
       <div class="field"><label for="vorR">Neuer Widerstand in Ω</label><input id="vorR" type="text" inputmode="decimal" value="100" autocomplete="off"><p class="muted" id="vorFehler" role="status"></p></div>

@@ -1,6 +1,13 @@
 (() => {
   const $ = id => document.getElementById(id), SC = LernLab.schaltung;
-  const COLS = 8, ROWS = 5, DX = 100, M = 44, BW = M * 2 + (COLS - 1) * DX, BH = M * 2 + (ROWS - 1) * DX;
+  // Rastergröße (Punkte): Voreinstellung 8 × 5, änderbar (3 bis 16 breit, 3 bis 10 hoch) und über die Adresse teilbar: ?breite=10&hoehe=6
+  const STD = { c: 8, r: 5 }, MIN = { c: 3, r: 3 }, MAX = { c: 16, r: 10 }, DX = 100, M = 44;
+  let COLS = STD.c, ROWS = STD.r, BW = 0, BH = 0, KANTEN = [];
+  const klemme = (v, lo, hi, std) => { v = parseInt(v, 10); return Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : std; };
+  const baueRaster = () => { BW = M * 2 + (COLS - 1) * DX; BH = M * 2 + (ROWS - 1) * DX; KANTEN = [];
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS - 1; c++) KANTEN.push(`h:${c}:${r}`);
+    for (let r = 0; r < ROWS - 1; r++) for (let c = 0; c < COLS; c++) KANTEN.push(`v:${c}:${r}`); };
+  const kanteGueltig = k => { const [t, c, r] = k.split(':'), C = +c, R = +r; return t === 'h' ? C < COLS - 1 && R < ROWS : C < COLS && R < ROWS - 1; };
   const px = c => M + c * DX, py = r => M + r * DX;
   const fmt = (v, d = 3) => Number.isFinite(v) ? v.toLocaleString('de-DE', { maximumFractionDigits: d, useGrouping: false }) : '–';
   const tx = (v, d = 4) => fmt(v, d).replace(',', '{,}');
@@ -12,7 +19,6 @@
   let werte = {}, nr = {};
 
   // ---------- Raster ----------
-  const KANTEN = []; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS - 1; c++) KANTEN.push(`h:${c}:${r}`); for (let r = 0; r < ROWS - 1; r++) for (let c = 0; c < COLS; c++) KANTEN.push(`v:${c}:${r}`);
   const geo = k => { const [t, c, r] = k.split(':'), C = +c, R = +r, h = t === 'h'; return { h, c: C, r: R, x1: px(C), y1: py(R), x2: h ? px(C + 1) : px(C), y2: h ? py(R) : py(R + 1) }; };
   const knoten = (c, r) => `${c},${r}`;
   const elemente = () => Object.entries(S.teile).map(([k, t]) => { const g = geo(k); return { key: k, t: t.t, v: t.v, rev: !!t.rev, seq: t.seq || 0, a: knoten(g.c, g.r), b: g.h ? knoten(g.c + 1, g.r) : knoten(g.c, g.r + 1) }; });
@@ -43,7 +49,7 @@
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) p.push(`<circle cx="${px(c)}" cy="${py(r)}" r="5.5" fill="var(--text)"/>`);
     for (const k of KANTEN) { const g = geo(k), d = 20, ax = g.h ? g.x1 + d : g.x1, bx = g.h ? g.x2 - d : g.x2, ay = g.h ? g.y1 : g.y1 + d, by = g.h ? g.y2 : g.y2 - d;
       p.push(`<line class="kante" data-kante="${k}" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" tabindex="${k === S.fokus ? 0 : -1}" role="button" aria-label="${esc(beschreibe(k))}"/>`); }
-    return `<svg viewBox="0 0 ${BW} ${BH}" role="group" aria-label="Baubrett mit Raster">${p.join('')}</svg>`;
+    return `<svg viewBox="0 0 ${BW} ${BH}" role="group" aria-label="Baubrett mit Raster, ${COLS} mal ${ROWS} Punkte" style="min-width:${Math.round(BW * 0.62)}px">${p.join('')}</svg>`;
   }
 
   // ---------- Schaltbild (automatisch aus der Zerlegung) ----------
@@ -135,7 +141,7 @@
   }
 
   // ---------- Bearbeiten ----------
-  const sichern = () => { S.verlauf.push(JSON.stringify({ t: S.teile, s: S.seq })); if (S.verlauf.length > 60) S.verlauf.shift(); };
+  const sichern = () => { S.verlauf.push(JSON.stringify({ t: S.teile, s: S.seq, c: COLS, r: ROWS })); if (S.verlauf.length > 60) S.verlauf.shift(); };
   function eigen() {
     const k = S.sel, t = k && S.teile[k], ok = t && (t.t === 'R' || t.t === 'B');
     $('eigenLeer').hidden = !!t; $('eigenBox').hidden = !t;
@@ -166,7 +172,7 @@
   $('entf').onclick = () => { if (S.sel) { sichern(); delete S.teile[S.sel]; S.sel = null; eigen(); render(); } };
   $('vorB').oninput = e => { const v = zahl(e.target.value, 0.1, 100); if (v !== null) S.vor.B = v; $('vorFehler').textContent = v === null ? 'Batterie: 0,1 bis 100 V.' : ''; };
   $('vorR').oninput = e => { const v = zahl(e.target.value, 0.1, 1e6); if (v !== null) S.vor.R = v; $('vorFehler').textContent = v === null ? 'Widerstand: 0,1 bis 1000000 Ω.' : ''; };
-  $('rueck').onclick = () => { const s = S.verlauf.pop(); if (!s) return; const o = JSON.parse(s); S.teile = o.t; S.seq = o.s; if (S.sel && !S.teile[S.sel]) S.sel = null; eigen(); render(); };
+  $('rueck').onclick = () => { const s = S.verlauf.pop(); if (!s) return; const o = JSON.parse(s); S.teile = o.t; S.seq = o.s; COLS = o.c || STD.c; ROWS = o.r || STD.r; baueRaster(); rasterFelder(); urlSchreiben(); if (!kanteGueltig(S.fokus)) S.fokus = KANTEN[0]; if (S.sel && !S.teile[S.sel]) S.sel = null; eigen(); render(); };
   $('leer').onclick = () => { sichern(); S.teile = {}; S.sel = null; eigen(); render(); };
   $('hide').onchange = e => { S.hide = e.target.checked; render(); };
 
@@ -180,9 +186,30 @@
   };
   document.querySelectorAll('[data-beispiel]').forEach(b => b.onclick = () => {
     sichern(); S.teile = {}; S.seq = 0; S.sel = null;
+    if (COLS < 7 || ROWS < 4) { COLS = Math.max(COLS, 7); ROWS = Math.max(ROWS, 4); baueRaster(); rasterFelder(); urlSchreiben(); }   // Beispiele brauchen mindestens 7 × 4 Punkte
     for (const [k, t, v] of BEISPIEL[b.dataset.beispiel]) S.teile[k] = t === 'R' ? { t, v, seq: ++S.seq } : t === 'B' ? { t, v, rev: false, seq: ++S.seq } : t === 'W' ? { t } : { t, seq: ++S.seq };
     eigen(); render();
   });
-  LernLab.schaltungBrett = { S, render, waehle };   // für Tests
+  // ---------- Rastergröße ändern und in der Adresse spiegeln ----------
+  const rasterFelder = () => { $('breite').value = COLS; $('hoehe').value = ROWS; };
+  const urlSchreiben = () => {
+    const u = new URL(location.href); u.searchParams.delete('breite'); u.searchParams.delete('hoehe');
+    if (COLS !== STD.c || ROWS !== STD.r) { u.searchParams.set('breite', COLS); u.searchParams.set('hoehe', ROWS); }
+    try { history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) { /* z. B. bei file:// */ }
+    document.querySelectorAll('.app-head').forEach(e => { e.dataset.url = location.href.split('#')[0]; });   // Adresse im Ausdruck
+  };
+  function setzeRaster(c, r) {
+    c = klemme(c, MIN.c, MAX.c, COLS); r = klemme(r, MIN.r, MAX.r, ROWS); if (c === COLS && r === ROWS) { rasterFelder(); return; }
+    sichern(); const alt = COLS; COLS = c; ROWS = r; baueRaster();
+    const weg = Object.keys(S.teile).filter(k => !kanteGueltig(k)); weg.forEach(k => delete S.teile[k]);
+    if (S.sel && !S.teile[S.sel]) S.sel = null; if (!kanteGueltig(S.fokus)) S.fokus = KANTEN[0];
+    $('rasterInfo').textContent = weg.length ? `${weg.length} Bauteil${weg.length === 1 ? '' : 'e'} außerhalb des neuen Rasters ${weg.length === 1 ? 'wurde' : 'wurden'} entfernt. „Rückgängig“ stellt sie wieder her.` : '';
+    rasterFelder(); urlSchreiben(); eigen(); render();
+  }
+  $('breite').onchange = e => setzeRaster(e.target.value, ROWS); $('hoehe').onchange = e => setzeRaster(COLS, e.target.value);
+  // Die Adresse mit dem Raster wird beim Teilen (Link zeigen, QR-Code) verwendet.
+  LernLab.teilenUrl = () => location.href.split('#')[0];
+  { const q = new URLSearchParams(location.search); COLS = klemme(q.get('breite'), MIN.c, MAX.c, STD.c); ROWS = klemme(q.get('hoehe'), MIN.r, MAX.r, STD.r); baueRaster(); rasterFelder(); if (q.has('breite') || q.has('hoehe')) urlSchreiben(); }
+  LernLab.schaltungBrett = { S, render, waehle, setzeRaster, raster: () => ({ c: COLS, r: ROWS }) };   // für Tests
   eigen(); render();
 })();

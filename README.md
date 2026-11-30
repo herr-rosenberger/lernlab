@@ -6,12 +6,6 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://BENUTZERNAME.
 
 ## Simulationen
 
-### Klasse 7
-
-| App | Fach | Lehrplanbezug |
-|---|---|---|
-| [Fadenpendel](https://BENUTZERNAME.github.io/REPO/simulationen/7/fadenpendel/) | Physik | Kräfte und Bewegung |
-
 ### Klasse 8
 
 | App | Fach | Lehrplanbezug |
