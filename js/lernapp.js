@@ -3,7 +3,7 @@
 // · "term" {richtig:"x^2/2", f:"x", punkte?[]}: Stammfunktion eintippen, geprüft bis auf +C (braucht js/term.js). loesungTeX? überschreibt die angezeigte Lösung.
 // Optional je Aufgabe: hinweis, erklaerung, bild + bildAlt (Alternativtext Pflicht), optional bildText (Werte der Grafik als Text, aufklappbar für Screenreader). Formeln: $…$ (KaTeX). Arbeitsblatt: ?arbeitsblatt bzw. ?arbeitsblatt&loesung.
 // Falsch beantwortete Aufgaben kommen in der nächsten Runde bevorzugt wieder (nur im Speicher, es wird nichts gespeichert).
-// Aufgabengenerator (optional): "generator": {"skript": "generator.js", "anteil": 0.5} in aufgaben.json. Das Skript setzt LernLab.generatoren = [{id, erzeuge()}];
+// Aufgabengenerator (optional): "generator": {"skript": "generator.js", "module": ["schaltung.js"], "anteil": 0.5} in aufgaben.json. Das Skript setzt LernLab.generatoren = [{id, erzeuge()}];
 //   erzeuge() liefert eine Aufgabe im selben Format, dazu optional diagnosen: [{wert, text}] (typische Fehler bei Zahlenaufgaben)
 //   oder optionHinweise: [Text je Antwortoption]. Erzeugte Aufgaben werden unter die festen gemischt; nichts davon wird gespeichert.
 (() => {
@@ -108,7 +108,7 @@
 
   fetch('aufgaben.json').then(r => r.json()).then(d => { tasks = d.aufgaben; const merk = document.querySelector('.merk'); if (merk) mathe(merk); if (q.has('arbeitsblatt')) return arbeitsblatt(q.has('loesung'));
       return (async () => {
-        if (d.generator) { try { if (!(window.LernLab && LernLab.gen)) await skript(new URL('generator.js', SRC)); await skript(new URL(d.generator.skript, location.href)); gen = LernLab.generatoren || []; genAnteil = d.generator.anteil == null ? 0.5 : d.generator.anteil; } catch (e) { gen = []; } }
+        if (d.generator) { try { if (!(window.LernLab && LernLab.gen)) await skript(new URL('generator.js', SRC)); for (const m of d.generator.module || []) await skript(new URL(m, SRC)); await skript(new URL(d.generator.skript, location.href)); gen = LernLab.generatoren || []; genAnteil = d.generator.anteil == null ? 0.5 : d.generator.anteil; } catch (e) { gen = []; } }
         start(); })();
     function start() {
       root.insertAdjacentHTML('afterend', '<p class="muted noprint">Für den Unterricht: <a href="?arbeitsblatt">Arbeitsblatt drucken</a> oder <a href="?arbeitsblatt&amp;loesung">Arbeitsblatt mit Lösungen</a>.</p>');

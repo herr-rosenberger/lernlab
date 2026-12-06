@@ -1,16 +1,24 @@
 {
+ "generator": {
+  "skript": "generator.js",
+  "module": [
+   "schaltung.js",
+   "schaltbild.js"
+  ],
+  "anteil": 0.5
+ },
  "aufgaben": [
   {
    "id": "r1",
    "typ": "zahl",
-   "frage": "Berechne den Gesamtwiderstand $R_{ges}$ in $\\Omega$.",
+   "frage": "Berechne den Gesamtwiderstand $R_{\\mathrm{ges}}$ in $\\Omega$.",
    "richtig": 60,
    "toleranz": 0.01,
    "einheit": "Ω",
    "bild": "reihe2.svg",
    "bildAlt": "Reihenschaltung: Spannungsquelle mit 12 V, dahinter in Reihe R1 = 20 Ohm und R2 = 40 Ohm.",
-   "erklaerung": "$R_{ges}=R_1+R_2=20\\,\\Omega+40\\,\\Omega=60\\,\\Omega$",
-   "hinweis": "Reihenschaltung: Die Widerstände addieren sich, $R_{ges}=R_1+R_2+\\dots$."
+   "erklaerung": "$R_{\\mathrm{ges}}=R_1+R_2=20\\,\\Omega+40\\,\\Omega=60\\,\\Omega$",
+   "hinweis": "Reihenschaltung: Die Widerstände addieren sich, $R_{\\mathrm{ges}}=R_1+R_2+\\dots$."
   },
   {
    "id": "r2",
@@ -21,8 +29,8 @@
    "einheit": "A",
    "bild": "reihe2.svg",
    "bildAlt": "Reihenschaltung: Spannungsquelle mit 12 V, dahinter in Reihe R1 = 20 Ohm und R2 = 40 Ohm.",
-   "erklaerung": "$I=\\dfrac{U}{R_{ges}}=\\dfrac{12\\,\\mathrm{V}}{60\\,\\Omega}=0{,}2\\,\\mathrm{A}$",
-   "hinweis": "Berechne zuerst $R_{ges}$, dann $I=\\dfrac{U}{R_{ges}}$."
+   "erklaerung": "$I=\\dfrac{U}{R_{\\mathrm{ges}}}=\\dfrac{12\\,\\mathrm{V}}{60\\,\\Omega}=0{,}2\\,\\mathrm{A}$",
+   "hinweis": "Berechne zuerst $R_{\\mathrm{ges}}$, dann $I=\\dfrac{U}{R_{\\mathrm{ges}}}$."
   },
   {
    "id": "r3",
@@ -91,14 +99,14 @@
   {
    "id": "r8",
    "typ": "zahl",
-   "frage": "Berechne den Gesamtwiderstand $R_{ges}$ in $\\Omega$.",
+   "frage": "Berechne den Gesamtwiderstand $R_{\\mathrm{ges}}$ in $\\Omega$.",
    "richtig": 60,
    "toleranz": 0.01,
    "einheit": "Ω",
    "bild": "reihe3.svg",
    "bildAlt": "Reihenschaltung: Spannungsquelle mit 9 V, dahinter in Reihe R1 = 10 Ohm, R2 = 20 Ohm und R3 = 30 Ohm.",
-   "erklaerung": "$R_{ges}=10\\,\\Omega+20\\,\\Omega+30\\,\\Omega=60\\,\\Omega$",
-   "hinweis": "Reihenschaltung: Die Widerstände addieren sich, $R_{ges}=R_1+R_2+\\dots$."
+   "erklaerung": "$R_{\\mathrm{ges}}=10\\,\\Omega+20\\,\\Omega+30\\,\\Omega=60\\,\\Omega$",
+   "hinweis": "Reihenschaltung: Die Widerstände addieren sich, $R_{\\mathrm{ges}}=R_1+R_2+\\dots$."
   },
   {
    "id": "r9",
@@ -109,7 +117,7 @@
    "einheit": "V",
    "bild": "reihe3.svg",
    "bildAlt": "Reihenschaltung: Spannungsquelle mit 9 V, dahinter in Reihe R1 = 10 Ohm, R2 = 20 Ohm und R3 = 30 Ohm.",
-   "erklaerung": "$I=\\dfrac{U}{R_{ges}}=\\dfrac{9\\,\\mathrm{V}}{60\\,\\Omega}=0{,}15\\,\\mathrm{A}$, danach $U_3=R_3\\cdot I=30\\,\\Omega\\cdot0{,}15\\,\\mathrm{A}=4{,}5\\,\\mathrm{V}$.",
+   "erklaerung": "$I=\\dfrac{U}{R_{\\mathrm{ges}}}=\\dfrac{9\\,\\mathrm{V}}{60\\,\\Omega}=0{,}15\\,\\mathrm{A}$, danach $U_3=R_3\\cdot I=30\\,\\Omega\\cdot0{,}15\\,\\mathrm{A}=4{,}5\\,\\mathrm{V}$.",
    "hinweis": "Berechne zuerst die Stromstärke $I$ im Stromkreis."
   },
   {
@@ -162,13 +170,13 @@
   {
    "id": "p5",
    "typ": "zahl",
-   "frage": "Berechne den Gesamtwiderstand $R_{ges}$ aus $U$ und $I$ in $\\Omega$. (Zusatz)",
+   "frage": "Berechne den Gesamtwiderstand $R_{\\mathrm{ges}}$ aus $U$ und $I$ in $\\Omega$. (Zusatz)",
    "richtig": 20.0,
    "toleranz": 0.01,
    "einheit": "Ω",
    "bild": "parallel2.svg",
    "bildAlt": "Parallelschaltung: Spannungsquelle mit 12 V, daran parallel R1 = 30 Ohm und R2 = 60 Ohm.",
-   "erklaerung": "$R_{ges}=\\dfrac{U}{I}=\\dfrac{12\\,\\mathrm{V}}{0{,}6\\,\\mathrm{A}}=20\\,\\Omega$. Das ist weniger als jeder einzelne Widerstand.",
+   "erklaerung": "$R_{\\mathrm{ges}}=\\dfrac{U}{I}=\\dfrac{12\\,\\mathrm{V}}{0{,}6\\,\\mathrm{A}}=20\\,\\Omega$. Das ist weniger als jeder einzelne Widerstand.",
    "hinweis": "Nutze die Definitionsgleichung $R=\\dfrac{U}{I}$ mit der Gesamtstromstärke."
   },
   {
@@ -182,7 +190,7 @@
     "Die Widerstände heben sich gegenseitig auf."
    ],
    "richtig": 0,
-   "erklaerung": "Mit jedem Zweig kommt ein zusätzlicher Weg für die Ladung hinzu. Bei gleicher Spannung wird die Gesamtstromstärke größer, also ist der Gesamtwiderstand $R_{ges}=\\frac{U}{I}$ kleiner.",
+   "erklaerung": "Mit jedem Zweig kommt ein zusätzlicher Weg für die Ladung hinzu. Bei gleicher Spannung wird die Gesamtstromstärke größer, also ist der Gesamtwiderstand $R_{\\mathrm{ges}}=\\frac{U}{I}$ kleiner.",
    "bild": "parallel2.svg",
    "bildAlt": "Parallelschaltung: Spannungsquelle mit 12 V, daran parallel R1 = 30 Ohm und R2 = 60 Ohm."
   },
@@ -224,13 +232,13 @@
   {
    "id": "p10",
    "typ": "zahl",
-   "frage": "Berechne den Gesamtwiderstand $R_{ges}$ in $\\Omega$. (Zusatz)",
+   "frage": "Berechne den Gesamtwiderstand $R_{\\mathrm{ges}}$ in $\\Omega$. (Zusatz)",
    "richtig": 10.0,
    "toleranz": 0.01,
    "einheit": "Ω",
    "bild": "parallel3.svg",
    "bildAlt": "Parallelschaltung: Spannungsquelle mit 6 V, daran parallel R1 = 20 Ohm, R2 = 30 Ohm und R3 = 60 Ohm.",
-   "erklaerung": "$R_{ges}=\\dfrac{U}{I}=\\dfrac{6\\,\\mathrm{V}}{0{,}6\\,\\mathrm{A}}=10\\,\\Omega$",
+   "erklaerung": "$R_{\\mathrm{ges}}=\\dfrac{U}{I}=\\dfrac{6\\,\\mathrm{V}}{0{,}6\\,\\mathrm{A}}=10\\,\\Omega$",
    "hinweis": "$R=\\dfrac{U}{I}$ mit der Gesamtstromstärke."
   },
   {
@@ -248,13 +256,13 @@
   {
    "id": "p12",
    "typ": "zahl",
-   "frage": "Berechne den Gesamtwiderstand $R_{ges}$ in $\\Omega$. (Zusatz)",
+   "frage": "Berechne den Gesamtwiderstand $R_{\\mathrm{ges}}$ in $\\Omega$. (Zusatz)",
    "richtig": 50.0,
    "toleranz": 0.01,
    "einheit": "Ω",
    "bild": "parallel_gleich.svg",
    "bildAlt": "Parallelschaltung: Spannungsquelle mit 12 V, daran parallel zwei Widerstände mit je 100 Ohm.",
-   "erklaerung": "$R_{ges}=\\dfrac{U}{I}=\\dfrac{12\\,\\mathrm{V}}{0{,}24\\,\\mathrm{A}}=50\\,\\Omega$. Zwei gleiche Widerstände parallel ergeben den halben Widerstand.",
+   "erklaerung": "$R_{\\mathrm{ges}}=\\dfrac{U}{I}=\\dfrac{12\\,\\mathrm{V}}{0{,}24\\,\\mathrm{A}}=50\\,\\Omega$. Zwei gleiche Widerstände parallel ergeben den halben Widerstand.",
    "hinweis": "$R=\\dfrac{U}{I}$ mit der Gesamtstromstärke aus der vorigen Aufgabe."
   },
   {
@@ -312,7 +320,7 @@
    "einheit": "Ω",
    "bild": "gemischt.svg",
    "bildAlt": "Gemischte Schaltung: Spannungsquelle mit 12 V, dahinter R1 = 20 Ohm in Reihe zu den parallelen Widerständen R2 = 30 Ohm und R3 = 60 Ohm.",
-   "erklaerung": "$R_{ges}=\\dfrac{U}{I}=\\dfrac{12\\,\\mathrm{V}}{0{,}3\\,\\mathrm{A}}=40\\,\\Omega$",
+   "erklaerung": "$R_{\\mathrm{ges}}=\\dfrac{U}{I}=\\dfrac{12\\,\\mathrm{V}}{0{,}3\\,\\mathrm{A}}=40\\,\\Omega$",
    "hinweis": "$R=\\dfrac{U}{I}$"
   },
   {

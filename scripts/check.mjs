@@ -52,17 +52,23 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
   const d = json(f); if (!d || !d.generator) continue;
   const gp = resolve(dirname(f), d.generator.skript), katex = require_('../assets/katex/katex.min.js');
   globalThis.LernLab = {}; delete require_.cache[require_.resolve('../js/generator.js')]; delete require_.cache[gp];
-  require_('../js/generator.js'); require_(gp);
+  require_('../js/generator.js'); for (const m of d.generator.module || []) { const mp = require_.resolve('../js/' + m); delete require_.cache[mp]; require_(mp); } require_(gp);
   const fam = globalThis.LernLab.generatoren || []; if (!fam.length) { err(f, 'Generator liefert keine Aufgabenfamilien'); continue; }
   for (const g of fam) {
     let n = 0, leer = 0; const fragen = new Set();
     for (let i = 0; i < 400; i++) {
       let t; try { t = g.erzeuge(); } catch (e) { err(f, `Generator "${g.id}" wirft einen Fehler: ${e.message}`); break; }
-      if (!t) { leer++; continue; } n++; fragen.add(t.frage);
+      if (!t) { leer++; continue; } n++; fragen.add(t.frage + '|' + (t.bildAlt || ''));
       const w = `${f} [${g.id}]`, texte = [t.frage, t.erklaerung, t.hinweis || '', ...(t.optionen || []), ...(t.optionHinweise || []), ...(t.diagnosen || []).map(x => x.text)];
       if (!t.frage || !t.erklaerung) err(w, 'frage oder erklaerung fehlt');
       for (const x of texte) { if (/undefined|NaN|null|Infinity/.test(x)) { err(w, 'Text enthält undefined/NaN: ' + x.slice(0, 80)); break; }
         for (const m of x.matchAll(/\$([^$]+)\$/g)) { try { katex.renderToString(m[1], { throwOnError: true }); } catch (e) { err(w, 'Formelfehler: ' + m[1].slice(0, 60) + ' (' + e.message.slice(0, 50) + ')'); } } }
+      if (t.bild) { if (!t.bildAlt) err(w, 'bildAlt fehlt'); if (t.bild.startsWith('data:image/svg+xml')) { const svg = decodeURIComponent(t.bild.split(',')[1]); if (!svg.startsWith('<svg') || !svg.endsWith('</svg>') || /NaN|undefined/.test(svg)) err(w, 'Schaltbild (SVG) fehlerhaft'); } }
+      if (t.modell) {   // Gegenprobe: Lösung mit dem Netzwerk-Löser (unabhängig von den Formeln des Generators) nachrechnen
+        const sch = globalThis.LernLab.schaltung, m = t.modell, erg = sch.analysiereNetz(sch.netzAusBaum(m.baum, m.E)), el = id => erg.el.find(e => e.key === id);
+        const soll = m.art === 'Rges' ? erg.rges : m.art === 'Iges' ? Math.abs(erg.iges) : m.art === 'I' ? Math.abs(el(m.id).I) : m.art === 'U' ? Math.abs(el(m.id).U) : null, einh = { mA: 1000 }[t.einheit] || 1;
+        if (soll === null || !(Math.abs(soll * einh - t.richtig) <= Math.max(1e-6, Math.abs(t.richtig) * 5e-4))) err(w, `Gegenprobe mit dem Netzwerk-Löser weicht ab: ${soll} statt ${t.richtig} (${m.art} ${m.id || ''})`);
+      }
       if (t.typ === 'zahl') {
         if (!Number.isFinite(t.richtig) || !(t.toleranz > 0) || !t.einheit) err(w, 'Zahlaufgabe unvollständig');
         for (const x of t.diagnosen || []) if (!Number.isFinite(x.wert) || !x.text) err(w, 'ungültige Diagnose');

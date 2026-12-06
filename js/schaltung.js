@@ -136,6 +136,25 @@
     const r = rec(wurzel); return { zeilen, name: r.name, wert: r.wert };
   }
 
-  LL.schaltung = { analysiereNetz, rechenweg, vereinfache, rges, blaetter, R_AMPERE, R_VOLT };
+  // ---------- Schaltungen als einfacher Baum: {typ:'R'|'A', id, v} oder {typ:'S'|'P', kinder:[…]} ----------
+  const baumRges = b => b.typ === 'R' ? b.v : b.typ === 'A' ? 0 : b.typ === 'S' ? b.kinder.reduce((x, k) => x + baumRges(k), 0) : 1 / b.kinder.reduce((x, k) => x + 1 / baumRges(k), 0);
+  function baumWerte(b, E) {          // Strom und Spannung an jedem Widerstand bei der Quellenspannung E (formelbasiert, unabhängig vom Netzwerk-Löser)
+    const rg = baumRges(b), el = {}, rec = (k, I) => {
+      if (k.typ === 'R') el[k.id] = { I, U: I * k.v }; else if (k.typ === 'A') el[k.id] = { I, U: 0 };
+      else if (k.typ === 'S') k.kinder.forEach(c => rec(c, I)); else { const U = I * baumRges(k); k.kinder.forEach(c => rec(c, U / baumRges(c))); }
+    };
+    rec(b, E / rg); return { rges: rg, iges: E / rg, el };
+  }
+  function netzAusBaum(b, E) {        // Netzliste für analysiereNetz (zur Gegenprobe)
+    const out = []; let n = 0;
+    const rec = (k, a, z) => {
+      if (k.typ === 'R' || k.typ === 'A') { out.push({ key: k.id, t: k.typ, v: k.v, a, b: z }); return; }
+      if (k.typ === 'S') { let cur = a; k.kinder.forEach((c, i) => { const nxt = i === k.kinder.length - 1 ? z : 'n' + (++n); rec(c, cur, nxt); cur = nxt; }); return; }
+      k.kinder.forEach(c => rec(c, a, z));
+    };
+    rec(b, 'T1', 'T2'); out.push({ key: 'B1', t: 'B', v: E, rev: false, a: 'T1', b: 'T2', seq: 1 }); return out;
+  }
+
+  LL.schaltung = { analysiereNetz, rechenweg, vereinfache, rges, blaetter, baumRges, baumWerte, netzAusBaum, R_AMPERE, R_VOLT };
   if (typeof module !== 'undefined') module.exports = LL.schaltung;
 })();
