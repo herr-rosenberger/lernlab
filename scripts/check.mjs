@@ -64,13 +64,21 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
       for (const x of texte) { if (/undefined|NaN|null|Infinity/.test(x)) { err(w, 'Text enthält undefined/NaN: ' + x.slice(0, 80)); break; }
         for (const m of x.matchAll(/\$([^$]+)\$/g)) { try { katex.renderToString(m[1], { throwOnError: true }); } catch (e) { err(w, 'Formelfehler: ' + m[1].slice(0, 60) + ' (' + e.message.slice(0, 50) + ')'); } } }
       if (t.bild) { if (!t.bildAlt) err(w, 'bildAlt fehlt'); if (t.bild.startsWith('data:image/svg+xml')) { const svg = decodeURIComponent(t.bild.split(',')[1]); if (!svg.startsWith('<svg') || !svg.endsWith('</svg>') || /NaN|undefined/.test(svg)) err(w, 'Schaltbild (SVG) fehlerhaft'); } }
-      if (t.modell) {   // Gegenprobe: Lösung mit dem Netzwerk-Löser (unabhängig von den Formeln des Generators) nachrechnen
+      if (t.modell && t.modell.baum) {   // Gegenprobe: Lösung mit dem Netzwerk-Löser (unabhängig von den Formeln des Generators) nachrechnen
         const sch = globalThis.LernLab.schaltung, m = t.modell, erg = sch.analysiereNetz(sch.netzAusBaum(m.baum, m.E)), el = id => erg.el.find(e => e.key === id);
         const soll = m.art === 'Rges' ? erg.rges : m.art === 'Iges' ? Math.abs(erg.iges) : m.art === 'I' ? Math.abs(el(m.id).I) : m.art === 'U' ? Math.abs(el(m.id).U) : null, einh = { mA: 1000 }[t.einheit] || 1;
         if (soll === null || !(Math.abs(soll * einh - t.richtig) <= Math.max(1e-6, Math.abs(t.richtig) * 5e-4))) err(w, `Gegenprobe mit dem Netzwerk-Löser weicht ab: ${soll} statt ${t.richtig} (${m.art} ${m.id || ''})`);
       }
-      if (t.typ === 'zahl') {
-        if (!Number.isFinite(t.richtig) || !(t.toleranz > 0) || !t.einheit) err(w, 'Zahlaufgabe unvollständig');
+      if (t.loesungTeX) { try { katex.renderToString(t.loesungTeX, { throwOnError: true }); } catch (e) { err(w, 'Formelfehler in loesungTeX: ' + t.loesungTeX.slice(0, 60)); } }
+      if (t.modell && t.modell.f) {   // Gegenprobe: bestimmtes Integral numerisch (Simpson-Regel) nachrechnen
+        try { const fn = term.parse(t.modell.f), a = t.modell.von, b = t.modell.bis, n = 2000, h = (b - a) / n; let s = fn(a) + fn(b); for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * fn(a + i * h);
+          const wert = s * h / 3 + (t.modell.plus || 0); if (!Number.isFinite(wert) || Math.abs(wert - t.richtig) > 2e-5 * (1 + Math.abs(wert))) err(w, `Numerische Gegenprobe weicht ab: ${wert} statt ${t.richtig} (${t.modell.f} von ${a} bis ${b})`); } catch (e) { err(w, 'Gegenprobe nicht möglich: ' + e.message); }
+      }
+      if (t.typ === 'term') {
+        try { const r = term.parse(t.richtig), ff = term.parse(t.f); if (!t.loesungTeX) err(w, 'loesungTeX fehlt');
+          for (const x of t.punkte || term.STANDARD) { const h = 1e-5, d = (r(x + h) - r(x - h)) / (2 * h), v = ff(x); if (!Number.isFinite(d) || !Number.isFinite(v) || Math.abs(d - v) > 1e-5 * (1 + Math.abs(v))) err(w, `Ableitung der Lösung passt bei x=${x} nicht zu f (${d} statt ${v}): ${t.f}  →  ${t.richtig}`); } } catch (e) { err(w, 'Term nicht lesbar: ' + e.message + ' (' + t.richtig + ')'); }
+      } else if (t.typ === 'zahl') {
+        if (!Number.isFinite(t.richtig) || !(t.toleranz > 0) || (!t.einheit && !(t.modell && t.modell.f))) err(w, 'Zahlaufgabe unvollständig');
         for (const x of t.diagnosen || []) if (!Number.isFinite(x.wert) || !x.text) err(w, 'ungültige Diagnose');
         for (const x of t.diagnosen || []) if (Math.abs(x.wert - t.richtig) <= Math.max(t.toleranz, Math.abs(t.richtig) * 0.01)) err(w, `Diagnose liegt bei der richtigen Lösung (${x.wert})`);
       } else if (t.typ === 'auswahl') {
