@@ -1,4 +1,11 @@
 {
+ "generator": {
+  "skript": "generator.js",
+  "module": [
+   "diagramm.js"
+  ],
+  "anteil": 0.5
+ },
  "aufgaben": [
   {
    "id": "f1",
