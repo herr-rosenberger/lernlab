@@ -1,0 +1,16 @@
+{
+ "titel": "Versuchsprotokoll-Assistent",
+ "fach": "Physik",
+ "lehrplanBezug": "Schülerexperimente: Kennlinien aufnehmen, Stromstärken und Spannungen in Reihen- und Parallelschaltungen untersuchen, strukturiertes Versuchsprotokoll anfertigen",
+ "kurzbeschreibung": "Geführter Assistent für ein Versuchsprotokoll: Fragestellung, Vermutung, Sicherheit, Aufbau mit Messgeräten, Messwerte, Auswertung mit Diagramm und Rückmeldung zum Text.",
+ "tags": [
+  "Versuchsprotokoll",
+  "Experiment",
+  "Kennlinie",
+  "Reihenschaltung",
+  "Parallelschaltung",
+  "Messgeräte",
+  "Sicherheit"
+ ],
+ "dauerMin": 45
+}

@@ -1,0 +1,886 @@
+{
+ "titel": "Versuchsprotokoll-Assistent",
+ "versuche": [
+  {
+   "id": "kennlinie",
+   "name": "Kennlinien aufnehmen",
+   "kurz": "Widerstand und Glühlampe: Wie hängt die Stromstärke von der Spannung ab?",
+   "titel": "Versuchsprotokoll: Kennlinie eines Widerstands und einer Glühlampe",
+   "auftrag": "Du untersuchst, wie die Stromstärke durch ein Bauteil von der angelegten Spannung abhängt. Dazu nimmst du die Kennlinien eines Widerstands und einer Glühlampe auf und vergleichst sie.",
+   "groessen": [
+    "Stromstärke",
+    "Spannung",
+    "Widerstand"
+   ],
+   "frageBausteine": [
+    "Wie hängt die Stromstärke durch … von der Spannung an … ab?",
+    "Verändert sich …, wenn …?",
+    "Ist … ein ohmscher Widerstand?"
+   ],
+   "vermutungBausteine": [
+    "Ich vermute, dass …",
+    "Je größer die Spannung ist, desto …",
+    "Ich vermute das, weil …"
+   ],
+   "material": [
+    "Netzgerät mit regelbarer Gleichspannung (bis 6 V)",
+    "Widerstand (zum Beispiel 100 Ω)",
+    "Glühlampe (6 V)",
+    "Amperemeter",
+    "Voltmeter",
+    "Verbindungskabel"
+   ],
+   "sicherheit": [
+    {
+     "aussage": "Ich schalte das Netzgerät erst ein, nachdem mein Aufbau kontrolliert wurde.",
+     "richtig": true,
+     "regel": "Das Netzgerät wird erst nach der Kontrolle des Aufbaus eingeschaltet.",
+     "feedback": "Ein falscher Aufbau, zum Beispiel ein Kurzschluss, kann Bauteile zerstören oder Kabel erhitzen. Lass den Aufbau kontrollieren, bevor du einschaltest."
+    },
+    {
+     "aussage": "Damit die Glühlampe heller leuchtet, darf ich die Spannung auch über 6 V erhöhen.",
+     "richtig": false,
+     "regel": "Die Spannung wird nicht über den Nennwert der Glühlampe (6 V) erhöht.",
+     "feedback": "Über 6 V wird die Glühlampe überlastet und brennt durch. Sie kann außerdem sehr heiß werden."
+    },
+    {
+     "aussage": "Das Amperemeter wird parallel zum Bauteil angeschlossen.",
+     "richtig": false,
+     "regel": "Das Amperemeter wird immer in Reihe geschaltet, nie parallel zu einem Bauteil.",
+     "feedback": "Ein Amperemeter hat einen sehr kleinen Widerstand. Parallel zum Bauteil wäre es fast ein Kurzschluss: Es fließt eine sehr große Stromstärke."
+    },
+    {
+     "aussage": "Vor jeder Änderung am Aufbau schalte ich das Netzgerät aus oder drehe die Spannung auf null.",
+     "richtig": true,
+     "regel": "Am Aufbau wird nur bei ausgeschaltetem Netzgerät etwas verändert.",
+     "feedback": "So vermeidest du Kurzschlüsse beim Umstecken und schützt Bauteile und Messgeräte."
+    },
+    {
+     "aussage": "Ich beginne mit dem größten Messbereich und schalte erst dann auf einen kleineren.",
+     "richtig": true,
+     "regel": "Bei den Messgeräten wird mit dem größten Messbereich begonnen.",
+     "feedback": "Ist der Messbereich zu klein, kann das Messgerät überlastet werden. Mit einem passenden Messbereich liest du dann genauer ab."
+    },
+    {
+     "aussage": "Die Glühlampe wird im Betrieb heiß. Ich fasse sie nicht sofort an.",
+     "richtig": true,
+     "regel": "Die Glühlampe wird nach dem Betrieb nicht sofort angefasst, sie ist heiß.",
+     "feedback": "Der Glühfaden erreicht sehr hohe Temperaturen, auch das Glas wird heiß. Warte, bis die Lampe abgekühlt ist."
+    }
+   ],
+   "aufbauten": [
+    {
+     "id": "a1",
+     "titel": "Schaltung zur Aufnahme einer Kennlinie",
+     "quelle": "Netzgerät",
+     "beschreibung": "Ein Netzgerät versorgt einen Stromkreis. In Lücke 1 liegt ein Messgerät in Reihe mit dem Bauteil. Das Bauteil steht in Lücke 2. Parallel dazu liegt in Lücke 3 das zweite Messgerät.",
+     "baum": {
+      "typ": "S",
+      "kinder": [
+       {
+        "typ": "L",
+        "id": "L1"
+       },
+       {
+        "typ": "P",
+        "kinder": [
+         {
+          "typ": "L",
+          "id": "L2"
+         },
+         {
+          "typ": "L",
+          "id": "L3"
+         }
+        ]
+       }
+      ]
+     },
+     "luecken": [
+      {
+       "id": "L1",
+       "ort": "liegt in Reihe mit dem Bauteil",
+       "richtig": [
+        "A"
+       ],
+       "tipp": "Welche Größe soll hier gemessen werden: die Stromstärke durch das Bauteil oder die Spannung am Bauteil? Überlege, wie man dafür ein Messgerät anschließen muss.",
+       "falsch": {
+        "V": "Ein Voltmeter hat einen sehr großen Widerstand. In Reihe geschaltet lässt es fast keinen Strom durch den Stromkreis fließen.",
+        "R": "Hier soll ein Messgerät eingebaut werden, kein weiteres Bauteil. Es würde den Versuch verändern.",
+        "Lampe": "Hier soll ein Messgerät eingebaut werden, kein weiteres Bauteil. Es würde den Versuch verändern."
+       }
+      },
+      {
+       "id": "L2",
+       "ort": "das Bauteil, dessen Kennlinie aufgenommen wird",
+       "richtig": [
+        "R",
+        "Lampe"
+       ],
+       "tipp": "Hier sitzt das Bauteil, das untersucht wird. Du darfst Widerstand oder Glühlampe wählen: Im Versuch baust du später das andere Bauteil ein.",
+       "falsch": {
+        "A": "Das Amperemeter misst nur. Es ist nicht das Bauteil, dessen Kennlinie aufgenommen wird.",
+        "V": "Das Voltmeter misst nur. Es ist nicht das Bauteil, dessen Kennlinie aufgenommen wird."
+       }
+      },
+      {
+       "id": "L3",
+       "ort": "liegt parallel zum Bauteil",
+       "richtig": [
+        "V"
+       ],
+       "tipp": "Welche Größe soll hier gemessen werden: die Stromstärke durch das Bauteil oder die Spannung am Bauteil? Überlege, wie man dafür ein Messgerät anschließen muss.",
+       "falsch": {
+        "A": "Ein Amperemeter hat fast keinen Widerstand. Parallel zu einem Bauteil bildet es einen Kurzschluss: Es fließt eine sehr große Stromstärke, das Gerät kann zerstört werden.",
+        "R": "Hier soll ein Messgerät eingebaut werden, kein weiteres Bauteil. Es würde den Versuch verändern.",
+        "Lampe": "Hier soll ein Messgerät eingebaut werden, kein weiteres Bauteil. Es würde den Versuch verändern."
+       }
+      }
+     ]
+    }
+   ],
+   "messreihen": [
+    {
+     "id": "r",
+     "name": "Widerstand",
+     "titel": "Messreihe 1: Widerstand",
+     "art": "kennlinie",
+     "spalten": [
+      "U in V",
+      "I in A"
+     ],
+     "vorgabe": [
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ],
+      [
+       5
+      ],
+      [
+       6
+      ]
+     ],
+     "zeilen": 6,
+     "min": 5,
+     "farbe": "#4338ca",
+     "form": "x"
+    },
+    {
+     "id": "l",
+     "name": "Glühlampe",
+     "titel": "Messreihe 2: Glühlampe",
+     "art": "kennlinie",
+     "spalten": [
+      "U in V",
+      "I in A"
+     ],
+     "vorgabe": [
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ],
+      [
+       5
+      ],
+      [
+       6
+      ]
+     ],
+     "zeilen": 6,
+     "min": 5,
+     "farbe": "#c2410c",
+     "form": "o"
+    }
+   ],
+   "beobachtung": {
+    "label": "Beobachtungen während des Versuchs",
+    "platzhalter": "Zum Beispiel: Wie verändert sich die Helligkeit der Glühlampe, wenn du die Spannung erhöhst?"
+   },
+   "genauigkeit": "Lies die Messwerte so genau ab, wie die Skala es erlaubt. Der berechnete Widerstand sollte höchstens drei gültige Ziffern haben, denn die Messwerte sind nicht genauer.",
+   "auswertungHinweis": "Der Assistent zeichnet deine Messpunkte in ein Diagramm. Beschreibe die Kennlinien und vergleiche die berechneten Werte $R=\\frac{U}{I}$ beider Bauteile.",
+   "auswertungBausteine": [
+    "Die Kennlinie des Widerstands …",
+    "Die Kennlinie der Glühlampe …",
+    "Der Quotient U/I …",
+    "Das bedeutet, dass …"
+   ],
+   "fehlerBausteine": [
+    "Messungenauigkeiten entstehen zum Beispiel durch …",
+    "Das Ablesen der Messgeräte …",
+    "Dadurch weichen die Messpunkte …"
+   ],
+   "fazitBausteine": [
+    "Ich habe herausgefunden, dass …",
+    "Meine Vermutung war …, weil …",
+    "Ein Bauteil mit gerader Kennlinie durch den Ursprung heißt …"
+   ],
+   "pruefung": {
+    "aussagen": [
+     {
+      "id": "ohm",
+      "titel": "Widerstand: ohmsches Verhalten",
+      "leitfrage": 0,
+      "lob": "Du beschreibst die Kennlinie des Widerstands und deutest sie richtig.",
+      "teile": [
+       {
+        "ort": "satz2",
+        "gruppen": [
+         [
+          "Widerstand",
+          "Kennlinie des Widerstands",
+          "R"
+         ],
+         [
+          "Gerade",
+          "geradlinig",
+          "linear",
+          "proportional",
+          "Ursprungsgerade"
+         ]
+        ],
+        "lob": "Du beschreibst die Kennlinie des Widerstands als Gerade.",
+        "frage": "Wie verläuft die Kennlinie des Widerstands?"
+       },
+       {
+        "ort": "satz2",
+        "gruppen": [
+         [
+          "Widerstand",
+          "Quotient",
+          "U/I",
+          "R"
+         ],
+         [
+          "konstant",
+          "gleich",
+          "bleibt",
+          "unverändert",
+          "immer gleich",
+          "gleichbleibend"
+         ]
+        ],
+        "lob": "Du erkennst, dass der Quotient U/I konstant ist.",
+        "frage": "Was gilt für den Quotienten U/I bei verschiedenen Spannungen?"
+       },
+       {
+        "ort": "text",
+        "gruppen": [
+         [
+          "ohmsch",
+          "ohmscher",
+          "Ohm"
+         ]
+        ],
+        "lob": "Du verwendest den Fachbegriff „ohmscher Widerstand“.",
+        "frage": "Wie nennt man ein Bauteil mit gerader Kennlinie durch den Ursprung?"
+       }
+      ]
+     },
+     {
+      "id": "lampe",
+      "titel": "Glühlampe: nicht ohmsches Verhalten",
+      "leitfrage": 0,
+      "lob": "Du beschreibst die Kennlinie der Glühlampe und erklärst sie.",
+      "teile": [
+       {
+        "ort": "satz2",
+        "gruppen": [
+         [
+          "Glühlampe",
+          "Lampe",
+          "Kennlinie der Lampe"
+         ],
+         [
+          "flacher",
+          "gekrümmt",
+          "gebogen",
+          "Kurve",
+          "krumm",
+          "abflacht",
+          "keine Gerade",
+          "nicht gerade",
+          "nicht linear",
+          "nicht proportional",
+          "gekrümmte"
+         ]
+        ],
+        "lob": "Du beschreibst die Kennlinie der Glühlampe als gekrümmte Kurve.",
+        "frage": "Wie verläuft die Kennlinie der Glühlampe?"
+       },
+       {
+        "ort": "satz2",
+        "gruppen": [
+         [
+          "Widerstand",
+          "Quotient",
+          "U/I",
+          "R"
+         ],
+         [
+          "wächst",
+          "steigt",
+          "zunimmt",
+          "nimmt zu",
+          "größer",
+          "höher",
+          "erhöht",
+          "vergrößert"
+         ]
+        ],
+        "lob": "Du erkennst, dass der Widerstand der Glühlampe mit der Spannung größer wird.",
+        "frage": "Wie verändert sich der Widerstand der Glühlampe bei größerer Spannung?"
+       },
+       {
+        "ort": "satz2",
+        "gruppen": [
+         [
+          "Temperatur",
+          "heiß",
+          "heißer",
+          "Erwärmung",
+          "erwärmt",
+          "Glühfaden",
+          "Wärme",
+          "warm"
+         ],
+         [
+          "Widerstand",
+          "Lampe",
+          "Glühfaden",
+          "Draht"
+         ]
+        ],
+        "lob": "Du nennst die Temperatur des Glühfadens als Ursache.",
+        "frage": "Warum wird der Widerstand der Glühlampe größer?"
+       }
+      ]
+     }
+    ],
+    "zusaetze": [
+     {
+      "id": "genau",
+      "titel": "Messgenauigkeit",
+      "leitfrage": 0,
+      "lob": "Du nennst eine Ursache für Messungenauigkeit.",
+      "frage": "Wie genau sind deine Messwerte? Nenne eine mögliche Ursache für Abweichungen.",
+      "teil": {
+       "ort": "text",
+       "gruppen": [
+        [
+         "Ablesen",
+         "abgelesen",
+         "Ablesefehler",
+         "ungenau",
+         "Genauigkeit",
+         "Messgerät",
+         "Messunsicherheit",
+         "Schwankung",
+         "schwankt",
+         "Toleranz",
+         "gerundet",
+         "Rundung",
+         "Skala"
+        ]
+       ],
+       "lob": "",
+       "frage": ""
+      }
+     }
+    ],
+    "fehlvorstellungen": [
+     {
+      "muster": "(gluehlampe|lampe)[^.]*(ist|sind) (ein |ein ideal )?ohmsch",
+      "ausser": "nicht|kein|keine|nie",
+      "text": "Eine Glühlampe ist kein ohmscher Widerstand. Ihre Kennlinie ist keine Gerade, weil der Widerstand mit der Temperatur wächst."
+     },
+     {
+      "muster": "(strom[^.]*(verbraucht|verbrauch)|(verbraucht|verbrauch)[^.]*strom)",
+      "ausser": "nicht|kein|keine|nie",
+      "text": "Die Stromstärke wird nicht verbraucht. In einem unverzweigten Stromkreis ist sie überall gleich groß."
+     }
+    ]
+   }
+  },
+  {
+   "id": "reihe_parallel",
+   "name": "Reihen- und Parallelschaltung untersuchen",
+   "kurz": "Zwei Widerstände: Wie verhalten sich Stromstärke und Spannung?",
+   "titel": "Versuchsprotokoll: Stromstärke und Spannung in Reihen- und Parallelschaltungen",
+   "auftrag": "Du untersuchst, wie sich Stromstärke und Spannung in einer Reihenschaltung und in einer Parallelschaltung von zwei Widerständen verhalten. Du misst an mehreren Stellen und vergleichst die Werte.",
+   "groessen": [
+    "Stromstärke",
+    "Strom",
+    "Spannung",
+    "Widerstand"
+   ],
+   "frageBausteine": [
+    "Wie verhält sich die Stromstärke in einer Reihenschaltung und in einer Parallelschaltung?",
+    "Wie verteilt sich die Spannung auf …?",
+    "Hängt … davon ab, wo ich messe?"
+   ],
+   "vermutungBausteine": [
+    "Ich vermute, dass die Stromstärke … ist, weil …",
+    "Ich vermute, dass die Spannung …",
+    "Je mehr Widerstände …, desto …"
+   ],
+   "material": [
+    "Netzgerät (3 V, 6 V und 9 V einstellbar)",
+    "Widerstand R₁ = 100 Ω",
+    "Widerstand R₂ = 220 Ω",
+    "Amperemeter",
+    "Voltmeter",
+    "Verbindungskabel"
+   ],
+   "sicherheit": [
+    {
+     "aussage": "Ich schalte das Netzgerät erst ein, nachdem mein Aufbau kontrolliert wurde.",
+     "richtig": true,
+     "regel": "Das Netzgerät wird erst nach der Kontrolle des Aufbaus eingeschaltet.",
+     "feedback": "Ein falscher Aufbau, zum Beispiel ein Kurzschluss, kann Bauteile zerstören oder Kabel erhitzen."
+    },
+    {
+     "aussage": "Ein Voltmeter darf auch in Reihe geschaltet werden, es misst dann trotzdem richtig.",
+     "richtig": false,
+     "regel": "Das Voltmeter wird parallel zum Bauteil geschaltet.",
+     "feedback": "Ein Voltmeter hat einen sehr großen Widerstand. In Reihe geschaltet unterbricht es den Stromkreis praktisch: Es fließt fast kein Strom."
+    },
+    {
+     "aussage": "Mit dem Amperemeter darf ich auch parallel zu einem Widerstand messen.",
+     "richtig": false,
+     "regel": "Mit dem Amperemeter wird nur in Reihe gemessen.",
+     "feedback": "Ein Amperemeter hat fast keinen Widerstand. Parallel zu einem Widerstand wäre es ein Kurzschluss: Es fließt eine sehr große Stromstärke."
+    },
+    {
+     "aussage": "Kabel stecke ich nur um, wenn das Netzgerät ausgeschaltet ist.",
+     "richtig": true,
+     "regel": "Am Aufbau wird nur bei ausgeschaltetem Netzgerät etwas verändert.",
+     "feedback": "So vermeidest du Kurzschlüsse beim Umstecken und schützt die Messgeräte."
+    },
+    {
+     "aussage": "Ich beginne mit dem größten Messbereich und schalte erst dann auf einen kleineren.",
+     "richtig": true,
+     "regel": "Bei den Messgeräten wird mit dem größten Messbereich begonnen.",
+     "feedback": "Ist der Messbereich zu klein, kann das Messgerät überlastet werden."
+    },
+    {
+     "aussage": "Wenn ich die beiden Pole des Netzgeräts nur mit Kabeln verbinde, passiert nichts Gefährliches.",
+     "richtig": false,
+     "regel": "Die Pole des Netzgeräts werden nie nur durch Kabel verbunden (Kurzschluss).",
+     "feedback": "Ohne Widerstand fließt eine sehr große Stromstärke (Kurzschluss). Kabel und Netzgerät können heiß werden."
+    }
+   ],
+   "aufbauten": [
+    {
+     "id": "reihe",
+     "titel": "Schaltung A: Reihenschaltung",
+     "quelle": "Netzgerät",
+     "beschreibung": "Ein Netzgerät versorgt einen Stromkreis. Lücke 1 liegt in Reihe vor den Widerständen R₁ und R₂. Parallel zu R₁ liegt Lücke 2.",
+     "baum": {
+      "typ": "S",
+      "kinder": [
+       {
+        "typ": "L",
+        "id": "L1"
+       },
+       {
+        "typ": "P",
+        "kinder": [
+         {
+          "typ": "R",
+          "name": "R₁",
+          "v": 100
+         },
+         {
+          "typ": "L",
+          "id": "L2"
+         }
+        ]
+       },
+       {
+        "typ": "R",
+        "name": "R₂",
+        "v": 220
+       }
+      ]
+     },
+     "luecken": [
+      {
+       "id": "L1",
+       "ort": "liegt in Reihe zu den Widerständen",
+       "richtig": [
+        "A"
+       ],
+       "tipp": "Welche Größe soll hier gemessen werden: die Stromstärke durch das Bauteil oder die Spannung am Bauteil? Überlege, wie man dafür ein Messgerät anschließen muss.",
+       "falsch": {
+        "V": "Ein Voltmeter hat einen sehr großen Widerstand. In Reihe geschaltet lässt es fast keinen Strom durch den Stromkreis fließen.",
+        "R": "Hier soll ein Messgerät eingebaut werden, kein weiteres Bauteil. Es würde den Versuch verändern.",
+        "Lampe": "Hier soll ein Messgerät eingebaut werden, kein weiteres Bauteil. Es würde den Versuch verändern."
+       }
+      },
+      {
+       "id": "L2",
+       "ort": "liegt parallel zu R₁",
+       "richtig": [
+        "V"
+       ],
+       "tipp": "Welche Größe soll hier gemessen werden: die Stromstärke durch das Bauteil oder die Spannung am Bauteil? Überlege, wie man dafür ein Messgerät anschließen muss.",
+       "falsch": {
+        "A": "Ein Amperemeter hat fast keinen Widerstand. Parallel zu einem Bauteil bildet es einen Kurzschluss: Es fließt eine sehr große Stromstärke, das Gerät kann zerstört werden.",
+        "R": "Hier soll ein Messgerät eingebaut werden, kein weiteres Bauteil. Es würde den Versuch verändern.",
+        "Lampe": "Hier soll ein Messgerät eingebaut werden, kein weiteres Bauteil. Es würde den Versuch verändern."
+       }
+      }
+     ]
+    },
+    {
+     "id": "parallel",
+     "titel": "Schaltung B: Parallelschaltung",
+     "quelle": "Netzgerät",
+     "beschreibung": "Ein Netzgerät versorgt drei Zweige. Im ersten Zweig liegen Lücke 1 und R₁ in Reihe. Im zweiten Zweig liegt R₂. Im dritten Zweig liegt Lücke 2.",
+     "baum": {
+      "typ": "P",
+      "kinder": [
+       {
+        "typ": "S",
+        "kinder": [
+         {
+          "typ": "L",
+          "id": "L1"
+         },
+         {
+          "typ": "R",
+          "name": "R₁",
+          "v": 100
+         }
+        ]
+       },
+       {
+        "typ": "R",
+        "name": "R₂",
+        "v": 220
+       },
+       {
+        "typ": "L",
+        "id": "L2"
+       }
+      ]
+     },
+     "luecken": [
+      {
+       "id": "L1",
+       "ort": "liegt in Reihe zu R₁, im ersten Zweig",
+       "richtig": [
+        "A"
+       ],
+       "tipp": "Welche Größe soll hier gemessen werden: die Stromstärke durch das Bauteil oder die Spannung am Bauteil? Überlege, wie man dafür ein Messgerät anschließen muss.",
+       "falsch": {
+        "V": "Ein Voltmeter hat einen sehr großen Widerstand. In Reihe geschaltet lässt es fast keinen Strom durch den Stromkreis fließen.",
+        "R": "Hier soll ein Messgerät eingebaut werden, kein weiteres Bauteil. Es würde den Versuch verändern.",
+        "Lampe": "Hier soll ein Messgerät eingebaut werden, kein weiteres Bauteil. Es würde den Versuch verändern."
+       }
+      },
+      {
+       "id": "L2",
+       "ort": "liegt parallel zu den Widerständen, im dritten Zweig",
+       "richtig": [
+        "V"
+       ],
+       "tipp": "Welche Größe soll hier gemessen werden: die Stromstärke durch das Bauteil oder die Spannung am Bauteil? Überlege, wie man dafür ein Messgerät anschließen muss.",
+       "falsch": {
+        "A": "Ein Amperemeter hat fast keinen Widerstand. Parallel zu einem Bauteil bildet es einen Kurzschluss: Es fließt eine sehr große Stromstärke, das Gerät kann zerstört werden.",
+        "R": "Hier soll ein Messgerät eingebaut werden, kein weiteres Bauteil. Es würde den Versuch verändern.",
+        "Lampe": "Hier soll ein Messgerät eingebaut werden, kein weiteres Bauteil. Es würde den Versuch verändern."
+       }
+      }
+     ]
+    }
+   ],
+   "messreihen": [
+    {
+     "id": "reihe",
+     "titel": "Messreihe A: Reihenschaltung",
+     "art": "reihe",
+     "spalten": [
+      "U am Netzgerät in V",
+      "I vor R₁ in A",
+      "I zwischen R₁ und R₂ in A",
+      "I nach R₂ in A",
+      "U₁ an R₁ in V",
+      "U₂ an R₂ in V"
+     ],
+     "vorgabe": [
+      [
+       3
+      ],
+      [
+       6
+      ],
+      [
+       9
+      ]
+     ],
+     "zeilen": 3,
+     "min": 3
+    },
+    {
+     "id": "parallel",
+     "titel": "Messreihe B: Parallelschaltung",
+     "art": "parallel",
+     "spalten": [
+      "U am Netzgerät in V",
+      "I₁ durch R₁ in A",
+      "I₂ durch R₂ in A",
+      "I_ges in A",
+      "U₁ an R₁ in V",
+      "U₂ an R₂ in V"
+     ],
+     "vorgabe": [
+      [
+       3
+      ],
+      [
+       6
+      ],
+      [
+       9
+      ]
+     ],
+     "zeilen": 3,
+     "min": 3
+    }
+   ],
+   "beobachtung": {
+    "label": "Beobachtungen während des Versuchs",
+    "platzhalter": "Was fällt dir an den Messwerten auf? Zum Beispiel beim Vergleich der drei Stromstärken."
+   },
+   "genauigkeit": "Lies die Messwerte so genau ab, wie die Skala es erlaubt. Kleine Abweichungen zwischen den Werten sind normal, denn Messgeräte sind nie ganz genau.",
+   "auswertungHinweis": "Vergleiche in jeder Messreihe die Werte. Die Kontrollrechnung in der Tabelle hilft dir dabei. Beschreibe deine Ergebnisse für Reihen- und Parallelschaltung.",
+   "auswertungBausteine": [
+    "In der Reihenschaltung …",
+    "In der Parallelschaltung …",
+    "Die Spannungen …",
+    "Die Stromstärken …"
+   ],
+   "fehlerBausteine": [
+    "Kleine Abweichungen entstehen zum Beispiel durch …",
+    "Das Ablesen der Messgeräte …",
+    "Dadurch ist die Summe nicht ganz genau …"
+   ],
+   "fazitBausteine": [
+    "Ich habe herausgefunden, dass …",
+    "Meine Vermutung war …, weil …",
+    "Der Unterschied zwischen Reihen- und Parallelschaltung ist …"
+   ],
+   "pruefung": {
+    "aussagen": [
+     {
+      "id": "rs",
+      "titel": "Reihenschaltung: Stromstärke",
+      "leitfrage": 0,
+      "lob": "Du erkennst: In der Reihenschaltung ist die Stromstärke überall gleich.",
+      "teile": [
+       {
+        "ort": "satz2",
+        "gruppen": [
+         [
+          "Reihenschaltung",
+          "Reihe",
+          "hintereinander"
+         ],
+         [
+          "Stromstärke",
+          "Strom"
+         ],
+         [
+          "gleich",
+          "überall gleich",
+          "gleich groß",
+          "gleichen",
+          "konstant",
+          "unverändert"
+         ]
+        ],
+        "lob": "Du erkennst: In der Reihenschaltung ist die Stromstärke überall gleich.",
+        "frage": "Wie verhält sich die Stromstärke an den verschiedenen Stellen der Reihenschaltung?"
+       }
+      ]
+     },
+     {
+      "id": "ru",
+      "titel": "Reihenschaltung: Spannung",
+      "leitfrage": 0,
+      "lob": "Du erkennst: In der Reihenschaltung teilt sich die Spannung auf die Widerstände auf.",
+      "teile": [
+       {
+        "ort": "satz2",
+        "gruppen": [
+         [
+          "Reihenschaltung",
+          "Reihe",
+          "hintereinander"
+         ],
+         [
+          "Spannung",
+          "Teilspannung",
+          "Spannungen",
+          "Teilspannungen"
+         ],
+         [
+          "Summe",
+          "addier",
+          "zusammen",
+          "ergeben",
+          "ergibt",
+          "aufgeteilt",
+          "teilt",
+          "verteilt",
+          "aufteilen",
+          "aufteilung"
+         ]
+        ],
+        "lob": "Du erkennst: In der Reihenschaltung teilt sich die Spannung auf die Widerstände auf.",
+        "frage": "Wie hängen in der Reihenschaltung die Teilspannungen mit der Gesamtspannung zusammen?"
+       }
+      ]
+     },
+     {
+      "id": "pu",
+      "titel": "Parallelschaltung: Spannung",
+      "leitfrage": 0,
+      "lob": "Du erkennst: In der Parallelschaltung liegt an allen Widerständen dieselbe Spannung an.",
+      "teile": [
+       {
+        "ort": "satz2",
+        "gruppen": [
+         [
+          "Parallelschaltung",
+          "parallel"
+         ],
+         [
+          "Spannung",
+          "Spannungen"
+         ],
+         [
+          "gleich",
+          "gleich groß",
+          "gleiche",
+          "konstant",
+          "unverändert",
+          "volle",
+          "jeder Zweig"
+         ]
+        ],
+        "lob": "Du erkennst: In der Parallelschaltung liegt an allen Widerständen dieselbe Spannung an.",
+        "frage": "Wie verhält sich die Spannung an den Widerständen der Parallelschaltung?"
+       }
+      ]
+     },
+     {
+      "id": "ps",
+      "titel": "Parallelschaltung: Stromstärke",
+      "leitfrage": 0,
+      "lob": "Du erkennst: In der Parallelschaltung addieren sich die Stromstärken der Zweige.",
+      "teile": [
+       {
+        "ort": "satz2",
+        "gruppen": [
+         [
+          "Parallelschaltung",
+          "parallel",
+          "Zweige",
+          "Verzweigung"
+         ],
+         [
+          "Stromstärke",
+          "Strom",
+          "Stromstärken",
+          "Ströme"
+         ],
+         [
+          "Summe",
+          "addier",
+          "zusammen",
+          "ergeben",
+          "ergibt",
+          "aufgeteilt",
+          "teilt",
+          "verteilt",
+          "aufteilen",
+          "gesamt"
+         ]
+        ],
+        "lob": "Du erkennst: In der Parallelschaltung addieren sich die Stromstärken der Zweige.",
+        "frage": "Wie hängen in der Parallelschaltung die Stromstärken der Zweige mit der Gesamtstromstärke zusammen?"
+       }
+      ]
+     }
+    ],
+    "zusaetze": [
+     {
+      "id": "genau",
+      "titel": "Messgenauigkeit",
+      "leitfrage": 0,
+      "lob": "Du nennst eine Ursache für Messungenauigkeit.",
+      "frage": "Wie genau sind deine Messwerte? Nenne eine mögliche Ursache für Abweichungen.",
+      "teil": {
+       "ort": "text",
+       "gruppen": [
+        [
+         "Ablesen",
+         "abgelesen",
+         "Ablesefehler",
+         "ungenau",
+         "Genauigkeit",
+         "Messgerät",
+         "Messunsicherheit",
+         "Schwankung",
+         "schwankt",
+         "Toleranz",
+         "gerundet",
+         "Rundung",
+         "Skala"
+        ]
+       ],
+       "lob": "",
+       "frage": ""
+      }
+     }
+    ],
+    "fehlvorstellungen": [
+     {
+      "muster": "parallel[^.]*(spannung[^.]*(teilt|aufgeteilt|verteilt|aufteil)|(teilt|aufgeteilt|verteilt|aufteil)[^.]*spannung)",
+      "ausser": "nicht|kein|keine|nie",
+      "text": "In der Parallelschaltung liegt an jedem Zweig die volle Spannung an. Sie teilt sich nicht auf."
+     },
+     {
+      "muster": "(reihe|reihenschaltung|hintereinander)[^.]*((strom|stromstaerke)[^.]*(teilt|aufgeteilt|verteilt|aufteil)|(teilt|aufgeteilt|verteilt|aufteil)[^.]*(strom|stromstaerke))",
+      "ausser": "nicht|kein|keine|nie",
+      "text": "In der Reihenschaltung gibt es keine Verzweigung: Die Stromstärke teilt sich nicht auf, sie ist überall gleich groß."
+     },
+     {
+      "muster": "(strom[^.]*(verbraucht|verbrauch)|(verbraucht|verbrauch)[^.]*strom)",
+      "ausser": "nicht|kein|keine|nie",
+      "text": "Die Stromstärke wird nicht verbraucht. In einem unverzweigten Stromkreis ist sie überall gleich groß."
+     }
+    ]
+   }
+  }
+ ]
+}

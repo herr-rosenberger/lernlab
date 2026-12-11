@@ -20,6 +20,8 @@
       if (k.label) { const ex = X(xmax) - 8, ey = Y(k.f(xmax)); p.push(`<circle cx="${(ex - 14).toFixed(0)}" cy="${(ey - 14).toFixed(0)}" r="12" fill="${BG}" stroke="${k.farbe || A1}" stroke-width="2"/><text x="${(ex - 14).toFixed(0)}" y="${(ey - 9).toFixed(0)}" text-anchor="middle" font-size="15" font-weight="700" fill="${INK}">${k.label}</text>`); }
     }
     for (const [u, i] of punkte) { const a = X(u), b = Y(i); p.push(`<path d="M${(a - 5).toFixed(1)} ${(b - 5).toFixed(1)}L${(a + 5).toFixed(1)} ${(b + 5).toFixed(1)}M${(a - 5).toFixed(1)} ${(b + 5).toFixed(1)}L${(a + 5).toFixed(1)} ${(b - 5).toFixed(1)}" stroke="${A1}" stroke-width="2.6" stroke-linecap="round"/>`); }
+    const marke = (a, b, g) => g.form === 'o' ? `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="5.5" fill="none" stroke="${g.farbe}" stroke-width="2.4"/>` : `<path d="M${(a - 5).toFixed(1)} ${(b - 5).toFixed(1)}L${(a + 5).toFixed(1)} ${(b + 5).toFixed(1)}M${(a - 5).toFixed(1)} ${(b + 5).toFixed(1)}L${(a + 5).toFixed(1)} ${(b - 5).toFixed(1)}" stroke="${g.farbe}" stroke-width="2.6" stroke-linecap="round"/>`;
+    (o.gruppen || []).forEach((g, k) => { for (const [u, i] of g.punkte) p.push(marke(X(u), Y(i), g)); p.push(marke(L + 18, T + 18 + k * 22, g) + `<text x="${L + 32}" y="${T + 23 + k * 22}" font-size="14" fill="${INK}">${g.name || ''}</text>`); });
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img"><rect width="${W}" height="${H}" rx="10" fill="${BG}"/><g font-family="sans-serif">${p.join('')}</g></svg>`;
   }
   function pchip(x, y) {                       // monotone kubische Interpolation (Fritsch-Carlson)

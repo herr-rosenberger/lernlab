@@ -10,7 +10,9 @@
     const L = (a, b, c, d) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${f.text}" stroke-width="2.5"/>`;
     const blatt = b => ({ w: LW, h: LH, yb: YB, zeichne(x, y) {
       const Y = y + YB, mx = x + LW / 2; let s = '';
-      if (b.typ === 'R') { s += L(x, Y, mx - 30, Y) + L(mx + 30, Y, x + LW, Y) + `<rect x="${mx - 30}" y="${Y - 12}" width="60" height="24" fill="${f.flaeche}" stroke="${f.text}" stroke-width="2.5"/>` + T(mx, Y - 20, `${b.name} = ${zahl(b.v)} Ω`, 'middle', 14, 700); (opt.zeilen ? opt.zeilen(b) : []).forEach((t, i) => { s += T(mx, Y + 30 + i * 16, t, 'middle', 13); }); }
+      if (b.typ === 'L') s += L(x, Y, mx - 30, Y) + L(mx + 30, Y, x + LW, Y) + `<rect x="${mx - 30}" y="${Y - 16}" width="60" height="32" rx="6" fill="${f.flaeche}" stroke="${f.akzent}" stroke-width="2.5" stroke-dasharray="6 4"/>` + T(mx, Y + 6, '?', 'middle', 18, 700) + T(mx, Y - 24, `Lücke ${b.nr || ''}`, 'middle', 13, 700);
+      else if (b.typ === 'Lampe') s += L(x, Y, mx - 20, Y) + L(mx + 20, Y, x + LW, Y) + `<circle cx="${mx}" cy="${Y}" r="20" fill="${f.flaeche}" stroke="${f.text}" stroke-width="2.5"/>` + L(mx - 14, Y - 14, mx + 14, Y + 14) + L(mx - 14, Y + 14, mx + 14, Y - 14) + T(mx, Y + 40, 'Glühlampe', 'middle', 13);
+      else if (b.typ === 'R') { s += L(x, Y, mx - 30, Y) + L(mx + 30, Y, x + LW, Y) + `<rect x="${mx - 30}" y="${Y - 12}" width="60" height="24" fill="${f.flaeche}" stroke="${f.text}" stroke-width="2.5"/>` + T(mx, Y - 20, b.v == null ? b.name : `${b.name} = ${zahl(b.v)} Ω`, 'middle', 14, 700); (opt.zeilen ? opt.zeilen(b) : []).forEach((t, i) => { s += T(mx, Y + 30 + i * 16, t, 'middle', 13); }); }
       else s += L(x, Y, mx - 20, Y) + L(mx + 20, Y, x + LW, Y) + `<circle cx="${mx}" cy="${Y}" r="20" fill="${f.flaeche}" stroke="${f.text}" stroke-width="2.5"/>` + T(mx, Y + 7, b.typ, 'middle', 20, 700);
       return s; } });
     const layout = b => {

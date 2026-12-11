@@ -308,3 +308,17 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .art .grid{padding-bottom:0}
 .card-titel{margin:0;font-size:1.15rem}
 .empty{padding:2rem;border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted)}
+
+/* Versuchsprotokoll-Assistent */
+.baust li{padding:0;background:none}
+.baustein{font:inherit;font-size:.9rem;padding:.2rem .75rem;border-radius:99px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+.baustein:hover{border-color:var(--accent)}
+.btn.ghost[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--text)}
+.messtabelle input{width:100%;min-width:4.6rem;font:inherit;padding:.35rem .5rem;border:1.5px solid var(--line);border-radius:8px;background:var(--field);color:var(--text)}
+.messtabelle input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.messtabelle caption{caption-side:top;text-align:left;font-weight:700;padding:0 0 .5rem}
+.vauswahl{border:1px solid var(--line);border-radius:var(--radius);padding:.8rem 1.1rem;margin:0 0 1.2rem}
+.vauswahl legend{font-weight:700;padding:0 .4rem}
+.field select{width:100%;font:inherit;color:var(--text);background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:.65rem .9rem}
+.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.diagramm svg,.schaltbild svg{display:block;width:100%;max-width:640px;height:auto;margin:.5rem 0}
