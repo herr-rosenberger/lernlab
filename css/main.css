@@ -322,3 +322,10 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .field select{width:100%;font:inherit;color:var(--text);background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:.65rem .9rem}
 .field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
 .diagramm svg,.schaltbild svg{display:block;width:100%;max-width:640px;height:auto;margin:.5rem 0}
+
+/* 3D-Ansicht (js/raum3d.js) */
+.raum3d-leiste{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .6rem}
+.raum3d-flaeche{border-radius:var(--radius-s)}
+.raum3d-flaeche svg{display:block;width:100%;max-width:760px;height:auto}
+.raum3d.dreh .raum3d-flaeche{cursor:grab;touch-action:none}
+.raum3d-hinweis{margin:.4rem 0 0}

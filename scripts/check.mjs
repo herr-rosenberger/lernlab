@@ -47,6 +47,33 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
     ['Gemischt 100+(300∥600) Ω', [B, R('R1', 100, 'T1', 'x'), R('R2', 300, 'x', 'T2'), R('R3', 600, 'x', 'T2')], 300]];
   for (const [name, netz, soll] of faelle) { const e = sch.analysiereNetz(netz); if (!e.baum || Math.abs(e.rges - soll) > 1e-9 || Math.abs(e.iges - 6 / soll) > 1e-9) err('js/schaltung.js', `Beispiel "${name}": R_ges=${e.rges}, I_ges=${e.iges}, erwartet ${soll}`); }
 }
+// Vektorrechnung (js/vektor.js): bekannte Werte und exakte Identitäten mit Zufallswerten
+{
+  const X = require_('../js/vektor.js'), { V, q: Qz } = X, kx = require_('../assets/katex/katex.min.js'), w = 'js/vektor.js', ri = (a = -6, b = 6) => a + Math.floor(Math.random() * (b - a + 1)), rv = () => V(ri(), ri(), ri()), gl = (a, b) => X.vGleich(a, b);
+  const eq = (name, ok) => { if (!ok) err(w, 'Selbsttest fehlgeschlagen: ' + name); };
+  const a0 = V(1, 2, 3), b0 = V(4, 5, 6), c0 = V(7, 8, 10);
+  eq('Kreuzprodukt', gl(X.cross(a0, b0), V(-3, 6, -3))); eq('Skalarprodukt', X.qTxt(X.dot(a0, b0)) === '32'); eq('Spatprodukt', X.qTxt(X.spat(a0, b0, c0)) === '-3'); eq('Betrag', X.sTxt(X.betrag(a0)) === '√14'); eq('Parallelogrammfläche', X.sTxt(X.flaeche(a0, b0)) === '3√6');
+  const ebenen = [];
+  for (let i = 0; i < 300; i++) {
+    const a = rv(), b = rv(), c = rv();
+    eq('Lagrange-Identität', X.qCmp(X.betrag2(X.cross(a, b)), X.qSub(X.qMul(X.betrag2(a), X.betrag2(b)), X.qMul(X.dot(a, b), X.dot(a, b)))) === 0);
+    eq('a×b senkrecht zu a und b', X.orthogonal(X.cross(a, b), a) && X.orthogonal(X.cross(a, b), b)); eq('Antikommutativität', gl(X.cross(a, b), X.vNeg(X.cross(b, a))));
+    eq('Spatprodukt zyklisch', X.qCmp(X.spat(a, b, c), X.spat(b, c, a)) === 0 && X.qCmp(X.spat(a, b, c), X.qNeg(X.spat(b, a, c))) === 0);
+    eq('Vektor-Parser', gl(X.parseVektor(X.vTxt(a)), a));
+    const s = X.sDiv(X.sQ(ri(1, 9)), X.betrag(V(ri(1, 5), ri(0, 5), ri(0, 5)))); eq('Wurzelwert quadriert', Math.abs(X.sVal(X.sMul(s, s)) - X.sVal(s) ** 2) < 1e-9);
+    if (X.spat(a, b, c)[0] !== 0) { const x = rv(), rhs = [0, 1, 2].map(k => X.dot([a[k], b[k], c[k]], x)), r = X.gauss([0, 1, 2].map(k => [a[k], b[k], c[k], rhs[k]])); eq('Gauß eindeutig', r.typ === 'eindeutig' && gl(r.loesung, x)); }
+    const n = rv(); if (!X.vNull(n)) {
+      const E = { n, d: Qz(ri(-9, 9)) }, P = X.ebeneZuParameter(E), l = Qz(ri()), m = Qz(ri()), pt = X.vAdd(X.vAdd(P.p, X.vMul(l, P.u)), X.vMul(m, P.v));
+      eq('Ebene → Parameterform: Punkte liegen in E', X.punktAufEbene(pt, E)); eq('Parameterform → Koordinatenform', X.gleicheEbene(X.ebeneAusParameter(P.p, P.u, P.v), E));
+      const t = X.parseGleichung(X.ebeneKoordTxt(E)); eq('Gleichung lesen und schreiben', t && X.gleicheEbene(t, E));
+      const g = X.Gerade(rv(), V(ri(1, 4), ri(), ri())), sc = X.schnittGeradeEbene(g, E); if (sc.typ === 'schnitt') eq('Schnittpunkt liegt auf g und E', X.punktAufEbene(sc.punkt, E) && X.punktAufGerade(sc.punkt, g) !== null);
+      if (i < 40) ebenen.push(E);
+    }
+    const r1 = rv(), r2 = rv(), x1 = ri(), x2 = ri(), rr = [r1, r2, X.vAdd(r1, r2)].map(v => [...v, Qz(0)]); rr[0][3] = Qz(x1); rr[1][3] = Qz(x2); rr[2][3] = Qz(x1 + x2);
+    const gs = X.gauss(rr); if (gs.typ === 'unendlich') eq('Gauß unendlich: Lösungen erfüllen alle Gleichungen', [gs.partikulaer, ...gs.richtungen.map(d => X.vAdd(gs.partikulaer, d))].every(sol => rr.every(z => X.qCmp(X.dot(z.slice(0, 3), sol), z[3]) === 0)));
+  }
+  for (const E of ebenen) for (const t of [X.ebeneKoordTex(E), X.vTex(E.n), X.sTex(X.sDiv(X.sQ(3), X.betrag(E.n))), X.ebeneNormalenTex(E)]) { try { kx.renderToString(t, { throwOnError: true }); } catch (e) { err(w, 'Formelfehler in TeX-Ausgabe: ' + t.slice(0, 60)); } }
+}
 // Aufgabengeneratoren: viele Zufallsaufgaben erzeugen und prüfen (Aufbau, Zahlen, Formeln, Fehlerdiagnosen)
 for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
   const d = json(f); if (!d || !d.generator) continue;
