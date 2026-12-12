@@ -20,6 +20,7 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 |---|---|---|
 | [Fläche und Integralfunktion](https://herr-rosenberger.github.io/lernlab/simulationen/13/integralfunktion/) | Mathematik | Integralrechnung: bestimmtes Integral, Integralfunktion, Hauptsatz |
 | [Ober- und Untersummen](https://herr-rosenberger.github.io/lernlab/simulationen/13/ober-untersumme/) | Mathematik | Integralrechnung: Näherung durch Rechtecke, Einführung des Integrals |
+| [Vektor-Werkstatt](https://herr-rosenberger.github.io/lernlab/simulationen/13/vektor-werkstatt/) | Mathematik | Geraden und Ebenen im Raum: Grundlagen der Vektorrechnung (Addition, Vielfache, Skalarprodukt, Kreuzprodukt, Parallelogrammfläche, Spatprodukt) |
 
 ## Lern-Apps
 

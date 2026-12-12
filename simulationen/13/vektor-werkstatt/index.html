@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vektor-Werkstatt – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Vektor-Werkstatt</h1>
+    <p>Vektoren addieren und vervielfachen, Skalarprodukt, Kreuzprodukt und Spatprodukt im Raum sehen und exakt nachrechnen. Lehrplanbezug: Grundlage für „Geraden und Ebenen im Raum“.</p>
+  </div>
+  <div class="app-layout">
+    <section class="panel stage" aria-label="Vektor-Werkstatt">
+      <div class="pad">
+        <div id="szene"></div>
+        <p class="muted" id="szenenHinweis" hidden>Hinweis: Im Schrägbild erscheinen Längen und Winkel verzerrt, rechte Winkel sehen nicht rechtwinklig aus. Die drehbare Ansicht zeigt sie besser.</p>
+        <h2>Rechnung</h2>
+        <div id="rechnung"></div>
+        <h2>Kontrolle mit GeoGebra</h2>
+        <p class="muted">Kopiere die Befehle zeilenweise in die Eingabezeile der GeoGebra-3D-Ansicht und vergleiche mit deiner Rechnung.</p>
+        <pre id="ggb" class="ggb-befehle"></pre>
+        <div class="aktionen"><button class="btn ghost" type="button" id="kopieren">Befehle kopieren</button><a class="btn ghost" href="https://www.geogebra.org/3d" target="_blank" rel="noopener">GeoGebra 3D öffnen (externe Seite)</a><span class="muted" id="kopiert" role="status"></span></div>
+      </div>
+    </section>
+    <aside class="panel" aria-label="Einstellungen">
+      <h2>Was möchtest du untersuchen?</h2>
+      <div class="auftraege" id="modi" role="group" aria-label="Thema wählen">
+        <button type="button" class="auf" data-modus="add" aria-pressed="true">Addition und Vielfache</button>
+        <button type="button" class="auf" data-modus="skalar" aria-pressed="false">Skalarprodukt</button>
+        <button type="button" class="auf" data-modus="kreuz" aria-pressed="false">Kreuzprodukt und Spat</button>
+      </div>
+      <h2>Vektoren</h2>
+      <fieldset class="vfeld" id="f-a"><legend>Vektor a</legend><input type="text" inputmode="decimal" aria-label="a, erste Koordinate" autocomplete="off"><input type="text" inputmode="decimal" aria-label="a, zweite Koordinate" autocomplete="off"><input type="text" inputmode="decimal" aria-label="a, dritte Koordinate" autocomplete="off"></fieldset>
+      <fieldset class="vfeld" id="f-b"><legend>Vektor b</legend><input type="text" inputmode="decimal" aria-label="b, erste Koordinate" autocomplete="off"><input type="text" inputmode="decimal" aria-label="b, zweite Koordinate" autocomplete="off"><input type="text" inputmode="decimal" aria-label="b, dritte Koordinate" autocomplete="off"></fieldset>
+      <fieldset class="vfeld" id="f-c"><legend>Vektor c</legend><input type="text" inputmode="decimal" aria-label="c, erste Koordinate" autocomplete="off"><input type="text" inputmode="decimal" aria-label="c, zweite Koordinate" autocomplete="off"><input type="text" inputmode="decimal" aria-label="c, dritte Koordinate" autocomplete="off"></fieldset>
+      <p class="muted" id="feldFehler" role="status">Erlaubt sind ganze Zahlen, Brüche wie 3/4 und Dezimalzahlen wie −1,5 (Betrag höchstens 50).</p>
+      <div id="faktoren" class="faktoren">
+        <h2>Faktoren</h2>
+        <div class="field"><label for="lamR">λ = <span id="lamW"></span></label><input id="lamR" type="range" min="-4" max="4" step="0.5"></div>
+        <div class="field"><label for="muR">μ = <span id="muW"></span></label><input id="muR" type="range" min="-4" max="4" step="0.5"></div>
+      </div>
+      <h2>Beispiele</h2>
+      <div class="aktionen" id="beispiele"></div>
+      <div id="optionen">
+        <label class="check" id="o-lk"><input type="checkbox" id="lk"><span>λ·a + μ·b zeigen</span></label>
+        <label class="check" id="o-spat"><input type="checkbox" id="spat" checked><span>Spat zeigen</span></label>
+        <label class="check"><input type="checkbox" id="hide"><span>Ergebnisse ausblenden (erst selbst rechnen)</span></label>
+      </div>
+    </aside>
+    <script src="../../../js/math.js"></script>
+    <script src="../../../js/vektor.js"></script>
+    <script src="../../../js/raum3d.js"></script>
+    <script src="app.js"></script>
+  </div>
+</main>
+<footer class="site-foot"><div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a href="../../../datenschutz.html">Datenschutz</a><a href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div></footer>
+</body></html>

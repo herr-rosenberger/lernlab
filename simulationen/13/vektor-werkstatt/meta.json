@@ -1,0 +1,15 @@
+{
+ "titel": "Vektor-Werkstatt",
+ "fach": "Mathematik",
+ "lehrplanBezug": "Geraden und Ebenen im Raum: Grundlagen der Vektorrechnung (Addition, Vielfache, Skalarprodukt, Kreuzprodukt, Parallelogrammfläche, Spatprodukt)",
+ "kurzbeschreibung": "Vektoren im Raum sehen und exakt nachrechnen: Addition und Vielfache, Skalarprodukt mit Winkel und Projektion, Kreuzprodukt mit Parallelogramm und Spat. Mit Befehlen zur Kontrolle in GeoGebra.",
+ "tags": [
+  "Vektoren",
+  "Skalarprodukt",
+  "Kreuzprodukt",
+  "Spatprodukt",
+  "Raum",
+  "Schrägbild"
+ ],
+ "dauerMin": 25
+}

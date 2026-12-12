@@ -329,3 +329,13 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .raum3d-flaeche svg{display:block;width:100%;max-width:760px;height:auto}
 .raum3d.dreh .raum3d-flaeche{cursor:grab;touch-action:none}
 .raum3d-hinweis{margin:.4rem 0 0}
+
+/* Vektor-Werkstatt */
+.vfeld{border:1px solid var(--line);border-radius:var(--radius-s);padding:.5rem .8rem .7rem;margin:0 0 .6rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.vfeld legend{font-weight:700;padding:0 .4rem}
+.vfeld[hidden]{display:none}
+.vfeld input{width:100%;min-width:0;font:inherit;text-align:center;color:var(--text);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:.5rem .3rem}
+.vfeld input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.vfeld input[aria-invalid=true]{border-color:var(--bad,#dc2626)}
+.ggb-befehle{white-space:pre-wrap;padding:.8rem 1rem;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--bg);font-size:.95rem}
+.rz{margin:.35rem 0;overflow-x:auto}
