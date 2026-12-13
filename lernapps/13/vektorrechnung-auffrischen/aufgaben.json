@@ -1,0 +1,276 @@
+{
+ "generator": {
+  "skript": "generator.js",
+  "module": [
+   "vektor.js"
+  ],
+  "anteil": 0.5
+ },
+ "aufgaben": [
+  {
+   "id": "f1",
+   "typ": "auswahl",
+   "frage": "Welche Formel gibt den Winkel $\\varphi$ zwischen $\\vec{a}$ und $\\vec{b}$ an?",
+   "optionen": [
+    "$\\cos\\varphi=\\dfrac{\\vec{a}\\circ\\vec{b}}{|\\vec{a}|\\cdot|\\vec{b}|}$",
+    "$\\sin\\varphi=\\dfrac{\\vec{a}\\circ\\vec{b}}{|\\vec{a}|\\cdot|\\vec{b}|}$",
+    "$\\cos\\varphi=\\dfrac{|\\vec{a}\\times\\vec{b}|}{|\\vec{a}|\\cdot|\\vec{b}|}$",
+    "$\\cos\\varphi=\\dfrac{|\\vec{a}|\\cdot|\\vec{b}|}{\\vec{a}\\circ\\vec{b}}$"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Mit dem Skalarprodukt im Zähler erhält man den Kosinus, nicht den Sinus.",
+    "Das Kreuzprodukt liefert über $|\\vec{a}\\times\\vec{b}|=|\\vec{a}|\\,|\\vec{b}|\\sin\\varphi$ den Sinus, nicht den Kosinus.",
+    "Zähler und Nenner sind vertauscht. Der Quotient wäre bei senkrechten Vektoren nicht definiert."
+   ],
+   "erklaerung": "Aus $\\vec{a}\\circ\\vec{b}=|\\vec{a}|\\,|\\vec{b}|\\cos\\varphi$ folgt die Formel für den Kosinus des Winkels."
+  },
+  {
+   "id": "f2",
+   "typ": "auswahl",
+   "frage": "Was folgt aus $\\vec{a}\\circ\\vec{b}=0$ für zwei Vektoren, die nicht der Nullvektor sind?",
+   "optionen": [
+    "Die Vektoren stehen senkrecht aufeinander.",
+    "Die Vektoren sind kollinear.",
+    "Die Vektoren haben dieselbe Länge.",
+    "Der Winkel zwischen den Vektoren ist $0^\\circ$."
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Kollinear wäre $\\vec{a}\\times\\vec{b}=\\vec{0}$. Das Skalarprodukt ist bei kollinearen Vektoren nicht 0.",
+    "Über die Längen sagt das Skalarprodukt dann nichts aus.",
+    "Bei $0^\\circ$ wäre $\\cos\\varphi=1$ und das Skalarprodukt gleich $|\\vec{a}|\\,|\\vec{b}|$."
+   ],
+   "erklaerung": "Aus $\\cos\\varphi=0$ folgt $\\varphi=90^\\circ$: Die Vektoren sind orthogonal."
+  },
+  {
+   "id": "f3",
+   "typ": "auswahl",
+   "frage": "Welche Aussage über $\\vec{a}\\times\\vec{b}$ ist immer richtig?",
+   "optionen": [
+    "$\\vec{a}\\times\\vec{b}$ steht senkrecht auf $\\vec{a}$ und auf $\\vec{b}$.",
+    "$\\vec{a}\\times\\vec{b}$ ist eine Zahl.",
+    "$\\vec{a}\\times\\vec{b}$ ist parallel zu $\\vec{a}$.",
+    "$\\vec{a}\\times\\vec{b}$ hat die Länge $|\\vec{a}|\\cdot|\\vec{b}|$."
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Das Kreuzprodukt ist ein Vektor. Eine Zahl liefert das Skalarprodukt.",
+    "Gerade senkrecht, nicht parallel: $(\\vec{a}\\times\\vec{b})\\circ\\vec{a}=0$.",
+    "Die Länge ist $|\\vec{a}|\\,|\\vec{b}|\\sin\\varphi$. Nur bei senkrechten Vektoren ist sie $|\\vec{a}|\\,|\\vec{b}|$."
+   ],
+   "erklaerung": "Das Kreuzprodukt ist ein Vektor, der auf beiden Vektoren senkrecht steht. Deshalb dient er als Normalenvektor der Ebene, die $\\vec{a}$ und $\\vec{b}$ aufspannen."
+  },
+  {
+   "id": "f4",
+   "typ": "auswahl",
+   "frage": "Was gibt $|\\vec{a}\\times\\vec{b}|$ an?",
+   "optionen": [
+    "Den Flächeninhalt des von $\\vec{a}$ und $\\vec{b}$ aufgespannten Parallelogramms",
+    "Das Volumen des von $\\vec{a}$ und $\\vec{b}$ aufgespannten Spats",
+    "Den Winkel zwischen $\\vec{a}$ und $\\vec{b}$",
+    "Die Länge der Summe $\\vec{a}+\\vec{b}$"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Für ein Volumen braucht man drei Vektoren, zum Beispiel $|(\\vec{a}\\times\\vec{b})\\circ\\vec{c}|$.",
+    "Ein Winkel ist keine Länge. Der Winkel folgt aus dem Skalarprodukt.",
+    "Die Länge der Summe hat mit dem Kreuzprodukt nichts zu tun."
+   ],
+   "erklaerung": "Es gilt $|\\vec{a}\\times\\vec{b}|=|\\vec{a}|\\,|\\vec{b}|\\sin\\varphi$. Das ist der Flächeninhalt des Parallelogramms. Das Dreieck hat die Hälfte."
+  },
+  {
+   "id": "f5",
+   "typ": "auswahl",
+   "frage": "Was bedeutet $(\\vec{a}\\times\\vec{b})\\circ\\vec{c}=0$ für drei Vektoren?",
+   "optionen": [
+    "$\\vec{a}$, $\\vec{b}$ und $\\vec{c}$ sind komplanar (linear abhängig).",
+    "$\\vec{a}$, $\\vec{b}$ und $\\vec{c}$ stehen paarweise senkrecht aufeinander.",
+    "$\\vec{a}$, $\\vec{b}$ und $\\vec{c}$ sind kollinear.",
+    "Das Volumen des Spats ist 1."
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Paarweise senkrecht wären drei Skalarprodukte gleich 0. Das Spatprodukt prüft die Lage der Vektoren in einer Ebene.",
+    "Kollinear ist stärker: Alle Vektoren lägen auf einer Geraden. Komplanar genügt schon eine gemeinsame Ebene.",
+    "Das Volumen ist der Betrag des Spatprodukts, hier also 0, nicht 1."
+   ],
+   "erklaerung": "Ein Spat mit dem Volumen 0 ist flach: Die drei Vektoren liegen in einer Ebene."
+  },
+  {
+   "id": "f6",
+   "typ": "auswahl",
+   "frage": "Wie hängt $\\vec{b}\\times\\vec{a}$ mit $\\vec{a}\\times\\vec{b}$ zusammen?",
+   "optionen": [
+    "$\\vec{b}\\times\\vec{a}=-(\\vec{a}\\times\\vec{b})$",
+    "$\\vec{b}\\times\\vec{a}=\\vec{a}\\times\\vec{b}$",
+    "$\\vec{b}\\times\\vec{a}=\\vec{0}$",
+    "$\\vec{b}\\times\\vec{a}=\\vec{a}\\circ\\vec{b}$"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Das Kreuzprodukt ist nicht vertauschbar: Die Reihenfolge entscheidet über die Richtung.",
+    "Das gilt nur, wenn $\\vec{a}$ und $\\vec{b}$ kollinear sind.",
+    "Das Skalarprodukt ist eine Zahl, das Kreuzprodukt ein Vektor. Beides lässt sich nicht gleichsetzen."
+   ],
+   "erklaerung": "Vertauscht man die Vektoren, kehrt sich die Richtung des Kreuzprodukts um, die Länge bleibt gleich."
+  },
+  {
+   "id": "f7",
+   "typ": "auswahl",
+   "frage": "Wann sind zwei Vektoren $\\vec{a}$ und $\\vec{b}$ (beide nicht der Nullvektor) kollinear?",
+   "optionen": [
+    "Wenn $\\vec{a}\\times\\vec{b}=\\vec{0}$ gilt, also $\\vec{b}=k\\cdot\\vec{a}$ mit einer Zahl $k$.",
+    "Wenn $\\vec{a}\\circ\\vec{b}=0$ gilt.",
+    "Wenn $|\\vec{a}|=|\\vec{b}|$ gilt.",
+    "Wenn $\\vec{a}+\\vec{b}=\\vec{0}$ gilt."
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "$\\vec{a}\\circ\\vec{b}=0$ heißt senkrecht, das ist das Gegenteil von parallel.",
+    "Gleich lange Vektoren können in ganz verschiedene Richtungen zeigen.",
+    "Das ist nur ein Sonderfall ($k=-1$). Kollinear sind auch alle anderen Vielfachen."
+   ],
+   "erklaerung": "Kollinear heißt: Ein Vektor ist ein Vielfaches des anderen. Dann ist das Parallelogramm flach und das Kreuzprodukt der Nullvektor."
+  },
+  {
+   "id": "f8",
+   "typ": "auswahl",
+   "frage": "Welche Rechnung liefert das Volumen des Spats, den $\\vec{a}$, $\\vec{b}$ und $\\vec{c}$ aufspannen?",
+   "optionen": [
+    "$V=\\left|(\\vec{a}\\times\\vec{b})\\circ\\vec{c}\\right|$",
+    "$V=|\\vec{a}|\\cdot|\\vec{b}|\\cdot|\\vec{c}|$",
+    "$V=|\\vec{a}\\times\\vec{b}|\\cdot|\\vec{c}|$",
+    "$V=\\tfrac12\\left|(\\vec{a}\\times\\vec{b})\\circ\\vec{c}\\right|$"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Das wäre das Volumen eines Quaders, dessen Kanten senkrecht aufeinander stehen.",
+    "$|\\vec{a}\\times\\vec{b}|$ ist die Grundfläche. Die Höhe ist aber nur die Projektion von $\\vec{c}$ auf die Richtung des Kreuzprodukts, nicht die Länge von $\\vec{c}$.",
+    "Die Hälfte gehört zum Dreieck. Beim Tetraeder wäre es ein Sechstel."
+   ],
+   "erklaerung": "Grundfläche $|\\vec{a}\\times\\vec{b}|$ mal Höhe (Projektion von $\\vec{c}$ auf $\\vec{a}\\times\\vec{b}$) ergibt den Betrag des Spatprodukts."
+  },
+  {
+   "id": "f9",
+   "typ": "zahl",
+   "frage": "Berechne die Länge von $\\vec{a}=\\begin{pmatrix}3\\\\4\\\\12\\end{pmatrix}$.",
+   "richtig": 13,
+   "toleranz": 0.001,
+   "hinweis": "Wurzel aus der Summe der Quadrate.",
+   "erklaerung": "$|\\vec{a}|=\\sqrt{3^2+4^2+12^2}=\\sqrt{169}=13$."
+  },
+  {
+   "id": "f10",
+   "typ": "zahl",
+   "frage": "Berechne das Skalarprodukt $\\vec{a}\\circ\\vec{b}$ für $\\vec{a}=\\begin{pmatrix}1\\\\-2\\\\3\\end{pmatrix}$ und $\\vec{b}=\\begin{pmatrix}4\\\\0\\\\-1\\end{pmatrix}$.",
+   "richtig": 1,
+   "toleranz": 0.001,
+   "hinweis": "Multipliziere paarweise und addiere.",
+   "erklaerung": "$\\vec{a}\\circ\\vec{b}=1\\cdot4+(-2)\\cdot0+3\\cdot(-1)=4+0-3=1$."
+  },
+  {
+   "id": "f11",
+   "typ": "vektor",
+   "frage": "Berechne $\\vec{a}\\times\\vec{b}$ für $\\vec{a}=\\begin{pmatrix}1\\\\2\\\\3\\end{pmatrix}$ und $\\vec{b}=\\begin{pmatrix}4\\\\5\\\\6\\end{pmatrix}$.",
+   "richtig": [
+    -3,
+    6,
+    -3
+   ],
+   "toleranz": 0.005,
+   "loesungTeX": "\\begin{pmatrix}-3\\\\6\\\\-3\\end{pmatrix}",
+   "hinweis": "Komponenten: $a_2b_3-a_3b_2$, $a_3b_1-a_1b_3$, $a_1b_2-a_2b_1$.",
+   "erklaerung": "$\\begin{pmatrix}2\\cdot6-3\\cdot5\\\\3\\cdot4-1\\cdot6\\\\1\\cdot5-2\\cdot4\\end{pmatrix}=\\begin{pmatrix}-3\\\\6\\\\-3\\end{pmatrix}$.",
+   "diagnosen": [
+    {
+     "vektor": [
+      3,
+      -6,
+      3
+     ],
+     "text": "Das ist $\\vec{b}\\times\\vec{a}$. Die Reihenfolge entscheidet über die Richtung."
+    },
+    {
+     "vektor": [
+      -3,
+      -6,
+      -3
+     ],
+     "text": "Das Vorzeichen der mittleren Koordinate stimmt nicht: Sie ist $a_3b_1-a_1b_3$."
+    }
+   ]
+  },
+  {
+   "id": "f12",
+   "typ": "zahl",
+   "frage": "Berechne den Flächeninhalt des Parallelogramms, das von $\\vec{a}=\\begin{pmatrix}2\\\\0\\\\0\\end{pmatrix}$ und $\\vec{b}=\\begin{pmatrix}0\\\\3\\\\0\\end{pmatrix}$ aufgespannt wird.",
+   "richtig": 6,
+   "toleranz": 0.001,
+   "hinweis": "Länge des Kreuzprodukts.",
+   "erklaerung": "$\\vec{a}\\times\\vec{b}=\\begin{pmatrix}0\\\\0\\\\6\\end{pmatrix}$, also $A=6$ FE.",
+   "einheit": "FE"
+  },
+  {
+   "id": "f13",
+   "typ": "zahl",
+   "frage": "Berechne das Volumen des Spats, der von $\\vec{a}=\\begin{pmatrix}2\\\\0\\\\0\\end{pmatrix}$, $\\vec{b}=\\begin{pmatrix}0\\\\3\\\\0\\end{pmatrix}$ und $\\vec{c}=\\begin{pmatrix}0\\\\0\\\\4\\end{pmatrix}$ aufgespannt wird.",
+   "richtig": 24,
+   "toleranz": 0.001,
+   "hinweis": "Betrag des Spatprodukts.",
+   "erklaerung": "$(\\vec{a}\\times\\vec{b})\\circ\\vec{c}=\\begin{pmatrix}0\\\\0\\\\6\\end{pmatrix}\\circ\\begin{pmatrix}0\\\\0\\\\4\\end{pmatrix}=24$, also $V=24$ VE.",
+   "einheit": "VE"
+  },
+  {
+   "id": "f14",
+   "typ": "zahl",
+   "frage": "Berechne den Winkel zwischen $\\vec{a}=\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix}$ und $\\vec{b}=\\begin{pmatrix}1\\\\-1\\\\0\\end{pmatrix}$ in Grad.",
+   "richtig": 90,
+   "toleranz": 0.15,
+   "hinweis": "Berechne zuerst das Skalarprodukt.",
+   "erklaerung": "$\\vec{a}\\circ\\vec{b}=1-1+0=0$, also $\\cos\\varphi=0$ und $\\varphi=90^\\circ$.",
+   "einheit": "°"
+  },
+  {
+   "id": "f15",
+   "typ": "vektor",
+   "frage": "Bestimme den Einheitsvektor in Richtung von $\\vec{a}=\\begin{pmatrix}0\\\\3\\\\4\\end{pmatrix}$.",
+   "richtig": [
+    0,
+    0.6,
+    0.8
+   ],
+   "toleranz": 0.005,
+   "loesungTeX": "\\begin{pmatrix}0\\\\\\frac{3}{5}\\\\\\frac{4}{5}\\end{pmatrix}",
+   "hinweis": "Teile durch die Länge.",
+   "erklaerung": "$|\\vec{a}|=\\sqrt{9+16}=5$, also $\\vec{a}_0=\\frac15\\cdot\\begin{pmatrix}0\\\\3\\\\4\\end{pmatrix}$.",
+   "diagnosen": [
+    {
+     "vektor": [
+      0,
+      3,
+      4
+     ],
+     "text": "Das ist $\\vec{a}$ selbst. Teile durch die Länge, damit sie 1 wird."
+    }
+   ]
+  },
+  {
+   "id": "f16",
+   "typ": "zahl",
+   "frage": "Berechne $\\vec{a}\\circ\\vec{a}$ für $\\vec{a}=\\begin{pmatrix}2\\\\-1\\\\2\\end{pmatrix}$.",
+   "richtig": 9,
+   "toleranz": 0.001,
+   "hinweis": "Das Skalarprodukt eines Vektors mit sich selbst ist das Quadrat seiner Länge.",
+   "erklaerung": "$\\vec{a}\\circ\\vec{a}=4+1+4=9=|\\vec{a}|^2$."
+  }
+ ]
+}

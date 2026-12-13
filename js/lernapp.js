@@ -1,6 +1,7 @@
 // LernLab Mini-Framework für Lern-Apps. Aufgaben stehen in aufgaben.json neben der index.html.
 // Typen: "auswahl" {optionen[], richtig:Index} · "zahl" {richtig:Zahl, toleranz?, einheit?, exakt?} · "text" {richtig:[Strings]}
 // · "term" {richtig:"x^2/2", f:"x", punkte?[]}: Stammfunktion eintippen, geprüft bis auf +C (braucht js/term.js). loesungTeX? überschreibt die angezeigte Lösung.
+// · "vektor" {richtig:[x,y,z], toleranz?, diagnosen?:[{vektor:[x,y,z], text}]}: drei Koordinaten eintippen. Mit senkrecht:[[x,y,z],…] zählt jeder Vektor ≠ 0, der auf allen angegebenen senkrecht steht (richtig = Beispiel).
 // Optional je Aufgabe: hinweis, erklaerung, bild + bildAlt (Alternativtext Pflicht), optional bildText (Werte der Grafik als Text, aufklappbar für Screenreader). Formeln: $…$ (KaTeX). Arbeitsblatt: ?arbeitsblatt bzw. ?arbeitsblatt&loesung.
 // Falsch beantwortete Aufgaben kommen in der nächsten Runde bevorzugt wieder (nur im Speicher, es wird nichts gespeichert).
 // Aufgabengenerator (optional): "generator": {"skript": "generator.js", "module": ["schaltung.js"], "anteil": 0.5} in aufgaben.json. Das Skript setzt LernLab.generatoren = [{id, erzeuge()}];
@@ -17,18 +18,26 @@
   const mathe = el => (window.LernLab && LernLab.mathe) ? LernLab.mathe(el) : null;
   const bild = t => t.bild ? `<figure class="fig"><img src="${esc(t.bild)}" alt="${esc(t.bildAlt || '')}">${t.bildText ? `<details class="bildtext"><summary>Grafik als Text beschreiben</summary><p>${esc(t.bildText)}</p></details>` : ''}</figure>` : '';
   const hilfe = t => t.typ === 'term' ? '<p class="muted">Schreibweise: x^2, e^(2x), ln|x|, sin(3x), Brüche mit /. Setze Klammern, wenn der Nenner oder Exponent aus mehreren Zeichen besteht. Ein +C darfst du anhängen.</p>'
+    : t.typ === 'vektor' ? '<p class="muted">Trage die drei Koordinaten ein. Erlaubt sind ganze Zahlen, Brüche wie 3/5 und Dezimalzahlen wie 0,6.</p>'
     : t.typ === 'zahl' && t.exakt ? '<p class="muted">Gib den exakten Wert (z. B. ln(2), e-1, pi/2) oder eine Dezimalzahl mit zwei Nachkommastellen ein.</p>' : '';
   const q = new URLSearchParams(location.search);
   let tasks = [], schwach = new Set(), run = null, gen = [], genAnteil = 0.5, schwachGen = new Set(), genZaehler = 0;
   const skript = url => new Promise((ok, fehler) => { const s = document.createElement('script'); s.src = url; s.onload = ok; s.onerror = fehler; document.head.append(s); });
 
+  const skalar3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], laenge3 = a => Math.hypot(a[0], a[1], a[2]);
+  const vektorOk = (t, v) => {   // senkrecht: [Vektoren] = jede nicht verschwindende Lösung senkrecht dazu zählt, sonst Koordinaten vergleichen
+    if (t.senkrecht) { const n = laenge3(v); return n > 1e-9 && t.senkrecht.every(w => Math.abs(skalar3(v, w)) <= 1e-9 * (1 + n * laenge3(w))); }
+    return t.richtig.every((x, i) => Math.abs(v[i] - x) <= (t.toleranz || 0.005) + 1e-9);
+  };
   const korrekt = (t, v) => t.typ === 'auswahl' ? +v === t.richtig
+    : t.typ === 'vektor' ? vektorOk(t, v)
     : t.typ === 'term' ? LernLab.term.istStammfunktion(v, t.richtig, t.punkte)
     : t.typ === 'zahl' ? Math.abs(num(v) - t.richtig) <= (t.toleranz || 0) + 1e-9
     : t.richtig.map(norm).includes(norm(v));
   const loesung = t => t.loesungTeX ? '$' + t.loesungTeX + '$' : t.typ === 'auswahl' ? t.optionen[t.richtig]
     : t.typ === 'term' ? t.richtig
-    : t.typ === 'zahl' ? String(t.richtig).replace('.', ',') + (t.einheit ? ' ' + t.einheit : '') : t.richtig[0];
+    : t.typ === 'zahl' ? String(t.richtig).replace('.', ',') + (t.einheit ? ' ' + t.einheit : '')
+    : t.typ === 'vektor' ? '(' + t.richtig.map(x => String(x).replace('.', ',')).join(' | ') + ')' : t.richtig[0];
 
   // Erzeugte Aufgaben: Familien, in denen zuletzt Fehler passiert sind, kommen zuerst; doppelte Fragetexte werden vermieden.
   function erzeugeAufgaben(n) {
@@ -57,6 +66,8 @@
       eingabe = '<fieldset class="opts"><legend class="visually-hidden">Antworten</legend>' +
         shuffle(t.optionen.map((o, k) => [o, k])).map(([o, k]) =>
           `<label class="opt"><input type="radio" name="a" value="${k}"><span>${esc(o)}</span></label>`).join('') + '</fieldset>';
+    } else if (t.typ === 'vektor') {
+      eingabe = `<fieldset class="vekt"><legend class="visually-hidden">Antwort als Vektor mit drei Koordinaten</legend><div class="vspalte">${['₁', '₂', '₃'].map((u, i) => `<input id="a${i + 1}" name="a${i + 1}" type="text" aria-label="Koordinate x${u}" spellcheck="false" autocapitalize="off" autocomplete="off">`).join('')}</div></fieldset>${hilfe(t)}`;
     } else {
       eingabe = `<label class="visually-hidden" for="a">Deine Antwort</label><div class="row">${t.typ === 'term' ? '<span>F(x) =</span>' : ''}<input id="a" name="a" type="text" class="${t.typ}" ${t.typ === 'zahl' && !t.exakt ? 'inputmode="decimal"' : ''} spellcheck="false" autocapitalize="off" autocomplete="off">${t.einheit ? `<span>${esc(t.einheit)}</span>` : ''}</div>${hilfe(t)}`;
     }
@@ -71,17 +82,22 @@
 
   function pruefen(t) {
     const f = document.getElementById('f'), el = f.elements.a;
-    const v = t.typ === 'auswahl' ? (f.querySelector('input:checked') || {}).value : el.value;
+    const v = t.typ === 'auswahl' ? (f.querySelector('input:checked') || {}).value : t.typ === 'vektor' ? [1, 2, 3].map(i => f.elements['a' + i].value) : el.value;
     const fb = document.getElementById('fb');
+    if (t.typ === 'vektor') {
+      if (v.some(x => String(x).trim() === '')) { fb.innerHTML = '<p class="feedback nok">Fülle alle drei Koordinaten aus.</p>'; return; }
+      if (v.some(x => isNaN(num(x)))) { fb.innerHTML = '<p class="feedback nok">Eine Koordinate ist keine Zahl. Schreibe zum Beispiel 3, -1,5 oder 3/5.</p>'; return; }
+    }
     if (v === undefined || String(v).trim() === '') { fb.innerHTML = '<p class="feedback nok">Gib zuerst eine Antwort ein.</p>'; return; }
     if (t.typ === 'zahl' && isNaN(num(v))) { fb.innerHTML = '<p class="feedback nok">Das ist keine Zahl. Schreibe zum Beispiel 3,5.</p>'; return; }
     if (t.typ === 'term') { try { LernLab.term.parse(v); } catch (e) { fb.innerHTML = `<p class="feedback nok">Das kann ich nicht lesen: ${esc(e.message)}. Prüfe Klammern und Schreibweise.</p>`; return; } }
-    const ok = korrekt(t, t.typ === 'auswahl' ? v : v);
+    const vz = t.typ === 'vektor' ? v.map(num) : v, ok = korrekt(t, vz);
     if (t.erzeugt) ok ? schwachGen.delete(t.familie) : schwachGen.add(t.familie); else ok ? schwach.delete(t.id) : schwach.add(t.id);
     if (ok) run.punkte++; else run.falsch.push(t);
     f.querySelectorAll('input').forEach(i => i.disabled = true);
     let diag = '';   // typischer Fehler erkannt?
     if (!ok && t.typ === 'zahl' && t.diagnosen) { const w = num(v), h = t.diagnosen.find(x => Math.abs(w - x.wert) <= Math.max(1e-9, Math.abs(x.wert) * 0.01)); if (h) diag = `<p class="muted"><strong>Möglicher Fehler:</strong> ${esc(h.text)}</p>`; }
+    else if (!ok && t.typ === 'vektor' && t.diagnosen) { const h = t.diagnosen.find(x => x.vektor.every((c, i) => Math.abs(vz[i] - c) <= Math.max(1e-9, Math.abs(c) * 0.01, t.toleranz || 0.005))); if (h) diag = `<p class="muted"><strong>Möglicher Fehler:</strong> ${esc(h.text)}</p>`; }
     else if (!ok && t.typ === 'auswahl' && t.optionHinweise && t.optionHinweise[+v]) diag = `<p class="muted"><strong>Zu deiner Antwort:</strong> ${esc(t.optionHinweise[+v])}</p>`;
     fb.innerHTML = `<p class="feedback ${ok ? 'ok' : 'nok'}"><strong>${ok ? 'Richtig.' : 'Nicht ganz.'}</strong>${ok ? '' : ' Richtig ist: ' + esc(loesung(t)) + '.'}</p>${diag}${t.erklaerung ? `<p class="muted">${esc(t.erklaerung)}</p>` : ''}`;
     const b = document.getElementById('ok'); b.textContent = run.i + 1 < run.liste.length ? 'Weiter' : 'Ergebnis'; b.focus();
@@ -102,7 +118,7 @@
     document.querySelector('.app-layout').classList.add('einspaltig');
     root.innerHTML = `<div class="row noprint"><button class="btn" type="button" onclick="print()">Drucken</button></div>
       <h2>${mitLoesung ? 'Lösungen' : 'Arbeitsblatt'}</h2><p>Name: ______________________ Datum: ____________</p>
-      <ol class="ab">${tasks.map(t => `<li>${esc(t.frage)}${bild(t)}${t.typ === 'auswahl' ? '<ul class="ab-opt">' + t.optionen.map(o => `<li>${esc(o)}</li>`).join('') + '</ul>' : '<br>' + (t.typ === 'term' ? 'F(x) = ' : '') + '<span class="ab-line"></span> ' + esc(t.einheit || '')}${mitLoesung ? `<div class="ab-lsg">Lösung: ${esc(loesung(t))}</div>` : ''}</li>`).join('')}</ol>`;
+      <ol class="ab">${tasks.map(t => `<li>${esc(t.frage)}${bild(t)}${t.typ === 'auswahl' ? '<ul class="ab-opt">' + t.optionen.map(o => `<li>${esc(o)}</li>`).join('') + '</ul>' : t.typ === 'vektor' ? '<br>(&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;|&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;|&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;)' : '<br>' + (t.typ === 'term' ? 'F(x) = ' : '') + '<span class="ab-line"></span> ' + esc(t.einheit || '')}${mitLoesung ? `<div class="ab-lsg">Lösung: ${esc(loesung(t))}</div>` : ''}</li>`).join('')}</ol>`;
     mathe(root);
   }
 

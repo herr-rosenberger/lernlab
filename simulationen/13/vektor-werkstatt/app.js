@@ -105,7 +105,6 @@
   $('lamR').oninput = e => { S.lam = Q(e.target.value); slider(); aktual(); }; $('muR').oninput = e => { S.mu = Q(e.target.value); slider(); aktual(); };
   document.querySelectorAll('#modi [data-modus]').forEach(b => { b.onclick = () => { S.modus = b.dataset.modus; sichtbar(); aktual(); }; });
   $('lk').onchange = e => { S.lk = e.target.checked; sichtbar(); aktual(); }; $('spat').onchange = e => { S.spat = e.target.checked; aktual(); }; $('hide').onchange = e => { S.hide = e.target.checked; rechnung(); };
-  $('kopieren').onclick = async () => { try { await navigator.clipboard.writeText($('ggb').textContent); $('kopiert').textContent = 'Kopiert.'; } catch (e) { $('kopiert').textContent = 'Kopieren nicht möglich. Markiere die Befehle und kopiere sie von Hand.'; } };
 
   // Start: Werte aus der Adresse, sonst Beispiel
   { const p = new URLSearchParams(location.search); if (MODI.includes(p.get('modus'))) S.modus = p.get('modus'); ['a', 'b', 'c'].forEach(k => { const v = vecP(p.get(k)); if (v) S[k] = v; });

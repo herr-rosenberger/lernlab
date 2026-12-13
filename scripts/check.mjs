@@ -36,6 +36,7 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
       } catch (e) { err(w, 'Term nicht lesbar: ' + e.message); }
     }
     else if (t.typ === 'text') { if (!Array.isArray(t.richtig) || !t.richtig.length) err(w, '"richtig" muss eine Liste sein'); }
+    else if (t.typ === 'vektor') { if (!Array.isArray(t.richtig) || t.richtig.length !== 3 || !t.richtig.every(Number.isFinite)) err(w, '"richtig" muss drei Zahlen enthalten'); if (!t.loesungTeX) err(w, 'loesungTeX fehlt'); }
     else err(w, `Unbekannter typ "${t.typ}"`);
     if (t.bild) { if (!t.bildAlt) err(w, 'bildAlt (Alternativtext) fehlt'); if (!existsSync(join(dirname(f), t.bild))) err(w, `Bild fehlt: ${t.bild}`); }
   }
@@ -101,11 +102,40 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
         try { const fn = term.parse(t.modell.f), a = t.modell.von, b = t.modell.bis, n = 2000, h = (b - a) / n; let s = fn(a) + fn(b); for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * fn(a + i * h);
           const wert = s * h / 3 + (t.modell.plus || 0); if (!Number.isFinite(wert) || Math.abs(wert - t.richtig) > 2e-5 * (1 + Math.abs(wert))) err(w, `Numerische Gegenprobe weicht ab: ${wert} statt ${t.richtig} (${t.modell.f} von ${a} bis ${b})`); } catch (e) { err(w, 'Gegenprobe nicht möglich: ' + e.message); }
       }
-      if (t.typ === 'term') {
+      if (t.modell && t.modell.art && !t.modell.baum && !t.modell.f) {   // Vektorrechnung: Lösung mit anderen Formeln nachrechnen (Heron, Kosinussatz, Determinante, Eigenschaften des Kreuzprodukts)
+        const m = t.modell, hyp = a => Math.hypot(...a), pd = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], df = (a, b) => a.map((x, i) => x - b[i]), nah = (x, y, tol = 2e-5) => Math.abs(x - y) <= tol * (1 + Math.abs(y)), vn = (a, b) => a.every((x, i) => nah(x, b[i]));
+        const det = (a, b, c) => a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]);
+        const phi = (a, b) => Math.acos(Math.max(-1, Math.min(1, (hyp(a) ** 2 + hyp(b) ** 2 - hyp(df(a, b)) ** 2) / (2 * hyp(a) * hyp(b))))) * 180 / Math.PI;   // Kosinussatz
+        const heron = (A, B, C) => { const x = hyp(df(A, B)), y = hyp(df(B, C)), z = hyp(df(C, A)), s = (x + y + z) / 2; return Math.sqrt(Math.max(0, s * (s - x) * (s - y) * (s - z))); };
+        const r = t.richtig; let ok = true, grund = '';
+        if (m.art === 'summe') ok = vn(r, m.a.map((x, i) => m.ka * x + m.kb * m.b[i]));
+        else if (m.art === 'verbindung') ok = vn(r, df(m.Q, m.P));
+        else if (m.art === 'mittelpunkt') ok = vn(r, m.A.map((x, i) => (x + m.B[i]) / 2));
+        else if (m.art === 'betrag') ok = nah(r, hyp(m.a));
+        else if (m.art === 'einheit') ok = vn(r, m.a.map(x => x / hyp(m.a)));
+        else if (m.art === 'skalar') ok = nah(r, pd(m.a, m.b));
+        else if (m.art === 'ortho_x') { const a = [...m.a]; a[m.k] = r; ok = Math.abs(pd(a, m.b)) < 1e-9; }
+        else if (m.art === 'winkel') ok = Math.abs(r - phi(m.a, m.b)) <= 0.06;
+        else if (m.art === 'kreuz') ok = Math.abs(pd(r, m.a)) < 1e-9 && Math.abs(pd(r, m.b)) < 1e-9 && nah(pd(r, r), hyp(m.a) ** 2 * hyp(m.b) ** 2 - pd(m.a, m.b) ** 2) && nah(det(m.a, m.b, r), pd(r, r));
+        else if (m.art === 'flaeche_p') ok = nah(r, hyp(m.a) * hyp(m.b) * Math.sin(phi(m.a, m.b) * Math.PI / 180), 1e-4);
+        else if (m.art === 'flaeche_d') ok = nah(r, heron(m.A, m.B, m.C), 1e-4);
+        else if (m.art === 'spat') ok = nah(r, Math.abs(det(m.a, m.b, m.c)));
+        else if (m.art === 'spat_t') ok = nah(r, Math.abs(det(m.a, m.b, m.c)) / 6);
+        else if (m.art === 'komplanar_t') { const c = [...m.c]; c[0] = r; ok = Math.abs(det(m.a, m.b, c)) < 1e-9; }
+        else if (m.art === 'lk') ok = vn(m.c, m.a.map((x, i) => m.l * x + m.m * m.b[i])) && nah(r, m.frageL ? m.l : m.m);
+        else if (m.art === 'senkrecht') ok = hyp(m.beispiel) > 0 && m.senkrecht.every(w => Math.abs(pd(m.beispiel, w)) < 1e-9) && vn(r, m.beispiel);
+        else if (m.art === 'lage') { const gl = pd(m.a, m.b), kr = hyp(m.a) ** 2 * hyp(m.b) ** 2 - gl ** 2, ist = Math.abs(gl) < 1e-9 ? 'ortho' : Math.abs(kr) < 1e-9 ? 'kolli' : 'weder'; ok = ist === m.erwartet && /senkrecht aufeinander|kollinear|weder/.test(t.optionen[0]) && ((ist === 'ortho') === /senkrecht aufeinander/.test(t.optionen[0])); }
+        else { ok = false; grund = 'unbekannte Modellart ' + m.art; }
+        if (!ok) err(w, `Gegenprobe weicht ab (${m.art}) ${grund}: ${t.frage.slice(0, 80)}`);
+      }
+      if (t.typ === 'vektor') {
+        if (!Array.isArray(t.richtig) || t.richtig.length !== 3 || !t.richtig.every(Number.isFinite)) err(w, 'Vektoraufgabe: richtig muss drei Zahlen enthalten');
+        for (const x of t.diagnosen || []) { if (!Array.isArray(x.vektor) || x.vektor.length !== 3 || !x.vektor.every(Number.isFinite) || !x.text) err(w, 'ungültige Vektor-Diagnose'); else if (!t.senkrecht && x.vektor.every((c, i) => Math.abs(c - t.richtig[i]) <= Math.max(1e-9, Math.abs(c) * 0.01, t.toleranz || 0.005))) err(w, 'Vektor-Diagnose liegt bei der richtigen Lösung'); }
+      } else if (t.typ === 'term') {
         try { const r = term.parse(t.richtig), ff = term.parse(t.f); if (!t.loesungTeX) err(w, 'loesungTeX fehlt');
           for (const x of t.punkte || term.STANDARD) { const h = 1e-5, d = (r(x + h) - r(x - h)) / (2 * h), v = ff(x); if (!Number.isFinite(d) || !Number.isFinite(v) || Math.abs(d - v) > 1e-5 * (1 + Math.abs(v))) err(w, `Ableitung der Lösung passt bei x=${x} nicht zu f (${d} statt ${v}): ${t.f}  →  ${t.richtig}`); } } catch (e) { err(w, 'Term nicht lesbar: ' + e.message + ' (' + t.richtig + ')'); }
       } else if (t.typ === 'zahl') {
-        if (!Number.isFinite(t.richtig) || !(t.toleranz > 0) || (!t.einheit && !(t.modell && t.modell.f))) err(w, 'Zahlaufgabe unvollständig');
+        if (!Number.isFinite(t.richtig) || !(t.toleranz > 0) || (!t.einheit && !t.modell)) err(w, 'Zahlaufgabe unvollständig');
         for (const x of t.diagnosen || []) if (!Number.isFinite(x.wert) || !x.text) err(w, 'ungültige Diagnose');
         for (const x of t.diagnosen || []) if (Math.abs(x.wert - t.richtig) <= Math.max(t.toleranz, Math.abs(t.richtig) * 0.01)) err(w, `Diagnose liegt bei der richtigen Lösung (${x.wert})`);
       } else if (t.typ === 'auswahl') {

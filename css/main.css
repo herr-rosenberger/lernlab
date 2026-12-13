@@ -339,3 +339,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .vfeld input[aria-invalid=true]{border-color:var(--bad,#dc2626)}
 .ggb-befehle{white-space:pre-wrap;padding:.8rem 1rem;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--bg);font-size:.95rem}
 .rz{margin:.35rem 0;overflow-x:auto}
+
+/* Antworttyp Vektor (Lern-Apps) */
+.vekt{border:0;padding:0;margin:.6rem 0 0}
+.vspalte{display:inline-flex;flex-direction:column;gap:.4rem;padding:.5rem .8rem;border-left:3px solid var(--text);border-right:3px solid var(--text);border-radius:.9rem}
+#quiz .vspalte input{width:7rem;text-align:center}

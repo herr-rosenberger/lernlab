@@ -46,6 +46,7 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 | App | Fach | Lehrplanbezug |
 |---|---|---|
 | [Stammfunktionen und Integrale üben](https://herr-rosenberger.github.io/lernlab/lernapps/13/integrale-ueben/) | Mathematik | Integralrechnung: Stammfunktionen, bestimmtes Integral, Integrationsregeln |
+| [Vektorrechnung auffrischen](https://herr-rosenberger.github.io/lernlab/lernapps/13/vektorrechnung-auffrischen/) | Mathematik | Grundlagen für „Geraden und Ebenen im Raum“: Vektoren, Skalarprodukt, Kreuzprodukt, Flächen- und Volumenberechnung, Linearkombination (Wiederholung aus Klasse 12) |
 
 ---
 Inhalte: CC BY-SA 4.0 · Code: MIT. Neue App anlegen: siehe `templates/`. README und `data/apps.json` werden mit `node scripts/build.mjs` erzeugt.
