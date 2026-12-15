@@ -1,0 +1,15 @@
+{
+ "titel": "Geraden im Raum",
+ "fach": "Mathematik",
+ "lehrplanBezug": "Geraden und Ebenen im Raum: Parameterform von Geraden, Punktprobe, Gerade durch zwei Punkte, Spurpunkte",
+ "kurzbeschreibung": "Geraden im Raum erkunden: Parameter verändern, Punktprobe, Gerade durch zwei Punkte und Spurpunkte mit exakter Rechnung, Schrägbild und Befehlen zur Kontrolle in GeoGebra.",
+ "tags": [
+  "Gerade",
+  "Parameterform",
+  "Punktprobe",
+  "Spurpunkte",
+  "Raum",
+  "Schrägbild"
+ ],
+ "dauerMin": 25
+}

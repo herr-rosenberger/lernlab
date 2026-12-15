@@ -70,6 +70,9 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
       const g = X.Gerade(rv(), V(ri(1, 4), ri(), ri())), sc = X.schnittGeradeEbene(g, E); if (sc.typ === 'schnitt') eq('Schnittpunkt liegt auf g und E', X.punktAufEbene(sc.punkt, E) && X.punktAufGerade(sc.punkt, g) !== null);
       if (i < 40) ebenen.push(E);
     }
+    { const u = V(ri(-3, 3), ri(-3, 3), ri(-3, 3)); if (!X.vNull(u)) { const g = X.Gerade(rv(), u), l = Qz(ri(-5, 5)), Pg = X.vAdd(g.p, X.vMul(l, g.u)), ab = X.punktAufGerade(Pg, g);
+      eq('Punkt auf Gerade liefert den Parameter', ab !== null && X.qCmp(ab, l) === 0); const daneben = X.vAdd(Pg, X.cross(u, rv())); if (!X.vNull(X.cross(u, X.vSub(daneben, Pg)))) eq('Punkt neben der Geraden wird abgelehnt', X.punktAufGerade(daneben, g) === null);
+      for (const sp of X.spurpunkteGerade(g)) eq('Spurpunkt liegt auf g und in der Koordinatenebene', X.punktAufGerade(sp.punkt, g) !== null && X.qNull(sp.punkt[['x₂x₃', 'x₁x₃', 'x₁x₂'].indexOf(sp.ebene)])); } }
     const r1 = rv(), r2 = rv(), x1 = ri(), x2 = ri(), rr = [r1, r2, X.vAdd(r1, r2)].map(v => [...v, Qz(0)]); rr[0][3] = Qz(x1); rr[1][3] = Qz(x2); rr[2][3] = Qz(x1 + x2);
     const gs = X.gauss(rr); if (gs.typ === 'unendlich') eq('Gauß unendlich: Lösungen erfüllen alle Gleichungen', [gs.partikulaer, ...gs.richtungen.map(d => X.vAdd(gs.partikulaer, d))].every(sol => rr.every(z => X.qCmp(X.dot(z.slice(0, 3), sol), z[3]) === 0)));
   }
