@@ -224,7 +224,7 @@ hr{border:0;border-top:1px solid var(--line);margin:1.5rem 0}
 .tabelle .summe td,.tabelle .summe th{border-top:2px solid var(--muted);font-weight:700;color:var(--text)}
 .pad{padding:1rem 1.25rem}
 .bild svg{display:block;width:100%;height:auto}
-#weg{overflow-x:auto}#weg p{margin:.2rem 0 .8rem}
+#weg{overflow-x:auto;overflow-y:hidden}#weg p{margin:.2rem 0 .8rem}
 
 /* Link-Button und große Link-Anzeige (Beamer) */
 .link-btn{display:inline-flex;align-items:center;gap:.45rem;height:2.5rem;padding:0 1rem;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:600 .95rem var(--font);cursor:pointer;box-shadow:inset 0 1px 0 var(--edge)}
@@ -263,7 +263,7 @@ fieldset.frage legend{font-weight:700;padding:0 .4rem}
 /* Mathematische Schreibweise im Entdecken-Modus */
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;padding:.05em .4em;border-radius:6px;background:var(--surface-2)}
 .vorschau{min-height:1.6rem;margin:.4rem 0 .8rem;color:var(--muted)}
-.tabwrap{overflow-x:auto}
+.tabwrap{overflow-x:auto;overflow-y:hidden;padding:.25rem 0}
 .chips .katex{font-size:1.05em}
 
 /* Grafikbeschreibung als Text */
@@ -283,7 +283,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .kante{fill:none;stroke:transparent;stroke-width:40;cursor:pointer}
 .kante:hover{stroke:var(--accent);stroke-opacity:.2}
 .kante:focus{outline:none;stroke:var(--accent);stroke-opacity:.35}
-.schaltbildbox{overflow-x:auto}.schaltbildbox svg{display:block;width:100%;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-s)}
+.schaltbildbox{overflow-x:auto;overflow-y:hidden}.schaltbildbox svg{display:block;width:100%;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-s)}
 .kennzahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.75rem;margin:.5rem 0 1rem}
 .kennzahl{padding:.8rem 1rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg)}
 .kennzahl .gr{display:block;color:var(--muted);font-size:.95rem}.kennzahl .wert{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
@@ -325,7 +325,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 
 /* 3D-Ansicht (js/raum3d.js) */
 .raum3d-leiste{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .6rem}
-.raum3d-flaeche{border-radius:var(--radius-s)}
+.raum3d-flaeche{border-radius:var(--radius-s);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.raum3d-flaeche svg text{pointer-events:none}
 .raum3d-flaeche svg{display:block;width:100%;max-width:760px;height:auto}
 .raum3d.dreh .raum3d-flaeche{cursor:grab;touch-action:none}
 .raum3d-hinweis{margin:.4rem 0 0}
@@ -338,7 +339,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .vfeld input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .vfeld input[aria-invalid=true]{border-color:var(--bad,#dc2626)}
 .ggb-befehle{white-space:pre-wrap;padding:.8rem 1rem;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--bg);font-size:.95rem}
-.rz{margin:.35rem 0;overflow-x:auto}
+.rz{margin:.35rem 0;padding:.3em 0;overflow-x:auto;overflow-y:hidden}
 
 /* Antworttyp Vektor (Lern-Apps) */
 .vekt{border:0;padding:0;margin:.6rem 0 0}

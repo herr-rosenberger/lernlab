@@ -134,6 +134,7 @@
     let zug = null;
     fl.addEventListener('pointerdown', e => { if (z.ansicht !== 'dreh') return; zug = { x: e.clientX, y: e.clientY, az: z.az, el: z.el }; try { fl.setPointerCapture(e.pointerId); } catch (x) { /* ohne Capture weiter */ } });
     fl.addEventListener('pointermove', e => { if (!zug) return; z.az = zug.az - (e.clientX - zug.x) * 0.5; z.el = grenze(zug.el + (e.clientY - zug.y) * 0.5, -85, 85); zeichne(); });
+    fl.addEventListener('selectstart', e => e.preventDefault()); fl.addEventListener('dragstart', e => e.preventDefault());   // beim Drehen nichts markieren oder ziehen
     const ende = () => { zug = null; }; fl.addEventListener('pointerup', ende); fl.addEventListener('pointercancel', ende);
     fl.addEventListener('keydown', e => { if (z.ansicht !== 'dreh') return; const d = { ArrowLeft: [5, 0], ArrowRight: [-5, 0], ArrowUp: [0, 5], ArrowDown: [0, -5] }[e.key];
       if (d) { e.preventDefault(); z.az += d[0]; z.el = grenze(z.el + d[1], -85, 85); zeichne(); } else if (e.key === 'Home') { e.preventDefault(); z.az = 35; z.el = 20; zeichne(); } });
