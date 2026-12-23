@@ -118,6 +118,14 @@
   const ACHSE = ['x₁', 'x₂', 'x₃'], KOORDEBENE = ['x₂x₃', 'x₁x₃', 'x₁x₂'];
   const spurpunkteEbene = E => E.n.map((c, i) => { if (qNull(c)) return null; const P = [[0, 1], [0, 1], [0, 1]]; P[i] = qDiv(E.d, c); return { achse: i + 1, punkt: P }; }).filter(Boolean);
   const spurpunkteGerade = g => g.u.map((c, i) => { if (qNull(c)) return null; const l = qDiv(qNeg(g.p[i]), c), P = vAdd(g.p, vMul(l, g.u)); return { ebene: KOORDEBENE[i], lambda: l, punkt: P }; }).filter(Boolean);
+  const spurgeradenEbene = E => [0, 1, 2].map(i => {                                   // Schnitt der Ebene mit der Koordinatenebene x_i = 0
+    const j = (i + 1) % 3, k = (i + 2) % 3, nj = E.n[j], nk = E.n[k];
+    if (qNull(nj) && qNull(nk)) return { ebene: KOORDEBENE[i], i, typ: qNull(E.d) ? 'identisch' : 'parallel' };
+    const p = [[0, 1], [0, 1], [0, 1]], u = [[0, 1], [0, 1], [0, 1]];
+    if (!qNull(nj)) p[j] = qDiv(E.d, nj); else p[k] = qDiv(E.d, nk);
+    u[j] = qNeg(nk); u[k] = nj;
+    return { ebene: KOORDEBENE[i], i, typ: 'gerade', gerade: { p, u: kuerze(u) } };
+  });
   function besondereLage(E) {                                                            // Rückschlüsse aus der Koordinatenform
     const nul = E.n.map(qNull), z = nul.filter(Boolean).length, ursprung = qNull(E.d), r = { parallelAchsen: [], koordinatenebene: null, enthaeltAchsen: [], enthaeltUrsprung: ursprung, texte: [] };
     if (z === 2) { const i = nul.findIndex(x => !x); r.koordinatenebene = KOORDEBENE[i]; r.texte.push(ursprung ? `ist die ${KOORDEBENE[i]}-Ebene` : `ist parallel zur ${KOORDEBENE[i]}-Ebene`); }
@@ -171,6 +179,6 @@
   LL.vektor = { q: Q, qAdd, qSub, qMul, qDiv, qNeg, qAbs, qCmp, qNull, qVal, qTex, qTxt, parseZahl, sqrtQ, sQ, sNeg, sAbs, sVal, sMul, sDiv, sAdd, sGleich, sTex, sTxt,
     V, vA, vAdd, vSub, vNeg, vMul, vNull, vGleich, dot, cross, spat, betrag2, betrag, kollinear, orthogonal, komplanar, winkelCos, winkelGrad, flaeche, dreiecksflaeche, volumen, kuerze, vTex, vTxt, parseVektor, parseGleichung,
     Gerade, punktAufGerade, gleicheGerade, geradeTex, ebeneAusPunktNormal, ebeneAusParameter, ebeneAusPunkten, ebeneZuParameter, punktAufEbene, gleicheEbene, aufpunkt, ebeneKoordTex, ebeneKoordTxt, ebeneParamTex, ebeneNormalenTex,
-    schnittGeradeEbene, spurpunkteEbene, spurpunkteGerade, besondereLage, gauss, linearkombination, rang, linearUnabhaengig, ggb };
+    schnittGeradeEbene, spurpunkteEbene, spurpunkteGerade, spurgeradenEbene, besondereLage, gauss, linearkombination, rang, linearUnabhaengig, ggb };
   if (typeof module !== 'undefined') module.exports = LL.vektor;
 })();

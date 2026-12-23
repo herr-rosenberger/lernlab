@@ -5,7 +5,7 @@
 // Koordinaten dürfen Zahlen oder Brüche [p, q] aus js/vektor.js sein. Läuft im Browser und in Node.
 //
 // Objekte:  {t:'punkt', p, name}  {t:'vektor', von?, nach | v, name}  {t:'strecke', a, b}  {t:'gerade', p, u, name}
-//           {t:'ebene', n, d, name}  {t:'parallelogramm', p, a, b}  {t:'spat', p, a, b, c}  {t:'kugel', m, r}  {t:'text', p, text}
+//           {t:'ebene', n, d, name}  {t:'parallelogramm', p, a, b}  {t:'polygon', punkte}  {t:'spat', p, a, b, c}  {t:'kugel', m, r}  {t:'text', p, text}
 //           gemeinsam: farbe (Nummer 0–4 oder Farbwert), gestrichelt, dick
 (() => {
   const LL = typeof window !== 'undefined' ? (window.LernLab = window.LernLab || {}) : (globalThis.LernLab = globalThis.LernLab || {});
@@ -52,7 +52,7 @@
   function beschreibe(objekte) {
     return objekte.map(o => { const p = k => '(' + vec(k).map(zf).join('|') + ')', n = o.name ? o.name + ' ' : '';
       return { punkt: () => `Punkt ${n}${p(o.p)}`, vektor: () => `Vektor ${n}${o.v ? p(o.v) : 'von ' + p(o.von || [0, 0, 0]) + ' nach ' + p(o.nach)}`, strecke: () => `Strecke ${n}von ${p(o.a)} nach ${p(o.b)}`, gerade: () => `Gerade ${n}durch ${p(o.p)} mit Richtung ${p(o.u)}`,
-        ebene: () => `Ebene ${n}mit Normalenvektor ${p(o.n)} und d = ${zf(num(o.d))}`, parallelogramm: () => `Parallelogramm bei ${p(o.p)} aufgespannt von ${p(o.a)} und ${p(o.b)}`, spat: () => `Spat bei ${p(o.p)} aufgespannt von ${p(o.a)}, ${p(o.b)} und ${p(o.c)}`,
+        ebene: () => `Ebene ${n}mit Normalenvektor ${p(o.n)} und d = ${zf(num(o.d))}`, parallelogramm: () => `Parallelogramm bei ${p(o.p)} aufgespannt von ${p(o.a)} und ${p(o.b)}`, polygon: () => `Vieleck mit ${o.punkte.length} Ecken`, spat: () => `Spat bei ${p(o.p)} aufgespannt von ${p(o.a)}, ${p(o.b)} und ${p(o.c)}`,
         kugel: () => `Kugel ${n}mit Mittelpunkt ${p(o.m)} und Radius ${zf(num(o.r))}`, text: () => o.text }[o.t]?.() || ''; }).filter(Boolean).join('. ') + '.';
   }
 
@@ -61,7 +61,7 @@
     const farbe = (o, i = 0) => typeof o.farbe === 'string' ? o.farbe : pal[(o.farbe == null ? i : o.farbe) % pal.length];
     // Ausschnitt: alle Ankerpunkte, mindestens [-1, 3]
     const anker = [[0, 0, 0]]; objekte.forEach(o => { const a = k => anker.push(vec(k)); if (o.p && o.t !== 'ebene') a(o.p); if (o.von) a(o.von); if (o.nach) a(o.nach); if (o.v) a(o.v); if (o.a && o.t === 'strecke') a(o.a); if (o.b && o.t === 'strecke') a(o.b); if (o.m) { const m = vec(o.m), r = num(o.r); for (let i = 0; i < 3; i++) { const l = [...m], h = [...m]; l[i] -= r; h[i] += r; anker.push(l, h); } }
-      if (o.t === 'gerade') anker.push(add(vec(o.p), vec(o.u))); if (o.t === 'parallelogramm') { const p = vec(o.p), a = vec(o.a), b = vec(o.b); anker.push(add(p, a), add(p, b), add(add(p, a), b)); } if (o.t === 'spat') { const p = vec(o.p); for (let i = 0; i < 8; i++) anker.push(add(p, add(add(mul(i & 1, vec(o.a)), mul((i >> 1) & 1, vec(o.b))), mul((i >> 2) & 1, vec(o.c))))); } });
+      if (o.t === 'gerade') anker.push(add(vec(o.p), vec(o.u))); if (o.t === 'polygon') o.punkte.forEach(q => anker.push(vec(q))); if (o.t === 'parallelogramm') { const p = vec(o.p), a = vec(o.a), b = vec(o.b); anker.push(add(p, a), add(p, b), add(add(p, a), b)); } if (o.t === 'spat') { const p = vec(o.p); for (let i = 0; i < 8; i++) anker.push(add(p, add(add(mul(i & 1, vec(o.a)), mul((i >> 1) & 1, vec(o.b))), mul((i >> 2) & 1, vec(o.c))))); } });
     const box = opt.bereich ? opt.bereich : [0, 1, 2].map(i => { const lo = Math.min(...anker.map(p => p[i])), hi = Math.max(...anker.map(p => p[i])); return [Math.floor(Math.min(-1, lo - 0.4)), Math.ceil(Math.max(2, hi + 0.4))]; });
     const prim = [];
     const P = (k, x) => prim.push({ k, ...x });
@@ -84,6 +84,7 @@
       else if (o.t === 'gerade') { const p = vec(o.p), u = vec(o.u), cl = clipGerade(p, u, box); if (cl) { P('linie', { pts: [add(p, mul(cl[0], u)), add(p, mul(cl[1], u))], c, sw, dash, s: 3 }); if (name) P('text', { p: add(p, mul(cl[1] - 0.15 * (cl[1] - cl[0]), u)), text: name, c, size: 15, bold: true, dx: 6, dy: -8, s: 6 }); } }
       else if (o.t === 'ebene') { const pg = clipEbene(vec(o.n), num(o.d), box); if (pg) { P('flaeche', { pts: pg, c, op: 0.2, sw: 1.6, dash: '6 4', s: 0 }); if (name) P('text', { p: pg[0], text: name, c, size: 15, bold: true, dx: 6, dy: -6, s: 6 }); } }
       else if (o.t === 'parallelogramm') { const p = vec(o.p), a = vec(o.a), b = vec(o.b); P('flaeche', { pts: [p, add(p, a), add(add(p, a), b), add(p, b)], c, op: 0.3, sw: 1.6, s: 0 }); }
+      else if (o.t === 'polygon') P('flaeche', { pts: o.punkte.map(vec), c, op: o.op || 0.25, sw: 1.8, s: 0 });
       else if (o.t === 'spat') {
         const p = vec(o.p), a = vec(o.a), b = vec(o.b), cc = vec(o.c), E = i => add(p, add(add(mul(i & 1, a), mul((i >> 1) & 1, b)), mul((i >> 2) & 1, cc)));
         [[0, 1, 3, 2], [4, 5, 7, 6], [0, 1, 5, 4], [2, 3, 7, 6], [0, 2, 6, 4], [1, 3, 7, 5]].forEach(f => P('flaeche', { pts: f.map(E), c, op: 0.14, sw: 0, s: 0 }));

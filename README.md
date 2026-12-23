@@ -18,6 +18,7 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 
 | App | Fach | Lehrplanbezug |
 |---|---|---|
+| [Ebenen im Raum](https://herr-rosenberger.github.io/lernlab/simulationen/13/ebenen-im-raum/) | Mathematik | Geraden und Ebenen im Raum: Parameter-, Normalen- und Koordinatenform von Ebenen, Umwandlungen, besondere Lagen, Spurpunkte und Spurgeraden |
 | [Geraden im Raum](https://herr-rosenberger.github.io/lernlab/simulationen/13/geraden-im-raum/) | Mathematik | Geraden und Ebenen im Raum: Parameterform von Geraden, Punktprobe, Gerade durch zwei Punkte, Spurpunkte |
 | [Fläche und Integralfunktion](https://herr-rosenberger.github.io/lernlab/simulationen/13/integralfunktion/) | Mathematik | Integralrechnung: bestimmtes Integral, Integralfunktion, Hauptsatz |
 | [Ober- und Untersummen](https://herr-rosenberger.github.io/lernlab/simulationen/13/ober-untersumme/) | Mathematik | Integralrechnung: Näherung durch Rechtecke, Einführung des Integrals |

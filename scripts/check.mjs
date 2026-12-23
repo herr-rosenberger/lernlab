@@ -73,6 +73,8 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
     { const u = V(ri(-3, 3), ri(-3, 3), ri(-3, 3)); if (!X.vNull(u)) { const g = X.Gerade(rv(), u), l = Qz(ri(-5, 5)), Pg = X.vAdd(g.p, X.vMul(l, g.u)), ab = X.punktAufGerade(Pg, g);
       eq('Punkt auf Gerade liefert den Parameter', ab !== null && X.qCmp(ab, l) === 0); const daneben = X.vAdd(Pg, X.cross(u, rv())); if (!X.vNull(X.cross(u, X.vSub(daneben, Pg)))) eq('Punkt neben der Geraden wird abgelehnt', X.punktAufGerade(daneben, g) === null);
       for (const sp of X.spurpunkteGerade(g)) eq('Spurpunkt liegt auf g und in der Koordinatenebene', X.punktAufGerade(sp.punkt, g) !== null && X.qNull(sp.punkt[['x₂x₃', 'x₁x₃', 'x₁x₂'].indexOf(sp.ebene)])); } }
+    { const n = rv(); if (!X.vNull(n)) { const E = { n, d: Qz(ri(-9, 9)) }; X.spurgeradenEbene(E).forEach(sg => { const nul = X.qNull(E.n[(sg.i + 1) % 3]) && X.qNull(E.n[(sg.i + 2) % 3]);
+      eq('Spurgerade: Typ passt zur Lage', (sg.typ === 'gerade') === !nul); if (sg.typ === 'gerade') eq('Spurgerade liegt in E und in x_i = 0', X.punktAufEbene(sg.gerade.p, E) && X.orthogonal(E.n, sg.gerade.u) && X.qNull(sg.gerade.p[sg.i]) && X.qNull(sg.gerade.u[sg.i]) && !X.vNull(sg.gerade.u)); }); } }
     const r1 = rv(), r2 = rv(), x1 = ri(), x2 = ri(), rr = [r1, r2, X.vAdd(r1, r2)].map(v => [...v, Qz(0)]); rr[0][3] = Qz(x1); rr[1][3] = Qz(x2); rr[2][3] = Qz(x1 + x2);
     const gs = X.gauss(rr); if (gs.typ === 'unendlich') eq('Gauß unendlich: Lösungen erfüllen alle Gleichungen', [gs.partikulaer, ...gs.richtungen.map(d => X.vAdd(gs.partikulaer, d))].every(sol => rr.every(z => X.qCmp(X.dot(z.slice(0, 3), sol), z[3]) === 0)));
   }
