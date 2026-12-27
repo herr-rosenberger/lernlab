@@ -1,0 +1,17 @@
+{
+ "titel": "Gerade und Ebene, Ebene und Ebene",
+ "fach": "Mathematik",
+ "lehrplanBezug": "Geraden und Ebenen im Raum: Lagebeziehungen von Gerade und Ebene sowie von zwei Ebenen, Schnittpunkt, Schnittgerade",
+ "kurzbeschreibung": "Lage einer Geraden zu einer Ebene und zweier Ebenen zueinander untersuchen: Einsetzen der Geraden in die Koordinatengleichung, Schnittpunkt, Schnittgerade über ein Gleichungssystem, parallel oder identisch. Mit Schrägbild und Befehlen zur Kontrolle in GeoGebra.",
+ "tags": [
+  "Gerade",
+  "Ebene",
+  "Lagebeziehung",
+  "Schnittpunkt",
+  "Schnittgerade",
+  "Gleichungssystem",
+  "Raum",
+  "Schrägbild"
+ ],
+ "dauerMin": 30
+}
