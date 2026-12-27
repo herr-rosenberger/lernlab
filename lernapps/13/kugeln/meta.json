@@ -1,0 +1,16 @@
+{
+ "titel": "Kugeln",
+ "fach": "Mathematik",
+ "lehrplanBezug": "M13 3 Geraden und Ebenen im Raum: Kugelgleichung, Lage von Punkt, Gerade und Ebene zur Kugel, Schnittpunkte, Schnittkreis, Tangentialebene",
+ "kurzbeschreibung": "Übungen mit immer neuen Aufgaben zu Kugeln im Raum: Kugelgleichung, Mittelpunkt und Radius, Lage von Punkt, Gerade und Ebene, Schnittpunkte, Schnittkreis und Tangentialebene. Mit Rückmeldung zu typischen Fehlern.",
+ "tags": [
+  "Kugel",
+  "Kugelgleichung",
+  "Tangentialebene",
+  "Schnittkreis",
+  "Tangente",
+  "Sekante",
+  "Passante"
+ ],
+ "dauerMin": 30
+}

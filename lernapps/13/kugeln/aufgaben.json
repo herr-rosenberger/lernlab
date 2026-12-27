@@ -1,0 +1,148 @@
+{
+ "generator": {
+  "skript": "generator.js",
+  "module": [
+   "vektor.js"
+  ],
+  "anteil": 0.5
+ },
+ "aufgaben": [
+  {
+   "id": "f1",
+   "typ": "auswahl",
+   "frage": "Welche Gleichung hat die Kugel mit dem Mittelpunkt $M(m_1\\,|\\,m_2\\,|\\,m_3)$ und dem Radius $r$?",
+   "optionen": [
+    "$(x_1-m_1)^2+(x_2-m_2)^2+(x_3-m_3)^2=r^2$",
+    "$(x_1-m_1)^2+(x_2-m_2)^2+(x_3-m_3)^2=r$",
+    "$(x_1+m_1)^2+(x_2+m_2)^2+(x_3+m_3)^2=r^2$",
+    "$(x_1-m_1)+(x_2-m_2)+(x_3-m_3)=r^2$"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Rechts muss $r^2$ stehen. Die Gleichung entsteht aus $|\\overrightarrow{MX}|=r$ durch Quadrieren.",
+    "Die Vorzeichen der Koordinaten von $M$ sind vertauscht: Es steht $x_k-m_k$.",
+    "Das ist eine Ebenengleichung, ohne die Quadrate beschreibt sie keine Kugel."
+   ],
+   "erklaerung": "$X$ liegt auf der Kugel, wenn $|\\overrightarrow{MX}|=r$ gilt. Mit $|\\overrightarrow{MX}|^2=(x_1-m_1)^2+(x_2-m_2)^2+(x_3-m_3)^2$ folgt die Gleichung."
+  },
+  {
+   "id": "f2",
+   "typ": "vektor",
+   "frage": "Die Kugel $K:\\ x_1^2+x_2^2+x_3^2-2x_1+4x_2-6x_3-2=0$ ist gegeben. Bestimme den Ortsvektor des Mittelpunkts.",
+   "richtig": [
+    1,
+    -2,
+    3
+   ],
+   "toleranz": 0.005,
+   "loesungTeX": "\\begin{pmatrix}1\\\\-2\\\\3\\end{pmatrix}",
+   "hinweis": "Der Koeffizient von $x_k$ ist $-2m_k$.",
+   "erklaerung": "Aus $-2m_1=-2$, $-2m_2=4$ und $-2m_3=-6$ folgt $\\vec{m}=(1\\,|\\,-2\\,|\\,3)$. Wegen $r^2=|\\vec{m}|^2-(-2)=16$ ist $r=4$."
+  },
+  {
+   "id": "f3",
+   "typ": "zahl",
+   "frage": "Wie groß ist der Radius der Kugel $K:\\ x_1^2+x_2^2+x_3^2-2x_1+4x_2-6x_3-2=0$?",
+   "richtig": 4,
+   "toleranz": 0.006,
+   "einheit": "LE",
+   "loesungTeX": "r=4",
+   "hinweis": "Bestimme $\\vec{m}$ und rechne $r^2=|\\vec{m}|^2-e$ mit dem Absolutglied $e$.",
+   "erklaerung": "$\\vec{m}=(1\\,|\\,-2\\,|\\,3)$, $|\\vec{m}|^2=14$. $r^2=14-(-2)=16$, also $r=4$.",
+   "diagnosen": [
+    {
+     "wert": 16,
+     "text": "Das ist $r^2$. Ziehe noch die Wurzel."
+    }
+   ]
+  },
+  {
+   "id": "f4",
+   "typ": "auswahl",
+   "frage": "Eine Gerade und eine Kugel werden geschnitten. Die quadratische Gleichung in $\\lambda$ hat die Diskriminante $D=0$. Was bedeutet das?",
+   "optionen": [
+    "Die Gerade ist eine Tangente und berührt die Kugel in genau einem Punkt.",
+    "Die Gerade verläuft durch den Mittelpunkt der Kugel.",
+    "Die Gerade ist eine Passante.",
+    "Die Gerade ist eine Sekante mit zwei Schnittpunkten."
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Eine Gerade durch den Mittelpunkt ist immer eine Sekante, bei ihr ist $D>0$.",
+    "Bei einer Passante gibt es keine Lösung, das entspricht $D<0$.",
+    "Zwei Schnittpunkte gehören zu $D>0$."
+   ],
+   "erklaerung": "$D=0$ bedeutet genau eine Lösung für $\\lambda$, also genau einen gemeinsamen Punkt: Berührpunkt einer Tangente."
+  },
+  {
+   "id": "f5",
+   "typ": "zahl",
+   "frage": "Wie groß ist der Radius des Schnittkreises, wenn die Ebene $E:\\ x_3=3$ die Kugel $K:\\ x_1^2+x_2^2+x_3^2=25$ schneidet?",
+   "richtig": 4,
+   "toleranz": 0.006,
+   "einheit": "LE",
+   "loesungTeX": "\\rho=4",
+   "hinweis": "Der Mittelpunkt hat von der Ebene den Abstand $d=3$. Satz des Pythagoras: $\\rho^2=r^2-d^2$.",
+   "erklaerung": "$r=5$, $d=3$, also $\\rho=\\sqrt{25-9}=4$.",
+   "diagnosen": [
+    {
+     "wert": 5,
+     "text": "Das ist der Radius der Kugel, nicht der des Schnittkreises."
+    },
+    {
+     "wert": 16,
+     "text": "Das ist $\\rho^2$. Ziehe noch die Wurzel."
+    }
+   ]
+  },
+  {
+   "id": "f6",
+   "typ": "ebene",
+   "frage": "Bestimme die Tangentialebene an die Kugel $K:\\ x_1^2+x_2^2+x_3^2=25$ im Punkt $P(3\\,|\\,4\\,|\\,0)$ in Koordinatenform.",
+   "richtig": {
+    "n": [
+     3,
+     4,
+     0
+    ],
+    "d": 25
+   },
+   "loesungTeX": "3x_1+4x_2=25",
+   "hinweis": "Normalenvektor ist $\\overrightarrow{MP}$. Hier ist $M$ der Ursprung.",
+   "erklaerung": "$\\vec{n}=\\overrightarrow{MP}=(3\\,|\\,4\\,|\\,0)$ und $d=\\vec{n}\\circ\\vec{p}=9+16=25$."
+  },
+  {
+   "id": "f7",
+   "typ": "auswahl",
+   "frage": "Der Punkt $P(2\\,|\\,2\\,|\\,1)$ und die Kugel $K:\\ x_1^2+x_2^2+x_3^2=9$ sind gegeben. Wo liegt $P$?",
+   "optionen": [
+    "auf der Kugel",
+    "innerhalb der Kugel",
+    "außerhalb der Kugel"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Vergleiche $|\\overrightarrow{MP}|^2=4+4+1=9$ mit $r^2=9$: Sie sind gleich.",
+    "Vergleiche $|\\overrightarrow{MP}|^2=9$ mit $r^2=9$: Sie sind gleich."
+   ],
+   "erklaerung": "$|\\overrightarrow{OP}|^2=4+4+1=9=r^2$, also liegt $P$ auf der Kugel."
+  },
+  {
+   "id": "f8",
+   "typ": "vektor",
+   "frage": "Die Punkte $A(1\\,|\\,2\\,|\\,3)$ und $B(5\\,|\\,2\\,|\\,-1)$ sind Endpunkte eines Kugeldurchmessers. Bestimme den Mittelpunkt.",
+   "richtig": [
+    3,
+    2,
+    1
+   ],
+   "toleranz": 0.005,
+   "loesungTeX": "\\begin{pmatrix}3\\\\2\\\\1\\end{pmatrix}",
+   "hinweis": "Der Mittelpunkt halbiert die Strecke $[AB]$.",
+   "erklaerung": "$\\vec{m}=\\frac{1}{2}(\\vec{a}+\\vec{b})=\\frac{1}{2}(6\\,|\\,4\\,|\\,2)=(3\\,|\\,2\\,|\\,1)$."
+  }
+ ]
+}
