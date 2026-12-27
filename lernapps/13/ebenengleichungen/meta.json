@@ -1,0 +1,15 @@
+{
+ "titel": "Ebenengleichungen umwandeln und besondere Lage",
+ "fach": "Mathematik",
+ "lehrplanBezug": "M13 3 Geraden und Ebenen im Raum: Parameterform, Normalenform und Koordinatenform von Ebenen, Spurpunkte, besondere Lagen im Koordinatensystem",
+ "kurzbeschreibung": "Übungen mit immer neuen Aufgaben: Ebenengleichungen von der Parameterform oder Normalenform in die Koordinatenform umwandeln, Normalenvektor ablesen, Punkte und Spannvektoren bestimmen, Spurpunkte berechnen und besondere Lagen erkennen. Mit Rückmeldung zu typischen Fehlern.",
+ "tags": [
+  "Ebene",
+  "Parameterform",
+  "Normalenform",
+  "Koordinatenform",
+  "Spurpunkte",
+  "besondere Lage"
+ ],
+ "dauerMin": 30
+}

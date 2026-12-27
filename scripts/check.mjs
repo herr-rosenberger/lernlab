@@ -165,6 +165,17 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
         else if (m.art === 'S_ge') { const kx = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; ok = Math.abs(pd(m.n, r) - m.d) < 1e-9 && hyp(kx(df(r, m.p), m.u)) < 1e-9 && Math.abs(pd(m.n, m.u)) > 1e-9; }
         else if (m.art === 'a_ge') { const u2 = [...m.u]; u2[m.j] = r; ok = Math.abs(pd(m.n, u2)) < 1e-9; }
         else if (m.art === 'schnittgerade') { const g = t.richtig; ok = hyp(g.u) > 0 && Math.abs(pd(m.n, g.p) - m.d) < 1e-9 && Math.abs(pd(m.m, g.p) - m.e) < 1e-9 && Math.abs(pd(m.n, g.u)) < 1e-9 && Math.abs(pd(m.m, g.u)) < 1e-9 && hyp([m.n[1] * m.m[2] - m.n[2] * m.m[1], m.n[2] * m.m[0] - m.n[0] * m.m[2], m.n[0] * m.m[1] - m.n[1] * m.m[0]]) > 1e-9; }
+        else if (m.art === 'punkt_in_e') ok = Math.abs(pd(m.n, r) - m.d) < 1e-9 && t.ebene && t.ebene.d === m.d && vn(t.ebene.n, m.n);
+        else if (m.art === 'normale') ok = hyp(r) > 0 && vn(r, m.n) && t.parallel === true;
+        else if (m.art === 'spur_ebene') ok = [0, 1, 2].every(j => j === m.k || Math.abs(r[j]) < 1e-9) && Math.abs(pd(m.n, r) - m.d) < 1e-9;
+        else if (m.art === 'ebene_achse') { const E = t.richtig, ek = [0, 1, 2].map(j => +(j === m.k)); ok = hyp(E.n) > 0 && Math.abs(E.d) < 1e-9 && Math.abs(pd(E.n, ek)) < 1e-9 && Math.abs(pd(E.n, m.P)) < 1e-9; }
+        else if (m.art === 'lage_ebene') {
+          const z = x => Math.abs(x) < 1e-9, wahr = id => { const k = +id.slice(-1), b = id.replace(/\d$/, ''), i = (k + 1) % 3, j = (k + 2) % 3;
+            return b === 'par_achse' ? z(m.n[k]) : b === 'enth_achse' ? z(m.n[k]) && z(m.d) : b === 'par_ebene' ? z(m.n[i]) && z(m.n[j]) && !z(m.d) : b === 'ist_ebene' ? z(m.n[i]) && z(m.n[j]) && z(m.d) : id === 'ursprung' ? z(m.d) : id === 'alle_achsen' ? m.n.every(c => !z(c)) && !z(m.d) : null; };
+          const KE = ['x_2x_3', 'x_1x_3', 'x_1x_2'], text = (id, o) => { const k = +id.slice(-1), b = id.replace(/\d$/, ''); return b === 'par_achse' ? o.includes(`parallel zur $x_${k + 1}$-Achse`) : b === 'enth_achse' ? o.includes(`enthält die $x_${k + 1}$-Achse`) : b === 'par_ebene' ? o.includes(`echt parallel zur $${KE[k]}$-Ebene`) : b === 'ist_ebene' ? o.includes(`ist die $${KE[k]}$-Ebene`) : id === 'ursprung' ? o.includes('enthält den Ursprung') : o.includes('jede der drei Koordinatenachsen'); };
+          ok = m.ids.every((id, i) => wahr(id) === (i === t.richtig) && text(id, t.optionen[i])) && m.ids[t.richtig] === m.richtigId; }
+        else if (m.art === 'param_auswahl') { const z = x => Math.abs(x) < 1e-9, bed = o => ({ punkt: z(pd(m.n, o.p) - m.d), richtung: z(pd(m.n, o.u)), v: z(pd(m.n, o.v)), unabh: hyp([o.u[1] * o.v[2] - o.u[2] * o.v[1], o.u[2] * o.v[0] - o.u[0] * o.v[2], o.u[0] * o.v[1] - o.u[1] * o.v[0]]) > 1e-9 });
+          ok = m.opts.every((o, i) => { const b = bed(o), gut = b.punkt && b.richtung && b.v && b.unabh; return gut === (i === t.richtig) && (o.art !== 'punkt' || !b.punkt) && (o.art !== 'richtung' || !b.richtung) && (o.art !== 'parallel' || !b.unabh); }) && m.opts[t.richtig].art === 'richtig'; }
         else { ok = false; grund = 'unbekannte Modellart ' + m.art; }
         if (!ok) err(w, `Gegenprobe weicht ab (${m.art}) ${grund}: ${t.frage.slice(0, 80)}`);
       }

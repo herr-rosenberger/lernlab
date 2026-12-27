@@ -2,6 +2,7 @@
 // Typen: "auswahl" {optionen[], richtig:Index} · "zahl" {richtig:Zahl, toleranz?, einheit?, exakt?} · "text" {richtig:[Strings]}
 // · "term" {richtig:"x^2/2", f:"x", punkte?[]}: Stammfunktion eintippen, geprüft bis auf +C (braucht js/term.js). loesungTeX? überschreibt die angezeigte Lösung.
 // · "vektor" {richtig:[x,y,z], toleranz?, diagnosen?:[{vektor:[x,y,z], text}]}: drei Koordinaten eintippen. Mit senkrecht:[[x,y,z],…] zählt jeder Vektor ≠ 0, der auf allen angegebenen senkrecht steht (richtig = Beispiel).
+//   Mit ebene:{n,d} zählt jeder Ortsvektor eines Punktes dieser Ebene (richtig = Beispiel).
 //   Auch mit parallel:true: jeder Vektor ≠ 0, der zu richtig parallel ist (Vielfache zählen).
 // · "gerade" {richtig:{p:[x,y,z], u:[x,y,z]}, diagnosen?:[{richtung:[…]|stuetz:[…]|gerade:{p,u}, text}]}: Stütz- und Richtungsvektor eintippen. Jede Darstellung derselben Geraden zählt (braucht js/vektor.js nicht, rechnet mit Gleitkommazahlen).
 // · "ebene" {richtig:{n:[x,y,z], d}, spann?:[[…],[…]], spannNamen?:[TeX,TeX], punkte?:[{name,p}], diagnosen?:[{normale:[…]|ebene:{n,d}, text}]}: Koordinatengleichung wie 2x1 - x2 + 3x3 = 4 eintippen (braucht js/vektor.js). Jede gleichwertige Gleichung zählt.
@@ -22,7 +23,7 @@
   const mathe = el => (window.LernLab && LernLab.mathe) ? LernLab.mathe(el) : null;
   const bild = t => t.bild ? `<figure class="fig"><img src="${esc(t.bild)}" alt="${esc(t.bildAlt || '')}">${t.bildText ? `<details class="bildtext"><summary>Grafik als Text beschreiben</summary><p>${esc(t.bildText)}</p></details>` : ''}</figure>` : '';
   const hilfe = t => t.typ === 'term' ? '<p class="muted">Schreibweise: x^2, e^(2x), ln|x|, sin(3x), Brüche mit /. Setze Klammern, wenn der Nenner oder Exponent aus mehreren Zeichen besteht. Ein +C darfst du anhängen.</p>'
-    : t.typ === 'vektor' ? '<p class="muted">Trage die drei Koordinaten ein. Erlaubt sind ganze Zahlen, Brüche wie 3/5 und Dezimalzahlen wie 0,6.' + (t.parallel ? ' Jeder Vektor mit der gesuchten Richtung ist richtig, auch ein Vielfaches.' : '') + '</p>'
+    : t.typ === 'vektor' ? '<p class="muted">Trage die drei Koordinaten ein. Erlaubt sind ganze Zahlen, Brüche wie 3/5 und Dezimalzahlen wie 0,6.' + (t.parallel ? ' Jeder Vektor mit der gesuchten Richtung ist richtig, auch ein Vielfaches.' : t.ebene ? ' Jeder Punkt der Ebene ist richtig.' : '') + '</p>'
     : t.typ === 'gerade' ? '<p class="muted">Trage Stützvektor und Richtungsvektor ein. Jede richtige Darstellung der Geraden zählt, auch mit einem anderen Punkt oder einem Vielfachen als Richtungsvektor. Erlaubt sind ganze Zahlen, Brüche wie 3/5 und Dezimalzahlen wie 0,6.</p>'
     : t.typ === 'ebene' ? '<p class="muted">Schreibe die Gleichung in Koordinatenform, zum Beispiel <code>2x1 - x2 + 3x3 = 4</code>. Gleichwertige Gleichungen (auch umgestellt oder mit anderem Faktor) zählen. Brüche schreibst du mit /.</p>'
     : t.typ === 'zahl' && t.exakt ? '<p class="muted">Gib den exakten Wert (z. B. ln(2), e-1, pi/2) oder eine Dezimalzahl mit zwei Nachkommastellen ein.</p>' : '';
@@ -34,6 +35,7 @@
   const vektorOk = (t, v) => {   // senkrecht: [Vektoren] = jede nicht verschwindende Lösung senkrecht dazu zählt, sonst Koordinaten vergleichen
     if (t.senkrecht) { const n = laenge3(v); return n > 1e-9 && t.senkrecht.every(w => Math.abs(skalar3(v, w)) <= 1e-9 * (1 + n * laenge3(w))); }
     if (t.parallel) return par3(v, t.richtig);
+    if (t.ebene) return Math.abs(skalar3(t.ebene.n, v) - t.ebene.d) <= 1e-9 * (1 + Math.abs(t.ebene.d) + laenge3(t.ebene.n) * laenge3(v));   // Ortsvektor eines Punktes der Ebene
     return t.richtig.every((x, i) => Math.abs(v[i] - x) <= (t.toleranz || 0.005) + 1e-9);
   };
   // Geraden und Ebenen mit Gleitkommazahlen (Eingaben sind Brüche oder Dezimalzahlen; die Toleranz fängt Rundung ab)

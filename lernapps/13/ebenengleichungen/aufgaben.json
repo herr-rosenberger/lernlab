@@ -1,0 +1,203 @@
+{
+ "generator": {
+  "skript": "generator.js",
+  "module": [
+   "vektor.js"
+  ],
+  "anteil": 0.5
+ },
+ "aufgaben": [
+  {
+   "id": "f1",
+   "typ": "auswahl",
+   "frage": "Wie erhält man aus den Spannvektoren $\\vec{u}$ und $\\vec{v}$ einer Ebene einen Normalenvektor?",
+   "optionen": [
+    "Mit dem Kreuzprodukt $\\vec{u}\\times\\vec{v}$",
+    "Mit der Summe $\\vec{u}+\\vec{v}$",
+    "Mit dem Skalarprodukt $\\vec{u}\\circ\\vec{v}$",
+    "Mit der Differenz $\\vec{u}-\\vec{v}$"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Die Summe liegt wieder in der Ebene, sie steht nicht senkrecht darauf.",
+    "Das Skalarprodukt ist eine Zahl, kein Vektor.",
+    "Die Differenz liegt wieder in der Ebene."
+   ],
+   "erklaerung": "Das Kreuzprodukt steht senkrecht auf beiden Vektoren und damit senkrecht auf der Ebene."
+  },
+  {
+   "id": "f2",
+   "typ": "ebene",
+   "frage": "Gib eine Gleichung der $x_1x_3$-Ebene in Koordinatenform an.",
+   "richtig": {
+    "n": [
+     0,
+     1,
+     0
+    ],
+    "d": 0
+   },
+   "loesungTeX": "x_2=0",
+   "hinweis": "Welche Koordinate ist in dieser Ebene immer 0?",
+   "erklaerung": "Alle Punkte der $x_1x_3$-Ebene haben $x_2=0$. Der Normalenvektor ist $\\vec{e}_2$, und die Ebene geht durch den Ursprung."
+  },
+  {
+   "id": "f3",
+   "typ": "vektor",
+   "ebene": {
+    "n": [
+     2,
+     -1,
+     1
+    ],
+    "d": 4
+   },
+   "frage": "Gib den Ortsvektor eines Punktes an, der in der Ebene $E:\\ 2x_1-x_2+x_3=4$ liegt.",
+   "richtig": [
+    2,
+    0,
+    0
+   ],
+   "toleranz": 0.005,
+   "loesungTeX": "\\begin{pmatrix}2\\\\0\\\\0\\end{pmatrix}",
+   "hinweis": "Wähle zwei Koordinaten, zum Beispiel x₂ = 0 und x₃ = 0, und berechne die dritte.",
+   "erklaerung": "Mit $x_2=x_3=0$ folgt $2x_1=4$, also $x_1=2$. Der Punkt $(2\\,|\\,0\\,|\\,0)$ ist ein Beispiel. Es gibt unendlich viele richtige Punkte."
+  },
+  {
+   "id": "f4",
+   "typ": "auswahl",
+   "frage": "Welche Aussage über die Ebene $E:\\ 3x_1+2x_3=6$ stimmt?",
+   "optionen": [
+    "Die Ebene verläuft parallel zur $x_2$-Achse.",
+    "Die Ebene verläuft parallel zur $x_1$-Achse.",
+    "Die Ebene enthält den Ursprung.",
+    "Die Ebene ist parallel zur $x_1x_2$-Ebene."
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Es gilt $n_1=3\\ne0$: Die $x_1$-Achse durchstößt die Ebene.",
+    "Im Ursprung ergibt die linke Seite 0, rechts steht aber 6.",
+    "Dazu müsste der Normalenvektor ein Vielfaches von $\\vec{e}_3$ sein, hier ist aber auch $n_1\\ne0$."
+   ],
+   "erklaerung": "Es fehlt $x_2$, also ist $n_2=0$. Damit steht der Normalenvektor senkrecht zur $x_2$-Achse, und die Ebene verläuft parallel zu ihr."
+  },
+  {
+   "id": "f5",
+   "typ": "vektor",
+   "parallel": true,
+   "frage": "Gib einen Normalenvektor der Ebene $E:\\ x_1-4x_2+2x_3=7$ an.",
+   "richtig": [
+    1,
+    -4,
+    2
+   ],
+   "toleranz": 0.005,
+   "loesungTeX": "\\begin{pmatrix}1\\\\-4\\\\2\\end{pmatrix}",
+   "hinweis": "Die Faktoren vor den Variablen sind die Koordinaten.",
+   "erklaerung": "$\\vec{n}=(1\\,|\\,-4\\,|\\,2)$. Jedes Vielfache ist ebenfalls ein Normalenvektor."
+  },
+  {
+   "id": "f6",
+   "typ": "ebene",
+   "frage": "Bestimme eine Koordinatengleichung der Ebene $E:\\ \\vec{x}=\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}+\\lambda\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix}+\\mu\\begin{pmatrix}0\\\\1\\\\1\\end{pmatrix}$.",
+   "richtig": {
+    "n": [
+     1,
+     -1,
+     1
+    ],
+    "d": 1
+   },
+   "spann": [
+    [
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1
+    ]
+   ],
+   "spannNamen": [
+    "$\\vec{u}$",
+    "$\\vec{v}$"
+   ],
+   "punkte": [
+    {
+     "name": "P",
+     "p": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "loesungTeX": "x_1-x_2+x_3=1",
+   "hinweis": "Normalenvektor mit dem Kreuzprodukt, dann d mit dem Aufpunkt.",
+   "erklaerung": "$\\vec{n}=\\vec{u}\\times\\vec{v}=(1\\cdot1-0\\cdot1\\,|\\,0\\cdot0-1\\cdot1\\,|\\,1\\cdot1-1\\cdot0)=(1\\,|\\,-1\\,|\\,1)$. Mit dem Aufpunkt: $d=1$."
+  },
+  {
+   "id": "f7",
+   "typ": "vektor",
+   "frage": "Die Ebene $E:\\ 2x_1+3x_2+6x_3=12$ schneidet die $x_2$-Achse im Spurpunkt $S_2$. Gib seinen Ortsvektor an.",
+   "richtig": [
+    0,
+    4,
+    0
+   ],
+   "toleranz": 0.005,
+   "loesungTeX": "\\begin{pmatrix}0\\\\4\\\\0\\end{pmatrix}",
+   "hinweis": "Auf der x₂-Achse sind x₁ und x₃ gleich 0.",
+   "erklaerung": "Mit $x_1=x_3=0$ folgt $3x_2=12$, also $x_2=4$."
+  },
+  {
+   "id": "f8",
+   "typ": "ebene",
+   "frage": "Die Ebene $E$ geht durch $P(2\\,|\\,3\\,|\\,1)$ und verläuft parallel zur $x_1x_2$-Ebene. Gib eine Koordinatengleichung an.",
+   "richtig": {
+    "n": [
+     0,
+     0,
+     1
+    ],
+    "d": 1
+   },
+   "punkte": [
+    {
+     "name": "P",
+     "p": [
+      2,
+      3,
+      1
+     ]
+    }
+   ],
+   "loesungTeX": "x_3=1",
+   "hinweis": "Alle Punkte der Ebene haben dieselbe x₃-Koordinate.",
+   "erklaerung": "Parallel zur $x_1x_2$-Ebene heißt $x_3=\\text{konstant}$. Mit $P$ folgt $x_3=1$."
+  },
+  {
+   "id": "f9",
+   "typ": "auswahl",
+   "frage": "Welche dieser Ebenen enthält den Ursprung?",
+   "optionen": [
+    "$x_1+x_2=0$",
+    "$x_1+x_2=1$",
+    "$2x_1-x_3=4$",
+    "$x_3=2$"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Im Ursprung ergibt die linke Seite 0, rechts steht 1.",
+    "Im Ursprung ergibt die linke Seite 0, rechts steht 4.",
+    "Im Ursprung ist $x_3=0$, nicht 2."
+   ],
+   "erklaerung": "Der Ursprung liegt in der Ebene, wenn $d=0$ ist, denn seine Koordinaten sind alle 0."
+  }
+ ]
+}
