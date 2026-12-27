@@ -1,0 +1,16 @@
+{
+ "titel": "Gauß-Werkstatt",
+ "fach": "Mathematik",
+ "lehrplanBezug": "Geraden und Ebenen im Raum: lineare Gleichungssysteme mit dem Gauß-Verfahren, Lösungsmenge, geometrische Deutung als Schnitt von Ebenen",
+ "kurzbeschreibung": "Lineare Gleichungssysteme mit bis zu vier Unbekannten: Zeilenumformungen selbst ausführen mit Tipps oder die vollständige Gauß-Rechnung ansehen, Lösungsmenge in Parameterform und Deutung als Schnitt von Ebenen im Schrägbild.",
+ "tags": [
+  "Gauß-Verfahren",
+  "lineares Gleichungssystem",
+  "Zeilenumformung",
+  "Lösungsmenge",
+  "Parameterform",
+  "Ebenen",
+  "Schnitt"
+ ],
+ "dauerMin": 30
+}

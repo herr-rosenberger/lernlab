@@ -20,6 +20,7 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 |---|---|---|
 | [Abstands-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/13/abstands-labor/) | Mathematik | Geraden und Ebenen im Raum: Abstände von Punkt und Ebene, Punkt und Gerade, Geraden (parallel und windschief) und Ebenen, Lotfußpunkt, Spiegelpunkt |
 | [Ebenen im Raum](https://herr-rosenberger.github.io/lernlab/simulationen/13/ebenen-im-raum/) | Mathematik | Geraden und Ebenen im Raum: Parameter-, Normalen- und Koordinatenform von Ebenen, Umwandlungen, besondere Lagen, Spurpunkte und Spurgeraden |
+| [Gauß-Werkstatt](https://herr-rosenberger.github.io/lernlab/simulationen/13/gauss-werkstatt/) | Mathematik | Geraden und Ebenen im Raum: lineare Gleichungssysteme mit dem Gauß-Verfahren, Lösungsmenge, geometrische Deutung als Schnitt von Ebenen |
 | [Geraden im Raum](https://herr-rosenberger.github.io/lernlab/simulationen/13/geraden-im-raum/) | Mathematik | Geraden und Ebenen im Raum: Parameterform von Geraden, Punktprobe, Gerade durch zwei Punkte, Spurpunkte |
 | [Fläche und Integralfunktion](https://herr-rosenberger.github.io/lernlab/simulationen/13/integralfunktion/) | Mathematik | Integralrechnung: bestimmtes Integral, Integralfunktion, Hauptsatz |
 | [Kugel-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/13/kugel-labor/) | Mathematik | Geraden und Ebenen im Raum: Kugeln, Lage von Kugel und Gerade (Sekante, Tangente, Passante), Schnittkreis von Kugel und Ebene, Tangentialebene |

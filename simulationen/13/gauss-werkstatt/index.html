@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gauß-Werkstatt – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Gauß-Werkstatt</h1>
+    <p>Löse lineare Gleichungssysteme mit dem Gauß-Verfahren: entweder Schritt für Schritt selbst umformen oder die vollständige Rechnung ansehen. Mit Lösungsmenge und geometrischer Deutung (Geraden und Ebenen). Lehrplanbezug: Geraden und Ebenen im Raum, lineare Gleichungssysteme.</p>
+  </div>
+  <div class="app-layout">
+    <section class="panel stage" aria-label="Rechnung">
+      <div class="pad">
+        <h2>Gleichungssystem</h2>
+        <div id="system"></div>
+        <h2 id="kopfRechnung">Rechnung</h2>
+        <div id="selbst" hidden>
+          <p class="muted">Die Matrix zeigt die Koeffizienten, die letzte Spalte ist die rechte Seite. Wähle eine Zeilenumformung und wende sie an.</p>
+          <div class="opbox" role="group" aria-label="Zeilenumformungen">
+            <div class="op"><strong>Zeilen tauschen</strong>
+              <label>Zeile <select id="t-i"></select></label> mit <label>Zeile <select id="t-j"></select></label>
+              <button type="button" class="btn ghost" id="b-tausch">Tauschen</button></div>
+            <div class="op"><strong>Zeile multiplizieren</strong>
+              <label>Zeile <select id="m-i"></select></label> mal <label><input type="text" inputmode="decimal" id="m-k" value="1/2" aria-label="Faktor" autocomplete="off"></label>
+              <button type="button" class="btn ghost" id="b-mal">Anwenden</button></div>
+            <div class="op"><strong>Vielfaches addieren</strong>
+              <label>Zeile <select id="a-i"></select></label> plus <label><input type="text" inputmode="decimal" id="a-k" value="-2" aria-label="Faktor" autocomplete="off"></label> mal <label>Zeile <select id="a-j"></select></label>
+              <button type="button" class="btn ghost" id="b-add">Anwenden</button></div>
+          </div>
+          <div class="aktionen">
+            <button type="button" class="btn ghost" id="b-zurueck">Rückgängig</button>
+            <button type="button" class="btn ghost" id="b-reset">Neu beginnen</button>
+            <button type="button" class="btn ghost" id="b-tipp">Tipp für den nächsten Schritt</button>
+          </div>
+          <p class="feedback" id="meldung" role="status" aria-live="polite"></p>
+        </div>
+        <div id="rechnung"></div>
+        <div id="szeneBox"><h2>Geometrische Deutung</h2>
+          <div id="szene"></div>
+          <p class="readout" id="deutung" aria-live="polite"></p></div>
+        <div id="ggbBox"><h2>Kontrolle mit GeoGebra</h2>
+          <p class="muted">Kopiere die Befehle zeilenweise in die Eingabezeile der GeoGebra-3D-Ansicht.</p>
+          <pre id="ggb" class="ggb-befehle"></pre>
+          <div class="aktionen"><a class="btn ghost" href="https://www.geogebra.org/3d" target="_blank" rel="noopener">GeoGebra 3D öffnen (externe Seite)</a></div></div>
+      </div>
+    </section>
+    <aside class="panel" aria-label="Einstellungen">
+      <h2>Was möchtest du tun?</h2>
+      <div class="auftraege" id="modi" role="group" aria-label="Betriebsart wählen">
+        <button type="button" class="auf" data-modus="selbst" aria-pressed="true">Selbst umformen</button>
+        <button type="button" class="auf" data-modus="auto" aria-pressed="false">Rechnung ansehen</button>
+      </div>
+      <h2>Größe</h2>
+      <div class="aktionen">
+        <label>Gleichungen <select id="zm"><option>2</option><option selected>3</option><option>4</option></select></label>
+        <label>Unbekannte <select id="zn"><option>2</option><option selected>3</option><option>4</option></select></label>
+      </div>
+      <h2>Koeffizienten</h2>
+      <div id="matrix" class="lgs-grid" role="group" aria-label="Koeffizienten und rechte Seite"></div>
+      <p class="muted" id="feldFehler" role="status">Erlaubt sind ganze Zahlen, Brüche wie 3/4 und Dezimalzahlen wie −1,5 (Betrag höchstens 50).</p>
+      <h2>Beispiele</h2>
+      <div class="aktionen" id="beispiele"></div>
+      <label class="check"><input type="checkbox" id="hide"><span>Lösung ausblenden (erst selbst rechnen)</span></label>
+    </aside>
+    <script src="../../../js/math.js"></script>
+    <script src="../../../js/vektor.js"></script>
+    <script src="../../../js/raum3d.js"></script>
+    <script src="app.js"></script>
+  </div>
+</main>
+<footer class="site-foot"><div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a href="../../../datenschutz.html">Datenschutz</a><a href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div></footer>
+</body></html>

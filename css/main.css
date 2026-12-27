@@ -353,3 +353,11 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .gerade-eingabe .vspalte{display:flex}
 .gerade-eingabe .gname{font-size:1.1rem}
 #quiz input.ebene{width:min(100%,22rem)}
+
+/* Gauß-Werkstatt: Eingabegitter und Umformungsfelder */
+.lgs-grid { display: grid; gap: .4rem; align-items: center; }
+.lgs-grid input { width: 100%; min-width: 0; text-align: center; }
+.lgs-grid .lgs-kopf { font-size: .85rem; color: var(--muted, inherit); text-align: center; }
+.opbox { display: grid; gap: .6rem; margin: .6rem 0; }
+.opbox .op { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.opbox input { width: 4.5rem; text-align: center; }
