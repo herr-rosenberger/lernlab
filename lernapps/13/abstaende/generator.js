@@ -48,7 +48,7 @@
       const P = rv(-4, 4), p = rv(-4, 4), u = rv(-3, 3), g = X.Gerade(p, u), s = X.abstandPunktGerade(P, g), w = X.sVal(s); if (!sinnvoll(w)) return null;
       const pp = X.vSub(P, p), c = X.cross(u, pp);
       return zahlAufg({ s, frage: `Berechne den Abstand des Punktes $${pt('P', P)}$ von der Geraden $${gT(p, u)}$.`, hint: 'Abstand = Fläche des Parallelogramms aus u und (P − Aufpunkt) geteilt durch die Länge von u.',
-        erk: `$\\vec{p}_P-\\vec{p}=${tv(pp)}$, $\\vec{u}\\times(\\vec{p}_P-\\vec{p})=${tv(c)}$. $d=\\dfrac{|\\vec{u}\\times(\\vec{p}_P-\\vec{p})|}{|\\vec{u}|}=\\dfrac{${sq(c)}}{${sq(u)}}$.`,
+        erk: `$\\overrightarrow{OP}-\\vec{p}=${tv(pp)}$, $\\vec{u}\\times(\\overrightarrow{OP}-\\vec{p})=${tv(c)}$. $d=\\dfrac{|\\vec{u}\\times(\\overrightarrow{OP}-\\vec{p})|}{|\\vec{u}|}=\\dfrac{${sq(c)}}{${sq(u)}}$.`,
         diag: [[X.sVal(X.betrag(c)), 'Du hast nicht durch $|\\vec{u}|$ geteilt. Das ist die Fläche des Parallelogramms, nicht die Höhe.'], [X.sVal(X.betrag(pp)), 'Das ist der Abstand von $P$ zum Aufpunkt der Geraden, nicht zur Geraden selbst.']],
         modell: { art: 'abst_pg', P: fn(P), p: fn(p), u: fn(u) } });
     } },
@@ -56,7 +56,7 @@
       const P = rv(-4, 4), p = rv(-4, 4), u = rv(-3, 3), g = X.Gerade(p, u), F = X.lotfussGerade(P, g); if (X.punktAufGerade(P, g) !== null || !klein(F)) return null;
       const pp = X.vSub(P, p), l = X.qDiv(X.dot(u, pp), X.dot(u, u));
       return vekAufg({ frage: `Bestimme den Lotfußpunkt $F$ des Lotes von $${pt('P', P)}$ auf die Gerade $${gT(p, u)}$. Gib den Ortsvektor von $F$ an.`, erg: F, hint: 'Der Verbindungsvektor von F nach P steht senkrecht auf u. Daraus ergibt sich λ.',
-        erk: `$${pt('F', F)}$ liegt auf $g$: $\\overrightarrow{PF}=\\vec{p}+\\lambda\\vec{u}-\\vec{p}_P$ ist senkrecht zu $\\vec{u}$. Aus $\\vec{u}\\circ(\\vec{p}+\\lambda\\vec{u}-\\vec{p}_P)=0$ folgt $\\lambda=\\dfrac{\\vec{u}\\circ(\\vec{p}_P-\\vec{p})}{\\vec{u}\\circ\\vec{u}}=${qt(l)}$. Also $\\vec{f}=${tv(F)}$.`,
+        erk: `$${pt('F', F)}$ liegt auf $g$: $\\overrightarrow{PF}=\\vec{p}+\\lambda\\vec{u}-\\overrightarrow{OP}$ ist senkrecht zu $\\vec{u}$. Aus $\\vec{u}\\circ(\\vec{p}+\\lambda\\vec{u}-\\overrightarrow{OP})=0$ folgt $\\lambda=\\dfrac{\\vec{u}\\circ(\\overrightarrow{OP}-\\vec{p})}{\\vec{u}\\circ\\vec{u}}=${qt(l)}$. Also $\\vec{f}=${tv(F)}$.`,
         diag: [[p, 'Das ist der Aufpunkt der Geraden ($\\lambda=0$), nicht der Lotfußpunkt.'], [X.vSub(X.vMul(2, F), P), 'Das ist der Spiegelpunkt von $P$ an der Geraden, nicht der Lotfußpunkt.']], modell: { art: 'lot_g', P: fn(P), p: fn(p), u: fn(u) } });
     } },
     { id: 'parallele_ebenen', erzeuge() {

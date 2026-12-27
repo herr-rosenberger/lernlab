@@ -13,12 +13,13 @@
     ['ger', 'Geraden', [
       ['Parameterform', [r`g:\ \vec{x}=\vec{p}+\lambda\,\vec{u}\qquad\lambda\in\mathbb{R}`], r`$\vec{p}$ Stützvektor, $\vec{u}$ Richtungsvektor.`],
       ['Gerade durch zwei Punkte', [r`g:\ \vec{x}=\vec{a}+\lambda\,(\vec{b}-\vec{a})`], ''],
-      ['Punktprobe', [r`P\in g\iff \vec{p}_P=\vec{p}+\lambda\vec{u}\ \text{ist für ein }\lambda\text{ lösbar}`], r`Alle drei Koordinatengleichungen müssen mit demselben $\lambda$ stimmen.`]
+      ['Punktprobe (Gerade)', [r`X\in g\iff \overrightarrow{OX}=\vec{p}+\lambda\vec{u}\ \text{ist für ein }\lambda\text{ lösbar}`], r`Alle drei Koordinatengleichungen müssen mit demselben $\lambda$ stimmen. $\overrightarrow{OX}$ ist der Ortsvektor des geprüften Punktes $X$, $\vec{p}$ der Stützvektor von $g$.`]
     ]],
     ['eb', 'Ebenen', [
       ['Parameterform', [r`E:\ \vec{x}=\vec{p}+\lambda\,\vec{u}+\mu\,\vec{v}`], r`$\vec{u}$, $\vec{v}$ Spannvektoren, nicht kollinear.`],
       ['Normalenform', [r`E:\ \vec{n}\circ(\vec{x}-\vec{p})=0`], r`Normalenvektor $\vec{n}$ steht senkrecht auf der Ebene.`],
       ['Koordinatenform', [r`E:\ ax_1+bx_2+cx_3=d\qquad\vec{n}=\begin{pmatrix}a\\b\\c\end{pmatrix}`], r`Aus der Normalenform durch Ausmultiplizieren: $d=\vec{n}\circ\vec{p}$.`],
+      ['Punktprobe (Ebene)', [r`X\in E\iff ax_1+bx_2+cx_3=d\ \text{gilt für die Koordinaten von }X`], 'Die Koordinaten von $X$ in die linke Seite der Koordinatenform einsetzen und mit $d$ vergleichen.'],
       ['Normalenvektor aus Spannvektoren', [r`\vec{n}=\vec{u}\times\vec{v}`], r`Jedes Vielfache ($\ne\vec{0}$) ist ebenfalls ein Normalenvektor.`],
       ['Spurpunkte', [r`x_2=x_3=0,\quad x_1=x_3=0,\quad x_1=x_2=0`], 'Schnittpunkte der Ebene mit den Koordinatenachsen.'],
       ['Besondere Lage', [r`d=0:\ \text{enthält }O\qquad x_i\text{ fehlt}:\ \parallel x_i\text{-Achse}`], 'Zum Beispiel $x_1+x_3=2$: parallel zur $x_2$-Achse.']
@@ -29,11 +30,11 @@
       ['Ebene und Ebene', [r`\vec{n}_1=k\vec{n}_2\ \Rightarrow\ \text{parallel oder identisch}`, r`\text{sonst: Schnittgerade}`], 'Schnittgerade: Gleichungssystem mit zwei Gleichungen und drei Unbekannten, ein Parameter bleibt frei.']
     ]],
     ['abst', 'Abstände', [
-      ['Punkt und Ebene', [r`d(P,E)=\dfrac{|ap_1+bp_2+cp_3-d|}{\sqrt{a^2+b^2+c^2}}`], 'Hessesche Normalenform. Das Vorzeichen ohne Betrag zeigt die Seite der Ebene.'],
-      ['Punkt und Gerade', [r`d(P,g)=\dfrac{|\overrightarrow{AP}\times\vec{u}|}{|\vec{u}|}`], r`Alternativ: Hilfsebene durch $P$ senkrecht zu $g$, Lotfußpunkt $F$ bestimmen, $d=|\overrightarrow{PF}|$.`],
+      ['Punkt und Ebene', [r`d(P,E)=\dfrac{|\vec{n}\circ\overrightarrow{OP}-d|}{|\vec{n}|}`], r`Hessesche Normalenform mit $E:\ \vec{n}\circ\vec{x}=d$. Man setzt die Koordinaten von $P$ in die linke Seite der Koordinatenform ein. Das Vorzeichen ohne Betrag zeigt die Seite der Ebene.`],
+      ['Punkt und Gerade', [r`d(P,g)=\dfrac{|\overrightarrow{AP}\times\vec{u}|}{|\vec{u}|}`], r`$A$ ist ein beliebiger Punkt von $g$ (zum Beispiel der Aufpunkt). Alternativ: Hilfsebene durch $P$ senkrecht zu $g$, Lotfußpunkt $F$ bestimmen, $d=|\overrightarrow{PF}|$.`],
       ['Windschiefe Geraden', [r`d(g,h)=\dfrac{|(\vec{q}-\vec{p})\circ(\vec{u}\times\vec{v})|}{|\vec{u}\times\vec{v}|}`], r`$\vec{p},\vec{q}$ Stützvektoren, $\vec{u},\vec{v}$ Richtungsvektoren.`],
       ['Parallele Objekte', [r`d(E_1,E_2)=d(P,E_2)\ \text{mit}\ P\in E_1`], 'Auch für Gerade und parallele Ebene: einen Punkt wählen und dessen Abstand berechnen.'],
-      ['Spiegelung am Lotfuß', [r`\vec{p}\,'=2\vec{f}-\vec{p}`], '$F$ ist Lotfußpunkt von $P$ auf Ebene oder Gerade.']
+      ['Spiegelung am Lotfuß', [r`\overrightarrow{OP'}=2\cdot\overrightarrow{OF}-\overrightarrow{OP}`], '$F$ ist Lotfußpunkt von $P$ auf Ebene oder Gerade.']
     ]],
     ['wink', 'Winkel', [
       ['Gerade und Gerade', [r`\cos\varphi=\dfrac{|\vec{u}\circ\vec{v}|}{|\vec{u}|\,|\vec{v}|}`], r`Schnittwinkel liegt zwischen $0^\circ$ und $90^\circ$ (Betrag im Zähler).`],
@@ -82,7 +83,7 @@
     ['Lot', r`Gerade durch einen Punkt, die senkrecht auf einer Ebene oder Geraden steht.`],
     ['Lotfußpunkt', r`Schnittpunkt des Lots mit der Ebene bzw. Geraden; kürzeste Entfernung zum Punkt.`],
     ['Hilfsebene', r`Ebene durch einen Punkt senkrecht zu einer Geraden, zum Bestimmen des Lotfußpunkts.`],
-    ['Spiegelpunkt', r`Punkt $P'$ mit $\vec{p}\,'=2\vec{f}-\vec{p}$ ($F$ Lotfußpunkt).`],
+    ['Spiegelpunkt', r`Punkt $P'$ mit $\overrightarrow{OP'}=2\cdot\overrightarrow{OF}-\overrightarrow{OP}$ ($F$ Lotfußpunkt).`],
     ['Spatprodukt', r`Zahl $(\vec{a}\times\vec{b})\circ\vec{c}$; Betrag ist das Volumen des Spats.`],
     ['Spat', r`Von drei Vektoren aufgespannter Körper (Parallelepiped).`],
     ['Sekante, Tangente, Passante', r`Gerade mit zwei, einem bzw. keinem gemeinsamen Punkt mit der Kugel.`],

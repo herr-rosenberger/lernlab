@@ -52,13 +52,13 @@
       const p = rv(-4, 4), u = rv(-3, 3), k = rnd.pick([-3, -2, -1, 1, 2, 3]), liegt = rnd.zufall() < 0.5, i0 = u.findIndex(x => !X.qNull(x));
       let P = X.vAdd(p, X.vMul(k, u)); const Q0 = P;
       if (!liegt) { const j = rnd.pick([0, 1, 2].filter(x => x !== i0)), b = rnd.pick([-2, -1, 1, 2]); P = P.map((c, idx) => idx === j ? X.qAdd(c, Q(b)) : c); }
-      const Pm = X.vAdd(p, X.vMul(-k, u)), opt = [`Ja, für $\\lambda=${k}$`, `Ja, für $\\lambda=${-k}$`, 'Nein, $P$ liegt nicht auf $g$'];
+      const Pm = X.vAdd(p, X.vMul(-k, u)), opt = [`Ja, für $\\lambda=${k}$`, `Ja, für $\\lambda=${-k}$`, 'Nein, $X$ liegt nicht auf $g$'];
       const zeile = `Aus der Zeile $x_${i0 + 1}$ folgt $\\lambda=${k}$. Setzt man diesen Wert in $\\vec{x}=${tv(p)}+${kl(Q(k))}\\cdot${tv(u)}$ ein, erhält man $${tv(Q0)}$`;
-      const erk = liegt ? `${zeile}. Das ist genau $P$: Alle drei Zeilen liefern denselben Wert $\\lambda=${k}$.` : `${zeile}. Das ist nicht $${pt('P', P)}$. Die Zeilen liefern keinen gemeinsamen Wert für $\\lambda$, also liegt $P$ nicht auf $g$.`;
-      return { typ: 'auswahl', frage: `Gegeben ist $${gT(p, u)}$. Liegt der Punkt $${pt('P', P)}$ auf der Geraden $g$?`, optionen: opt, richtig: liegt ? 0 : 2,
-        optionHinweise: liegt ? ['', `Mit $\\lambda=${-k}$ erhält man $${tv(Pm)}$, das ist nicht $P$. Löse die Zeile nach $\\lambda$ auf: Aus $x_${i0 + 1}$ folgt $\\lambda=${k}$.`, `Setze $\\lambda=${k}$ in alle drei Zeilen ein: Es ergibt sich genau $P$.`]
-          : [`Die Zeile $x_${i0 + 1}$ liefert zwar $\\lambda=${k}$, aber du musst alle Zeilen prüfen. Mit $\\lambda=${k}$ erhält man $${tv(Q0)}$, nicht $P$.`, `Mit $\\lambda=${-k}$ erhält man $${tv(Pm)}$. Das ist nicht $P$.`, ''],
-        hinweis: 'Setze P gleich dem Ortsvektor der Geraden und löse eine Zeile nach λ auf. Gilt der Wert in allen Zeilen?', erklaerung: erk, modell: { art: 'punktprobe', p: fn(p), u: fn(u), P: fn(P), liegt } };
+      const erk = liegt ? `${zeile}. Das ist genau $X$: Alle drei Zeilen liefern denselben Wert $\\lambda=${k}$.` : `${zeile}. Das ist nicht $${pt('X', P)}$. Die Zeilen liefern keinen gemeinsamen Wert für $\\lambda$, also liegt $X$ nicht auf $g$.`;
+      return { typ: 'auswahl', frage: `Gegeben ist $${gT(p, u)}$. Liegt der Punkt $${pt('X', P)}$ auf der Geraden $g$?`, optionen: opt, richtig: liegt ? 0 : 2,
+        optionHinweise: liegt ? ['', `Mit $\\lambda=${-k}$ erhält man $${tv(Pm)}$, das ist nicht $X$. Löse die Zeile nach $\\lambda$ auf: Aus $x_${i0 + 1}$ folgt $\\lambda=${k}$.`, `Setze $\\lambda=${k}$ in alle drei Zeilen ein: Es ergibt sich genau $X$.`]
+          : [`Die Zeile $x_${i0 + 1}$ liefert zwar $\\lambda=${k}$, aber du musst alle Zeilen prüfen. Mit $\\lambda=${k}$ erhält man $${tv(Q0)}$, nicht $X$.`, `Mit $\\lambda=${-k}$ erhält man $${tv(Pm)}$. Das ist nicht $X$.`, ''],
+        hinweis: 'Setze X gleich dem Ortsvektor der Geraden und löse eine Zeile nach λ auf. Gilt der Wert in allen Zeilen?', erklaerung: erk, modell: { art: 'punktprobe', p: fn(p), u: fn(u), P: fn(P), liegt } };
     } },
     { id: 'spurpunkt', erzeuge() {
       const i = ri(0, 2), ui = rnd.pick([-3, -2, -1, 1, 2, 3]), l0 = rnd.pick([-3, -2, -1, 1, 2, 3]), u = rv(-3, 3).map((c, j) => j === i ? Q(ui) : c), p = rv(-4, 4).map((c, j) => j === i ? Q(-l0 * ui) : c);
@@ -100,7 +100,7 @@
       const n = rv(-4, 4), j = rnd.pick([0, 1, 2].filter(k => !X.qNull(n[k]))), Qp = rv(-4, 4), E = { n, d: X.dot(n, Qp) }, a = Qp[j], val = X.qVal(a), kein = Qp.map((c, k) => k === j ? 'a' : tx(X.qVal(c))).join('\\,|\\,');
       let rest = E.d; n.forEach((c, k) => { if (k !== j) rest = X.qSub(rest, X.qMul(c, Qp[k])); });
       const w = bereinige(val, 0.005, [{ wert: X.qVal(rest), text: `Du hast vergessen, durch den Koeffizienten ${tx(X.qVal(n[j]))} von $x_${j + 1}$ zu teilen.` }, { wert: -val, text: 'Beim Umstellen ist ein Vorzeichen verkehrt.' }]);
-      return { typ: 'zahl', frage: `Für welchen Wert von $a$ liegt der Punkt $P(${kein})$ in der Ebene $E:\\ ${eT(E)}$?`, richtig: val, toleranz: 0.001, hinweis: 'Setze die Koordinaten von P in die linke Seite der Gleichung ein und löse nach a auf.',
+      return { typ: 'zahl', frage: `Für welchen Wert von $a$ liegt der Punkt $X(${kein})$ in der Ebene $E:\\ ${eT(E)}$?`, richtig: val, toleranz: 0.001, hinweis: 'Setze die Koordinaten von X in die linke Seite der Gleichung ein und löse nach a auf.',
         erklaerung: `Einsetzen in die linke Seite: $${n.map((c, k) => k === j ? (X.qVal(c) === 1 ? 'a' : X.qVal(c) === -1 ? '-a' : kl(c) + 'a') : kl(c) + '\\cdot ' + kl(Qp[k])).join('+')}=${X.qTex(E.d)}$. Aufgelöst nach $a$: $a=${tx(val)}$.`, diagnosen: w, modell: { art: 'ebene_a', n: fn(n), d: X.qVal(E.d), Q: fn(Qp), j } };
     } }
   ];

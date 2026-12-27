@@ -202,7 +202,7 @@
   {
    "id": "f9",
    "typ": "auswahl",
-   "frage": "Liegt der Punkt $P(1\\,|\\,1\\,|\\,1)$ in der Ebene $E:\\ x_1+2x_2-3x_3=0$?",
+   "frage": "Liegt der Punkt $X(1\\,|\\,1\\,|\\,1)$ in der Ebene $E:\\ x_1+2x_2-3x_3=0$?",
    "optionen": [
     "Ja, die linke Seite ergibt 0",
     "Nein, die linke Seite ergibt 2",
@@ -214,7 +214,7 @@
     "Rechne noch einmal: $1+2\\cdot1-3\\cdot1$.",
     "Der Koeffizient von $x_3$ ist $-3$, nicht $+3$."
    ],
-   "erklaerung": "Punktprobe: $1+2\\cdot1-3\\cdot1=0$. Die Gleichung ist erfüllt, also liegt $P$ in $E$."
+   "erklaerung": "Punktprobe: $1+2\\cdot1-3\\cdot1=0$. Die Gleichung ist erfüllt, also liegt $X$ in $E$."
   },
   {
    "id": "f10",

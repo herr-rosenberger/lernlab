@@ -82,7 +82,7 @@
    "einheit": "LE",
    "loesungTeX": "d=4",
    "hinweis": "Zeichne dir den Punkt und die x₁-Achse. Oder rechne mit u × (P − Aufpunkt).",
-   "erklaerung": "$\\vec{u}\\times\\vec{p}_P=(0\\,|\\,0\\,|\\,4)$, also $d=\\dfrac{4}{1}=4$. Der Lotfußpunkt ist $(3\\,|\\,0\\,|\\,0)$."
+   "erklaerung": "$\\vec{u}\\times\\overrightarrow{OP}=(0\\,|\\,0\\,|\\,4)$, also $d=\\dfrac{4}{1}=4$. Der Lotfußpunkt ist $(3\\,|\\,0\\,|\\,0)$."
   },
   {
    "id": "f6",

@@ -44,7 +44,7 @@
     "Das liefert nur eine Zahl und hat mit der Spiegelung nichts zu tun.",
     "Der Ursprung spielt für die Spiegelung an $E$ keine Rolle."
    ],
-   "erklaerung": "Der Lotfußpunkt $F$ ist der Schnittpunkt der Lotgeraden mit $E$. Danach gilt $\\vec{p}\\,'=2\\vec{f}-\\vec{p}$."
+   "erklaerung": "Der Lotfußpunkt $F$ ist der Schnittpunkt der Lotgeraden mit $E$. Danach gilt $\\overrightarrow{OP'}=2\\cdot\\overrightarrow{OF}-\\overrightarrow{OP}$."
   },
   {
    "id": "f3",

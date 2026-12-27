@@ -7,7 +7,7 @@
   const SUB = ['₁', '₂', '₃'], EB = [['x₂x₃', [1, 0, 0]], ['x₁x₃', [0, 1, 0]], ['x₁x₂', [0, 0, 1]]];
   const BSP = {
     param: [['Allgemein', { p: [1, -1, 2], u: [2, 3, -1], lam: 1 }], ['Durch den Ursprung', { p: [0, 0, 0], u: [1, 2, 1], lam: 1 }], ['Parallel zur x₃-Achse', { p: [2, 1, 0], u: [0, 0, 1], lam: 2 }], ['In der x₁x₂-Ebene', { p: [1, 0, 0], u: [1, 1, 0], lam: 1 }]],
-    punkt: [['Q liegt auf g', { p: [1, 2, 0], u: [2, 3, 2], q: [5, 8, 4] }], ['Q liegt nicht auf g', { p: [1, 2, 0], u: [2, 3, 2], q: [5, 8, 5] }], ['Gerade mit u₂ = 0', { p: [1, 2, 3], u: [1, 0, 2], q: [3, 2, 7] }], ['u₂ = 0, Q daneben', { p: [1, 2, 3], u: [1, 0, 2], q: [3, 3, 7] }]],
+    punkt: [['X liegt auf g', { p: [1, 2, 0], u: [2, 3, 2], q: [5, 8, 4] }], ['X liegt nicht auf g', { p: [1, 2, 0], u: [2, 3, 2], q: [5, 8, 5] }], ['Gerade mit u₂ = 0', { p: [1, 2, 3], u: [1, 0, 2], q: [3, 2, 7] }], ['u₂ = 0, Q daneben', { p: [1, 2, 3], u: [1, 0, 2], q: [3, 3, 7] }]],
     zwei: [['Beispiel', { a: [1, 0, 0], b: [3, 2, 4], lam: 0.5 }], ['Durch den Ursprung', { a: [0, 0, 0], b: [2, 3, 2], lam: 1.5 }], ['Parallel zur x₁-Achse', { a: [0, 1, 2], b: [3, 1, 2], lam: 0.25 }]],
     spur: [['Drei verschiedene Spurpunkte', { p: [2, 1, 4], u: [1, 1, -2] }], ['Parallel zur x₂x₃-Ebene', { p: [2, 0, 1], u: [0, 1, 1] }], ['Durch den Ursprung', { p: [0, 0, 0], u: [1, 2, 3] }], ['Parallel zur x₁-Achse', { p: [0, 1, 2], u: [1, 0, 0] }]]
   };
@@ -22,7 +22,7 @@
     if (nullU) { o.push({ t: 'punkt', p: P, name: S.modus === 'zwei' ? 'A' : 'P', farbe: 1 }); return o; }
     o.push({ t: 'gerade', p: g.p, u: g.u, name: 'g', farbe: 0 });
     if (S.modus === 'param') { const x = punktL(g, S.lam); o.push({ t: 'punkt', p: P, name: 'P', farbe: 1 }, { t: 'vektor', von: P, nach: X.vAdd(P, g.u), name: 'u', farbe: 1, gestrichelt: true }, { t: 'punkt', p: x, name: 'X', farbe: 2 }); if (!X.qNull(S.lam)) o.push({ t: 'vektor', von: P, nach: x, farbe: 2, dick: true }); }
-    else if (S.modus === 'punkt') { const l = X.punktAufGerade(S.q, g); o.push({ t: 'punkt', p: P, name: 'P', farbe: 1 }, { t: 'vektor', von: P, nach: X.vAdd(P, g.u), name: 'u', farbe: 1, gestrichelt: true }, { t: 'punkt', p: S.q, name: 'Q', farbe: l !== null ? 3 : 4 }); }
+    else if (S.modus === 'punkt') { const l = X.punktAufGerade(S.q, g); o.push({ t: 'punkt', p: P, name: 'P', farbe: 1 }, { t: 'vektor', von: P, nach: X.vAdd(P, g.u), name: 'u', farbe: 1, gestrichelt: true }, { t: 'punkt', p: S.q, name: 'X', farbe: l !== null ? 3 : 4 }); }
     else if (S.modus === 'zwei') { const x = punktL(g, S.lam), m = punktL(g, [1, 2]); o.push({ t: 'strecke', a: S.a, b: S.b, farbe: 3, dick: true }, { t: 'punkt', p: S.a, name: 'A', farbe: 1 }, { t: 'punkt', p: S.b, name: 'B', farbe: 2 }, { t: 'punkt', p: m, name: 'M', farbe: 3 }, { t: 'punkt', p: x, name: 'X', farbe: 4 }); }
     else { o.push({ t: 'punkt', p: P, name: 'P', farbe: 1 }); X.spurpunkteGerade(g).forEach(s => o.push({ t: 'punkt', p: s.punkt, name: 'S' + s.ebene.replace('x', '').replace('x', ''), farbe: 3 })); }
     return o;
@@ -42,11 +42,11 @@
       if (X.punktAufGerade([[0, 1], [0, 1], [0, 1]], g) !== null) H.push(hinweis('Der Ursprung liegt auf $g$: Die Gerade verläuft <strong>durch den Ursprung</strong>.', true));
     } else if (S.modus === 'punkt') {
       const q = S.q, ls = g.u.map((c, i) => X.qNull(c) ? null : X.qDiv(X.qSub(q[i], g.p[i]), c)), erste = ls.find(Boolean);
-      L.push(`\\vec{q}=\\vec{p}+\\lambda\\cdot\\vec{u}\\quad\\Rightarrow\\quad${tv(q)}=${tv(g.p)}+\\lambda\\cdot${tv(g.u)}`);
+      L.push(`\\overrightarrow{OX}=\\vec{p}+\\lambda\\cdot\\vec{u}\\quad\\Rightarrow\\quad${tv(q)}=${tv(g.p)}+\\lambda\\cdot${tv(g.u)}`);
       L.push(`\\begin{aligned}${[0, 1, 2].map(i => `${qt(q[i])}&=${qt(g.p[i])}+\\lambda\\cdot${kl(g.u[i])}\\quad\\Rightarrow\\quad${ls[i] ? `\\lambda=${qt(ls[i])}` : `${qt(q[i])}=${qt(g.p[i])}\\ \\text{(${X.qCmp(q[i], g.p[i]) === 0 ? 'wahr' : 'falsch'})}`}`).join('\\\\')}\\end{aligned}`);
       const lam = X.punktAufGerade(q, g);
-      if (lam !== null) { L.push(`\\text{Probe mit }\\lambda=${qt(lam)}:\\ ${tv(g.p)}+${kl(lam)}\\cdot${tv(g.u)}=${tv(q)}`); H.push(hinweis(`$Q$ liegt <strong>auf</strong> $g$ (für $\\lambda=${qt(lam)}$).`, true)); }
-      else { const versch = ls.filter(Boolean).some(x => X.qCmp(x, erste) !== 0); H.push(hinweis(versch ? `$Q$ liegt <strong>nicht auf</strong> $g$: Die Gleichungen liefern verschiedene Werte für $\\lambda$. Es gäbe also keinen Parameter, der alle drei Koordinaten erfüllt.` : `$Q$ liegt <strong>nicht auf</strong> $g$: Eine Gleichung ohne $\\lambda$ ist falsch (Widerspruch).`, false)); }
+      if (lam !== null) { L.push(`\\text{Probe mit }\\lambda=${qt(lam)}:\\ ${tv(g.p)}+${kl(lam)}\\cdot${tv(g.u)}=${tv(q)}`); H.push(hinweis(`$X$ liegt <strong>auf</strong> $g$ (für $\\lambda=${qt(lam)}$).`, true)); }
+      else { const versch = ls.filter(Boolean).some(x => X.qCmp(x, erste) !== 0); H.push(hinweis(versch ? `$X$ liegt <strong>nicht auf</strong> $g$: Die Gleichungen liefern verschiedene Werte für $\\lambda$. Es gäbe also keinen Parameter, der alle drei Koordinaten erfüllt.` : `$X$ liegt <strong>nicht auf</strong> $g$: Eine Gleichung ohne $\\lambda$ ist falsch (Widerspruch).`, false)); }
     } else if (S.modus === 'zwei') {
       const x = punktL(g, S.lam), m = punktL(g, [1, 2]);
       L.push(`\\vec{u}=\\overrightarrow{AB}=\\vec{b}-\\vec{a}=${tv(S.b)}-${tv(S.a)}=${tv(g.u)}`, `g:\\ \\vec{x}=${tv(S.a)}+\\lambda\\cdot${tv(g.u)}`, `\\lambda=0:\\ A,\\qquad\\lambda=1:\\ B,\\qquad\\lambda=\\tfrac12:\\ M${koord(m)}`, `\\lambda=${qt(S.lam)}:\\quad\\vec{x}=${tv(S.a)}+${kl(S.lam)}\\cdot${tv(g.u)}=${tv(x)}`);
@@ -70,7 +70,7 @@
   function ggbBefehle() {
     const G = X.ggb('de'), g = gerade(), L = [];
     if (S.modus === 'zwei') L.push(G.punkt('A', S.a), G.punkt('B', S.b), `g = ${G.cmd('gerade', 'A', 'B')}`, `M = ${G.cmd('mittelpunkt', 'A', 'B')}`, G.punkt('X', punktL(g, S.lam)));
-    else { L.push(G.gerade('g', g)); if (S.modus === 'param') L.push(G.punkt('P', S.p), G.punkt('X', punktL(g, S.lam))); else if (S.modus === 'punkt') L.push(G.punkt('Q', S.q), `d = ${G.cmd('abstand', 'Q', 'g')}`); else L.push('E_1: x = 0', 'E_2: y = 0', 'E_3: z = 0', ...[1, 2, 3].map(i => `S_${i} = ${G.cmd('schneide', 'g', 'E_' + i)}`)); }
+    else { L.push(G.gerade('g', g)); if (S.modus === 'param') L.push(G.punkt('P', S.p), G.punkt('X', punktL(g, S.lam))); else if (S.modus === 'punkt') L.push(G.punkt('X', S.q), `d = ${G.cmd('abstand', 'X', 'g')}`); else L.push('E_1: x = 0', 'E_2: y = 0', 'E_3: z = 0', ...[1, 2, 3].map(i => `S_${i} = ${G.cmd('schneide', 'g', 'E_' + i)}`)); }
     $('ggb').textContent = L.join('\n');
   }
 
