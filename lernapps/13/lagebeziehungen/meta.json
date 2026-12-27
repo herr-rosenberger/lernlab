@@ -1,0 +1,16 @@
+{
+ "titel": "Lagebeziehungen untersuchen",
+ "fach": "Mathematik",
+ "lehrplanBezug": "M13 3 Geraden und Ebenen im Raum: Lagebeziehungen von Geraden und Ebenen, Schnittpunkte, Schnittgerade, Parameter bestimmen",
+ "kurzbeschreibung": "Übungen mit immer neuen Aufgaben: Lage von zwei Geraden, von Gerade und Ebene und von zwei Ebenen bestimmen, Schnittpunkte und Schnittgeraden berechnen, einen Parameter a so bestimmen, dass eine Lage entsteht. Mit Rückmeldung zu typischen Fehlern.",
+ "tags": [
+  "Lagebeziehung",
+  "windschief",
+  "Schnittpunkt",
+  "Schnittgerade",
+  "Gleichungssystem",
+  "Gerade",
+  "Ebene"
+ ],
+ "dauerMin": 30
+}

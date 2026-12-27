@@ -1,0 +1,149 @@
+{
+ "generator": {
+  "skript": "generator.js",
+  "module": [
+   "vektor.js"
+  ],
+  "anteil": 0.5
+ },
+ "aufgaben": [
+  {
+   "id": "f1",
+   "typ": "auswahl",
+   "frage": "Zwei Geraden haben Richtungsvektoren, die keine Vielfachen voneinander sind. Welche Lagen sind dann möglich?",
+   "optionen": [
+    "Sie schneiden sich oder sind windschief",
+    "Sie sind identisch oder echt parallel",
+    "Sie schneiden sich immer",
+    "Sie sind immer windschief"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Identische oder parallele Geraden haben Richtungsvektoren, die Vielfache voneinander sind.",
+    "Im Raum können sich nicht parallele Geraden auch verfehlen. Dann sind sie windschief.",
+    "Nicht parallele Geraden können sich durchaus schneiden."
+   ],
+   "erklaerung": "Nicht parallele Geraden haben höchstens einen gemeinsamen Punkt. Ob es einen gibt, entscheidet das Gleichungssystem beim Gleichsetzen."
+  },
+  {
+   "id": "f2",
+   "typ": "auswahl",
+   "frage": "Wann heißen zwei Geraden im Raum windschief?",
+   "optionen": [
+    "Wenn sie nicht parallel sind und keinen gemeinsamen Punkt haben",
+    "Wenn sie parallel sind und keinen gemeinsamen Punkt haben",
+    "Wenn sie nicht parallel sind und genau einen gemeinsamen Punkt haben",
+    "Wenn ihre Richtungsvektoren senkrecht aufeinander stehen"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Das sind echt parallele Geraden.",
+    "Das sind sich schneidende Geraden.",
+    "Senkrechte Richtungsvektoren sagen nichts darüber, ob sich die Geraden treffen."
+   ],
+   "erklaerung": "Windschiefe Geraden gibt es nur im Raum. In der Ebene schneiden sich nicht parallele Geraden immer."
+  },
+  {
+   "id": "f3",
+   "typ": "auswahl",
+   "frage": "Beim Gleichsetzen zweier nicht paralleler Geraden liefern zwei Zeilen Werte für $\\lambda$ und $\\mu$, die dritte Zeile ist dann aber nicht erfüllt. Was folgt?",
+   "optionen": [
+    "Die Geraden sind windschief",
+    "Die Geraden schneiden sich",
+    "Die Geraden sind identisch",
+    "Die Geraden sind parallel"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Ein Schnittpunkt muss alle drei Zeilen erfüllen.",
+    "Identische Geraden haben Richtungsvektoren, die Vielfache sind. Das ist hier nicht der Fall.",
+    "Parallele Geraden haben Richtungsvektoren, die Vielfache sind. Das ist hier nicht der Fall."
+   ],
+   "erklaerung": "Ein gemeinsamer Punkt muss alle drei Koordinatengleichungen erfüllen. Das System hat hier einen Widerspruch."
+  },
+  {
+   "id": "f4",
+   "typ": "auswahl",
+   "frage": "Eine Gerade hat den Richtungsvektor $\\vec{u}$, eine Ebene den Normalenvektor $\\vec{n}$ mit $\\vec{n}\\circ\\vec{u}=0$. Welche Aussage ist sicher richtig?",
+   "optionen": [
+    "Die Gerade liegt in der Ebene oder ist echt parallel zu ihr",
+    "Die Gerade schneidet die Ebene in genau einem Punkt",
+    "Die Gerade steht senkrecht auf der Ebene",
+    "Die Gerade liegt immer in der Ebene"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Bei $\\vec{n}\\circ\\vec{u}=0$ gibt es keinen einzelnen Schnittpunkt.",
+    "Senkrecht wäre $\\vec{u}$ ein Vielfaches von $\\vec{n}$.",
+    "Ob sie in der Ebene liegt, entscheidet erst die Punktprobe mit dem Aufpunkt."
+   ],
+   "erklaerung": "Aus $\\vec{n}\\circ\\vec{u}=0$ folgt, dass die Gerade parallel zur Ebene verläuft. Mit der Punktprobe für den Aufpunkt entscheidet man zwischen „liegt in E“ und „echt parallel“."
+  },
+  {
+   "id": "f5",
+   "typ": "auswahl",
+   "frage": "Zwei Ebenen haben nicht parallele Normalenvektoren $\\vec{n}$ und $\\vec{m}$. Welcher Vektor ist ein Richtungsvektor der Schnittgeraden?",
+   "optionen": [
+    "$\\vec{n}\\times\\vec{m}$",
+    "$\\vec{n}+\\vec{m}$",
+    "$\\vec{n}-\\vec{m}$",
+    "$\\vec{n}\\circ\\vec{m}$"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Die Summe liegt im Allgemeinen nicht in beiden Ebenen.",
+    "Die Differenz steht im Allgemeinen nicht senkrecht auf beiden Normalenvektoren.",
+    "Das Skalarprodukt ist eine Zahl, kein Vektor."
+   ],
+   "erklaerung": "Die Schnittgerade liegt in beiden Ebenen, ihr Richtungsvektor steht daher senkrecht auf $\\vec{n}$ und $\\vec{m}$. Das leistet das Kreuzprodukt."
+  },
+  {
+   "id": "f6",
+   "typ": "vektor",
+   "frage": "Die Geraden $g:\\ \\vec{x}=\\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix}+\\lambda\\begin{pmatrix}1\\\\2\\\\-1\\end{pmatrix}$ und $h:\\ \\vec{x}=\\begin{pmatrix}0\\\\1\\\\1\\end{pmatrix}+\\mu\\begin{pmatrix}3\\\\3\\\\-1\\end{pmatrix}$ schneiden sich. Gib den Ortsvektor des Schnittpunkts an.",
+   "richtig": [
+    3,
+    4,
+    0
+   ],
+   "toleranz": 0.005,
+   "loesungTeX": "\\begin{pmatrix}3\\\\4\\\\0\\end{pmatrix}",
+   "hinweis": "Gleichsetzen: aus den Zeilen I und II ergeben sich λ und μ.",
+   "erklaerung": "Zeile I: $1+\\lambda=3\\mu$, Zeile II: $2\\lambda=1+3\\mu$. Daraus $\\lambda=2$, $\\mu=1$. Zeile III: $2-2=1-1$ stimmt. Einsetzen von $\\lambda=2$ in $g$ liefert $(3\\,|\\,4\\,|\\,0)$."
+  },
+  {
+   "id": "f7",
+   "typ": "zahl",
+   "frage": "Für welchen Wert von $a$ verläuft die Gerade $g:\\ \\vec{x}=\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}+\\lambda\\begin{pmatrix}2\\\\2\\\\a\\end{pmatrix}$ parallel zur Ebene $E:\\ x_1+x_2-2x_3=3$?",
+   "richtig": 2,
+   "toleranz": 0.001,
+   "hinweis": "Es muss n∘u = 0 gelten.",
+   "erklaerung": "$\\vec{n}\\circ\\vec{u}=1\\cdot2+1\\cdot2-2a=4-2a=0$, also $a=2$. Der Aufpunkt liegt nicht in $E$ ($1\\ne3$), die Gerade ist echt parallel."
+  },
+  {
+   "id": "f8",
+   "typ": "gerade",
+   "frage": "Bestimme eine Gleichung der Schnittgeraden der Ebenen $E:\\ x_3=0$ und $F:\\ x_1+x_2=2$.",
+   "richtig": {
+    "p": [
+     2,
+     0,
+     0
+    ],
+    "u": [
+     1,
+     -1,
+     0
+    ]
+   },
+   "loesungTeX": "\\vec{x}=\\begin{pmatrix}2\\\\0\\\\0\\end{pmatrix}+\\lambda\\cdot\\begin{pmatrix}1\\\\-1\\\\0\\end{pmatrix}",
+   "hinweis": "Mit x₃ = 0 bleibt eine Gleichung für x₁ und x₂. Setze x₁ gleich einem Parameter.",
+   "erklaerung": "Aus $x_3=0$ und $x_1+x_2=2$ folgt mit $x_1=\\lambda$: $x_2=2-\\lambda$. Also $\\vec{x}=(0\\,|\\,2\\,|\\,0)+\\lambda\\,(1\\,|\\,-1\\,|\\,0)$ oder gleichwertig mit anderem Aufpunkt. Der Richtungsvektor ist ein Vielfaches von $\\vec{n}\\times\\vec{m}=(1\\,|\\,-1\\,|\\,0)$."
+  }
+ ]
+}

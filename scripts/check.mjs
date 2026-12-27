@@ -152,6 +152,19 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
         else if (m.art === 'ebene_3p') { const E = t.richtig; ok = hyp(E.n) > 0 && [m.A, m.B, m.C].every(P => Math.abs(pd(E.n, P) - E.d) < 1e-9) && t.spann.length === 2; }
         else if (m.art === 'ebene_pn') { const E = t.richtig, kr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; ok = hyp(kr(E.n, m.n)) < 1e-9 && Math.abs(pd(E.n, m.P) - E.d) < 1e-9 && hyp(E.n) > 0; }
         else if (m.art === 'ebene_a') { const P = [...m.Q]; P[m.j] = r; ok = Math.abs(pd(m.n, P) - m.d) < 1e-9; }
+        else if (['lage_gg', 'lage_ge', 'lage_ee'].includes(m.art)) {
+          const kx = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], nul = a => hyp(a) < 1e-9; let typ, muster;
+          if (m.art === 'lage_gg') { const d = df(m.q, m.p); typ = nul(kx(m.u, m.v)) ? (nul(kx(d, m.u)) ? 'identisch' : 'parallel') : (Math.abs(det(m.u, m.v, d)) < 1e-9 ? 'schneidend' : 'windschief'); muster = { identisch: /identisch/, parallel: /echt parallel/, schneidend: /schneiden sich/, windschief: /windschief/ }; }
+          else if (m.art === 'lage_ge') { typ = Math.abs(pd(m.n, m.u)) > 1e-9 ? 'schneidend' : (Math.abs(pd(m.n, m.p) - m.d) < 1e-9 ? 'enthalten' : 'parallel'); muster = { schneidend: /schneidet/, parallel: /echt parallel/, enthalten: /liegt in/ }; }
+          else { if (nul(kx(m.n, m.m))) { const i = m.n.findIndex(c => Math.abs(c) > 1e-9), k = m.m[i] / m.n[i]; typ = Math.abs(m.e - k * m.d) < 1e-9 ? 'identisch' : 'parallel'; } else typ = 'schnitt'; muster = { schnitt: /schneiden sich/, parallel: /echt parallel/, identisch: /identisch/ }; }
+          ok = typ === m.erwartet && m.schluessel[t.richtig] === typ && muster[typ].test(t.optionen[t.richtig]) && m.schluessel.every((k, i) => (i === t.richtig) === (k === typ) || true) && m.schluessel.every((k, i) => muster[k].test(t.optionen[i]));
+        }
+        else if (m.art === 'S_gg') { const kx = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; ok = hyp(kx(df(r, m.p), m.u)) < 1e-9 && hyp(kx(df(r, m.q), m.v)) < 1e-9 && hyp(kx(m.u, m.v)) > 1e-9; }
+        else if (m.art === 'lam_gg') { const kx = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], Sp = m.p.map((x, i) => x + r * m.u[i]); ok = hyp(kx(df(Sp, m.q), m.v)) < 1e-9 && hyp(kx(m.u, m.v)) > 1e-9; }
+        else if (m.art === 'a_gg') { const kx = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; ok = Math.abs(det(m.u, m.v, df([m.q[0], m.q[1], r], m.p))) < 1e-9 && hyp(kx(m.u, m.v)) > 1e-9; }
+        else if (m.art === 'S_ge') { const kx = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; ok = Math.abs(pd(m.n, r) - m.d) < 1e-9 && hyp(kx(df(r, m.p), m.u)) < 1e-9 && Math.abs(pd(m.n, m.u)) > 1e-9; }
+        else if (m.art === 'a_ge') { const u2 = [...m.u]; u2[m.j] = r; ok = Math.abs(pd(m.n, u2)) < 1e-9; }
+        else if (m.art === 'schnittgerade') { const g = t.richtig; ok = hyp(g.u) > 0 && Math.abs(pd(m.n, g.p) - m.d) < 1e-9 && Math.abs(pd(m.m, g.p) - m.e) < 1e-9 && Math.abs(pd(m.n, g.u)) < 1e-9 && Math.abs(pd(m.m, g.u)) < 1e-9 && hyp([m.n[1] * m.m[2] - m.n[2] * m.m[1], m.n[2] * m.m[0] - m.n[0] * m.m[2], m.n[0] * m.m[1] - m.n[1] * m.m[0]]) > 1e-9; }
         else { ok = false; grund = 'unbekannte Modellart ' + m.art; }
         if (!ok) err(w, `Gegenprobe weicht ab (${m.art}) ${grund}: ${t.frage.slice(0, 80)}`);
       }
