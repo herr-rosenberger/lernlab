@@ -1,0 +1,111 @@
+{
+ "runde": 5,
+ "generator": {
+  "skript": "generator.js",
+  "module": [
+   "vektor.js"
+  ],
+  "anteil": 0.8
+ },
+ "aufgaben": [
+  {
+   "id": "f1",
+   "typ": "auswahl",
+   "frage": "Eine Drohne fliegt auf einer Geraden und trifft eine ebene Dachfläche. Mit welchem Verfahren bestimmst du den Auftreffpunkt?",
+   "optionen": [
+    "Die Geradengleichung in die Ebenengleichung einsetzen und nach dem Parameter auflösen.",
+    "Den Abstand des Startpunkts von der Ebene berechnen.",
+    "Das Kreuzprodukt von Richtungs- und Normalenvektor bilden.",
+    "Den Winkel zwischen Gerade und Ebene bestimmen."
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Das liefert nur die Länge des Lotes, nicht den Punkt, an dem die Drohne die Ebene trifft.",
+    "Das Kreuzprodukt liefert einen Vektor, aber keinen Punkt.",
+    "Ein Winkel ist kein Punkt."
+   ],
+   "erklaerung": "Der Auftreffpunkt liegt auf der Geraden und in der Ebene. Setzt man $\\vec{x}(t)$ in die Ebenengleichung ein, erhält man $t$ und damit den Punkt."
+  },
+  {
+   "id": "f2",
+   "typ": "vektor",
+   "frage": "Ein senkrechter Mast steht im Punkt $F(0\\,|\\,0\\,|\\,0)$ auf ebenem Boden und hat die Spitze $T(0\\,|\\,0\\,|\\,6)$. Die Sonnenstrahlen haben die Richtung $\\vec{u}=(2\\,|\\,1\\,|\\,-3)$. Bestimme die Schattenspitze auf dem Boden.",
+   "richtig": [
+    4,
+    2,
+    0
+   ],
+   "toleranz": 0.005,
+   "loesungTeX": "\\begin{pmatrix}4\\\\2\\\\0\\end{pmatrix}",
+   "hinweis": "Schneide den Sonnenstrahl durch $T$ mit der Ebene $x_3=0$.",
+   "erklaerung": "$x_3=6-3\\lambda=0$ ergibt $\\lambda=2$ und damit $S=(4\\,|\\,2\\,|\\,0)$."
+  },
+  {
+   "id": "f3",
+   "typ": "zahl",
+   "frage": "Ein Radar erfasst alle Flugzeuge im Umkreis von $5$ km. Ein Flugzeug fliegt auf einer Geraden, die vom Radar den Abstand $3$ km hat. Wie lang ist die Strecke, die es im Radarbereich zurücklegt?",
+   "richtig": 8,
+   "toleranz": 0.006,
+   "einheit": "km",
+   "loesungTeX": "s=8",
+   "hinweis": "Zeichne den Schnitt durch die Kugel: Radius 5, Abstand der Geraden 3, die Sehne halbiert sich.",
+   "erklaerung": "Die halbe Sehne ist $\\sqrt{5^2-3^2}=4$, die ganze Sehne also $8$ km.",
+   "diagnosen": [
+    {
+     "wert": 4,
+     "text": "Das ist die halbe Sehne. Das Flugzeug fliegt durch den ganzen Bereich."
+    }
+   ]
+  },
+  {
+   "id": "f4",
+   "typ": "auswahl",
+   "frage": "Ein Lichtstrahl trifft auf einen ebenen Spiegel. Welcher Anteil des Richtungsvektors $\\vec{u}$ kehrt bei der Reflexion sein Vorzeichen um?",
+   "optionen": [
+    "Der Anteil in Richtung des Normalenvektors der Spiegelebene.",
+    "Der Anteil in der Spiegelebene.",
+    "Alle Komponenten von $\\vec{u}$.",
+    "Nur die erste Komponente von $\\vec{u}$."
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Der Anteil in der Ebene bleibt beim Reflektieren erhalten.",
+    "Dann würde der Strahl in sich selbst zurücklaufen.",
+    "Welche Koordinate das ist, hängt von der Lage der Spiegelebene ab."
+   ],
+   "erklaerung": "Bei der Reflexion bleibt der Anteil in der Spiegelebene gleich, nur der Anteil senkrecht zum Spiegel kehrt sich um."
+  },
+  {
+   "id": "f5",
+   "typ": "zahl",
+   "frage": "Eine Dachfläche ist gegenüber der Horizontalen um $45^\\circ$ geneigt. Ihre Ebene hat den Normalenvektor $\\vec{n}=(1\\,|\\,0\\,|\\,1)$. Welchen Winkel schließen $\\vec{n}$ und $(0\\,|\\,0\\,|\\,1)$ ein?",
+   "richtig": 45,
+   "toleranz": 0.06,
+   "einheit": "°",
+   "loesungTeX": "\\varphi=45^\\circ",
+   "hinweis": "Winkel zwischen zwei Vektoren mit dem Skalarprodukt.",
+   "erklaerung": "$\\cos\\varphi=\\dfrac{1}{\\sqrt{2}\\cdot1}$, also $\\varphi=45^\\circ$. Der Winkel der Normalenvektoren ist gleich dem Winkel zwischen den Ebenen."
+  },
+  {
+   "id": "f6",
+   "typ": "auswahl",
+   "frage": "Stromleitung und Seilbahn sind zwei windschiefe Geraden. Warum ist der Abstand der beiden Aufpunkte keine gute Angabe für den Mindestabstand?",
+   "optionen": [
+    "Der Mindestabstand ist der Abstand entlang der gemeinsamen Senkrechten und im Allgemeinen kleiner.",
+    "Der Mindestabstand ist immer der Abstand der Aufpunkte.",
+    "Der Abstand der Aufpunkte ist immer 0.",
+    "Windschiefe Geraden haben keinen Abstand."
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Die Aufpunkte sind nur zufällig gewählte Punkte der Geraden.",
+    "Dann würden sich die Geraden schneiden.",
+    "Windschiefe Geraden haben einen eindeutigen kleinsten Abstand."
+   ],
+   "erklaerung": "Die Aufpunkte sind beliebige Punkte der Geraden. Der kleinste Abstand wird an zwei bestimmten Punkten erreicht, den Fußpunkten der gemeinsamen Senkrechten."
+  }
+ ]
+}

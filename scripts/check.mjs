@@ -224,7 +224,7 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
           else if (m.art === 'abst_pg') soll = mini(l => hyp(df(m.P, ad(m.p, m.u, l))));
           else if (m.art === 'abst_ee') { const X0 = ebene(m.m, m.e), Pe = ebene(m.n, m.d)(0, 0); soll = mini(a => mini(b => hyp(df(Pe, X0(a, b))))); if (hyp(kx(m.n, m.m)) > 1e-9) soll = NaN; }
           else { soll = hyp(kx(m.u, m.v)) < 1e-9 ? mini(l => hyp(df(m.q, ad(m.p, m.u, l)))) : mini(l => mini(k2 => hyp(df(ad(m.p, m.u, l), ad(m.q, m.v, k2))))); }
-          ok = Math.abs(soll - r) <= 0.0051 && t.einheit === 'LE'; if (!ok) grund = `${soll} statt ${r}`;
+          ok = Math.abs(soll - r) <= 0.0051 && ['LE', 'm', 'km'].includes(t.einheit); if (!ok) grund = `${soll} statt ${r}`;
         }
         else if (m.art === 'kug_lage') { const dm = hyp(df(m.P, m.M)), e = Math.abs(dm - m.r) < 1e-9 ? 1 : dm < m.r ? 0 : 2; ok = e === m.erw && t.optionen[t.richtig] === ['innerhalb der Kugel', 'auf der Kugel', 'außerhalb der Kugel'][e]; }
         else if (m.art === 'kug_expand') { const f0 = x => x[0] ** 2 + x[1] ** 2 + x[2] ** 2 + pd(m.k, x) + m.e, Mq = m.k.map(c => -c / 2); ok = vn(Mq, m.M) && [[1, 0, 0], [0, 1, 0], [0, 0, 1], [-1, 0, 0]].every(e => Math.abs(f0(ad0(m.M, e, m.r))) < 1e-9) && (m.was === 'M' ? vn(r, m.M) : nah(r, m.r)); }
@@ -236,6 +236,9 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
         else if (m.art === 'kug_ke') { const dm = Math.abs(pd(m.n, m.M) - m.d) / hyp(m.n); ok = m.r > dm && Math.abs(r - Math.sqrt(m.r * m.r - dm * dm)) < 0.006; }
         else if (m.art === 'tang_e') { const E = r, dm = Math.abs(pd(E.n, m.M) - E.d) / hyp(E.n); ok = Math.abs(pd(E.n, m.P) - E.d) < 1e-9 && Math.abs(dm - m.r) < 1e-9 && hyp(kx0(E.n, df(m.P, m.M))) < 1e-9 && Math.abs(hyp(df(m.P, m.M)) - m.r) < 1e-9; }
         else if (m.art === 'tang_par') { const E = r, dm = Math.abs(pd(E.n, m.M) - E.d) / hyp(E.n), Pp = E.n.map(c => c * E.d / pd(E.n, E.n)); ok = hyp(kx0(E.n, m.n)) < 1e-9 && Math.abs(dm - m.r) < 1e-9 && pd(df(Pp, m.M), m.n) > 0; }
+        else if (m.art === 'dist_pp') ok = Math.abs(r - hyp(df(m.A, m.B))) <= 0.0051;
+        else if (m.art === 'reflexion') { const k = 2 * pd(m.u, m.n) / pd(m.n, m.n); ok = vn(r, ad0(m.u, m.n, -k)) && Math.abs(hyp(r) - hyp(m.u)) < 1e-3 * (1 + hyp(m.u)) && Math.abs(pd(r, m.n) + pd(m.u, m.n)) < 1e-3 * (1 + Math.abs(pd(m.u, m.n))); }
+        else if (m.art === 'lotpunkt_g') { const ts = (f, lo = -80, hi = 80) => { for (let k = 0; k < 120; k++) { const a1 = lo + (hi - lo) / 3, b1 = hi - (hi - lo) / 3; if (f(a1) < f(b1)) hi = b1; else lo = a1; } return (lo + hi) / 2; }, dl = l => { const P0 = ad0(m.p, m.u, l), mu = ts(k2 => hyp(df(P0, ad0(m.q, m.v, k2)))); return hyp(df(P0, ad0(m.q, m.v, mu))); }, l0 = ts(dl); ok = vn(r, ad0(m.p, m.u, l0)); }
         else if (m.art === 'vol_tet') ok = Math.abs(r - Math.abs(det(df(m.B, m.A), df(m.C, m.A), df(m.D, m.A))) / 6) <= 0.0051;
         else if (m.art === 'flaeche_p2') ok = Math.abs(r - hyp(m.a) * hyp(m.b) * Math.sin(phi(m.a, m.b) * Math.PI / 180)) <= 0.0051;
         else if (m.art === 'flaeche_d2') ok = Math.abs(r - heron(m.A, m.B, m.C)) <= 0.0051;

@@ -1,0 +1,17 @@
+{
+ "titel": "Modellieren im Raum",
+ "fach": "Mathematik",
+ "lehrplanBezug": "M13 3 Geraden und Ebenen im Raum: Anwendungen im Sachkontext (Flugbahnen, Schatten, Leitungen, Radar, Spiegelung, Dachflächen)",
+ "kurzbeschreibung": "Mehrteilige Sachaufgaben mit immer neuen Zahlen: Drohne und Dachfläche, Schattenwurf, Stromleitung und Seilbahn, Radarbereich als Kugel, Lichtstrahl am Spiegel und Dachneigung. Mit Rückmeldung zu typischen Fehlern.",
+ "tags": [
+  "Modellieren",
+  "Sachaufgaben",
+  "Anwendungen",
+  "Gerade",
+  "Ebene",
+  "Kugel",
+  "Abstand",
+  "Winkel"
+ ],
+ "dauerMin": 30
+}
