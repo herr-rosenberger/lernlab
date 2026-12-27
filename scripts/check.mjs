@@ -176,6 +176,13 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
           ok = m.ids.every((id, i) => wahr(id) === (i === t.richtig) && text(id, t.optionen[i])) && m.ids[t.richtig] === m.richtigId; }
         else if (m.art === 'param_auswahl') { const z = x => Math.abs(x) < 1e-9, bed = o => ({ punkt: z(pd(m.n, o.p) - m.d), richtung: z(pd(m.n, o.u)), v: z(pd(m.n, o.v)), unabh: hyp([o.u[1] * o.v[2] - o.u[2] * o.v[1], o.u[2] * o.v[0] - o.u[0] * o.v[2], o.u[0] * o.v[1] - o.u[1] * o.v[0]]) > 1e-9 });
           ok = m.opts.every((o, i) => { const b = bed(o), gut = b.punkt && b.richtung && b.v && b.unabh; return gut === (i === t.richtig) && (o.art !== 'punkt' || !b.punkt) && (o.art !== 'richtung' || !b.richtung) && (o.art !== 'parallel' || !b.unabh); }) && m.opts[t.richtig].art === 'richtig'; }
+        else if (['w_gg', 'w_ge', 'w_ee', 'w_dreieck'].includes(m.art)) {   // Winkel über den Arkustangens aus Kreuz- und Skalarprodukt (statt Arkuskosinus bzw. Arkussinus)
+          const kx = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], D = 180 / Math.PI;
+          const soll = m.art === 'w_gg' ? Math.atan2(hyp(kx(m.u, m.v)), Math.abs(pd(m.u, m.v))) * D : m.art === 'w_ge' ? Math.atan2(Math.abs(pd(m.n, m.u)), hyp(kx(m.n, m.u))) * D
+            : m.art === 'w_ee' ? Math.atan2(hyp(kx(m.n, m.m)), Math.abs(pd(m.n, m.m))) * D : (() => { const b = df(m.B, m.A), c = df(m.C, m.A); return Math.atan2(hyp(kx(b, c)), pd(b, c)) * D; })();
+          ok = Math.abs(soll - r) <= 0.0501 && t.einheit === '°' && t.toleranz === 0.06; if (!ok) grund = `${soll} statt ${r}`;
+        }
+        else if (m.art === 'a_senk') { const a2 = [...m.a]; a2[m.j] = r; ok = Math.abs(pd(a2, m.b)) < 1e-9; }
         else { ok = false; grund = 'unbekannte Modellart ' + m.art; }
         if (!ok) err(w, `Gegenprobe weicht ab (${m.art}) ${grund}: ${t.frage.slice(0, 80)}`);
       }

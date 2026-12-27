@@ -54,6 +54,7 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 | [Stammfunktionen und Integrale üben](https://herr-rosenberger.github.io/lernlab/lernapps/13/integrale-ueben/) | Mathematik | Integralrechnung: Stammfunktionen, bestimmtes Integral, Integrationsregeln |
 | [Lagebeziehungen untersuchen](https://herr-rosenberger.github.io/lernlab/lernapps/13/lagebeziehungen/) | Mathematik | M13 3 Geraden und Ebenen im Raum: Lagebeziehungen von Geraden und Ebenen, Schnittpunkte, Schnittgerade, Parameter bestimmen |
 | [Vektorrechnung auffrischen](https://herr-rosenberger.github.io/lernlab/lernapps/13/vektorrechnung-auffrischen/) | Mathematik | Grundlagen für „Geraden und Ebenen im Raum“: Vektoren, Skalarprodukt, Kreuzprodukt, Flächen- und Volumenberechnung, Linearkombination (Wiederholung aus Klasse 12) |
+| [Winkel zwischen Geraden und Ebenen](https://herr-rosenberger.github.io/lernlab/lernapps/13/winkel/) | Mathematik | M13 3 Geraden und Ebenen im Raum: Schnittwinkel von Geraden, von Gerade und Ebene sowie von Ebenen, Orthogonalität (Skalarprodukt) |
 
 ---
 Inhalte: CC BY-SA 4.0 · Code: MIT. Neue App anlegen: siehe `templates/`. README und `data/apps.json` werden mit `node scripts/build.mjs` erzeugt.

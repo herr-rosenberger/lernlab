@@ -1,0 +1,16 @@
+{
+ "titel": "Winkel zwischen Geraden und Ebenen",
+ "fach": "Mathematik",
+ "lehrplanBezug": "M13 3 Geraden und Ebenen im Raum: Schnittwinkel von Geraden, von Gerade und Ebene sowie von Ebenen, Orthogonalität (Skalarprodukt)",
+ "kurzbeschreibung": "Übungen mit immer neuen Aufgaben: Schnittwinkel von Geraden, von Gerade und Ebene und von zwei Ebenen berechnen, Innenwinkel im Dreieck, Parameter a für senkrechte Lage bestimmen. Mit Rückmeldung zu typischen Fehlern wie Sinus und Kosinus vertauscht.",
+ "tags": [
+  "Winkel",
+  "Schnittwinkel",
+  "Skalarprodukt",
+  "Normalenvektor",
+  "Orthogonalität",
+  "Gerade",
+  "Ebene"
+ ],
+ "dauerMin": 25
+}

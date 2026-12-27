@@ -1,0 +1,162 @@
+{
+ "generator": {
+  "skript": "generator.js",
+  "module": [
+   "vektor.js"
+  ],
+  "anteil": 0.5
+ },
+ "aufgaben": [
+  {
+   "id": "f1",
+   "typ": "auswahl",
+   "frage": "Mit welcher Formel berechnet man den Schnittwinkel $\\varphi$ zweier Geraden mit den Richtungsvektoren $\\vec{u}$ und $\\vec{v}$?",
+   "optionen": [
+    "$\\cos\\varphi=\\dfrac{|\\vec{u}\\circ\\vec{v}|}{|\\vec{u}|\\cdot|\\vec{v}|}$",
+    "$\\sin\\varphi=\\dfrac{|\\vec{u}\\circ\\vec{v}|}{|\\vec{u}|\\cdot|\\vec{v}|}$",
+    "$\\cos\\varphi=\\dfrac{\\vec{u}\\circ\\vec{v}}{|\\vec{u}|+|\\vec{v}|}$",
+    "$\\cos\\varphi=|\\vec{u}\\times\\vec{v}|$"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Mit dem Skalarprodukt im Zähler erhält man den Kosinus.",
+    "Im Nenner steht das Produkt der Längen, nicht die Summe.",
+    "Das Kreuzprodukt liefert über seinen Betrag den Sinus und braucht die Längen im Nenner."
+   ],
+   "erklaerung": "Der Betrag im Zähler sorgt dafür, dass der Winkel höchstens $90^\\circ$ beträgt, wie es für Schnittwinkel von Geraden üblich ist."
+  },
+  {
+   "id": "f2",
+   "typ": "auswahl",
+   "frage": "Mit welcher Formel berechnet man den Winkel $\\varphi$ zwischen einer Geraden (Richtungsvektor $\\vec{u}$) und einer Ebene (Normalenvektor $\\vec{n}$)?",
+   "optionen": [
+    "$\\sin\\varphi=\\dfrac{|\\vec{n}\\circ\\vec{u}|}{|\\vec{n}|\\cdot|\\vec{u}|}$",
+    "$\\cos\\varphi=\\dfrac{|\\vec{n}\\circ\\vec{u}|}{|\\vec{n}|\\cdot|\\vec{u}|}$",
+    "$\\sin\\varphi=\\dfrac{|\\vec{n}\\times\\vec{u}|}{|\\vec{n}|\\cdot|\\vec{u}|}$",
+    "$\\tan\\varphi=\\vec{n}\\circ\\vec{u}$"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Der Kosinus liefert den Winkel zwischen der Geraden und dem Normalenvektor, nicht zur Ebene. Er ergänzt den gesuchten Winkel zu $90^\\circ$.",
+    "Das Kreuzprodukt gäbe den Kosinus des gesuchten Winkels, nicht den Sinus.",
+    "Es gibt keine solche Formel."
+   ],
+   "erklaerung": "Der Normalenvektor steht senkrecht auf der Ebene. Der Winkel zwischen Gerade und Normalenvektor ist $90^\\circ-\\varphi$, deshalb wird aus dem Kosinus ein Sinus."
+  },
+  {
+   "id": "f3",
+   "typ": "auswahl",
+   "frage": "Wie berechnet man den Schnittwinkel zweier Ebenen?",
+   "optionen": [
+    "Als spitzen Winkel zwischen den Normalenvektoren",
+    "Als Winkel zwischen den Aufpunkten",
+    "Als Winkel zwischen einem Normalenvektor und einem Spannvektor",
+    "Als Summe der Winkel der Normalenvektoren mit der $x_1$-Achse"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Aufpunkte sagen nichts über die Neigung der Ebenen.",
+    "Ein Spannvektor liegt in der Ebene, der Winkel zum Normalenvektor wäre 90°.",
+    "Das ergibt keinen Schnittwinkel."
+   ],
+   "erklaerung": "Der Winkel zwischen den Normalenvektoren stimmt mit dem Winkel zwischen den Ebenen überein, wenn man den spitzen der beiden Winkel nimmt."
+  },
+  {
+   "id": "f4",
+   "typ": "zahl",
+   "frage": "Zwei Geraden haben die Richtungsvektoren $\\vec{u}=(1\\,|\\,1\\,|\\,0)$ und $\\vec{v}=(0\\,|\\,1\\,|\\,1)$. Berechne den Schnittwinkel in Grad.",
+   "richtig": 60,
+   "toleranz": 0.06,
+   "einheit": "°",
+   "loesungTeX": "\\varphi=60^\\circ",
+   "hinweis": "Skalarprodukt und Längen berechnen.",
+   "erklaerung": "$\\vec{u}\\circ\\vec{v}=1$, $|\\vec{u}|=|\\vec{v}|=\\sqrt{2}$, also $\\cos\\varphi=\\frac{1}{2}$ und $\\varphi=60^\\circ$.",
+   "diagnosen": [
+    {
+     "wert": 30,
+     "text": "Das ist der Ergänzungswinkel zu 90°. Zwischen Geraden verwendest du den Kosinus."
+    }
+   ]
+  },
+  {
+   "id": "f5",
+   "typ": "zahl",
+   "frage": "Eine Gerade hat den Richtungsvektor $\\vec{u}=(1\\,|\\,0\\,|\\,1)$, die Ebene $E:\\ x_3=0$ ist die $x_1x_2$-Ebene. Berechne den Winkel zwischen Gerade und Ebene in Grad.",
+   "richtig": 45,
+   "toleranz": 0.06,
+   "einheit": "°",
+   "loesungTeX": "\\varphi=45^\\circ",
+   "hinweis": "Normalenvektor der Ebene ablesen und den Sinus verwenden.",
+   "erklaerung": "$\\vec{n}=(0\\,|\\,0\\,|\\,1)$, $\\sin\\varphi=\\frac{|1|}{1\\cdot\\sqrt{2}}=\\frac{1}{\\sqrt{2}}$, also $\\varphi=45^\\circ$."
+  },
+  {
+   "id": "f6",
+   "typ": "zahl",
+   "frage": "Berechne den Schnittwinkel der Ebenen $E:\\ x_1+x_2+x_3=3$ und $F:\\ x_3=0$ in Grad (eine Dezimalstelle).",
+   "richtig": 54.7,
+   "toleranz": 0.06,
+   "einheit": "°",
+   "loesungTeX": "\\varphi\\approx54{,}7^\\circ",
+   "hinweis": "Winkel zwischen den Normalenvektoren (1|1|1) und (0|0|1).",
+   "erklaerung": "$\\cos\\varphi=\\frac{1}{\\sqrt{3}\\cdot1}\\approx0{,}5774$, also $\\varphi\\approx54{,}7^\\circ$.",
+   "diagnosen": [
+    {
+     "wert": 35.3,
+     "text": "Das ist der Ergänzungswinkel zu 90°. Zwischen Ebenen gilt der Kosinus der Normalenvektoren."
+    }
+   ]
+  },
+  {
+   "id": "f7",
+   "typ": "auswahl",
+   "frage": "Wann stehen zwei Geraden mit den Richtungsvektoren $\\vec{u}$ und $\\vec{v}$ senkrecht aufeinander?",
+   "optionen": [
+    "Wenn $\\vec{u}\\circ\\vec{v}=0$ gilt",
+    "Wenn $\\vec{u}\\times\\vec{v}=\\vec{0}$ gilt",
+    "Wenn $\\vec{u}=\\vec{v}$ gilt",
+    "Wenn $|\\vec{u}|=|\\vec{v}|$ gilt"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Das gilt für parallele Richtungsvektoren.",
+    "Dann sind die Geraden parallel.",
+    "Gleich lange Vektoren können jeden Winkel einschließen."
+   ],
+   "erklaerung": "Das Skalarprodukt ist genau dann 0, wenn die Vektoren senkrecht aufeinander stehen (und keiner der Nullvektor ist)."
+  },
+  {
+   "id": "f8",
+   "typ": "zahl",
+   "frage": "Für welchen Wert von $a$ stehen die Richtungsvektoren $\\vec{u}=(1\\,|\\,2\\,|\\,a)$ und $\\vec{v}=(2\\,|\\,3\\,|\\,4)$ senkrecht aufeinander?",
+   "richtig": -2,
+   "toleranz": 0.001,
+   "einheit": "",
+   "loesungTeX": "a=-2",
+   "hinweis": "Das Skalarprodukt muss 0 sein.",
+   "erklaerung": "$\\vec{u}\\circ\\vec{v}=2+6+4a=0$, also $a=-2$."
+  },
+  {
+   "id": "f9",
+   "typ": "auswahl",
+   "frage": "Warum steht beim Schnittwinkel zweier Geraden im Zähler der Betrag $|\\vec{u}\\circ\\vec{v}|$?",
+   "optionen": [
+    "Weil der Schnittwinkel zweier Geraden höchstens $90^\\circ$ beträgt",
+    "Weil das Skalarprodukt nie negativ ist",
+    "Weil sonst der Nenner null wird",
+    "Weil Geraden immer die Länge 1 haben"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Das Skalarprodukt kann negativ sein, dann ist der Winkel zwischen den Vektoren stumpf.",
+    "Der Nenner ist nur null, wenn ein Richtungsvektor der Nullvektor ist.",
+    "Richtungsvektoren haben beliebige Längen."
+   ],
+   "erklaerung": "Eine Gerade hat zwei Richtungen ($\\vec{u}$ und $-\\vec{u}$). Der Betrag wählt den spitzen der beiden möglichen Winkel $\\varphi$ und $180^\\circ-\\varphi$."
+  }
+ ]
+}
