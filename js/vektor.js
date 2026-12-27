@@ -61,6 +61,13 @@
   const winkelGrad = (a, b) => Math.acos(Math.max(-1, Math.min(1, sVal(winkelCos(a, b))))) * 180 / Math.PI;
   const flaeche = (a, b) => betrag(cross(a, b)), dreiecksflaeche = (a, b) => sMul(sQ([1, 2]), flaeche(a, b));
   const volumen = (a, b, c) => qAbs(spat(a, b, c));
+  // Abstände (exakt als Wurzelwert a·√b)
+  const abstandPunktEbene = (P, E) => sDiv(sAbs(sQ(qSub(dot(E.n, P), E.d))), betrag(E.n));
+  const lotfussEbene = (P, E) => vSub(P, vMul(qDiv(qSub(dot(E.n, P), E.d), dot(E.n, E.n)), E.n));
+  const spiegelEbene = (P, E) => vSub(vMul(2, lotfussEbene(P, E)), P);
+  const abstandPunktGerade = (P, g) => sDiv(betrag(cross(g.u, vSub(P, g.p))), betrag(g.u));
+  const lotfussGerade = (P, g) => vAdd(g.p, vMul(qDiv(dot(g.u, vSub(P, g.p)), dot(g.u, g.u)), g.u));
+  const abstandGeraden = (g, h) => { const c = cross(g.u, h.u); return vNull(c) ? abstandPunktGerade(h.p, g) : sDiv(sAbs(sQ(dot(vSub(h.p, g.p), c))), betrag(c)); };
   const kuerze = a => { const l = a.reduce((m, x) => lcm(m, x[1]), 1), g = a.reduce((m, x) => gcd(m, x[0] * (l / x[1])), 0); return g === 0 ? a : a.map(x => mk(x[0] * (l / x[1]) / g, 1)); };
   const vTex = a => `\\begin{pmatrix}${a.map(qTex).join('\\\\')}\\end{pmatrix}`;
   const vTxt = a => `(${a.map(qTxt).join('|')})`;
@@ -188,7 +195,7 @@
 
   LL.vektor = { q: Q, qAdd, qSub, qMul, qDiv, qNeg, qAbs, qCmp, qNull, qVal, qTex, qTxt, parseZahl, sqrtQ, sQ, sNeg, sAbs, sVal, sMul, sDiv, sAdd, sGleich, sTex, sTxt,
     V, vA, vAdd, vSub, vNeg, vMul, vNull, vGleich, dot, cross, spat, betrag2, betrag, kollinear, orthogonal, komplanar, winkelCos, winkelGrad, flaeche, dreiecksflaeche, volumen, kuerze, vTex, vTxt, parseVektor, parseGleichung,
-    Gerade, punktAufGerade, gleicheGerade, lageGeraden, lageEbenen, geradeTex, ebeneAusPunktNormal, ebeneAusParameter, ebeneAusPunkten, ebeneZuParameter, punktAufEbene, gleicheEbene, aufpunkt, ebeneKoordTex, ebeneKoordTxt, ebeneParamTex, ebeneNormalenTex,
+    Gerade, punktAufGerade, gleicheGerade, lageGeraden, lageEbenen, abstandPunktEbene, lotfussEbene, spiegelEbene, abstandPunktGerade, lotfussGerade, abstandGeraden, geradeTex, ebeneAusPunktNormal, ebeneAusParameter, ebeneAusPunkten, ebeneZuParameter, punktAufEbene, gleicheEbene, aufpunkt, ebeneKoordTex, ebeneKoordTxt, ebeneParamTex, ebeneNormalenTex,
     schnittGeradeEbene, spurpunkteEbene, spurpunkteGerade, spurgeradenEbene, besondereLage, gauss, linearkombination, rang, linearUnabhaengig, ggb };
   if (typeof module !== 'undefined') module.exports = LL.vektor;
 })();

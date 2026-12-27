@@ -49,6 +49,7 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 
 | App | Fach | Lehrplanbezug |
 |---|---|---|
+| [Abstände berechnen](https://herr-rosenberger.github.io/lernlab/lernapps/13/abstaende/) | Mathematik | M13 3 Geraden und Ebenen im Raum: Abstände von Punkt und Ebene, Punkt und Gerade, parallelen Ebenen und Geraden sowie windschiefen Geraden, Lotfußpunkt und Spiegelpunkt |
 | [Ebenengleichungen umwandeln und besondere Lage](https://herr-rosenberger.github.io/lernlab/lernapps/13/ebenengleichungen/) | Mathematik | M13 3 Geraden und Ebenen im Raum: Parameterform, Normalenform und Koordinatenform von Ebenen, Spurpunkte, besondere Lagen im Koordinatensystem |
 | [Geraden und Ebenen aufstellen](https://herr-rosenberger.github.io/lernlab/lernapps/13/geraden-ebenen-aufstellen/) | Mathematik | M13 3 Geraden und Ebenen im Raum: Gleichungen von Geraden und Ebenen aufstellen (Parameterform, Koordinatenform), Punktprobe, Spurpunkte, Normalenvektor |
 | [Stammfunktionen und Integrale üben](https://herr-rosenberger.github.io/lernlab/lernapps/13/integrale-ueben/) | Mathematik | Integralrechnung: Stammfunktionen, bestimmtes Integral, Integrationsregeln |

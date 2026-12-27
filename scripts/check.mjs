@@ -75,12 +75,25 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
     { const u = V(ri(-3, 3), ri(-3, 3), ri(-3, 3)); if (!X.vNull(u)) { const g = X.Gerade(rv(), u), l = Qz(ri(-5, 5)), Pg = X.vAdd(g.p, X.vMul(l, g.u)), ab = X.punktAufGerade(Pg, g);
       eq('Punkt auf Gerade liefert den Parameter', ab !== null && X.qCmp(ab, l) === 0); const daneben = X.vAdd(Pg, X.cross(u, rv())); if (!X.vNull(X.cross(u, X.vSub(daneben, Pg)))) eq('Punkt neben der Geraden wird abgelehnt', X.punktAufGerade(daneben, g) === null);
       for (const sp of X.spurpunkteGerade(g)) eq('Spurpunkt liegt auf g und in der Koordinatenebene', X.punktAufGerade(sp.punkt, g) !== null && X.qNull(sp.punkt[['x₂x₃', 'x₁x₃', 'x₁x₂'].indexOf(sp.ebene)])); } }
-    { const p = rv(), u = rv(), v = rv(), q = rv(), nm = x => x.map(c => c[0] / c[1]), dt = (a, b, c) => a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]);
+    { let u = rv(), v = rv(); while (X.vNull(u)) u = rv(); while (X.vNull(v)) v = rv(); const p = rv(), q = rv(), nm = x => x.map(c => c[0] / c[1]), dt = (a, b, c) => a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]);
       const par = X.vNull(X.cross(u, v)), lg = X.lageGeraden(X.Gerade(p, u), X.Gerade(q, v)), cop = Math.abs(dt(nm(u), nm(v), nm(X.vSub(q, p)))) < 1e-9;
       eq('Lage zweier Geraden (Determinante als Gegenprobe)', par ? lg.typ === (cop && X.vNull(X.cross(u, X.vSub(q, p))) ? 'identisch' : 'parallel') : lg.typ === (cop ? 'schneidend' : 'windschief'));
       if (lg.typ === 'schneidend') eq('Schnittpunkt liegt auf beiden Geraden', X.punktAufGerade(lg.punkt, X.Gerade(p, u)) !== null && X.punktAufGerade(lg.punkt, X.Gerade(q, v)) !== null);
       const S0 = rv(), l0 = Qz(ri(-3, 3)), m0 = Qz(ri(-3, 3)), g2 = X.Gerade(X.vSub(S0, X.vMul(l0, u)), u), h2 = X.Gerade(X.vSub(S0, X.vMul(m0, v)), v);
       if (!par) eq('Konstruierter Schnittpunkt wird gefunden', (() => { const r = X.lageGeraden(g2, h2); return r.typ === 'schneidend' && X.vGleich(r.punkt, S0); })()); }
+    { // Abstände: Gegenprobe über die Minimierung (Gleitkomma, ohne die Abstandsformeln)
+      const nm = x => x.map(c => c[0] / c[1]), df = (a, b) => a.map((x, k) => x - b[k]), pd = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], hy = a => Math.hypot(...a), nah = (x, y) => Math.abs(x - y) <= 1e-9 * (1 + Math.abs(y));
+      const mini = (f, lo = -60, hi = 60) => { for (let k = 0; k < 200; k++) { const a = lo + (hi - lo) / 3, b = hi - (hi - lo) / 3; if (f(a) < f(b)) hi = b; else lo = a; } return f((lo + hi) / 2); };
+      const g = X.Gerade(rv(), rv()), h = X.Gerade(rv(), rv()), P = rv(), E = { n: rv(), d: Qz(ri(-9, 9)) };
+      if (!X.vNull(g.u) && !X.vNull(h.u) && !X.vNull(E.n)) {
+        const p = nm(g.p), u = nm(g.u), q = nm(h.p), v = nm(h.u), Pf = nm(P);
+        eq('Abstand Punkt–Gerade (Minimierung)', Math.abs(mini(l => hy(df(Pf, p.map((c, k) => c + l * u[k])))) - X.sVal(X.abstandPunktGerade(P, g))) < 1e-6);
+        eq('Lotfußpunkt auf Gerade, Lot senkrecht', X.punktAufGerade(X.lotfussGerade(P, g), g) !== null && X.qNull(X.dot(X.vSub(P, X.lotfussGerade(P, g)), g.u)));
+        eq('Abstand Punkt–Ebene (Lotgerade)', (() => { const F = X.lotfussEbene(P, E); return X.punktAufEbene(F, E) && Math.abs(hy(nm(X.vSub(P, F))) - X.sVal(X.abstandPunktEbene(P, E))) < 1e-9 && X.vGleich(X.vSub(X.vMul(2, F), P), X.spiegelEbene(P, E)); })());
+        const dg = X.sVal(X.abstandGeraden(g, h)), ng = !X.vNull(X.cross(g.u, h.u));
+        eq('Abstand zweier Geraden (Minimierung über beide Parameter)', Math.abs((ng ? mini(l => mini(m => hy(df(p.map((c, k) => c + l * u[k]), q.map((c, k) => c + m * v[k]))), -60, 60), -60, 60) : mini(l => hy(df(q, p.map((c, k) => c + l * u[k]))))) - dg) < 1e-4);
+      }
+    }
     { const n = rv(), m = rv(); if (!X.vNull(n) && !X.vNull(m)) { const E = { n, d: Qz(ri(-9, 9)) }, F = { n: m, d: Qz(ri(-9, 9)) }, lg = X.lageEbenen(E, F), par = X.vNull(X.cross(n, m));
       eq('Lage zweier Ebenen: parallel genau bei parallelen Normalenvektoren', par === (lg.typ !== 'schnitt'));
       if (lg.typ === 'schnitt') eq('Schnittgerade liegt in beiden Ebenen, Richtung ∥ n×m', X.punktAufEbene(lg.gerade.p, E) && X.punktAufEbene(lg.gerade.p, F) && X.orthogonal(lg.gerade.u, n) && X.orthogonal(lg.gerade.u, m) && !X.vNull(lg.gerade.u));
@@ -124,6 +137,7 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
         const det = (a, b, c) => a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]);
         const phi = (a, b) => Math.acos(Math.max(-1, Math.min(1, (hyp(a) ** 2 + hyp(b) ** 2 - hyp(df(a, b)) ** 2) / (2 * hyp(a) * hyp(b))))) * 180 / Math.PI;   // Kosinussatz
         const heron = (A, B, C) => { const x = hyp(df(A, B)), y = hyp(df(B, C)), z = hyp(df(C, A)), s = (x + y + z) / 2; return Math.sqrt(Math.max(0, s * (s - x) * (s - y) * (s - z))); };
+        const kx0 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], ad0 = (a, b, k) => a.map((x, i) => x + k * b[i]);
         const r = t.richtig; let ok = true, grund = '';
         if (m.art === 'summe') ok = vn(r, m.a.map((x, i) => m.ka * x + m.kb * m.b[i]));
         else if (m.art === 'verbindung') ok = vn(r, df(m.Q, m.P));
@@ -183,6 +197,20 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
           ok = Math.abs(soll - r) <= 0.0501 && t.einheit === '°' && t.toleranz === 0.06; if (!ok) grund = `${soll} statt ${r}`;
         }
         else if (m.art === 'a_senk') { const a2 = [...m.a]; a2[m.j] = r; ok = Math.abs(pd(a2, m.b)) < 1e-9; }
+        else if (['abst_pe', 'abst_pg', 'abst_gg', 'abst_ee'].includes(m.art)) {   // Abstand durch Minimierung (dreiteilige Suche), ohne Abstandsformeln
+          const kx = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], ad = (a, b, k = 1) => a.map((x, i) => x + k * b[i]);
+          const mini = (f, lo = -80, hi = 80) => { for (let k = 0; k < 90; k++) { const a1 = lo + (hi - lo) / 3, b1 = hi - (hi - lo) / 3; if (f(a1) < f(b1)) hi = b1; else lo = a1; } return f((lo + hi) / 2); };
+          const ebene = (n, d) => { const e = [0, 1, 2].map(i => [0, 1, 2].map(j => +(i === j))).sort((x, y) => Math.abs(pd(n, x)) - Math.abs(pd(n, y)))[0], s1 = kx(n, e), s2 = kx(n, s1), p0 = n.map(c => c * d / pd(n, n)); return (a, b) => ad(ad(p0, s1, a / hyp(s1)), s2, b / hyp(s2)); };
+          let soll;
+          if (m.art === 'abst_pe') { const X0 = ebene(m.n, m.d); soll = mini(a => mini(b => hyp(df(m.P, X0(a, b))))); if (m.parallel && Math.abs(pd(m.n, m.parallel)) > 1e-9) soll = NaN; }
+          else if (m.art === 'abst_pg') soll = mini(l => hyp(df(m.P, ad(m.p, m.u, l))));
+          else if (m.art === 'abst_ee') { const X0 = ebene(m.m, m.e), Pe = ebene(m.n, m.d)(0, 0); soll = mini(a => mini(b => hyp(df(Pe, X0(a, b))))); if (hyp(kx(m.n, m.m)) > 1e-9) soll = NaN; }
+          else { soll = hyp(kx(m.u, m.v)) < 1e-9 ? mini(l => hyp(df(m.q, ad(m.p, m.u, l)))) : mini(l => mini(k2 => hyp(df(ad(m.p, m.u, l), ad(m.q, m.v, k2))))); }
+          ok = Math.abs(soll - r) <= 0.0051 && t.einheit === 'LE'; if (!ok) grund = `${soll} statt ${r}`;
+        }
+        else if (m.art === 'lot_e') { const k = (pd(m.n, m.P) - m.d) / pd(m.n, m.n), F = ad0(m.P, m.n, -k); ok = Math.abs(pd(m.n, r) - m.d) < 1e-9 && hyp(kx0(df(m.P, r), m.n)) < 1e-9 && vn(r, F); }
+        else if (m.art === 'spiegel_e') { const mid = r.map((c, i) => (c + m.P[i]) / 2); ok = Math.abs(pd(m.n, mid) - m.d) < 1e-9 && hyp(kx0(df(r, m.P), m.n)) < 1e-9 && hyp(df(r, m.P)) > 1e-9; }
+        else if (m.art === 'lot_g') { ok = hyp(kx0(df(r, m.p), m.u)) < 1e-9 && Math.abs(pd(df(m.P, r), m.u)) < 1e-9; }
         else { ok = false; grund = 'unbekannte Modellart ' + m.art; }
         if (!ok) err(w, `Gegenprobe weicht ab (${m.art}) ${grund}: ${t.frage.slice(0, 80)}`);
       }
