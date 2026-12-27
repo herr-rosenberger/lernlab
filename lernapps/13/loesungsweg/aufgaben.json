@@ -1,0 +1,155 @@
+{
+ "runde": 5,
+ "generator": {
+  "skript": "generator.js",
+  "module": [
+   "vektor.js"
+  ],
+  "anteil": 0.8
+ },
+ "aufgaben": [
+  {
+   "id": "f1",
+   "typ": "auswahl",
+   "frage": "Du sollst den Abstand zweier windschiefer Geraden $g$ und $h$ bestimmen. Welcher Weg führt zum Ziel?",
+   "optionen": [
+    "Mit $\\vec{n}=\\vec{u}\\times\\vec{v}$ den Verbindungsvektor der Aufpunkte auf $\\vec{n}$ projizieren.",
+    "Den Abstand der beiden Aufpunkte berechnen.",
+    "Den Winkel zwischen den Richtungsvektoren bestimmen.",
+    "Die Geraden gleichsetzen und das Gleichungssystem lösen."
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Das ist nur der Abstand der Aufpunkte, nicht der kleinste Abstand der Geraden.",
+    "Ein Winkel ist kein Abstand.",
+    "Das Gleichungssystem hat bei windschiefen Geraden keine Lösung. Es zeigt nur, dass sie sich nicht schneiden."
+   ],
+   "erklaerung": "Die gemeinsame Senkrechte hat die Richtung $\\vec{u}\\times\\vec{v}$. Projiziert man den Verbindungsvektor der Aufpunkte darauf, erhält man den Abstand."
+  },
+  {
+   "id": "f2",
+   "typ": "auswahl",
+   "frage": "Gegeben sind eine Ebene $E$ und ein Punkt $P$. Du sollst den Spiegelpunkt $P'$ von $P$ an $E$ bestimmen. Was machst du zuerst?",
+   "optionen": [
+    "Die Lotgerade durch $P$ mit dem Normalenvektor als Richtung aufstellen und mit $E$ schneiden.",
+    "$P$ in die Ebenengleichung einsetzen.",
+    "Den Normalenvektor mit sich selbst multiplizieren.",
+    "Den Abstand von $P$ zum Ursprung berechnen."
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Das zeigt nur, ob $P$ in $E$ liegt.",
+    "Das liefert nur eine Zahl und hat mit der Spiegelung nichts zu tun.",
+    "Der Ursprung spielt für die Spiegelung an $E$ keine Rolle."
+   ],
+   "erklaerung": "Der Lotfußpunkt $F$ ist der Schnittpunkt der Lotgeraden mit $E$. Danach gilt $\\vec{p}\\,'=2\\vec{f}-\\vec{p}$."
+  },
+  {
+   "id": "f3",
+   "typ": "vektor",
+   "frage": "Das Parallelogramm $ABCD$ hat die Ecken $A(1\\,|\\,1\\,|\\,0)$, $B(3\\,|\\,2\\,|\\,1)$ und $C(4\\,|\\,5\\,|\\,3)$. Bestimme die Ecke $D$.",
+   "richtig": [
+    2,
+    4,
+    2
+   ],
+   "toleranz": 0.005,
+   "loesungTeX": "\\begin{pmatrix}2\\\\4\\\\2\\end{pmatrix}",
+   "hinweis": "Bei einem Parallelogramm gilt $\\overrightarrow{AD}=\\overrightarrow{BC}$.",
+   "erklaerung": "$\\overrightarrow{BC}=(1\\,|\\,3\\,|\\,2)$, also $\\vec{d}=\\vec{a}+\\overrightarrow{BC}=(2\\,|\\,4\\,|\\,2)$."
+  },
+  {
+   "id": "f4",
+   "typ": "zahl",
+   "frage": "Berechne den Flächeninhalt des Dreiecks mit den Ecken $A(0\\,|\\,0\\,|\\,0)$, $B(2\\,|\\,0\\,|\\,0)$ und $C(0\\,|\\,3\\,|\\,0)$.",
+   "richtig": 3,
+   "toleranz": 0.006,
+   "einheit": "FE",
+   "loesungTeX": "A=3",
+   "hinweis": "Halber Betrag des Kreuzprodukts von $\\overrightarrow{AB}$ und $\\overrightarrow{AC}$.",
+   "erklaerung": "$\\overrightarrow{AB}\\times\\overrightarrow{AC}=(0\\,|\\,0\\,|\\,6)$, also $A=\\frac{1}{2}\\cdot6=3$.",
+   "diagnosen": [
+    {
+     "wert": 6,
+     "text": "Das ist die Fläche des Parallelogramms. Ein Dreieck hat die halbe Fläche."
+    }
+   ]
+  },
+  {
+   "id": "f5",
+   "typ": "auswahl",
+   "frage": "Eine Gerade $g$ und eine Kugel $K$ sind gegeben. Beim Einsetzen von $g$ in die Kugelgleichung erhältst du eine quadratische Gleichung mit der Diskriminante $D>0$. Was folgt daraus?",
+   "optionen": [
+    "$g$ schneidet die Kugel in zwei Punkten.",
+    "$g$ berührt die Kugel in einem Punkt.",
+    "$g$ verfehlt die Kugel.",
+    "$g$ geht durch den Mittelpunkt der Kugel."
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Eine Berührung gehört zu $D=0$.",
+    "Eine Passante gehört zu $D<0$.",
+    "Gerade durch den Mittelpunkt haben zwar $D>0$, aber $D>0$ allein sagt das nicht aus."
+   ],
+   "erklaerung": "$D>0$ bedeutet zwei verschiedene Lösungen für $\\lambda$, also zwei Schnittpunkte (Sekante)."
+  },
+  {
+   "id": "f6",
+   "typ": "zahl",
+   "frage": "Eine Kugel mit dem Mittelpunkt $M(1\\,|\\,2\\,|\\,2)$ berührt die Ebene $E:\\ x_1+2x_2+2x_3=1$. Bestimme den Radius.",
+   "richtig": 2.67,
+   "toleranz": 0.006,
+   "einheit": "LE",
+   "loesungTeX": "r=\\frac{8}{3}\\approx2{,}67",
+   "hinweis": "Der Radius ist der Abstand des Mittelpunkts von der Ebene.",
+   "erklaerung": "$r=\\dfrac{|1+4+4-1|}{\\sqrt{9}}=\\dfrac{8}{3}$.",
+   "diagnosen": [
+    {
+     "wert": 8,
+     "text": "Du hast nicht durch $|\\vec{n}|=3$ geteilt."
+    }
+   ]
+  },
+  {
+   "id": "f7",
+   "typ": "auswahl",
+   "frage": "Bei den Teilaufgaben a) bis c) ist die Lösung von b) im Text von c) schon angegeben. Welchen Vorteil hat das?",
+   "optionen": [
+    "Ein Fehler in b) wirkt sich nicht auf c) aus, c) lässt sich unabhängig lösen.",
+    "c) muss nicht mehr gerechnet werden.",
+    "Das Ergebnis von b) darf nicht benutzt werden.",
+    "Die Aufgabe c) wird dadurch schwieriger."
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Gerechnet werden muss in c) weiterhin, es wird nur der Startwert geliefert.",
+    "Das Ergebnis darf und soll benutzt werden.",
+    "Es erleichtert c), da keine Folgefehler entstehen."
+   ],
+   "erklaerung": "In Abituraufgaben werden Zwischenergebnisse oft angegeben, damit man mit c) auch dann weiterkommt, wenn man b) nicht lösen konnte."
+  },
+  {
+   "id": "f8",
+   "typ": "auswahl",
+   "frage": "Für den Winkel zwischen einer Geraden mit dem Richtungsvektor $\\vec{u}$ und einer Ebene mit dem Normalenvektor $\\vec{n}$ gilt:",
+   "optionen": [
+    "$\\sin\\varphi=\\dfrac{|\\vec{u}\\circ\\vec{n}|}{|\\vec{u}|\\cdot|\\vec{n}|}$",
+    "$\\cos\\varphi=\\dfrac{|\\vec{u}\\circ\\vec{n}|}{|\\vec{u}|\\cdot|\\vec{n}|}$",
+    "$\\sin\\varphi=\\dfrac{|\\vec{u}\\times\\vec{n}|}{|\\vec{u}|\\cdot|\\vec{n}|}$",
+    "$\\tan\\varphi=\\vec{u}\\circ\\vec{n}$"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Das ist der Winkel zwischen $g$ und dem Normalenvektor. Er ergänzt $\\varphi$ zu $90^\\circ$.",
+    "Das Kreuzprodukt liefert den Kosinus des gesuchten Winkels, nicht den Sinus.",
+    "So ist der Winkel nicht definiert."
+   ],
+   "erklaerung": "Gerade und Normalenvektor schließen den Winkel $90^\\circ-\\varphi$ ein. Deshalb gehört zum Skalarprodukt der Sinus."
+  }
+ ]
+}

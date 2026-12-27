@@ -131,8 +131,10 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
   for (const g of fam) {
     let n = 0, leer = 0; const fragen = new Set();
     for (let i = 0; i < 400; i++) {
-      let t; try { t = g.erzeuge(); } catch (e) { err(f, `Generator "${g.id}" wirft einen Fehler: ${e.message}`); break; }
-      if (!t) { leer++; continue; } n++; fragen.add(t.frage + '|' + (t.bild || '') + '|' + (t.optionen || []).join('|'));
+      let t0; try { t0 = g.erzeuge(); } catch (e) { err(f, `Generator "${g.id}" wirft einen Fehler: ${e.message}`); break; }
+      if (t0 && t0.typ === 'kette') { if (!t0.kontext || !t0.frage || !Array.isArray(t0.teile) || t0.teile.length < 2 || t0.teile.length > 5 || t0.teile.some(p => p.typ === 'kette')) err(`${f} [${g.id}]`, 'Aufgabenkette: kontext, frage und 2 bis 5 Teilaufgaben nötig'); if (/undefined|NaN|null|Infinity/.test(t0.kontext || '')) err(`${f} [${g.id}]`, 'Kontext enthält undefined/NaN'); for (const m of (t0.kontext || '').matchAll(/\$([^$]+)\$/g)) { try { katex.renderToString(m[1], { throwOnError: true }); } catch (e) { err(`${f} [${g.id}]`, 'Formelfehler im Kontext: ' + m[1].slice(0, 60)); } } }
+      for (const t of !t0 ? [null] : t0.typ === 'kette' ? (t0.teile || []).map((p, k) => ({ ...p, kontext: t0.kontext, teil: 'abcdef'[k] })) : [t0]) {
+      if (!t) { leer++; continue; } n++; fragen.add((t.kontext || '') + t.frage + '|' + (t.bild || '') + '|' + (t.optionen || []).join('|'));
       const w = `${f} [${g.id}]`, texte = [t.frage, t.erklaerung, t.hinweis || '', ...(t.optionen || []), ...(t.optionHinweise || []), ...(t.diagnosen || []).map(x => x.text)];
       if (!t.frage || !t.erklaerung) err(w, 'frage oder erklaerung fehlt');
       for (const x of texte) { if (/undefined|NaN|null|Infinity/.test(x)) { err(w, 'Text enthält undefined/NaN: ' + x.slice(0, 80)); break; }
@@ -234,6 +236,13 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
         else if (m.art === 'kug_ke') { const dm = Math.abs(pd(m.n, m.M) - m.d) / hyp(m.n); ok = m.r > dm && Math.abs(r - Math.sqrt(m.r * m.r - dm * dm)) < 0.006; }
         else if (m.art === 'tang_e') { const E = r, dm = Math.abs(pd(E.n, m.M) - E.d) / hyp(E.n); ok = Math.abs(pd(E.n, m.P) - E.d) < 1e-9 && Math.abs(dm - m.r) < 1e-9 && hyp(kx0(E.n, df(m.P, m.M))) < 1e-9 && Math.abs(hyp(df(m.P, m.M)) - m.r) < 1e-9; }
         else if (m.art === 'tang_par') { const E = r, dm = Math.abs(pd(E.n, m.M) - E.d) / hyp(E.n), Pp = E.n.map(c => c * E.d / pd(E.n, E.n)); ok = hyp(kx0(E.n, m.n)) < 1e-9 && Math.abs(dm - m.r) < 1e-9 && pd(df(Pp, m.M), m.n) > 0; }
+        else if (m.art === 'vol_tet') ok = Math.abs(r - Math.abs(det(df(m.B, m.A), df(m.C, m.A), df(m.D, m.A))) / 6) <= 0.0051;
+        else if (m.art === 'flaeche_p2') ok = Math.abs(r - hyp(m.a) * hyp(m.b) * Math.sin(phi(m.a, m.b) * Math.PI / 180)) <= 0.0051;
+        else if (m.art === 'flaeche_d2') ok = Math.abs(r - heron(m.A, m.B, m.C)) <= 0.0051;
+        else if (m.art === 'ebene_par') { const E = r, c = kx0(m.u, m.v); ok = hyp(kx0(E.n, c)) < 1e-9 && Math.abs(pd(E.n, m.p) - E.d) < 1e-9 && hyp(E.n) > 0; }
+        else if (m.art === 'par_D') ok = vn(r, ad0(m.A, df(m.C, m.B), 1));
+        else if (m.art === 'rechteck_opt') { const rt = Math.abs(pd(m.u, m.v)) < 1e-9; ok = rt === m.erw && t.optionen[t.richtig].startsWith(rt ? 'Ja' : 'Nein, denn $\\overrightarrow{AB}\\circ'); }
+        else if (m.art === 'lotgerade') { const g = r; ok = hyp(g.u) > 0 && hyp(kx0(g.u, m.n)) < 1e-9 && hyp(kx0(df(m.P, g.p), g.u)) < 1e-9; }
         else if (m.art === 'lot_e') { const k = (pd(m.n, m.P) - m.d) / pd(m.n, m.n), F = ad0(m.P, m.n, -k); ok = Math.abs(pd(m.n, r) - m.d) < 1e-9 && hyp(kx0(df(m.P, r), m.n)) < 1e-9 && vn(r, F); }
         else if (m.art === 'spiegel_e') { const mid = r.map((c, i) => (c + m.P[i]) / 2); ok = Math.abs(pd(m.n, mid) - m.d) < 1e-9 && hyp(kx0(df(r, m.P), m.n)) < 1e-9 && hyp(df(r, m.P)) > 1e-9; }
         else if (m.art === 'lot_g') { ok = hyp(kx0(df(r, m.p), m.u)) < 1e-9 && Math.abs(pd(df(m.P, r), m.u)) < 1e-9; }
@@ -263,6 +272,7 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
         if (!Number.isInteger(t.richtig) || t.richtig < 0 || t.richtig >= (t.optionen || []).length) err(w, 'richtig ist kein gültiger Index');
         if (t.optionHinweise && t.optionHinweise.length !== t.optionen.length) err(w, 'optionHinweise passt nicht zu optionen');
       } else err(w, 'Typ nicht erlaubt: ' + t.typ);
+      }
     }
     if (n < 100) err(f, `Generator "${g.id}" liefert zu selten eine Aufgabe (${n} von 400)`);
     if (fragen.size < 12) err(f, `Generator "${g.id}" erzeugt zu wenig verschiedene Aufgaben (${fragen.size})`);

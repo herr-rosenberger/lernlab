@@ -15,7 +15,7 @@
 (() => {
   const SRC = document.currentScript && document.currentScript.src;
   const root = document.getElementById('quiz');
-  const RUNDE = 10;
+  let RUNDE = 10;   // aufgaben.json: "runde" legt eine andere Rundenlänge fest (bei Aufgabenketten sinnvoll)
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const norm = s => String(s).trim().toLowerCase().replace(/\s+/g, ' ');
   const num = s => (window.LernLab && LernLab.term) ? LernLab.term.zahl(s) : parseFloat(String(s).replace(/\s/g, '').replace(',', '.'));
@@ -72,12 +72,14 @@
     }
     return out;
   }
+  // Aufgabenkette {typ:'kette', kontext, teile:[…]}: Die Teilaufgaben a), b), … stehen direkt hintereinander und zeigen jeweils den Aufgabentext (kontext).
+  const aufteilen = l => l.flatMap(t => t.typ === 'kette' ? t.teile.map((p, k) => ({ ...p, id: t.id + '.' + 'abcdef'[k], kontext: t.kontext, teil: 'abcdef'[k], familie: t.familie, erzeugt: t.erzeugt, kette: t.id })) : [t]);
   function neueRunde() {
     const nG = gen.length ? Math.min(RUNDE, Math.round(RUNDE * genAnteil)) : 0;
     const fest = shuffle(tasks).sort((a, b) => schwach.has(b.id) - schwach.has(a.id)).slice(0, RUNDE - nG);
     const erzeugt = nG ? erzeugeAufgaben(nG) : [];
     const rest = shuffle(tasks).filter(t => !fest.includes(t)).slice(0, RUNDE - fest.length - erzeugt.length);   // falls zu wenig erzeugt wurde
-    run = { liste: shuffle([...fest, ...erzeugt, ...rest]), i: 0, punkte: 0, falsch: [], beantwortet: false };
+    run = { liste: aufteilen(shuffle([...fest, ...erzeugt, ...rest])), i: 0, punkte: 0, falsch: [], beantwortet: false };
     frage();
   }
 
@@ -98,7 +100,7 @@
     } else {
       eingabe = `<label class="visually-hidden" for="a">Deine Antwort</label><div class="row">${t.typ === 'term' ? '<span>F(x) =</span>' : ''}<input id="a" name="a" type="text" class="${t.typ}" ${t.typ === 'zahl' && !t.exakt ? 'inputmode="decimal"' : ''} spellcheck="false" autocapitalize="off" autocomplete="off">${t.einheit ? `<span>${esc(t.einheit)}</span>` : ''}</div>${hilfe(t)}`;
     }
-    root.innerHTML = `<p class="muted">Aufgabe ${run.i + 1} von ${n}</p><h2 id="f-titel" tabindex="-1">${esc(t.frage)}</h2>${bild(t)}
+    root.innerHTML = `<p class="muted">Aufgabe ${run.i + 1} von ${n}${t.teil ? ' · Teilaufgabe ' + t.teil + ')' : ''}</p>${t.kontext ? `<div class="kontext">${esc(t.kontext)}</div>` : ''}<h2 id="f-titel" tabindex="-1">${t.teil ? esc(t.teil) + ') ' : ''}${esc(t.frage)}</h2>${bild(t)}
       <form id="f" novalidate>${eingabe}<div class="row"><button class="btn" id="ok" type="submit">Prüfen</button>
       ${t.hinweis ? '<button class="btn ghost" id="hint" type="button">Hinweis</button>' : ''}</div></form>
       <p class="hint" id="hinweis" hidden>${esc(t.hinweis || '')}</p><div id="fb" aria-live="polite"></div>`;
@@ -187,7 +189,7 @@
     mathe(root);
   }
 
-  fetch('aufgaben.json').then(r => r.json()).then(d => { tasks = d.aufgaben; const merk = document.querySelector('.merk'); if (merk) mathe(merk); if (q.has('arbeitsblatt')) return arbeitsblatt(q.has('loesung'));
+  fetch('aufgaben.json').then(r => r.json()).then(d => { tasks = d.aufgaben; if (d.runde > 0) RUNDE = d.runde; const merk = document.querySelector('.merk'); if (merk) mathe(merk); if (q.has('arbeitsblatt')) return arbeitsblatt(q.has('loesung'));
       return (async () => {
         const geladen = new Set(); if (tasks.some(t => t.typ === 'ebene') && !(window.LernLab && LernLab.vektor)) { try { await skript(new URL('vektor.js', SRC)); geladen.add('vektor.js'); } catch (e) { /* Ebenen-Aufgaben melden den Fehler beim Prüfen */ } }
         if (d.generator) { try { if (!(window.LernLab && LernLab.gen)) await skript(new URL('generator.js', SRC)); for (const m of d.generator.module || []) if (!geladen.has(m)) await skript(new URL(m, SRC)); await skript(new URL(d.generator.skript, location.href)); gen = LernLab.generatoren || []; genAnteil = d.generator.anteil == null ? 0.5 : d.generator.anteil; } catch (e) { gen = []; } }
