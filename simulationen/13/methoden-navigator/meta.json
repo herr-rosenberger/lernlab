@@ -1,0 +1,17 @@
+{
+ "titel": "Methoden-Navigator",
+ "fach": "Mathematik",
+ "lehrplanBezug": "Geraden und Ebenen im Raum: Wahl des passenden Verfahrens für Aufstellen, Umformen, Lage, Schnitt, Abstand, Winkel, Flächen und Volumen, Kugeln und Gleichungssysteme",
+ "kurzbeschreibung": "Ein Fragebaum führt von der Aufgabenstellung zum passenden Verfahren in Mathematik 13: Vorgehen in Schritten, typische Fehler und Links zu den passenden Lern-Apps und Simulationen.",
+ "tags": [
+  "Methoden",
+  "Verfahren",
+  "Lösungsweg",
+  "Überblick",
+  "Abitur",
+  "Geraden",
+  "Ebenen",
+  "Kugeln"
+ ],
+ "dauerMin": 10
+}

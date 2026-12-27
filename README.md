@@ -26,6 +26,7 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 | [Kugel-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/13/kugel-labor/) | Mathematik | Geraden und Ebenen im Raum: Kugeln, Lage von Kugel und Gerade (Sekante, Tangente, Passante), Schnittkreis von Kugel und Ebene, Tangentialebene |
 | [Gerade und Ebene, Ebene und Ebene](https://herr-rosenberger.github.io/lernlab/simulationen/13/lage-ebenen/) | Mathematik | Geraden und Ebenen im Raum: Lagebeziehungen von Gerade und Ebene sowie von zwei Ebenen, Schnittpunkt, Schnittgerade |
 | [Lage zweier Geraden](https://herr-rosenberger.github.io/lernlab/simulationen/13/lage-gerade-gerade/) | Mathematik | Geraden und Ebenen im Raum: Lagebeziehungen von Geraden (identisch, parallel, schneidend, windschief), Schnittpunkt, lineares Gleichungssystem |
+| [Methoden-Navigator](https://herr-rosenberger.github.io/lernlab/simulationen/13/methoden-navigator/) | Mathematik | Geraden und Ebenen im Raum: Wahl des passenden Verfahrens für Aufstellen, Umformen, Lage, Schnitt, Abstand, Winkel, Flächen und Volumen, Kugeln und Gleichungssysteme |
 | [Ober- und Untersummen](https://herr-rosenberger.github.io/lernlab/simulationen/13/ober-untersumme/) | Mathematik | Integralrechnung: Näherung durch Rechtecke, Einführung des Integrals |
 | [Vektor-Werkstatt](https://herr-rosenberger.github.io/lernlab/simulationen/13/vektor-werkstatt/) | Mathematik | Geraden und Ebenen im Raum: Grundlagen der Vektorrechnung (Addition, Vielfache, Skalarprodukt, Kreuzprodukt, Parallelogrammfläche, Spatprodukt) |
 
