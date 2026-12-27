@@ -92,9 +92,24 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
         eq('Abstand Punkt–Ebene (Lotgerade)', (() => { const F = X.lotfussEbene(P, E); return X.punktAufEbene(F, E) && Math.abs(hy(nm(X.vSub(P, F))) - X.sVal(X.abstandPunktEbene(P, E))) < 1e-9 && X.vGleich(X.vSub(X.vMul(2, F), P), X.spiegelEbene(P, E)); })());
         const dg = X.sVal(X.abstandGeraden(g, h)), ng = !X.vNull(X.cross(g.u, h.u));
         if (ng) { const lp = X.lotpunkteGeraden(g, h); eq('Lotpunkte: F auf g, G auf h, FG senkrecht zu beiden, |FG| = Abstand', X.punktAufGerade(lp.F, g) !== null && X.punktAufGerade(lp.G, h) !== null && X.qNull(X.dot(X.vSub(lp.G, lp.F), g.u)) && X.qNull(X.dot(X.vSub(lp.G, lp.F), h.u)) && Math.abs(hy(nm(X.vSub(lp.G, lp.F))) - dg) < 1e-9); }
+        if (!ng || (() => { const lp = X.lotpunkteGeraden(g, h); return Math.abs(lp.lambda[0] / lp.lambda[1]) < 55 && Math.abs(lp.mu[0] / lp.mu[1]) < 55; })())  // Suchbereich ±60: bei fast parallelen Geraden liegt das Minimum sonst außerhalb
         eq('Abstand zweier Geraden (Minimierung über beide Parameter)', Math.abs((ng ? mini(l => mini(m => hy(df(p.map((c, k) => c + l * u[k]), q.map((c, k) => c + m * v[k]))), -60, 60), -60, 60) : mini(l => hy(df(q, p.map((c, k) => c + l * u[k]))))) - dg) < 1e-4);
       }
     }
+    { // Kugeln: Gegenprobe numerisch (Gleitkomma)
+      const nm = x => x.map(c => c[0] / c[1]), hy = a => Math.hypot(...a), mini = (f, lo = -80, hi = 80) => { for (let k = 0; k < 200; k++) { const a = lo + (hi - lo) / 3, b = hi - (hi - lo) / 3; if (f(a) < f(b)) hi = b; else lo = a; } return f((lo + hi) / 2); };
+      let u = rv(); while (X.vNull(u)) u = rv(); let n = rv(); while (X.vNull(n)) n = rv();
+      const K = X.Kugel(rv(), Qz(ri(1, 6))), g = X.Gerade(rv(), u), E = { n, d: Qz(ri(-9, 9)) }, M = nm(K.m), r = K.r[0] / K.r[1], p = nm(g.p), uu = nm(g.u);
+      const dg = mini(l => hy(p.map((c, k) => c + l * uu[k] - M[k]))), kg = X.kugelGerade(K, g);
+      eq('Kugel–Gerade: Lage (Minimierung des Abstands)', kg.typ === (Math.abs(dg - r) < 1e-7 ? 'beruehrt' : dg < r ? 'schnitt' : 'keine'));
+      if (kg.typ === 'schnitt') eq('Kugel–Gerade: Schnittpunkte liegen auf der Kugel', kg.lamNum.every(l => Math.abs(hy(p.map((c, k) => c + l * uu[k] - M[k])) - r) < 1e-8) && (!kg.exakt || kg.punkte.every((P, i) => X.qCmp(X.betrag2(X.vSub(P, K.m)), K.r2) === 0 && X.punktAufGerade(P, g) !== null)));
+      if (kg.typ === 'beruehrt') eq('Kugel–Gerade: Berührpunkt auf Kugel, Radius senkrecht zur Geraden', X.qCmp(X.betrag2(X.vSub(kg.punkte[0], K.m)), K.r2) === 0 && X.orthogonal(X.vSub(kg.punkte[0], K.m), g.u));
+      const ke = X.kugelEbene(K, E), de = Math.abs(nm([X.dot(E.n, K.m)])[0] - E.d[0] / E.d[1]) / hy(nm(E.n));
+      eq('Kugel–Ebene: Lage und Abstand des Mittelpunkts', ke.typ === (Math.abs(de - r) < 1e-9 ? 'beruehrt' : de < r ? 'schnitt' : 'keine') && Math.abs(X.sVal(ke.d) - de) < 1e-9);
+      if (ke.typ === 'schnitt') eq('Kugel–Ebene: Schnittkreisradius² = r² − d²', Math.abs(ke.rho2[0] / ke.rho2[1] - (r * r - de * de)) < 1e-9 && X.punktAufEbene(ke.F, E));
+      // Tangentialebene in einem Punkt der Kugel: Konstruktion über ganzzahlige Punkte (3|4|0)-Typ
+      const P0 = X.vAdd(K.m, X.vMul(K.r, [X.q(3), X.q(4), X.q(0)].map(c => X.qDiv(c, X.q(5))))), T = X.tangentialebene(K, P0);
+      eq('Tangentialebene: enthält P, Abstand des Mittelpunkts = Radius, Normale ∥ MP', T && X.punktAufEbene(P0, T) && Math.abs(X.sVal(X.abstandPunktEbene(K.m, T)) - r) < 1e-9 && X.kollinear(T.n, X.vSub(P0, K.m)) && X.kugelEbene(K, T).typ === 'beruehrt'); }
     { const n = rv(), m = rv(); if (!X.vNull(n) && !X.vNull(m)) { const E = { n, d: Qz(ri(-9, 9)) }, F = { n: m, d: Qz(ri(-9, 9)) }, lg = X.lageEbenen(E, F), par = X.vNull(X.cross(n, m));
       eq('Lage zweier Ebenen: parallel genau bei parallelen Normalenvektoren', par === (lg.typ !== 'schnitt'));
       if (lg.typ === 'schnitt') eq('Schnittgerade liegt in beiden Ebenen, Richtung ∥ n×m', X.punktAufEbene(lg.gerade.p, E) && X.punktAufEbene(lg.gerade.p, F) && X.orthogonal(lg.gerade.u, n) && X.orthogonal(lg.gerade.u, m) && !X.vNull(lg.gerade.u));

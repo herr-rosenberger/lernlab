@@ -130,6 +130,26 @@
     const qp = vSub(h.p, g.p), M = [[dot(g.u, g.u), qNeg(dot(g.u, h.u)), dot(qp, g.u)], [dot(g.u, h.u), qNeg(dot(h.u, h.u)), dot(qp, h.u)]], r = gauss(M), [l, m] = r.loesung;
     return { lambda: l, mu: m, F: vAdd(g.p, vMul(l, g.u)), G: vAdd(h.p, vMul(m, h.u)), M, gauss: r };
   };
+  // ---------- Kugeln: K = { m, r, r2 } mit Mittelpunkt m und Radius r (rational), r2 = r² ----------
+  const Kugel = (m, r) => { r = Q(r); if (qCmp(r, [0, 1]) <= 0) throw new Error('Radius muss positiv sein'); return { m, r, r2: qMul(r, r) }; };
+  const kugelTex = (K, name = 'K') => `${name}:\\ ${[0, 1, 2].map(k => qNull(K.m[k]) ? `x_{${k + 1}}^2` : `(x_{${k + 1}}${K.m[k][0] > 0 ? '-' : '+'}${qTex(qAbs(K.m[k]))})^2`).join('+')}=${qTex(K.r2)}`;
+  const kugelGerade = (K, g) => {                                                          // Schnitt Gerade–Kugel über quadratische Gleichung in λ
+    const pm = vSub(g.p, K.m), a = dot(g.u, g.u), b = qMul(Q(2), dot(g.u, pm)), c = qSub(dot(pm, pm), K.r2), D = qSub(qMul(b, b), qMul(qMul(Q(4), a), c));
+    const typ = qNull(D) ? 'beruehrt' : D[0] < 0 ? 'keine' : 'schnitt', res = { typ, a, b, c, D, d: abstandPunktGerade(K.m, g) };
+    if (typ === 'keine') return res;
+    const mitte = qNeg(qDiv(b, qMul(Q(2), a))); res.mitte = mitte;
+    if (typ === 'beruehrt') { res.lambdas = [mitte]; res.punkte = [vAdd(g.p, vMul(mitte, g.u))]; res.exakt = true; return res; }
+    const w = sqrtQ(D), off = sDiv(w, sQ(qMul(Q(2), a))); res.w = w; res.off = off; res.exakt = w.b === 1;
+    res.lamNum = [sVal(off) * -1 + mitte[0] / mitte[1], sVal(off) + mitte[0] / mitte[1]];
+    if (res.exakt) { const o = off.a; res.lambdas = [qSub(mitte, o), qAdd(mitte, o)]; res.punkte = res.lambdas.map(l => vAdd(g.p, vMul(l, g.u))); }
+    return res;
+  };
+  const kugelEbene = (K, E) => {                                                          // Schnitt Ebene–Kugel (Schnittkreis)
+    const z = qSub(dot(E.n, K.m), E.d), d2 = qDiv(qMul(z, z), dot(E.n, E.n)), c = qCmp(d2, K.r2);
+    return { typ: c > 0 ? 'keine' : c === 0 ? 'beruehrt' : 'schnitt', d2, d: abstandPunktEbene(K.m, E), F: lotfussEbene(K.m, E), rho2: qSub(K.r2, d2) };
+  };
+  const tangentialebene = (K, P) => { const v = vSub(P, K.m); return qNull(qSub(dot(v, v), K.r2)) ? ebeneAusPunktNormal(P, v) : null; };
+  const lageKugelPunkt = (K, P) => { const c = qCmp(betrag2(vSub(P, K.m)), K.r2); return c < 0 ? 'innen' : c === 0 ? 'auf' : 'aussen'; };
   const punktAufEbene = (P, E) => qNull(qSub(dot(E.n, P), E.d));
   const gleicheEbene = (E, F) => kollinear(E.n, F.n) && (() => { const i = E.n.findIndex(x => !qNull(x)), k = qDiv(F.n[i], E.n[i]); return qCmp(F.d, qMul(k, E.d)) === 0; })();
   const aufpunkt = E => ebeneZuParameter(E).p;
@@ -181,7 +201,7 @@
   const linearUnabhaengig = vs => rang(vs) === vs.length;
 
   // ---------- GeoGebra-Befehle (Weg C: zum Kopieren in die Eingabezeile) ----------
-  const BEFEHL = { schneide: ['Schneide', 'Intersect'], abstand: ['Abstand', 'Distance'], winkel: ['Winkel', 'Angle'], kreuzprodukt: ['Kreuzprodukt', 'Cross'], kugel: ['Kugel', 'Sphere'], ebene: ['Ebene', 'Plane'], strecke: ['Strecke', 'Segment'], gerade: ['Gerade', 'Line'], mittelpunkt: ['Mittelpunkt', 'Midpoint'], vektor: ['Vektor', 'Vector'] };
+  const BEFEHL = { tangente: ['Tangente', 'Tangent'], schneide: ['Schneide', 'Intersect'], abstand: ['Abstand', 'Distance'], winkel: ['Winkel', 'Angle'], kreuzprodukt: ['Kreuzprodukt', 'Cross'], kugel: ['Kugel', 'Sphere'], ebene: ['Ebene', 'Plane'], strecke: ['Strecke', 'Segment'], gerade: ['Gerade', 'Line'], mittelpunkt: ['Mittelpunkt', 'Midpoint'], vektor: ['Vektor', 'Vector'] };
   const gz = a => a[1] === 1 ? String(a[0]) : `(${qTxt(a)})`;                            // Zahl für GeoGebra, Brüche in Klammern
   const gt = v => `(${v.map(gz).join(', ')})`;
   function ggb(sprache = 'de') {
@@ -200,7 +220,7 @@
 
   LL.vektor = { q: Q, qAdd, qSub, qMul, qDiv, qNeg, qAbs, qCmp, qNull, qVal, qTex, qTxt, parseZahl, sqrtQ, sQ, sNeg, sAbs, sVal, sMul, sDiv, sAdd, sGleich, sTex, sTxt,
     V, vA, vAdd, vSub, vNeg, vMul, vNull, vGleich, dot, cross, spat, betrag2, betrag, kollinear, orthogonal, komplanar, winkelCos, winkelGrad, flaeche, dreiecksflaeche, volumen, kuerze, vTex, vTxt, parseVektor, parseGleichung,
-    Gerade, punktAufGerade, gleicheGerade, lageGeraden, lageEbenen, abstandPunktEbene, lotpunkteGeraden, lotfussEbene, spiegelEbene, abstandPunktGerade, lotfussGerade, abstandGeraden, geradeTex, ebeneAusPunktNormal, ebeneAusParameter, ebeneAusPunkten, ebeneZuParameter, punktAufEbene, gleicheEbene, aufpunkt, ebeneKoordTex, ebeneKoordTxt, ebeneParamTex, ebeneNormalenTex,
+    Gerade, punktAufGerade, gleicheGerade, lageGeraden, lageEbenen, abstandPunktEbene, lotpunkteGeraden, Kugel, kugelTex, kugelGerade, kugelEbene, tangentialebene, lageKugelPunkt, lotfussEbene, spiegelEbene, abstandPunktGerade, lotfussGerade, abstandGeraden, geradeTex, ebeneAusPunktNormal, ebeneAusParameter, ebeneAusPunkten, ebeneZuParameter, punktAufEbene, gleicheEbene, aufpunkt, ebeneKoordTex, ebeneKoordTxt, ebeneParamTex, ebeneNormalenTex,
     schnittGeradeEbene, spurpunkteEbene, spurpunkteGerade, spurgeradenEbene, besondereLage, gauss, linearkombination, rang, linearUnabhaengig, ggb };
   if (typeof module !== 'undefined') module.exports = LL.vektor;
 })();
