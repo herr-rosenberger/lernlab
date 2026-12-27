@@ -1,0 +1,240 @@
+{
+ "generator": {
+  "skript": "generator.js",
+  "module": [
+   "vektor.js"
+  ],
+  "anteil": 0.5
+ },
+ "aufgaben": [
+  {
+   "id": "f1",
+   "typ": "auswahl",
+   "frage": "Eine Gerade ist gegeben durch $g:\\ \\vec{x}=\\vec{p}+\\lambda\\cdot\\vec{u}$. Welche Aussage stimmt?",
+   "optionen": [
+    "Der Richtungsvektor $\\vec{u}$ gibt die Richtung an. Der Stützvektor $\\vec{p}$ ist der Ortsvektor eines Punktes von $g$.",
+    "Der Stützvektor $\\vec{p}$ gibt die Richtung an. Der Richtungsvektor $\\vec{u}$ ist der Ortsvektor eines Punktes von $g$.",
+    "Beide Vektoren geben die Richtung an, sie unterscheiden sich nur in der Länge.",
+    "Der Parameter $\\lambda$ gibt die Richtung der Geraden an."
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Die Rollen sind vertauscht: Der Stützvektor führt vom Ursprung zu einem Punkt der Geraden.",
+    "Der Stützvektor ist ein Ortsvektor und legt die Lage fest, nicht die Richtung.",
+    "$\\lambda$ ist nur eine Zahl, die man durchlaufen lässt, um die Punkte der Geraden zu erhalten."
+   ],
+   "erklaerung": "Setzt man $\\lambda=0$, erhält man den Stützpunkt. Der Richtungsvektor zeigt, in welche Richtung man von dort aus läuft."
+  },
+  {
+   "id": "f2",
+   "typ": "gerade",
+   "frage": "Stelle eine Gleichung der Geraden $g$ auf, die durch den Ursprung $O$ und den Punkt $P(2\\,|\\,-1\\,|\\,3)$ verläuft.",
+   "richtig": {
+    "p": [
+     0,
+     0,
+     0
+    ],
+    "u": [
+     2,
+     -1,
+     3
+    ]
+   },
+   "loesungTeX": "\\vec{x}=\\begin{pmatrix}0\\\\0\\\\0\\end{pmatrix}+\\lambda\\cdot\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}",
+   "hinweis": "Der Ortsvektor des Ursprungs ist der Nullvektor.",
+   "erklaerung": "Stützvektor $\\vec{o}=\\vec{0}$, Richtungsvektor $\\overrightarrow{OP}=\\vec{p}=\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}$. Hier ist der Ortsvektor von $P$ zugleich ein Richtungsvektor, weil die Gerade durch den Ursprung geht."
+  },
+  {
+   "id": "f3",
+   "typ": "auswahl",
+   "frage": "Welche Gleichung beschreibt dieselbe Gerade wie $g:\\ \\vec{x}=\\begin{pmatrix}1\\\\2\\\\3\\end{pmatrix}+\\lambda\\begin{pmatrix}2\\\\-4\\\\6\\end{pmatrix}$?",
+   "optionen": [
+    "$\\vec{x}=\\begin{pmatrix}3\\\\-2\\\\9\\end{pmatrix}+\\mu\\begin{pmatrix}1\\\\-2\\\\3\\end{pmatrix}$",
+    "$\\vec{x}=\\begin{pmatrix}1\\\\2\\\\3\\end{pmatrix}+\\mu\\begin{pmatrix}1\\\\2\\\\3\\end{pmatrix}$",
+    "$\\vec{x}=\\begin{pmatrix}2\\\\-4\\\\6\\end{pmatrix}+\\mu\\begin{pmatrix}1\\\\-2\\\\3\\end{pmatrix}$",
+    "$\\vec{x}=\\begin{pmatrix}0\\\\4\\\\1\\end{pmatrix}+\\mu\\begin{pmatrix}-1\\\\2\\\\-3\\end{pmatrix}$"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Der Stützpunkt stimmt, aber $(1,2,3)$ ist kein Vielfaches von $(2,-4,6)$. Die Richtung ist eine andere.",
+    "Die Richtung stimmt. Aber $(2,-4,6)$ liegt nicht auf $g$: Aus $1+2\\lambda=2$ folgt $\\lambda=\\tfrac12$, dann wäre $x_2=0$ statt $-4$.",
+    "Die Richtung stimmt. Aber $(0,4,1)$ liegt nicht auf $g$: $\\lambda=-\\tfrac12$ liefert $x_3=0$, nicht $1$."
+   ],
+   "erklaerung": "Zwei Geradengleichungen beschreiben dieselbe Gerade, wenn die Richtungsvektoren parallel sind und ein Stützpunkt der einen auf der anderen liegt. Hier: $\\lambda=1$ liefert $(3,-2,9)$, und $(1,-2,3)=\\tfrac12(2,-4,6)$."
+  },
+  {
+   "id": "f4",
+   "typ": "auswahl",
+   "frage": "Welche Angabe legt eine Ebene im Raum eindeutig fest?",
+   "optionen": [
+    "Drei Punkte, die nicht auf einer Geraden liegen",
+    "Zwei verschiedene Punkte",
+    "Ein Punkt und ein Richtungsvektor",
+    "Drei Punkte, die auf einer Geraden liegen"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Durch zwei Punkte gibt es unendlich viele Ebenen, sie drehen sich um die Verbindungsgerade.",
+    "Das legt nur eine Gerade fest.",
+    "Liegen die Punkte auf einer Geraden, sind die Spannvektoren parallel. Es gibt wieder unendlich viele Ebenen."
+   ],
+   "erklaerung": "Man braucht einen Stützpunkt und zwei linear unabhängige Spannvektoren, zum Beispiel $\\overrightarrow{AB}$ und $\\overrightarrow{AC}$. Alternativ genügt ein Punkt mit einem Normalenvektor."
+  },
+  {
+   "id": "f5",
+   "typ": "ebene",
+   "frage": "Gib eine Gleichung der $x_1x_2$-Ebene in Koordinatenform an.",
+   "richtig": {
+    "n": [
+     0,
+     0,
+     1
+    ],
+    "d": 0
+   },
+   "loesungTeX": "x_3=0",
+   "hinweis": "Welche Koordinate haben alle Punkte der x₁x₂-Ebene gemeinsam?",
+   "erklaerung": "Alle Punkte der $x_1x_2$-Ebene haben $x_3=0$. Der Normalenvektor ist $\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}$, und die Ebene geht durch den Ursprung, also $d=0$."
+  },
+  {
+   "id": "f6",
+   "typ": "ebene",
+   "frage": "Die Ebene $E$ geht durch $P(1\\,|\\,2\\,|\\,3)$ und hat den Normalenvektor $\\vec{n}=\\begin{pmatrix}2\\\\-1\\\\4\\end{pmatrix}$. Gib eine Koordinatengleichung an.",
+   "richtig": {
+    "n": [
+     2,
+     -1,
+     4
+    ],
+    "d": 12
+   },
+   "punkte": [
+    {
+     "name": "P",
+     "p": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "loesungTeX": "2x_1-x_2+4x_3=12",
+   "hinweis": "Setze die Koordinaten von P in 2x₁ − x₂ + 4x₃ ein, das ergibt d.",
+   "erklaerung": "Ansatz: $2x_1-x_2+4x_3=d$. Mit $P$: $d=2\\cdot1-2+4\\cdot3=12$."
+  },
+  {
+   "id": "f7",
+   "typ": "ebene",
+   "frage": "Die Ebene $E$ schneidet die Koordinatenachsen in $A(2\\,|\\,0\\,|\\,0)$, $B(0\\,|\\,3\\,|\\,0)$ und $C(0\\,|\\,0\\,|\\,6)$. Bestimme eine Koordinatengleichung von $E$.",
+   "richtig": {
+    "n": [
+     3,
+     2,
+     1
+    ],
+    "d": 6
+   },
+   "spann": [
+    [
+     -2,
+     3,
+     0
+    ],
+    [
+     -2,
+     0,
+     6
+    ]
+   ],
+   "spannNamen": [
+    "$\\overrightarrow{AB}$",
+    "$\\overrightarrow{AC}$"
+   ],
+   "punkte": [
+    {
+     "name": "A",
+     "p": [
+      2,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "B",
+     "p": [
+      0,
+      3,
+      0
+     ]
+    },
+    {
+     "name": "C",
+     "p": [
+      0,
+      0,
+      6
+     ]
+    }
+   ],
+   "loesungTeX": "3x_1+2x_2+x_3=6",
+   "hinweis": "Kreuzprodukt von AB und AC, oder die Achsenabschnittsform x₁/2 + x₂/3 + x₃/6 = 1 mit 6 durchmultiplizieren.",
+   "erklaerung": "$\\overrightarrow{AB}=\\begin{pmatrix}-2\\\\3\\\\0\\end{pmatrix}$, $\\overrightarrow{AC}=\\begin{pmatrix}-2\\\\0\\\\6\\end{pmatrix}$, $\\vec{n}=\\overrightarrow{AB}\\times\\overrightarrow{AC}=\\begin{pmatrix}18\\\\12\\\\6\\end{pmatrix}$, gekürzt $\\begin{pmatrix}3\\\\2\\\\1\\end{pmatrix}$. Mit $A$: $d=6$. Alternativ: $\\frac{x_1}{2}+\\frac{x_2}{3}+\\frac{x_3}{6}=1$, mal 6."
+  },
+  {
+   "id": "f8",
+   "typ": "vektor",
+   "parallel": true,
+   "frage": "Gib einen Normalenvektor der Ebene $E:\\ 2x_1-3x_2+x_3=5$ an.",
+   "richtig": [
+    2,
+    -3,
+    1
+   ],
+   "toleranz": 0.005,
+   "loesungTeX": "\\begin{pmatrix}2\\\\-3\\\\1\\end{pmatrix}",
+   "hinweis": "Die Faktoren vor x₁, x₂, x₃ sind die Koordinaten des Normalenvektors.",
+   "erklaerung": "Aus der Koordinatenform $n_1x_1+n_2x_2+n_3x_3=d$ liest man $\\vec{n}=\\begin{pmatrix}2\\\\-3\\\\1\\end{pmatrix}$ direkt ab. Jedes Vielfache ist ebenfalls ein Normalenvektor."
+  },
+  {
+   "id": "f9",
+   "typ": "auswahl",
+   "frage": "Liegt der Punkt $P(1\\,|\\,1\\,|\\,1)$ in der Ebene $E:\\ x_1+2x_2-3x_3=0$?",
+   "optionen": [
+    "Ja, die linke Seite ergibt 0",
+    "Nein, die linke Seite ergibt 2",
+    "Nein, die linke Seite ergibt 6"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Rechne noch einmal: $1+2\\cdot1-3\\cdot1$.",
+    "Der Koeffizient von $x_3$ ist $-3$, nicht $+3$."
+   ],
+   "erklaerung": "Punktprobe: $1+2\\cdot1-3\\cdot1=0$. Die Gleichung ist erfüllt, also liegt $P$ in $E$."
+  },
+  {
+   "id": "f10",
+   "typ": "gerade",
+   "frage": "Die Gerade $g$ geht durch $P(1\\,|\\,2\\,|\\,3)$ und verläuft parallel zur $x_3$-Achse. Gib eine Gleichung von $g$ an.",
+   "richtig": {
+    "p": [
+     1,
+     2,
+     3
+    ],
+    "u": [
+     0,
+     0,
+     1
+    ]
+   },
+   "loesungTeX": "\\vec{x}=\\begin{pmatrix}1\\\\2\\\\3\\end{pmatrix}+\\lambda\\cdot\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}",
+   "hinweis": "Welcher Vektor zeigt in Richtung der x₃-Achse?",
+   "erklaerung": "Die $x_3$-Achse hat den Richtungsvektor $\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}$. Die Gerade bekommt dieselbe Richtung und den Stützpunkt $P$."
+  }
+ ]
+}

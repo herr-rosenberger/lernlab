@@ -47,6 +47,7 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 
 | App | Fach | Lehrplanbezug |
 |---|---|---|
+| [Geraden und Ebenen aufstellen](https://herr-rosenberger.github.io/lernlab/lernapps/13/geraden-ebenen-aufstellen/) | Mathematik | M13 3 Geraden und Ebenen im Raum: Gleichungen von Geraden und Ebenen aufstellen (Parameterform, Koordinatenform), Punktprobe, Spurpunkte, Normalenvektor |
 | [Stammfunktionen und Integrale üben](https://herr-rosenberger.github.io/lernlab/lernapps/13/integrale-ueben/) | Mathematik | Integralrechnung: Stammfunktionen, bestimmtes Integral, Integrationsregeln |
 | [Vektorrechnung auffrischen](https://herr-rosenberger.github.io/lernlab/lernapps/13/vektorrechnung-auffrischen/) | Mathematik | Grundlagen für „Geraden und Ebenen im Raum“: Vektoren, Skalarprodukt, Kreuzprodukt, Flächen- und Volumenberechnung, Linearkombination (Wiederholung aus Klasse 12) |
 

@@ -2,6 +2,10 @@
 // Typen: "auswahl" {optionen[], richtig:Index} · "zahl" {richtig:Zahl, toleranz?, einheit?, exakt?} · "text" {richtig:[Strings]}
 // · "term" {richtig:"x^2/2", f:"x", punkte?[]}: Stammfunktion eintippen, geprüft bis auf +C (braucht js/term.js). loesungTeX? überschreibt die angezeigte Lösung.
 // · "vektor" {richtig:[x,y,z], toleranz?, diagnosen?:[{vektor:[x,y,z], text}]}: drei Koordinaten eintippen. Mit senkrecht:[[x,y,z],…] zählt jeder Vektor ≠ 0, der auf allen angegebenen senkrecht steht (richtig = Beispiel).
+//   Auch mit parallel:true: jeder Vektor ≠ 0, der zu richtig parallel ist (Vielfache zählen).
+// · "gerade" {richtig:{p:[x,y,z], u:[x,y,z]}, diagnosen?:[{richtung:[…]|stuetz:[…]|gerade:{p,u}, text}]}: Stütz- und Richtungsvektor eintippen. Jede Darstellung derselben Geraden zählt (braucht js/vektor.js nicht, rechnet mit Gleitkommazahlen).
+// · "ebene" {richtig:{n:[x,y,z], d}, spann?:[[…],[…]], spannNamen?:[TeX,TeX], punkte?:[{name,p}], diagnosen?:[{normale:[…]|ebene:{n,d}, text}]}: Koordinatengleichung wie 2x1 - x2 + 3x3 = 4 eintippen (braucht js/vektor.js). Jede gleichwertige Gleichung zählt.
+//   Beide Typen brauchen loesungTeX. Bei „ebene“ erkennt die App typische Fehler selbst: richtiger Normalenvektor mit falschem d, Normalenvektor nicht senkrecht zu den Spannvektoren, Punkte der Ebene erfüllen die Gleichung nicht.
 // Optional je Aufgabe: hinweis, erklaerung, bild + bildAlt (Alternativtext Pflicht), optional bildText (Werte der Grafik als Text, aufklappbar für Screenreader). Formeln: $…$ (KaTeX). Arbeitsblatt: ?arbeitsblatt bzw. ?arbeitsblatt&loesung.
 // Falsch beantwortete Aufgaben kommen in der nächsten Runde bevorzugt wieder (nur im Speicher, es wird nichts gespeichert).
 // Aufgabengenerator (optional): "generator": {"skript": "generator.js", "module": ["schaltung.js"], "anteil": 0.5} in aufgaben.json. Das Skript setzt LernLab.generatoren = [{id, erzeuge()}];
@@ -18,7 +22,9 @@
   const mathe = el => (window.LernLab && LernLab.mathe) ? LernLab.mathe(el) : null;
   const bild = t => t.bild ? `<figure class="fig"><img src="${esc(t.bild)}" alt="${esc(t.bildAlt || '')}">${t.bildText ? `<details class="bildtext"><summary>Grafik als Text beschreiben</summary><p>${esc(t.bildText)}</p></details>` : ''}</figure>` : '';
   const hilfe = t => t.typ === 'term' ? '<p class="muted">Schreibweise: x^2, e^(2x), ln|x|, sin(3x), Brüche mit /. Setze Klammern, wenn der Nenner oder Exponent aus mehreren Zeichen besteht. Ein +C darfst du anhängen.</p>'
-    : t.typ === 'vektor' ? '<p class="muted">Trage die drei Koordinaten ein. Erlaubt sind ganze Zahlen, Brüche wie 3/5 und Dezimalzahlen wie 0,6.</p>'
+    : t.typ === 'vektor' ? '<p class="muted">Trage die drei Koordinaten ein. Erlaubt sind ganze Zahlen, Brüche wie 3/5 und Dezimalzahlen wie 0,6.' + (t.parallel ? ' Jeder Vektor mit der gesuchten Richtung ist richtig, auch ein Vielfaches.' : '') + '</p>'
+    : t.typ === 'gerade' ? '<p class="muted">Trage Stützvektor und Richtungsvektor ein. Jede richtige Darstellung der Geraden zählt, auch mit einem anderen Punkt oder einem Vielfachen als Richtungsvektor. Erlaubt sind ganze Zahlen, Brüche wie 3/5 und Dezimalzahlen wie 0,6.</p>'
+    : t.typ === 'ebene' ? '<p class="muted">Schreibe die Gleichung in Koordinatenform, zum Beispiel <code>2x1 - x2 + 3x3 = 4</code>. Gleichwertige Gleichungen (auch umgestellt oder mit anderem Faktor) zählen. Brüche schreibst du mit /.</p>'
     : t.typ === 'zahl' && t.exakt ? '<p class="muted">Gib den exakten Wert (z. B. ln(2), e-1, pi/2) oder eine Dezimalzahl mit zwei Nachkommastellen ein.</p>' : '';
   const q = new URLSearchParams(location.search);
   let tasks = [], schwach = new Set(), run = null, gen = [], genAnteil = 0.5, schwachGen = new Set(), genZaehler = 0;
@@ -27,16 +33,30 @@
   const skalar3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], laenge3 = a => Math.hypot(a[0], a[1], a[2]);
   const vektorOk = (t, v) => {   // senkrecht: [Vektoren] = jede nicht verschwindende Lösung senkrecht dazu zählt, sonst Koordinaten vergleichen
     if (t.senkrecht) { const n = laenge3(v); return n > 1e-9 && t.senkrecht.every(w => Math.abs(skalar3(v, w)) <= 1e-9 * (1 + n * laenge3(w))); }
+    if (t.parallel) return par3(v, t.richtig);
     return t.richtig.every((x, i) => Math.abs(v[i] - x) <= (t.toleranz || 0.005) + 1e-9);
   };
+  // Geraden und Ebenen mit Gleitkommazahlen (Eingaben sind Brüche oder Dezimalzahlen; die Toleranz fängt Rundung ab)
+  const kreuz3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], diff3 = (a, b) => a.map((x, i) => x - b[i]);
+  const par3 = (a, b) => laenge3(a) > 1e-9 && laenge3(b) > 1e-9 && laenge3(kreuz3(a, b)) <= 1e-9 * (1 + laenge3(a) * laenge3(b));
+  const aufGerade = (P, g) => { const d = diff3(P, g.p); return laenge3(d) <= 1e-9 * (1 + laenge3(P)) || par3(d, g.u); };
+  const geradeOk = (g, h) => par3(g.u, h.u) && aufGerade(h.p, g);
+  const ebeneFaktor = (E, F) => { const i = E.n.reduce((m, x, k) => Math.abs(x) > Math.abs(E.n[m]) ? k : m, 0); return F.n[i] / E.n[i]; };   // F.n = k·E.n ?
+  const ebeneOk = (E, F) => par3(E.n, F.n) && Math.abs(F.d - ebeneFaktor(E, F) * E.d) <= 1e-9 * (1 + Math.abs(F.d));
+  const liegtIn = (P, E) => Math.abs(skalar3(E.n, P) - E.d) <= 1e-9 * (1 + Math.abs(E.d) + laenge3(E.n) * laenge3(P));
+  const qf = x => x[0] / x[1];
+  const leseEbene = text => { const X = window.LernLab && LernLab.vektor, r = X && X.parseGleichung(text); return r ? { n: r.n.map(qf), d: qf(r.d) } : null; };
   const korrekt = (t, v) => t.typ === 'auswahl' ? +v === t.richtig
     : t.typ === 'vektor' ? vektorOk(t, v)
+    : t.typ === 'gerade' ? geradeOk(t.richtig, v)
+    : t.typ === 'ebene' ? ebeneOk(t.richtig, v)
     : t.typ === 'term' ? LernLab.term.istStammfunktion(v, t.richtig, t.punkte)
     : t.typ === 'zahl' ? Math.abs(num(v) - t.richtig) <= (t.toleranz || 0) + 1e-9
     : t.richtig.map(norm).includes(norm(v));
   const loesung = t => t.loesungTeX ? '$' + t.loesungTeX + '$' : t.typ === 'auswahl' ? t.optionen[t.richtig]
     : t.typ === 'term' ? t.richtig
     : t.typ === 'zahl' ? String(t.richtig).replace('.', ',') + (t.einheit ? ' ' + t.einheit : '')
+    : t.typ === 'gerade' || t.typ === 'ebene' ? '(Lösung fehlt)'
     : t.typ === 'vektor' ? '(' + t.richtig.map(x => String(x).replace('.', ',')).join(' | ') + ')' : t.richtig[0];
 
   // Erzeugte Aufgaben: Familien, in denen zuletzt Fehler passiert sind, kommen zuerst; doppelte Fragetexte werden vermieden.
@@ -68,6 +88,11 @@
           `<label class="opt"><input type="radio" name="a" value="${k}"><span>${esc(o)}</span></label>`).join('') + '</fieldset>';
     } else if (t.typ === 'vektor') {
       eingabe = `<fieldset class="vekt"><legend class="visually-hidden">Antwort als Vektor mit drei Koordinaten</legend><div class="vspalte">${['₁', '₂', '₃'].map((u, i) => `<input id="a${i + 1}" name="a${i + 1}" type="text" aria-label="Koordinate x${u}" spellcheck="false" autocapitalize="off" autocomplete="off">`).join('')}</div></fieldset>${hilfe(t)}`;
+    } else if (t.typ === 'gerade') {
+      const feld = (pre, titel) => `<fieldset class="vekt"><legend>${titel}</legend><div class="vspalte">${['₁', '₂', '₃'].map((u, i) => `<input name="${pre}${i + 1}" type="text" aria-label="${titel}, Koordinate x${u}" spellcheck="false" autocapitalize="off" autocomplete="off">`).join('')}</div></fieldset>`;
+      eingabe = `<div class="gerade-eingabe"><span class="gname">g:&nbsp;$\\vec{x}=$</span>${feld('p', 'Stützvektor')}<span class="gname">$+\\;\\lambda\\cdot$</span>${feld('u', 'Richtungsvektor')}</div>${hilfe(t)}`;
+    } else if (t.typ === 'ebene') {
+      eingabe = `<label class="visually-hidden" for="a">Ebenengleichung in Koordinatenform</label><div class="row"><span>E:</span><input id="a" name="a" type="text" class="ebene" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="2x1 - x2 + 3x3 = 4"></div>${hilfe(t)}`;
     } else {
       eingabe = `<label class="visually-hidden" for="a">Deine Antwort</label><div class="row">${t.typ === 'term' ? '<span>F(x) =</span>' : ''}<input id="a" name="a" type="text" class="${t.typ}" ${t.typ === 'zahl' && !t.exakt ? 'inputmode="decimal"' : ''} spellcheck="false" autocapitalize="off" autocomplete="off">${t.einheit ? `<span>${esc(t.einheit)}</span>` : ''}</div>${hilfe(t)}`;
     }
@@ -82,26 +107,64 @@
 
   function pruefen(t) {
     const f = document.getElementById('f'), el = f.elements.a;
-    const v = t.typ === 'auswahl' ? (f.querySelector('input:checked') || {}).value : t.typ === 'vektor' ? [1, 2, 3].map(i => f.elements['a' + i].value) : el.value;
+    const v = t.typ === 'auswahl' ? (f.querySelector('input:checked') || {}).value : t.typ === 'vektor' ? [1, 2, 3].map(i => f.elements['a' + i].value) : t.typ === 'gerade' ? { p: [1, 2, 3].map(i => f.elements['p' + i].value), u: [1, 2, 3].map(i => f.elements['u' + i].value) } : el.value;
     const fb = document.getElementById('fb');
     if (t.typ === 'vektor') {
       if (v.some(x => String(x).trim() === '')) { fb.innerHTML = '<p class="feedback nok">Fülle alle drei Koordinaten aus.</p>'; return; }
       if (v.some(x => isNaN(num(x)))) { fb.innerHTML = '<p class="feedback nok">Eine Koordinate ist keine Zahl. Schreibe zum Beispiel 3, -1,5 oder 3/5.</p>'; return; }
     }
+    if (t.typ === 'gerade') {
+      const alle = [...v.p, ...v.u];
+      if (alle.some(x => String(x).trim() === '')) { fb.innerHTML = '<p class="feedback nok">Fülle alle sechs Koordinaten aus.</p>'; return; }
+      if (alle.some(x => isNaN(num(x)))) { fb.innerHTML = '<p class="feedback nok">Eine Koordinate ist keine Zahl. Schreibe zum Beispiel 3, -1,5 oder 3/5.</p>'; return; }
+      if (v.u.every(x => Math.abs(num(x)) < 1e-12)) { fb.innerHTML = '<p class="feedback nok">Der Richtungsvektor darf nicht der Nullvektor sein. Er gibt ja die Richtung der Geraden an.</p>'; return; }
+    }
+    let E = null;
+    if (t.typ === 'ebene') {
+      if (String(v).trim() === '') { fb.innerHTML = '<p class="feedback nok">Gib zuerst eine Gleichung ein.</p>'; return; }
+      E = leseEbene(v);
+      if (!E) { fb.innerHTML = '<p class="feedback nok">Das kann ich nicht als Ebenengleichung lesen. Schreibe zum Beispiel <code>2x1 - x2 + 3x3 = 4</code> mit genau einem Gleichheitszeichen und mindestens einer Variablen x1, x2 oder x3.</p>'; return; }
+    }
     if (v === undefined || String(v).trim() === '') { fb.innerHTML = '<p class="feedback nok">Gib zuerst eine Antwort ein.</p>'; return; }
     if (t.typ === 'zahl' && isNaN(num(v))) { fb.innerHTML = '<p class="feedback nok">Das ist keine Zahl. Schreibe zum Beispiel 3,5.</p>'; return; }
     if (t.typ === 'term') { try { LernLab.term.parse(v); } catch (e) { fb.innerHTML = `<p class="feedback nok">Das kann ich nicht lesen: ${esc(e.message)}. Prüfe Klammern und Schreibweise.</p>`; return; } }
-    const vz = t.typ === 'vektor' ? v.map(num) : v, ok = korrekt(t, vz);
+    const vz = t.typ === 'vektor' ? v.map(num) : t.typ === 'gerade' ? { p: v.p.map(num), u: v.u.map(num) } : t.typ === 'ebene' ? E : v, ok = korrekt(t, vz);
     if (t.erzeugt) ok ? schwachGen.delete(t.familie) : schwachGen.add(t.familie); else ok ? schwach.delete(t.id) : schwach.add(t.id);
     if (ok) run.punkte++; else run.falsch.push(t);
     f.querySelectorAll('input').forEach(i => i.disabled = true);
     let diag = '';   // typischer Fehler erkannt?
     if (!ok && t.typ === 'zahl' && t.diagnosen) { const w = num(v), h = t.diagnosen.find(x => Math.abs(w - x.wert) <= Math.max(1e-9, Math.abs(x.wert) * 0.01)); if (h) diag = `<p class="muted"><strong>Möglicher Fehler:</strong> ${esc(h.text)}</p>`; }
     else if (!ok && t.typ === 'vektor' && t.diagnosen) { const h = t.diagnosen.find(x => x.vektor.every((c, i) => Math.abs(vz[i] - c) <= Math.max(1e-9, Math.abs(c) * 0.01, t.toleranz || 0.005))); if (h) diag = `<p class="muted"><strong>Möglicher Fehler:</strong> ${esc(h.text)}</p>`; }
+    else if (!ok && t.typ === 'gerade') { const t1 = diagGerade(t, vz); if (t1) diag = `<p class="muted"><strong>Möglicher Fehler:</strong> ${esc(t1)}</p>`; }
+    else if (!ok && t.typ === 'ebene') { const t1 = diagEbene(t, vz); if (t1) diag = `<p class="muted"><strong>Möglicher Fehler:</strong> ${esc(t1)}</p>`; }
     else if (!ok && t.typ === 'auswahl' && t.optionHinweise && t.optionHinweise[+v]) diag = `<p class="muted"><strong>Zu deiner Antwort:</strong> ${esc(t.optionHinweise[+v])}</p>`;
     fb.innerHTML = `<p class="feedback ${ok ? 'ok' : 'nok'}"><strong>${ok ? 'Richtig.' : 'Nicht ganz.'}</strong>${ok ? '' : ' Richtig ist: ' + esc(loesung(t)) + '.'}</p>${diag}${t.erklaerung ? `<p class="muted">${esc(t.erklaerung)}</p>` : ''}`;
     const b = document.getElementById('ok'); b.textContent = run.i + 1 < run.liste.length ? 'Weiter' : 'Ergebnis'; b.focus();
     run.beantwortet = true; mathe(fb);
+  }
+
+  function diagGerade(t, g) {
+    for (const h of t.diagnosen || []) {
+      if (h.gerade && geradeOk(h.gerade, g)) return h.text;
+      if (h.richtung && par3(h.richtung, g.u)) return h.text;
+      if (h.stuetz && laenge3(diff3(h.stuetz, g.p)) <= 1e-6) return h.text;
+    }
+    if (par3(g.u, t.richtig.u)) return 'Die Richtung stimmt, aber dein Stützvektor gehört nicht zu einem Punkt der gesuchten Geraden. Prüfe: Setze den Stützvektor als Punkt in die Gerade ein.';
+    if (aufGerade(g.p, t.richtig)) return 'Dein Stützpunkt liegt auf der Geraden, aber der Richtungsvektor hat die falsche Richtung. Er ist ein Verbindungsvektor „Spitze minus Fuß“ zweier Punkte der Geraden.';
+    return '';
+  }
+  function diagEbene(t, E) {
+    for (const h of t.diagnosen || []) {
+      if (h.ebene && ebeneOk(h.ebene, E)) return h.text;
+      if (h.normale && par3(h.normale, E.n)) return h.text;
+    }
+    const R = t.richtig;
+    if (par3(E.n, R.n)) { const k = ebeneFaktor(R, E); return Math.abs(E.d + k * R.d) <= 1e-9 * (1 + Math.abs(E.d)) && Math.abs(R.d) > 1e-9 ? 'Der Normalenvektor stimmt, aber das Vorzeichen von d ist verkehrt. Es gilt n∘P = d mit einem Punkt P der Ebene, nicht −d.' : 'Der Normalenvektor stimmt, aber d passt nicht. Berechne d, indem du die Koordinaten eines Punktes der Ebene in n₁x₁ + n₂x₂ + n₃x₃ einsetzt.'; }
+    const nr = (t.spann || []).map((s, i) => [s, (t.spannNamen || [])[i]]).filter(([s]) => Math.abs(skalar3(E.n, s)) > 1e-9 * (1 + laenge3(E.n) * laenge3(s)));
+    if (nr.length) { const nm = nr.map(([, n]) => n).filter(Boolean); return 'Dein Normalenvektor (' + E.n.map(x => String(Math.round(x * 1000) / 1000).replace('.', ',')).join('|') + ') steht nicht senkrecht auf ' + (nm.length ? nm.join(' und ') : nr.length > 1 ? 'beiden Spannvektoren' : 'einem der Spannvektoren') + '. Kontrolliere das Kreuzprodukt oder das Skalarprodukt.'; }
+    const aus = (t.punkte || []).filter(P => !liegtIn(P.p, E));
+    if (aus.length) return 'Der Punkt ' + aus.map(P => P.name).join(' und ') + ' erfüllt deine Gleichung nicht. Mache die Punktprobe: Setze die Koordinaten in die linke Seite ein.';
+    return '';
   }
 
   function weiter() { run.i++; run.i < run.liste.length ? frage() : ergebnis(); }
@@ -118,13 +181,14 @@
     document.querySelector('.app-layout').classList.add('einspaltig');
     root.innerHTML = `<div class="row noprint"><button class="btn" type="button" onclick="print()">Drucken</button></div>
       <h2>${mitLoesung ? 'Lösungen' : 'Arbeitsblatt'}</h2><p>Name: ______________________ Datum: ____________</p>
-      <ol class="ab">${tasks.map(t => `<li>${esc(t.frage)}${bild(t)}${t.typ === 'auswahl' ? '<ul class="ab-opt">' + t.optionen.map(o => `<li>${esc(o)}</li>`).join('') + '</ul>' : t.typ === 'vektor' ? '<br>(&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;|&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;|&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;)' : '<br>' + (t.typ === 'term' ? 'F(x) = ' : '') + '<span class="ab-line"></span> ' + esc(t.einheit || '')}${mitLoesung ? `<div class="ab-lsg">Lösung: ${esc(loesung(t))}</div>` : ''}</li>`).join('')}</ol>`;
+      <ol class="ab">${tasks.map(t => `<li>${esc(t.frage)}${bild(t)}${t.typ === 'auswahl' ? '<ul class="ab-opt">' + t.optionen.map(o => `<li>${esc(o)}</li>`).join('') + '</ul>' : t.typ === 'gerade' ? '<br>g: x = (&nbsp;' + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;|&nbsp;'.repeat(2) + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;) + λ · (&nbsp;' + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;|&nbsp;'.repeat(2) + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;)' : t.typ === 'ebene' ? '<br>E: <span class="ab-line" style="min-width:12rem"></span>' : t.typ === 'vektor' ? '<br>(&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;|&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;|&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;)' : '<br>' + (t.typ === 'term' ? 'F(x) = ' : '') + '<span class="ab-line"></span> ' + esc(t.einheit || '')}${mitLoesung ? `<div class="ab-lsg">Lösung: ${esc(loesung(t))}</div>` : ''}</li>`).join('')}</ol>`;
     mathe(root);
   }
 
   fetch('aufgaben.json').then(r => r.json()).then(d => { tasks = d.aufgaben; const merk = document.querySelector('.merk'); if (merk) mathe(merk); if (q.has('arbeitsblatt')) return arbeitsblatt(q.has('loesung'));
       return (async () => {
-        if (d.generator) { try { if (!(window.LernLab && LernLab.gen)) await skript(new URL('generator.js', SRC)); for (const m of d.generator.module || []) await skript(new URL(m, SRC)); await skript(new URL(d.generator.skript, location.href)); gen = LernLab.generatoren || []; genAnteil = d.generator.anteil == null ? 0.5 : d.generator.anteil; } catch (e) { gen = []; } }
+        const geladen = new Set(); if (tasks.some(t => t.typ === 'ebene') && !(window.LernLab && LernLab.vektor)) { try { await skript(new URL('vektor.js', SRC)); geladen.add('vektor.js'); } catch (e) { /* Ebenen-Aufgaben melden den Fehler beim Prüfen */ } }
+        if (d.generator) { try { if (!(window.LernLab && LernLab.gen)) await skript(new URL('generator.js', SRC)); for (const m of d.generator.module || []) if (!geladen.has(m)) await skript(new URL(m, SRC)); await skript(new URL(d.generator.skript, location.href)); gen = LernLab.generatoren || []; genAnteil = d.generator.anteil == null ? 0.5 : d.generator.anteil; } catch (e) { gen = []; } }
         start(); })();
     function start() {
       root.insertAdjacentHTML('afterend', '<p class="muted noprint">Für den Unterricht: <a href="?arbeitsblatt">Arbeitsblatt drucken</a> oder <a href="?arbeitsblatt&amp;loesung">Arbeitsblatt mit Lösungen</a>.</p>');

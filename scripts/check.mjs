@@ -37,6 +37,8 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
     }
     else if (t.typ === 'text') { if (!Array.isArray(t.richtig) || !t.richtig.length) err(w, '"richtig" muss eine Liste sein'); }
     else if (t.typ === 'vektor') { if (!Array.isArray(t.richtig) || t.richtig.length !== 3 || !t.richtig.every(Number.isFinite)) err(w, '"richtig" muss drei Zahlen enthalten'); if (!t.loesungTeX) err(w, 'loesungTeX fehlt'); }
+    else if (t.typ === 'gerade') { const r = t.richtig; if (!r || ![r.p, r.u].every(v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite))) err(w, '"richtig" braucht p und u mit je drei Zahlen'); else if (r.u.every(c => c === 0)) err(w, 'Richtungsvektor ist der Nullvektor'); if (!t.loesungTeX) err(w, 'loesungTeX fehlt'); }
+    else if (t.typ === 'ebene') { const r = t.richtig; if (!r || !Array.isArray(r.n) || r.n.length !== 3 || !r.n.every(Number.isFinite) || !Number.isFinite(r.d) || r.n.every(c => c === 0)) err(w, '"richtig" braucht n (drei Zahlen, nicht alle 0) und d'); if (!t.loesungTeX) err(w, 'loesungTeX fehlt'); }
     else err(w, `Unbekannter typ "${t.typ}"`);
     if (t.bild) { if (!t.bildAlt) err(w, 'bildAlt (Alternativtext) fehlt'); if (!existsSync(join(dirname(f), t.bild))) err(w, `Bild fehlt: ${t.bild}`); }
   }
@@ -130,10 +132,28 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
         else if (m.art === 'lk') ok = vn(m.c, m.a.map((x, i) => m.l * x + m.m * m.b[i])) && nah(r, m.frageL ? m.l : m.m);
         else if (m.art === 'senkrecht') ok = hyp(m.beispiel) > 0 && m.senkrecht.every(w => Math.abs(pd(m.beispiel, w)) < 1e-9) && vn(r, m.beispiel);
         else if (m.art === 'lage') { const gl = pd(m.a, m.b), kr = hyp(m.a) ** 2 * hyp(m.b) ** 2 - gl ** 2, ist = Math.abs(gl) < 1e-9 ? 'ortho' : Math.abs(kr) < 1e-9 ? 'kolli' : 'weder'; ok = ist === m.erwartet && /senkrecht aufeinander|kollinear|weder/.test(t.optionen[0]) && ((ist === 'ortho') === /senkrecht aufeinander/.test(t.optionen[0])); }
+        else if (m.art === 'gerade_pp') { const g = t.richtig, kr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], nul = a => hyp(a) < 1e-9; ok = !nul(g.u) && nul(kr(g.u, df(m.B, m.A))) && nul(kr(df(m.A, g.p), g.u)) && nul(kr(df(m.B, g.p), g.u)); }
+        else if (m.art === 'gerade_par') { const g = t.richtig, kr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], nul = a => hyp(a) < 1e-9; ok = !nul(g.u) && nul(kr(g.u, m.hu)) && nul(kr(df(m.P, g.p), g.u)); }
+        else if (m.art === 'richtung') { const kr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; ok = hyp(r) > 0 && hyp(kr(r, df(m.B, m.A))) < 1e-9 && t.parallel === true; }
+        else if (m.art === 'lambda') ok = vn(r, m.p.map((x, i) => x + m.k * m.u[i])) && t.frage.includes(`\\lambda=${m.k}$`);
+        else if (m.art === 'punktprobe') { const kr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], d = df(m.P, m.p), liegt = hyp(kr(d, m.u)) < 1e-9, k = pd(d, m.u) / pd(m.u, m.u);
+          ok = liegt === m.liegt && (t.optionen[t.richtig].startsWith('Ja') === liegt) && (!liegt || t.optionen[t.richtig].includes(`\\lambda=${Math.round(k * 1e6) / 1e6}$`)) && new Set(t.optionen).size === 3; }
+        else if (m.art === 'spur') { const kr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; ok = Math.abs(r[m.i]) < 1e-9 && hyp(kr(df(r, m.p), m.u)) < 1e-9; }
+        else if (m.art === 'ebene_3p') { const E = t.richtig; ok = hyp(E.n) > 0 && [m.A, m.B, m.C].every(P => Math.abs(pd(E.n, P) - E.d) < 1e-9) && t.spann.length === 2; }
+        else if (m.art === 'ebene_pn') { const E = t.richtig, kr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; ok = hyp(kr(E.n, m.n)) < 1e-9 && Math.abs(pd(E.n, m.P) - E.d) < 1e-9 && hyp(E.n) > 0; }
+        else if (m.art === 'ebene_a') { const P = [...m.Q]; P[m.j] = r; ok = Math.abs(pd(m.n, P) - m.d) < 1e-9; }
         else { ok = false; grund = 'unbekannte Modellart ' + m.art; }
         if (!ok) err(w, `Gegenprobe weicht ab (${m.art}) ${grund}: ${t.frage.slice(0, 80)}`);
       }
-      if (t.typ === 'vektor') {
+      if (t.typ === 'gerade' || t.typ === 'ebene') {
+        const kr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], nul = a => Math.hypot(...a) < 1e-9;
+        if (!t.loesungTeX) err(w, 'loesungTeX fehlt');
+        for (const x of t.diagnosen || []) { const v = x.richtung || x.normale || x.stuetz; if (!x.text || (v && (!Array.isArray(v) || v.length !== 3 || !v.every(Number.isFinite)))) err(w, 'ungültige Diagnose');
+          else if (x.richtung && nul(kr(x.richtung, t.richtig.u))) err(w, 'Diagnose gilt für eine richtige Richtung'); else if (x.normale && nul(kr(x.normale, t.richtig.n))) err(w, 'Diagnose gilt für den richtigen Normalenvektor'); }
+        if (t.typ === 'ebene') for (const P of t.punkte || []) if (Math.abs(t.richtig.n.reduce((s, c, i) => s + c * P.p[i], 0) - t.richtig.d) > 1e-9) err(w, `Punkt ${P.name} liegt nicht in der richtigen Ebene`);
+        if (t.typ === 'ebene') for (const sp of t.spann || []) if (Math.abs(t.richtig.n.reduce((s, c, i) => s + c * sp[i], 0)) > 1e-9) err(w, 'Spannvektor nicht senkrecht zum Normalenvektor');
+      } else if (t.typ === 'vektor') {
+        if (t.parallel) for (const x of t.diagnosen || []) if (x.vektor.length === 3) { const c = [x.vektor[1] * t.richtig[2] - x.vektor[2] * t.richtig[1], x.vektor[2] * t.richtig[0] - x.vektor[0] * t.richtig[2], x.vektor[0] * t.richtig[1] - x.vektor[1] * t.richtig[0]]; if (Math.hypot(...c) < 1e-9) err(w, 'Diagnose-Vektor ist parallel zur richtigen Lösung'); }
         if (!Array.isArray(t.richtig) || t.richtig.length !== 3 || !t.richtig.every(Number.isFinite)) err(w, 'Vektoraufgabe: richtig muss drei Zahlen enthalten');
         for (const x of t.diagnosen || []) { if (!Array.isArray(x.vektor) || x.vektor.length !== 3 || !x.vektor.every(Number.isFinite) || !x.text) err(w, 'ungültige Vektor-Diagnose'); else if (!t.senkrecht && x.vektor.every((c, i) => Math.abs(c - t.richtig[i]) <= Math.max(1e-9, Math.abs(c) * 0.01, t.toleranz || 0.005))) err(w, 'Vektor-Diagnose liegt bei der richtigen Lösung'); }
       } else if (t.typ === 'term') {
