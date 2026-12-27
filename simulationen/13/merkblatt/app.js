@@ -121,7 +121,7 @@
     if (LernLab.mathe) LernLab.mathe(blatt);
   }
   function inhalt() {
-    const nav = $('inhalt'); nav.innerHTML = '';
+    const nav = $('blatt-nav'); nav.innerHTML = '';
     [...A.map(a => [a[0], a[1]]), ['begr', 'Fachbegriffe']].forEach(([id, t]) => { const a = el('a', 'btn ghost', t); a.href = '#ab-' + id; nav.appendChild(a); nav.appendChild(document.createTextNode(' ')); });
   }
   $('suche').addEventListener('input', e => { filter = e.target.value; bau(); });

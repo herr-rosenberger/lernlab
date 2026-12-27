@@ -366,4 +366,6 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .kontext { border-left: 4px solid var(--accent, currentColor); background: color-mix(in srgb, var(--accent, currentColor) 8%, transparent); padding: .6rem .9rem; margin: .5rem 0 .9rem; border-radius: 0 .5rem .5rem 0; }
 .me{margin-bottom:.75rem;break-inside:avoid}.me-f{margin:.2rem 0;overflow-x:auto}.me-h{margin:.2rem 0 0;font-size:.92em}
 .me-dl dt{font-weight:700;margin-top:.6rem}.me-dl dd{margin:0 0 .2rem}.ms h2{margin:1.4rem 0 .6rem}
-#inhalt{display:flex;flex-wrap:wrap;gap:.35rem;margin:.8rem 0}#suche{min-width:14rem}
+#blatt-nav{display:flex;flex-wrap:wrap;gap:.35rem;margin:.8rem 0}#suche{min-width:14rem}
+.ms h2{font-size:1.45rem}.me{padding:.45rem .9rem;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 var(--radius-s) var(--radius-s) 0}
+.me .katex-display{margin:.35em 0;text-align:left}.me .katex-display>.katex{text-align:left}.me>p{margin:0 0 .1rem}
