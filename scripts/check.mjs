@@ -84,13 +84,14 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
     { // Abstände: Gegenprobe über die Minimierung (Gleitkomma, ohne die Abstandsformeln)
       const nm = x => x.map(c => c[0] / c[1]), df = (a, b) => a.map((x, k) => x - b[k]), pd = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], hy = a => Math.hypot(...a), nah = (x, y) => Math.abs(x - y) <= 1e-9 * (1 + Math.abs(y));
       const mini = (f, lo = -60, hi = 60) => { for (let k = 0; k < 200; k++) { const a = lo + (hi - lo) / 3, b = hi - (hi - lo) / 3; if (f(a) < f(b)) hi = b; else lo = a; } return f((lo + hi) / 2); };
-      const g = X.Gerade(rv(), rv()), h = X.Gerade(rv(), rv()), P = rv(), E = { n: rv(), d: Qz(ri(-9, 9)) };
+      const nz = () => { let v = rv(); while (X.vNull(v)) v = rv(); return v; }, g = X.Gerade(rv(), nz()), h = X.Gerade(rv(), nz()), P = rv(), E = { n: nz(), d: Qz(ri(-9, 9)) };
       if (!X.vNull(g.u) && !X.vNull(h.u) && !X.vNull(E.n)) {
         const p = nm(g.p), u = nm(g.u), q = nm(h.p), v = nm(h.u), Pf = nm(P);
         eq('Abstand Punkt–Gerade (Minimierung)', Math.abs(mini(l => hy(df(Pf, p.map((c, k) => c + l * u[k])))) - X.sVal(X.abstandPunktGerade(P, g))) < 1e-6);
         eq('Lotfußpunkt auf Gerade, Lot senkrecht', X.punktAufGerade(X.lotfussGerade(P, g), g) !== null && X.qNull(X.dot(X.vSub(P, X.lotfussGerade(P, g)), g.u)));
         eq('Abstand Punkt–Ebene (Lotgerade)', (() => { const F = X.lotfussEbene(P, E); return X.punktAufEbene(F, E) && Math.abs(hy(nm(X.vSub(P, F))) - X.sVal(X.abstandPunktEbene(P, E))) < 1e-9 && X.vGleich(X.vSub(X.vMul(2, F), P), X.spiegelEbene(P, E)); })());
         const dg = X.sVal(X.abstandGeraden(g, h)), ng = !X.vNull(X.cross(g.u, h.u));
+        if (ng) { const lp = X.lotpunkteGeraden(g, h); eq('Lotpunkte: F auf g, G auf h, FG senkrecht zu beiden, |FG| = Abstand', X.punktAufGerade(lp.F, g) !== null && X.punktAufGerade(lp.G, h) !== null && X.qNull(X.dot(X.vSub(lp.G, lp.F), g.u)) && X.qNull(X.dot(X.vSub(lp.G, lp.F), h.u)) && Math.abs(hy(nm(X.vSub(lp.G, lp.F))) - dg) < 1e-9); }
         eq('Abstand zweier Geraden (Minimierung über beide Parameter)', Math.abs((ng ? mini(l => mini(m => hy(df(p.map((c, k) => c + l * u[k]), q.map((c, k) => c + m * v[k]))), -60, 60), -60, 60) : mini(l => hy(df(q, p.map((c, k) => c + l * u[k]))))) - dg) < 1e-4);
       }
     }

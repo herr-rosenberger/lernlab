@@ -125,6 +125,11 @@
     const M = [[...E.n, E.d], [...F.n, F.d]], r = gauss(M), u = kuerze(r.richtungen[0]);
     return { typ: 'schnitt', gerade: { p: r.partikulaer, u }, gauss: r, M, frei: r.frei[0] };
   };
+  const lotpunkteGeraden = (g, h) => {                                                  // Fußpunkte der kürzesten Verbindung zweier nicht paralleler Geraden
+    if (kollinear(g.u, h.u)) return null;
+    const qp = vSub(h.p, g.p), M = [[dot(g.u, g.u), qNeg(dot(g.u, h.u)), dot(qp, g.u)], [dot(g.u, h.u), qNeg(dot(h.u, h.u)), dot(qp, h.u)]], r = gauss(M), [l, m] = r.loesung;
+    return { lambda: l, mu: m, F: vAdd(g.p, vMul(l, g.u)), G: vAdd(h.p, vMul(m, h.u)), M, gauss: r };
+  };
   const punktAufEbene = (P, E) => qNull(qSub(dot(E.n, P), E.d));
   const gleicheEbene = (E, F) => kollinear(E.n, F.n) && (() => { const i = E.n.findIndex(x => !qNull(x)), k = qDiv(F.n[i], E.n[i]); return qCmp(F.d, qMul(k, E.d)) === 0; })();
   const aufpunkt = E => ebeneZuParameter(E).p;
@@ -195,7 +200,7 @@
 
   LL.vektor = { q: Q, qAdd, qSub, qMul, qDiv, qNeg, qAbs, qCmp, qNull, qVal, qTex, qTxt, parseZahl, sqrtQ, sQ, sNeg, sAbs, sVal, sMul, sDiv, sAdd, sGleich, sTex, sTxt,
     V, vA, vAdd, vSub, vNeg, vMul, vNull, vGleich, dot, cross, spat, betrag2, betrag, kollinear, orthogonal, komplanar, winkelCos, winkelGrad, flaeche, dreiecksflaeche, volumen, kuerze, vTex, vTxt, parseVektor, parseGleichung,
-    Gerade, punktAufGerade, gleicheGerade, lageGeraden, lageEbenen, abstandPunktEbene, lotfussEbene, spiegelEbene, abstandPunktGerade, lotfussGerade, abstandGeraden, geradeTex, ebeneAusPunktNormal, ebeneAusParameter, ebeneAusPunkten, ebeneZuParameter, punktAufEbene, gleicheEbene, aufpunkt, ebeneKoordTex, ebeneKoordTxt, ebeneParamTex, ebeneNormalenTex,
+    Gerade, punktAufGerade, gleicheGerade, lageGeraden, lageEbenen, abstandPunktEbene, lotpunkteGeraden, lotfussEbene, spiegelEbene, abstandPunktGerade, lotfussGerade, abstandGeraden, geradeTex, ebeneAusPunktNormal, ebeneAusParameter, ebeneAusPunkten, ebeneZuParameter, punktAufEbene, gleicheEbene, aufpunkt, ebeneKoordTex, ebeneKoordTxt, ebeneParamTex, ebeneNormalenTex,
     schnittGeradeEbene, spurpunkteEbene, spurpunkteGerade, spurgeradenEbene, besondereLage, gauss, linearkombination, rang, linearUnabhaengig, ggb };
   if (typeof module !== 'undefined') module.exports = LL.vektor;
 })();
