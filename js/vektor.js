@@ -108,6 +108,11 @@
     p[i] = qDiv(E.d, E.n[i]); u[i] = qNeg(E.n[j]); u[j] = E.n[i]; v[i] = qNeg(E.n[k]); v[k] = E.n[i];
     return { p, u: kuerze(u), v: kuerze(v) };
   };
+  const lageGeraden = (g, h) => {                                                       // identisch | parallel | schneidend | windschief
+    if (kollinear(g.u, h.u)) { const l = punktAufGerade(h.p, g); return { typ: l !== null ? 'identisch' : 'parallel', lambda: l }; }
+    const M = [0, 1, 2].map(i => [g.u[i], qNeg(h.u[i]), qSub(h.p[i], g.p[i])]), r = gauss(M);                  // λ·u − μ·v = q − p
+    return r.typ === 'eindeutig' ? { typ: 'schneidend', lambda: r.loesung[0], mu: r.loesung[1], punkt: vAdd(g.p, vMul(r.loesung[0], g.u)), gauss: r, M } : { typ: 'windschief', gauss: r, M };
+  };
   const punktAufEbene = (P, E) => qNull(qSub(dot(E.n, P), E.d));
   const gleicheEbene = (E, F) => kollinear(E.n, F.n) && (() => { const i = E.n.findIndex(x => !qNull(x)), k = qDiv(F.n[i], E.n[i]); return qCmp(F.d, qMul(k, E.d)) === 0; })();
   const aufpunkt = E => ebeneZuParameter(E).p;
@@ -178,7 +183,7 @@
 
   LL.vektor = { q: Q, qAdd, qSub, qMul, qDiv, qNeg, qAbs, qCmp, qNull, qVal, qTex, qTxt, parseZahl, sqrtQ, sQ, sNeg, sAbs, sVal, sMul, sDiv, sAdd, sGleich, sTex, sTxt,
     V, vA, vAdd, vSub, vNeg, vMul, vNull, vGleich, dot, cross, spat, betrag2, betrag, kollinear, orthogonal, komplanar, winkelCos, winkelGrad, flaeche, dreiecksflaeche, volumen, kuerze, vTex, vTxt, parseVektor, parseGleichung,
-    Gerade, punktAufGerade, gleicheGerade, geradeTex, ebeneAusPunktNormal, ebeneAusParameter, ebeneAusPunkten, ebeneZuParameter, punktAufEbene, gleicheEbene, aufpunkt, ebeneKoordTex, ebeneKoordTxt, ebeneParamTex, ebeneNormalenTex,
+    Gerade, punktAufGerade, gleicheGerade, lageGeraden, geradeTex, ebeneAusPunktNormal, ebeneAusParameter, ebeneAusPunkten, ebeneZuParameter, punktAufEbene, gleicheEbene, aufpunkt, ebeneKoordTex, ebeneKoordTxt, ebeneParamTex, ebeneNormalenTex,
     schnittGeradeEbene, spurpunkteEbene, spurpunkteGerade, spurgeradenEbene, besondereLage, gauss, linearkombination, rang, linearUnabhaengig, ggb };
   if (typeof module !== 'undefined') module.exports = LL.vektor;
 })();

@@ -75,6 +75,12 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
     { const u = V(ri(-3, 3), ri(-3, 3), ri(-3, 3)); if (!X.vNull(u)) { const g = X.Gerade(rv(), u), l = Qz(ri(-5, 5)), Pg = X.vAdd(g.p, X.vMul(l, g.u)), ab = X.punktAufGerade(Pg, g);
       eq('Punkt auf Gerade liefert den Parameter', ab !== null && X.qCmp(ab, l) === 0); const daneben = X.vAdd(Pg, X.cross(u, rv())); if (!X.vNull(X.cross(u, X.vSub(daneben, Pg)))) eq('Punkt neben der Geraden wird abgelehnt', X.punktAufGerade(daneben, g) === null);
       for (const sp of X.spurpunkteGerade(g)) eq('Spurpunkt liegt auf g und in der Koordinatenebene', X.punktAufGerade(sp.punkt, g) !== null && X.qNull(sp.punkt[['x₂x₃', 'x₁x₃', 'x₁x₂'].indexOf(sp.ebene)])); } }
+    { const p = rv(), u = rv(), v = rv(), q = rv(), nm = x => x.map(c => c[0] / c[1]), dt = (a, b, c) => a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]);
+      const par = X.vNull(X.cross(u, v)), lg = X.lageGeraden(X.Gerade(p, u), X.Gerade(q, v)), cop = Math.abs(dt(nm(u), nm(v), nm(X.vSub(q, p)))) < 1e-9;
+      eq('Lage zweier Geraden (Determinante als Gegenprobe)', par ? lg.typ === (cop && X.vNull(X.cross(u, X.vSub(q, p))) ? 'identisch' : 'parallel') : lg.typ === (cop ? 'schneidend' : 'windschief'));
+      if (lg.typ === 'schneidend') eq('Schnittpunkt liegt auf beiden Geraden', X.punktAufGerade(lg.punkt, X.Gerade(p, u)) !== null && X.punktAufGerade(lg.punkt, X.Gerade(q, v)) !== null);
+      const S0 = rv(), l0 = Qz(ri(-3, 3)), m0 = Qz(ri(-3, 3)), g2 = X.Gerade(X.vSub(S0, X.vMul(l0, u)), u), h2 = X.Gerade(X.vSub(S0, X.vMul(m0, v)), v);
+      if (!par) eq('Konstruierter Schnittpunkt wird gefunden', (() => { const r = X.lageGeraden(g2, h2); return r.typ === 'schneidend' && X.vGleich(r.punkt, S0); })()); }
     { const n = rv(); if (!X.vNull(n)) { const E = { n, d: Qz(ri(-9, 9)) }; X.spurgeradenEbene(E).forEach(sg => { const nul = X.qNull(E.n[(sg.i + 1) % 3]) && X.qNull(E.n[(sg.i + 2) % 3]);
       eq('Spurgerade: Typ passt zur Lage', (sg.typ === 'gerade') === !nul); if (sg.typ === 'gerade') eq('Spurgerade liegt in E und in x_i = 0', X.punktAufEbene(sg.gerade.p, E) && X.orthogonal(E.n, sg.gerade.u) && X.qNull(sg.gerade.p[sg.i]) && X.qNull(sg.gerade.u[sg.i]) && !X.vNull(sg.gerade.u)); }); } }
     const r1 = rv(), r2 = rv(), x1 = ri(), x2 = ri(), rr = [r1, r2, X.vAdd(r1, r2)].map(v => [...v, Qz(0)]); rr[0][3] = Qz(x1); rr[1][3] = Qz(x2); rr[2][3] = Qz(x1 + x2);
