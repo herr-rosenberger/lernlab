@@ -63,7 +63,23 @@
   const volumen = (f, a, b) => Math.PI * integral(x => f(x) ** 2, a, b);
   const scheiben = (f, a, b, n) => { const h = (b - a) / n; let s = 0; for (let i = 0; i < n; i++) s += f(a + (i + .5) * h) ** 2; return Math.PI * h * s; };
 
-  const api = { ableitung, ableitung2, integral, flaeche, integralfunktion, nullstellen, extrema, wendestellen, poly, volumen, scheiben };
+  // Lineares Gleichungssystem A·x = b mit dem Gauß-Verfahren (Spaltenpivot): {art: 'eindeutig' | 'keine' | 'unendlich', x, rang}
+  function gauss(A, b) {
+    const M = A.map((z, i) => [...z, b[i]]), n = A[0].length, piv = []; let r = 0;
+    const gr = Math.max(1e-12, ...A.flat().map(Math.abs)), eps = 1e-9 * gr;
+    for (let s = 0; s < n && r < M.length; s++) {
+      let p = r; for (let i = r + 1; i < M.length; i++) if (Math.abs(M[i][s]) > Math.abs(M[p][s])) p = i;
+      if (Math.abs(M[p][s]) < eps) continue; [M[r], M[p]] = [M[p], M[r]]; const d = M[r][s]; M[r] = M[r].map(v => v / d);
+      M.forEach((z, i) => { if (i !== r && z[s]) { const k = z[s]; M[i] = z.map((v, j) => v - k * M[r][j]); } }); piv.push(s); r++;
+    }
+    if (M.slice(r).some(z => Math.abs(z[n]) > 1e-7 * (1 + Math.max(...b.map(Math.abs))))) return { art: 'keine', x: null, rang: r };
+    if (r < n) return { art: 'unendlich', x: null, rang: r };
+    const x = new Array(n).fill(0); piv.forEach((s, i) => { x[s] = M[i][n]; }); return { art: 'eindeutig', x, rang: r };
+  }
+  // Zeile des Gleichungssystems für f = Summe c_n·x^n (exps = Exponenten): k-te Ableitung an der Stelle x; k = -1: Integral von 0 bis x
+  const steckbriefZeile = (exps, k, x) => exps.map(n => { if (k < 0) return x ** (n + 1) / (n + 1); let c = 1; for (let i = 0; i < k; i++) c *= n - i; return c === 0 ? 0 : c * x ** (n - k); });
+
+  const api = { gauss, steckbriefZeile, ableitung, ableitung2, integral, flaeche, integralfunktion, nullstellen, extrema, wendestellen, poly, volumen, scheiben };
   if (typeof module !== 'undefined') module.exports = api;
   const LL = typeof window !== 'undefined' ? (window.LernLab = window.LernLab || {}) : (globalThis.LernLab = globalThis.LernLab || {}); LL.analysis = api;
 })();

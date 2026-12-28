@@ -84,5 +84,5 @@
 
   const api = { parse, zahl, istStammfunktion, gleich, STANDARD };
   if (typeof module !== 'undefined') module.exports = api;
-  if (typeof window !== 'undefined') (window.LernLab = window.LernLab || {}).term = api;
+  const W = typeof window !== 'undefined' ? window : globalThis; (W.LernLab = W.LernLab || {}).term = api;   // globalThis: für Generatoren in Node (scripts/check.mjs)
 })();

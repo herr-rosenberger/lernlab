@@ -53,6 +53,15 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 | Lern-App | [Vektorrechnung auffrischen](https://herr-rosenberger.github.io/lernlab/lernapps/13/vektorrechnung-auffrischen/) | Grundlagen für „Geraden und Ebenen im Raum“: Vektoren, Skalarprodukt, Kreuzprodukt, Flächen- und Volumenberechnung, Linearkombination (Wiederholung aus Klasse 12) |
 | Lern-App | [Winkel zwischen Geraden und Ebenen](https://herr-rosenberger.github.io/lernlab/lernapps/13/winkel/) | M13 3 Geraden und Ebenen im Raum: Schnittwinkel von Geraden, von Gerade und Ebene sowie von Ebenen, Orthogonalität (Skalarprodukt) |
 
+#### M13 4 Anwendungen der Differential- und Integralrechnung
+
+| Art | App | Inhalt |
+|---|---|---|
+| Simulation | [Extremwert-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/13/extremwert-labor/) | Extremwertprobleme mit inner- und außermathematischen Fragestellungen, auch mit Randextremum |
+| Simulation | [Scharen-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/13/scharen-labor/) | Untersuchung verknüpfter Funktionen mit Parametern: gemeinsame Punkte, Ortskurven, Flächeninhalte |
+| Simulation | [Steckbrief-Werkstatt](https://herr-rosenberger.github.io/lernlab/simulationen/13/steckbrief-werkstatt/) | Parameter eines Funktionsterms aus gegebenen Bedingungen bestimmen (Steckbriefaufgaben) |
+| Lern-App | [Anwendungs-Werkstatt Analysis](https://herr-rosenberger.github.io/lernlab/lernapps/13/analysis-anwenden/) | Methoden der Differential- und Integralrechnung in Sachzusammenhängen anwenden, Ergebnisse interpretieren und validieren; Funktionenscharen, Steckbriefaufgaben, Extremwertprobleme |
+
 ## Physik
 
 ### Klasse 8

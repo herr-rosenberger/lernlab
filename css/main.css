@@ -401,3 +401,6 @@ fieldset.frage{min-width:0}.fa-fb .meldung{margin:.3rem 0 0}.frage p{margin:0}
 .antwort.gd{display:block;width:100%;margin:0;padding:.5rem}
 .antwort.gd canvas{display:block;width:100%;height:auto}
 @media (max-width:480px){.gd-wahl{gap:.4rem}.antwort.gd{padding:.25rem}}
+/* Steckbrief-Werkstatt: zwei Zahlenfelder nebeneinander */
+.sb-zahlen{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.sb-zahlen [hidden]{display:none}

@@ -1,7 +1,7 @@
 // LernLab Mini-Framework für Lern-Apps. Aufgaben stehen in aufgaben.json neben der index.html.
 // Typen: "auswahl" {optionen[], richtig:Index} · "zahl" {richtig:Zahl, toleranz?, einheit?, exakt?} · "text" {richtig:[Strings]}
 // · "term" {richtig:"x^2/2", f:"x", punkte?[]}: Stammfunktion eintippen, geprüft bis auf +C (braucht js/term.js). loesungTeX? überschreibt die angezeigte Lösung.
-// · "funktion" {richtig:"x^2-4", links?:"J(x)", punkte?[], diagnosen?:[{term, text}]}: Funktionsterm eintippen, jeder gleichwertige Term zählt, eine Konstante ist nicht frei (braucht js/term.js).
+// · "funktion" {richtig:"x^2-4", links?:"J(x)", punkte?[], parameter?:['a'], diagnosen?:[{term, text}]}: Funktionsterm eintippen, jeder gleichwertige Term zählt, eine Konstante ist nicht frei (braucht js/term.js).
 // · "vektor" {richtig:[x,y,z], toleranz?, diagnosen?:[{vektor:[x,y,z], text}]}: drei Koordinaten eintippen. Mit senkrecht:[[x,y,z],…] zählt jeder Vektor ≠ 0, der auf allen angegebenen senkrecht steht (richtig = Beispiel).
 //   Mit ebene:{n,d} zählt jeder Ortsvektor eines Punktes dieser Ebene (richtig = Beispiel).
 //   Auch mit parallel:true: jeder Vektor ≠ 0, der zu richtig parallel ist (Vielfache zählen).
@@ -54,7 +54,7 @@
     : t.typ === 'vektor' ? vektorOk(t, v)
     : t.typ === 'gerade' ? geradeOk(t.richtig, v)
     : t.typ === 'ebene' ? ebeneOk(t.richtig, v)
-    : t.typ === 'funktion' ? LernLab.term.gleich(v, t.richtig, { punkte: t.punkte, parameter: ['c'] })   // c als Parameter: „+ C“ zählt hier nicht
+    : t.typ === 'funktion' ? LernLab.term.gleich(v, t.richtig, { punkte: t.punkte, parameter: ['c', ...(t.parameter || [])] })   // c als Parameter: „+ C“ zählt hier nicht
     : t.typ === 'term' ? LernLab.term.istStammfunktion(v, t.richtig, t.punkte)
     : t.typ === 'zahl' ? Math.abs(num(v) - t.richtig) <= (t.toleranz || 0) + 1e-9
     : t.richtig.map(norm).includes(norm(v));
@@ -134,14 +134,14 @@
     }
     if (v === undefined || String(v).trim() === '') { fb.innerHTML = '<p class="feedback nok">Gib zuerst eine Antwort ein.</p>'; return; }
     if (t.typ === 'zahl' && isNaN(num(v))) { fb.innerHTML = '<p class="feedback nok">Das ist keine Zahl. Schreibe zum Beispiel 3,5.</p>'; return; }
-    if (t.typ === 'term' || t.typ === 'funktion') { try { LernLab.term.parse(v); } catch (e) { fb.innerHTML = `<p class="feedback nok">Das kann ich nicht lesen: ${esc(e.message)}. Prüfe Klammern und Schreibweise.</p>`; return; } }
+    if (t.typ === 'term' || t.typ === 'funktion') { try { LernLab.term.parse(v, t.parameter); } catch (e) { fb.innerHTML = `<p class="feedback nok">Das kann ich nicht lesen: ${esc(e.message)}. Prüfe Klammern und Schreibweise.</p>`; return; } }
     const vz = t.typ === 'vektor' ? v.map(num) : t.typ === 'gerade' ? { p: v.p.map(num), u: v.u.map(num) } : t.typ === 'ebene' ? E : v, ok = korrekt(t, vz);
     if (t.erzeugt) ok ? schwachGen.delete(t.familie) : schwachGen.add(t.familie); else ok ? schwach.delete(t.id) : schwach.add(t.id);
     if (ok) run.punkte++; else run.falsch.push(t);
     f.querySelectorAll('input').forEach(i => i.disabled = true);
     let diag = '';   // typischer Fehler erkannt?
     if (!ok && t.typ === 'zahl' && t.diagnosen) { const w = num(v), h = t.diagnosen.find(x => Math.abs(w - x.wert) <= Math.max(1e-9, Math.abs(x.wert) * 0.01)); if (h) diag = `<p class="muted"><strong>Möglicher Fehler:</strong> ${esc(h.text)}</p>`; }
-    else if (!ok && t.typ === 'funktion') { const h = (t.diagnosen || []).find(x => LernLab.term.gleich(v, x.term, { punkte: t.punkte })); if (h) diag = `<p class="muted"><strong>Möglicher Fehler:</strong> ${esc(h.text)}</p>`; }
+    else if (!ok && t.typ === 'funktion') { const h = (t.diagnosen || []).find(x => LernLab.term.gleich(v, x.term, { punkte: t.punkte, parameter: t.parameter })); if (h) diag = `<p class="muted"><strong>Möglicher Fehler:</strong> ${esc(h.text)}</p>`; }
     else if (!ok && t.typ === 'vektor' && t.diagnosen) { const h = t.diagnosen.find(x => x.vektor.every((c, i) => Math.abs(vz[i] - c) <= Math.max(1e-9, Math.abs(c) * 0.01, t.toleranz || 0.005))); if (h) diag = `<p class="muted"><strong>Möglicher Fehler:</strong> ${esc(h.text)}</p>`; }
     else if (!ok && t.typ === 'gerade') { const t1 = diagGerade(t, vz); if (t1) diag = `<p class="muted"><strong>Möglicher Fehler:</strong> ${esc(t1)}</p>`; }
     else if (!ok && t.typ === 'ebene') { const t1 = diagEbene(t, vz); if (t1) diag = `<p class="muted"><strong>Möglicher Fehler:</strong> ${esc(t1)}</p>`; }

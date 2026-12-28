@@ -1,0 +1,14 @@
+{
+ "titel": "Steckbrief-Werkstatt",
+ "fach": "Mathematik",
+ "lehrplanBezug": "Parameter eines Funktionsterms aus gegebenen Bedingungen bestimmen (Steckbriefaufgaben)",
+ "lehrplanThema": "M13 4 Anwendungen der Differential- und Integralrechnung",
+ "kurzbeschreibung": "Eigenschaften in Gleichungen übersetzen, Gleichungssysteme lösen lassen und Steckbriefrätsel mit genauer Rückmeldung lösen.",
+ "tags": [
+  "Steckbriefaufgabe",
+  "Gleichungssystem",
+  "Ableitung",
+  "Funktionsterm"
+ ],
+ "dauerMin": 30
+}

@@ -1,0 +1,15 @@
+{
+ "titel": "Anwendungs-Werkstatt Analysis",
+ "fach": "Mathematik",
+ "lehrplanBezug": "Methoden der Differential- und Integralrechnung in Sachzusammenhängen anwenden, Ergebnisse interpretieren und validieren; Funktionenscharen, Steckbriefaufgaben, Extremwertprobleme",
+ "lehrplanThema": "M13 4 Anwendungen der Differential- und Integralrechnung",
+ "kurzbeschreibung": "Mehrteilige Aufgaben aus Wirtschaft, Klima, Technik und Medizin sowie Scharen, Steckbriefe und Extremwerte mit immer neuen Werten.",
+ "tags": [
+  "Anwendung",
+  "Extremwertproblem",
+  "Funktionenschar",
+  "Steckbriefaufgabe",
+  "Modellierung"
+ ],
+ "dauerMin": 40
+}

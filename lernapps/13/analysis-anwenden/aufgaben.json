@@ -1,0 +1,313 @@
+{
+ "runde": 6,
+ "aufgaben": [
+  {
+   "id": "w1",
+   "typ": "zahl",
+   "frage": "Ein Betrieb macht beim Verkauf von $x$ hundert Stück den Gewinn $G(x)=-x^3+6x^2+15x-20$ (in 1000 €, $0\\le x\\le 8$). Bei welcher Menge ist der Gewinn am größten?",
+   "richtig": 5,
+   "toleranz": 0.005,
+   "erklaerung": "$G'(x)=-3x^2+12x+15=-3(x-5)(x+1)$. Im Definitionsbereich liegt nur $x=5$. Dort wechselt $G'$ von plus nach minus, und die Randwerte $G(0)=-20$ und $G(8)=-28$ sind kleiner als $G(5)=80$.",
+   "einheit": "hundert Stück",
+   "modell": {
+    "max": "-x^3+6x^2+15x-20",
+    "von": 0,
+    "bis": 8,
+    "gesucht": "x"
+   },
+   "diagnosen": [
+    {
+     "wert": 80,
+     "text": "Das ist der größte Gewinn. Gefragt ist die Menge."
+    },
+    {
+     "wert": 2,
+     "text": "Das ist die Wendestelle. Dort nimmt der Gewinn am stärksten zu."
+    }
+   ]
+  },
+  {
+   "id": "w2",
+   "typ": "auswahl",
+   "frage": "Bei einer Produktion gilt für die Kosten $K'(50)=12$ ($x$ in Stück, $K$ in Euro). Was bedeutet das?",
+   "optionen": [
+    "Bei einer Menge von 50 Stück kostet ein weiteres Stück ungefähr 12 €.",
+    "50 Stück kosten zusammen 12 €.",
+    "Jedes der 50 Stück kostet im Durchschnitt 12 €.",
+    "Ab 50 Stück sinken die Kosten."
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Ableitung der Kostenfunktion sind die Grenzkosten: die Kostenzunahme je zusätzlichem Stück.",
+   "optionHinweise": [
+    "",
+    "Das wäre $K(50)=12$.",
+    "Das wäre $\\frac{K(50)}{50}=12$.",
+    "Die Ableitung ist positiv, die Kosten steigen also."
+   ]
+  },
+  {
+   "id": "k1",
+   "typ": "auswahl",
+   "frage": "$T(t)$ beschreibt die mittlere Temperatur eines Ortes in °C ($t$ in Jahren seit 2000). Ein Modell hat $T'(20)>0$ und $T''(20)<0$. Welche Aussage passt?",
+   "optionen": [
+    "Im Jahr 2020 steigt die Temperatur noch, aber der Anstieg wird schwächer.",
+    "Im Jahr 2020 sinkt die Temperatur.",
+    "Im Jahr 2020 steigt die Temperatur immer schneller.",
+    "Im Jahr 2020 ist die Temperatur am höchsten."
+   ],
+   "richtig": 0,
+   "erklaerung": "$T'>0$ heißt: Die Temperatur steigt. $T''<0$ heißt: Die Steigung nimmt ab.",
+   "optionHinweise": [
+    "",
+    "Dafür müsste $T'(20)<0$ sein.",
+    "Dafür müsste auch $T''(20)>0$ sein.",
+    "An einer Maximumstelle im Inneren wäre $T'(20)=0$."
+   ]
+  },
+  {
+   "id": "k2",
+   "typ": "auswahl",
+   "frage": "Ein Modell $f(t)=0{,}02t^2+14$ passt gut zu Temperaturmessungen von 1980 bis 2020 ($t$ in Jahren seit 1980). Jemand berechnet damit die Temperatur im Jahr 2200. Wie ist das zu beurteilen?",
+   "optionen": [
+    "Das ist sehr unsicher: Außerhalb des Messzeitraums muss das Modell nicht mehr gelten.",
+    "Das ist zuverlässig, weil das Modell zu den Messwerten passt.",
+    "Das ist nicht möglich, weil man $t=220$ nicht einsetzen darf.",
+    "Das ist zuverlässig, wenn man genug Nachkommastellen angibt."
+   ],
+   "richtig": 0,
+   "erklaerung": "Es ergäbe sich $f(220)=982$, also fast 1000 °C. Das zeigt, dass man das Modell nicht so weit fortsetzen darf.",
+   "optionHinweise": [
+    "",
+    "Eine gute Anpassung gilt zunächst nur für den Bereich der Messwerte.",
+    "Rechnen kann man das schon. Das Ergebnis ist aber nicht sinnvoll.",
+    "Viele Nachkommastellen machen ein ungeeignetes Modell nicht besser."
+   ]
+  },
+  {
+   "id": "s1",
+   "typ": "funktion",
+   "frage": "Eine Funktion 3. Grades hat den Hochpunkt $H(0\\,|\\,4)$ und den Tiefpunkt $T(2\\,|\\,0)$. Bestimme ihren Term.",
+   "richtig": "x^3-3x^2+4",
+   "loesungTeX": "f(x)=x^3-3x^2+4",
+   "erklaerung": "Ansatz $f(x)=ax^3+bx^2+cx+d$. $f(0)=4$ und $f'(0)=0$ liefern $d=4$, $c=0$. $f(2)=0$ und $f'(2)=0$ liefern $8a+4b=-4$ und $12a+4b=0$, also $a=1$, $b=-3$.",
+   "modell": {
+    "bed": [
+     [
+      0,
+      0,
+      4
+     ],
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      2,
+      0
+     ],
+     [
+      1,
+      2,
+      0
+     ]
+    ]
+   },
+   "links": "f(x)"
+  },
+  {
+   "id": "s2",
+   "typ": "funktion",
+   "frage": "Ein Brückenbogen hat die Form einer Parabel. Er ist 40 m breit und in der Mitte 10 m hoch. Der Ursprung liegt am Boden genau unter dem höchsten Punkt. Bestimme den Funktionsterm.",
+   "richtig": "10-x^2/40",
+   "loesungTeX": "f(x)=-\\frac{1}{40}x^2+10",
+   "erklaerung": "Ansatz $f(x)=ax^2+10$ (symmetrisch, Scheitel bei $x=0$). $f(20)=0$ liefert $400a=-10$, also $a=-\\frac{1}{40}$.",
+   "modell": {
+    "bed": [
+     [
+      0,
+      0,
+      10
+     ],
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      20,
+      0
+     ],
+     [
+      0,
+      -20,
+      0
+     ]
+    ]
+   },
+   "links": "f(x)",
+   "hinweis": "Die Fußpunkte liegen bei $x=-20$ und $x=20$."
+  },
+  {
+   "id": "s3",
+   "typ": "auswahl",
+   "frage": "Eine Trasse soll zwei gerade Gleise verbinden. Warum genügt es nicht, dass an der Übergangsstelle nur die Funktionswerte übereinstimmen?",
+   "optionen": [
+    "Dann kann es einen Knick geben. Auch die Steigungen müssen übereinstimmen.",
+    "Dann gibt es eine Lücke zwischen den Gleisen.",
+    "Dann ist die Trasse zu lang.",
+    "Es genügt, weitere Bedingungen braucht man nie."
+   ],
+   "richtig": 0,
+   "erklaerung": "Gleiche Funktionswerte vermeiden eine Lücke, gleiche erste Ableitungen einen Knick. Gleiche zweite Ableitungen vermeiden einen plötzlichen Sprung der Krümmung.",
+   "optionHinweise": [
+    "",
+    "Eine Lücke wird gerade durch gleiche Funktionswerte verhindert.",
+    "Über die Länge sagen diese Bedingungen nichts aus.",
+    "Mit einem Knick wäre das Gleis nicht befahrbar."
+   ]
+  },
+  {
+   "id": "p1",
+   "typ": "funktion",
+   "frage": "Gegeben ist die Schar $f_a(x)=x^2-4ax+3$. Bestimme die Gleichung der Ortskurve aller Tiefpunkte.",
+   "richtig": "3-x^2",
+   "loesungTeX": "y=3-x^2",
+   "erklaerung": "$f_a'(x)=2x-4a=0$ liefert $x=2a$ und $y=4a^2-8a^2+3=3-4a^2$. Mit $a=\\frac{x}{2}$ folgt $y=3-x^2$.",
+   "modell": {
+    "ort": "x^2-4*a*x+3",
+    "bereich": [
+     -6,
+     8
+    ]
+   },
+   "links": "y",
+   "hinweis": "Bestimme den Tiefpunkt in Abhängigkeit von $a$ und eliminiere dann $a$.",
+   "diagnosen": [
+    {
+     "term": "3-4x^2",
+     "text": "Du hast $a=x$ eingesetzt. Aus $x=2a$ folgt aber $a=\\frac{x}{2}$."
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "typ": "auswahl",
+   "frage": "Alle Graphen der Schar $f_a(x)=x^3-ax$ gehen durch einen gemeinsamen Punkt. Wie weist man das nach?",
+   "optionen": [
+    "Man setzt $f_a(x)=f_b(x)$ mit $a\\ne b$ und löst nach $x$ auf.",
+    "Man setzt $a=0$ ein und berechnet die Nullstellen.",
+    "Man leitet nach $x$ ab und setzt gleich $0$.",
+    "Man zeichnet zwei Graphen und liest den Schnittpunkt ab."
+   ],
+   "richtig": 0,
+   "erklaerung": "$x^3-ax=x^3-bx$ liefert $(b-a)x=0$, also $x=0$. Der gemeinsame Punkt ist $(0\\,|\\,0)$.",
+   "optionHinweise": [
+    "",
+    "So bekommt man nur die Nullstellen eines einzelnen Graphen.",
+    "Das liefert die Extremstellen.",
+    "Eine Zeichnung liefert eine Vermutung, aber keinen Nachweis für alle Graphen."
+   ]
+  },
+  {
+   "id": "e1",
+   "typ": "zahl",
+   "frage": "Ein rechteckiges Gehege liegt an einer Mauer. Für die drei übrigen Seiten gibt es 60 m Zaun. Wie groß kann der Flächeninhalt höchstens werden?",
+   "richtig": 450,
+   "toleranz": 0.5,
+   "erklaerung": "Mit der Breite $x$ (senkrecht zur Mauer) ist $A(x)=x(60-2x)=60x-2x^2$. $A'(x)=60-4x=0$ liefert $x=15$ und $A=15\\cdot30=450$.",
+   "einheit": "m²",
+   "modell": {
+    "max": "x*(60-2x)",
+    "von": 0,
+    "bis": 30,
+    "gesucht": "y"
+   },
+   "diagnosen": [
+    {
+     "wert": 400,
+     "text": "Das ist die Fläche für ein Quadrat. An der Mauer ist ein Rechteck mit $15\\,\\mathrm{m}\\times30\\,\\mathrm{m}$ günstiger."
+    },
+    {
+     "wert": 225,
+     "text": "Hier hast du mit Zaun an allen vier Seiten gerechnet."
+    },
+    {
+     "wert": 15,
+     "text": "Das ist die Breite $x$. Gefragt ist der Flächeninhalt."
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "typ": "auswahl",
+   "frage": "Die Zielfunktion $A(x)$ ist für $0\\le x\\le10$ definiert. $A'(x)=0$ hat nur die Lösung $x=14$. Wo liegt der größte Wert?",
+   "optionen": [
+    "an einem der Ränder, also bei $x=0$ oder $x=10$",
+    "bei $x=14$",
+    "Es gibt keinen größten Wert.",
+    "in der Mitte bei $x=5$"
+   ],
+   "richtig": 0,
+   "erklaerung": "$x=14$ gehört nicht zur Definitionsmenge. Im Inneren gibt es also keine Extremstelle, und die Funktion ist dort streng monoton.",
+   "optionHinweise": [
+    "",
+    "$x=14$ ist im Sachzusammenhang nicht möglich.",
+    "Eine stetige Funktion auf einem abgeschlossenen Intervall hat immer einen größten Wert.",
+    "Dafür gibt es keinen Grund."
+   ]
+  },
+  {
+   "id": "m1",
+   "typ": "auswahl",
+   "frage": "Die Konzentration eines Wirkstoffs wird durch $f(t)=8t\\,e^{-0{,}5t}$ beschrieben ($t$ in Stunden, $f$ in mg/l). Was beschreibt die Wendestelle $t=4$?",
+   "optionen": [
+    "Zu diesem Zeitpunkt nimmt die Konzentration am stärksten ab.",
+    "Zu diesem Zeitpunkt ist die Konzentration am höchsten.",
+    "Ab diesem Zeitpunkt ist kein Wirkstoff mehr im Blut.",
+    "Zu diesem Zeitpunkt beginnt die Konzentration zu sinken."
+   ],
+   "richtig": 0,
+   "erklaerung": "An der Wendestelle hat $f'$ einen kleinsten Wert. Dort fällt der Graph am steilsten.",
+   "optionHinweise": [
+    "",
+    "Das ist bei $t=2$ der Fall.",
+    "$f(t)$ wird nie genau $0$.",
+    "Die Konzentration sinkt schon ab $t=2$."
+   ]
+  },
+  {
+   "id": "m2",
+   "typ": "zahl",
+   "frage": "Die Durchschnittsleistung einer Solaranlage zwischen $t=0$ und $t=12$ Stunden ist $\\overline{P}=\\frac{1}{12}\\int_0^{12}P(t)\\,dt$ mit $P(t)=t-\\frac{1}{12}t^2$ (in kW). Berechne sie.",
+   "richtig": 2,
+   "toleranz": 0.005,
+   "erklaerung": "$\\int_0^{12}\\left(t-\\frac{t^2}{12}\\right)dt=72-48=24$ (in kWh). Geteilt durch 12 Stunden: 2 kW.",
+   "einheit": "kW",
+   "modell": {
+    "f": "(x-x^2/12)/12",
+    "von": 0,
+    "bis": 12
+   },
+   "diagnosen": [
+    {
+     "wert": 24,
+     "text": "Das ist die gesamte Energie in kWh. Teile noch durch die Dauer."
+    },
+    {
+     "wert": 3,
+     "text": "Das ist die höchste Leistung um $t=6$."
+    }
+   ]
+  }
+ ],
+ "generator": {
+  "skript": "generator.js",
+  "module": [
+   "term.js"
+  ],
+  "anteil": 0.7
+ }
+}

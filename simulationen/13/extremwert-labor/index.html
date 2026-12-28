@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Extremwert-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Extremwert-Labor</h1>
+    <p>Finde die beste Lösung: größtes Volumen, kleinster Materialverbrauch, größte Fläche. Du veränderst die Figur und siehst die Zielfunktion. Lehrplanbezug: Extremwertprobleme.</p>
+  </div>
+  <div class="app-layout">
+    <section class="panel stage" aria-label="Darstellung und Auswertung">
+      <div class="seg" id="reiter" role="group" aria-label="Problem wählen"><button type="button" data-tab="box">1 Schachtel</button><button type="button" data-tab="dose">2 Dose</button><button type="button" data-tab="recht">3 Rechteck am Graphen</button><button type="button" data-tab="glas">4 Glasscheibe</button></div>
+      <div class="pad"><p id="auf"></p></div><div class="bild" id="bild"></div>
+      <canvas id="g" role="img"></canvas>
+      <div class="pad"><div id="aus" aria-live="polite"></div></div>
+    </section>
+    <aside class="panel" aria-label="Einstellungen">
+      <h2>Einstellungen</h2><div data-bereich="recht"><div class="field"><label for="kurve">Graph</label><select id="kurve"></select></div></div>
+      <div class="field"><label for="x"><span id="xL"></span> <output id="xO"></output></label><input id="x" type="range" min="0" max="1" step="0.001" value="0.25"></div>
+      <label class="check"><input type="checkbox" id="tang" checked><span>Tangente an die Zielfunktion zeigen</span></label>
+      <h2 style="margin-top:1.2rem">Zielfunktion aufstellen</h2><div class="field"><label for="ziel" id="zL"></label><input id="ziel" type="text" spellcheck="false" autocapitalize="off" autocomplete="off"></div><div class="aktionen"><button class="btn" type="button" id="pruef">Prüfen</button><button class="btn ghost" type="button" id="tipp">Tipp</button><button class="btn ghost" type="button" id="loes">Lösungsweg</button></div><div id="fb" aria-live="polite"></div>
+      <details class="merk"><summary>So löst du Extremwertprobleme</summary><ol><li>Skizze machen, Größen benennen</li><li>Hauptbedingung: Was soll möglichst groß oder klein werden?</li><li>Nebenbedingung: Welche Größen hängen zusammen?</li><li>Zielfunktion mit einer Variablen und Definitionsmenge</li><li>Extremstellen berechnen <strong>und Ränder prüfen</strong></li><li>Ergebnis mit Einheit im Sachzusammenhang angeben</li></ol></details>
+    </aside>
+  </div>
+  <section class="panel" aria-label="Forschungsaufträge" style="margin-bottom:3rem"><h2>Forschungsaufträge</h2>
+    <div data-bereich="box" id="a1"></div><div data-bereich="dose" id="a2"></div><div data-bereich="recht" id="a3"></div><div data-bereich="glas" id="a4"></div></section>
+    <script src="../../../js/math.js"></script>
+    <script src="../../../js/term.js"></script>
+    <script src="../../../js/plot.js"></script>
+    <script src="../../../js/analysis.js"></script>
+    <script src="../../../js/labor.js"></script>
+    <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

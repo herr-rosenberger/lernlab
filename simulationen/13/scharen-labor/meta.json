@@ -1,0 +1,14 @@
+{
+ "titel": "Scharen-Labor",
+ "fach": "Mathematik",
+ "lehrplanBezug": "Untersuchung verknüpfter Funktionen mit Parametern: gemeinsame Punkte, Ortskurven, Flächeninhalte",
+ "lehrplanThema": "M13 4 Anwendungen der Differential- und Integralrechnung",
+ "kurzbeschreibung": "Funktionenscharen mit dem Schieberegler untersuchen, Ortskurven finden und Flächen abhängig vom Parameter bestimmen.",
+ "tags": [
+  "Funktionenschar",
+  "Parameter",
+  "Ortskurve",
+  "Extrempunkte"
+ ],
+ "dauerMin": 30
+}

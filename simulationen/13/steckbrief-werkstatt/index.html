@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steckbrief-Werkstatt – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Steckbrief-Werkstatt</h1>
+    <p>Finde Funktionen zu gegebenen Eigenschaften: Bedingungen in Gleichungen übersetzen, Gleichungssysteme untersuchen, Rätsel lösen. Lehrplanbezug: Parameter eines Funktionsterms aus Bedingungen bestimmen.</p>
+  </div>
+  <div class="app-layout">
+    <section class="panel stage" aria-label="Darstellung und Auswertung">
+      <div class="seg" id="reiter" role="group" aria-label="Übung wählen"><button type="button" data-tab="ueb">1 Übersetzen</button><button type="button" data-tab="werk">2 Werkstatt</button><button type="button" data-tab="raet">3 Rätsel</button></div>
+      <div data-bereich="ueb"><div class="pad" id="karten"></div></div>
+      <div data-bereich="raet"><div class="pad" id="text"></div></div>
+      <div data-bereich="werk raet"><canvas id="g" role="img"></canvas></div>
+      <div class="pad"><div id="aus" aria-live="polite"></div></div>
+    </section>
+    <aside class="panel" aria-label="Einstellungen">
+      <div data-bereich="ueb"><h2>Übersetzen</h2><p>Welche Gleichung drückt die Eigenschaft aus?</p><div class="aktionen"><button class="btn" type="button" id="neuK">Neue Karten</button></div><p id="stand" class="muted" aria-live="polite"></p></div>
+      <div data-bereich="werk"><h2>Ansatz</h2><div class="field"><label for="ans">Funktionstyp</label><select id="ans"></select></div><h2>Bedingung hinzufügen</h2><div class="field"><label for="art">Eigenschaft</label><select id="art"></select></div>
+        <div class="sb-zahlen"><div class="field"><label for="bx" id="bxL">x</label><input id="bx" type="text" inputmode="decimal" autocomplete="off" value="0"></div><div class="field" id="byF"><label for="by" id="byL">y</label><input id="by" type="text" inputmode="decimal" autocomplete="off" value="0"></div></div>
+        <p id="fehler" class="muted" aria-live="polite"></p><div class="aktionen"><button class="btn" type="button" id="dazu">Hinzufügen</button><button class="btn ghost" type="button" id="leer">Alle löschen</button></div><div class="field"><label for="bsp">Beispiel laden</label><select id="bsp"></select></div></div>
+      <div data-bereich="raet"><h2>Dein Term</h2><div class="field"><label for="ein">f(x) =</label><input id="ein" type="text" spellcheck="false" autocapitalize="off" autocomplete="off"><p class="muted">Schreibweise: x^3-3x+2, Brüche mit /</p></div><div class="aktionen"><button class="btn" type="button" id="pruef">Prüfen</button><button class="btn ghost" type="button" id="loes">Lösung</button></div><div class="aktionen" style="margin-top:.8rem"><button class="btn ghost" type="button" id="neuR">Neues Rätsel</button></div></div>
+      <details class="merk"><summary>Übersetzungshilfe</summary><div class="regeln"><div class="regel"><ul><li>Punkt $(2\,|\,5)$: $f(2)=5$</li><li>Extremstelle bei 2: $f'(2)=0$</li><li>Wendestelle bei 2: $f''(2)=0$</li><li>Steigung 3 bei 2: $f'(2)=3$</li><li>berührt die x-Achse bei 2: $f(2)=0$ und $f'(2)=0$</li><li>Sattelpunkt bei 2: $f'(2)=0$ und $f''(2)=0$</li></ul></div><div class="regel"><p>Die Gleichungen sind nur notwendige Bedingungen. Prüfe am Ende, ob wirklich ein Hochpunkt oder Tiefpunkt entstanden ist.</p></div></div></details>
+    </aside>
+  </div>
+  <section class="panel" data-bereich="werk" aria-label="Forschungsaufträge" style="margin-bottom:3rem"><h2>Forschungsaufträge</h2>
+    <div data-bereich="werk" id="a2"></div></section>
+    <script src="../../../js/math.js"></script>
+    <script src="../../../js/term.js"></script>
+    <script src="../../../js/plot.js"></script>
+    <script src="../../../js/analysis.js"></script>
+    <script src="../../../js/labor.js"></script>
+    <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

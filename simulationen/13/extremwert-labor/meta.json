@@ -1,0 +1,14 @@
+{
+ "titel": "Extremwert-Labor",
+ "fach": "Mathematik",
+ "lehrplanBezug": "Extremwertprobleme mit inner- und außermathematischen Fragestellungen, auch mit Randextremum",
+ "lehrplanThema": "M13 4 Anwendungen der Differential- und Integralrechnung",
+ "kurzbeschreibung": "Schachtel, Dose, Rechteck am Graphen und Glasscheibe optimieren, Zielfunktion aufstellen und Ränder prüfen.",
+ "tags": [
+  "Extremwertproblem",
+  "Zielfunktion",
+  "Nebenbedingung",
+  "Randextremum"
+ ],
+ "dauerMin": 30
+}
