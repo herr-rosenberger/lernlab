@@ -29,7 +29,7 @@
     } },
     { id: 'verbindung', erzeuge() {
       const P = rv(-5, 5), R = rv(-5, 5), e = X.vSub(R, P);
-      return vT({ frage: `Gegeben sind die Punkte $${pt('P', P)}$ und $${pt('Q', R)}$. Berechne den Vektor $\\overrightarrow{PQ}$.`, erg: e, hint: 'Spitze minus Fuß: Vom Punkt P geht der Pfeil zum Punkt Q.', erk: `$\\overrightarrow{PQ}=\\vec{q}-\\vec{p}=${tv(R)}-${tv(P)}=${tv(e)}$`,
+      return vT({ frage: `Gegeben sind die Punkte $${pt('P', P)}$ und $${pt('Q', R)}$. Berechne den Vektor $\\overrightarrow{PQ}$.`, erg: e, hint: 'Spitze minus Fuß: Vom Punkt P geht der Pfeil zum Punkt Q.', erk: `$\\overrightarrow{PQ}=\\overrightarrow{OQ}-\\overrightarrow{OP}=${tv(R)}-${tv(P)}=${tv(e)}$`,
         diag: [[X.vSub(P, R), 'Das ist $\\overrightarrow{QP}$, der Gegenvektor. Spitze minus Fuß heißt hier Q minus P.'], [X.vAdd(P, R), 'Die Koordinaten wurden addiert. Beim Verbindungsvektor wird subtrahiert.']], modell: { art: 'verbindung', P: fn(P), Q: fn(R) } });
     } },
     { id: 'mittelpunkt', erzeuge() {

@@ -10,10 +10,10 @@
   {
    "id": "f1",
    "typ": "auswahl",
-   "frage": "Eine Gerade ist gegeben durch $g:\\ \\vec{x}=\\vec{p}+\\lambda\\cdot\\vec{u}$. Welche Aussage stimmt?",
+   "frage": "Eine Gerade ist gegeben durch $g:\\ \\vec{x}=\\overrightarrow{OP}+\\lambda\\cdot\\vec{u}$. Welche Aussage stimmt?",
    "optionen": [
-    "Der Richtungsvektor $\\vec{u}$ gibt die Richtung an. Der Stützvektor $\\vec{p}$ ist der Ortsvektor eines Punktes von $g$.",
-    "Der Stützvektor $\\vec{p}$ gibt die Richtung an. Der Richtungsvektor $\\vec{u}$ ist der Ortsvektor eines Punktes von $g$.",
+    "Der Richtungsvektor $\\vec{u}$ gibt die Richtung an. Der Stützvektor $\\overrightarrow{OP}$ ist der Ortsvektor eines Punktes von $g$.",
+    "Der Stützvektor $\\overrightarrow{OP}$ gibt die Richtung an. Der Richtungsvektor $\\vec{u}$ ist der Ortsvektor eines Punktes von $g$.",
     "Beide Vektoren geben die Richtung an, sie unterscheiden sich nur in der Länge.",
     "Der Parameter $\\lambda$ gibt die Richtung der Geraden an."
    ],
@@ -44,7 +44,7 @@
    },
    "loesungTeX": "\\vec{x}=\\begin{pmatrix}0\\\\0\\\\0\\end{pmatrix}+\\lambda\\cdot\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}",
    "hinweis": "Der Ortsvektor des Ursprungs ist der Nullvektor.",
-   "erklaerung": "Stützvektor $\\vec{o}=\\vec{0}$, Richtungsvektor $\\overrightarrow{OP}=\\vec{p}=\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}$. Hier ist der Ortsvektor von $P$ zugleich ein Richtungsvektor, weil die Gerade durch den Ursprung geht."
+   "erklaerung": "Stützpunkt ist der Ursprung $O$, Richtungsvektor $\\overrightarrow{OP}=\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}$. Hier ist der Ortsvektor von $P$ zugleich ein Richtungsvektor, weil die Gerade durch den Ursprung geht."
   },
   {
    "id": "f3",

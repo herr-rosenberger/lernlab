@@ -35,7 +35,7 @@
       const n0 = X.cross(u, v), n = X.kuerze(n0), E = { n, d: X.dot(n, p) }; if (!klein(n)) return null;
       return ebeneAufg({ frage: `Bestimme eine Koordinatengleichung der Ebene $E:\\ \\vec{x}=${tv(p)}+\\lambda\\cdot${tv(u)}+\\mu\\cdot${tv(v)}$.`, E, spann: [u, v], spannNamen: ['$\\vec{u}$', '$\\vec{v}$'], punkte: [['P', p], ['P + u', X.vAdd(p, u)], ['P + v', X.vAdd(p, v)]],
         hint: 'Normalenvektor = Kreuzprodukt der Spannvektoren. Dann d mit dem Aufpunkt berechnen.',
-        erk: `$\\vec{n}=\\vec{u}\\times\\vec{v}=${tv(n0)}$${X.vGleich(n, n0) ? '' : ', gekürzt ' + tv(n)}. Mit dem Aufpunkt: $d=\\vec{n}\\circ\\vec{p}=${qt(E.d)}$. Also $E:\\ ${eT(E)}$.`,
+        erk: `$\\vec{n}=\\vec{u}\\times\\vec{v}=${tv(n0)}$${X.vGleich(n, n0) ? '' : ', gekürzt ' + tv(n)}. Mit dem Aufpunkt: $d=\\vec{n}\\circ\\overrightarrow{OP}=${qt(E.d)}$. Also $E:\\ ${eT(E)}$.`,
         diag: [[X.vAdd(u, v), 'Du hast die Spannvektoren addiert. Der Normalenvektor ist das Kreuzprodukt $\\vec{u}\\times\\vec{v}$.']], modell: { art: 'ebene_3p', A: fn(p), B: fn(X.vAdd(p, u)), C: fn(X.vAdd(p, v)) } });
     } },
     { id: 'normalenform_zu_koordinaten', erzeuge() {
@@ -78,8 +78,8 @@
     } },
     { id: 'ebene_mit_achse', erzeuge() {
       const k = ri(0, 2), P = rv(-4, 4), n0 = X.cross(E_(k), P); if (X.vNull(n0)) return null; const n = X.kuerze(n0), E = { n, d: Q(0) };
-      return ebeneAufg({ frage: `Die Ebene $E$ enthält die $x_${k + 1}$-Achse und den Punkt $${pt('P', P)}$. Gib eine Koordinatengleichung von $E$ an.`, E, spann: [E_(k), P], spannNamen: [`$\\vec{e}_${k + 1}$`, '$\\vec{p}$'], punkte: [['P', P]], hint: 'Die Ebene geht durch den Ursprung. Spannvektoren: Achsenrichtung und Ortsvektor von P.',
-        erk: `Spannvektoren sind $\\vec{e}_${k + 1}=${tv(E_(k))}$ und $\\vec{p}=${tv(P)}$ (der Ursprung liegt in $E$). $\\vec{n}=\\vec{e}_${k + 1}\\times\\vec{p}=${tv(n0)}$${X.vGleich(n, n0) ? '' : ', gekürzt ' + tv(n)}. Mit dem Ursprung: $d=0$. Also $E:\\ ${eT(E)}$.`, modell: { art: 'ebene_achse', k, P: fn(P) } });
+      return ebeneAufg({ frage: `Die Ebene $E$ enthält die $x_${k + 1}$-Achse und den Punkt $${pt('P', P)}$. Gib eine Koordinatengleichung von $E$ an.`, E, spann: [E_(k), P], spannNamen: [`$\\vec{e}_${k + 1}$`, '$\\overrightarrow{OP}$'], punkte: [['P', P]], hint: 'Die Ebene geht durch den Ursprung. Spannvektoren: Achsenrichtung und Ortsvektor von P.',
+        erk: `Spannvektoren sind $\\vec{e}_${k + 1}=${tv(E_(k))}$ und $\\overrightarrow{OP}=${tv(P)}$ (der Ursprung liegt in $E$). $\\vec{n}=\\vec{e}_${k + 1}\\times\\overrightarrow{OP}=${tv(n0)}$${X.vGleich(n, n0) ? '' : ', gekürzt ' + tv(n)}. Mit dem Ursprung: $d=0$. Also $E:\\ ${eT(E)}$.`, modell: { art: 'ebene_achse', k, P: fn(P) } });
     } },
     { id: 'parameterform_erkennen', erzeuge() {
       const A = rv(-3, 3), n = rv(-3, 3), E = { n, d: X.dot(n, A) }, sp = spann(n); if (!sp) return null; const [u, v] = sp, e = rnd.pick([0, 1, 2]);

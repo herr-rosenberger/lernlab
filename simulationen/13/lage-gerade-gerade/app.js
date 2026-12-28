@@ -52,12 +52,12 @@
     if (richtungen(L, H)) {
       H.push(ueb('Schritt 2: Punktprobe mit dem Aufpunkt von h'));
       const ls = g.u.map((c, i) => X.qNull(c) ? null : X.qDiv(X.qSub(h.p[i], g.p[i]), c));
-      L.push(`\\vec{q}=\\vec{p}+\\lambda\\cdot\\vec{u}\\quad\\Rightarrow\\quad${tv(h.p)}=${tv(g.p)}+\\lambda\\cdot${tv(g.u)}`,
+      L.push(`\\overrightarrow{OQ}=\\overrightarrow{OP}+\\lambda\\cdot\\vec{u}\\quad\\Rightarrow\\quad${tv(h.p)}=${tv(g.p)}+\\lambda\\cdot${tv(g.u)}`,
         `\\begin{aligned}${[0, 1, 2].map(i => `${qt(h.p[i])}&=${qt(g.p[i])}+\\lambda\\cdot${kl(g.u[i])}\\quad\\Rightarrow\\quad${ls[i] ? `\\lambda=${qt(ls[i])}` : `${qt(h.p[i])}=${qt(g.p[i])}\\ \\text{(${X.qCmp(h.p[i], g.p[i]) === 0 ? 'wahr' : 'falsch'})}`}`).join('\\\\')}\\end{aligned}`);
       H.push(lg.typ === 'identisch' ? hinweis(`$Q$ liegt auf $g$ (für $\\lambda=${qt(lg.lambda)}$): Die Geraden sind <strong>identisch</strong>.`, true) : hinweis('$Q$ liegt nicht auf $g$ (die Zeilen widersprechen sich): Die Geraden sind <strong>echt parallel</strong>, sie haben keinen gemeinsamen Punkt.', false));
     } else {
       H.push(ueb('Schritt 2: Gleichsetzen'));
-      L.push(`\\vec{p}+\\lambda\\cdot\\vec{u}=\\vec{q}+\\mu\\cdot\\vec{v}`, gleichungen(g, h), `\\lambda\\cdot\\vec{u}-\\mu\\cdot\\vec{v}=\\vec{q}-\\vec{p}`);
+      L.push(`\\overrightarrow{OP}+\\lambda\\cdot\\vec{u}=\\overrightarrow{OQ}+\\mu\\cdot\\vec{v}`, gleichungen(g, h), `\\lambda\\cdot\\vec{u}-\\mu\\cdot\\vec{v}=\\overrightarrow{PQ}`);
       H.push(ueb('Schritt 3: Gleichungssystem lösen'));
       L.push(`${mTex(lg.M)}\\ \\longrightarrow\\ ${mTex(lg.gauss.m)}`);
       H.push('<p class="muted">Spalten: $\\lambda$, $\\mu$, rechte Seite.</p>', schritteHtml(lg.gauss));
@@ -76,9 +76,9 @@
     const r = paramA(), g = gG(), mitA = { p: S.q, u: S.v };
     L.push(`g:\\ \\vec{x}=${tv(g.p)}+\\lambda\\cdot${tv(g.u)}\\qquad h:\\ \\vec{x}=\\begin{pmatrix}${qt(S.q[0])}\\\\${qt(S.q[1])}\\\\a\\end{pmatrix}+\\mu\\cdot${tv(S.v)}`);
     H.push(ueb('Schritt 1: Gleichsetzen'));
-    L.push(`\\vec{p}+\\lambda\\cdot\\vec{u}=\\vec{q}+\\mu\\cdot\\vec{v}`, gleichungen(g, mitA, true));
+    L.push(`\\overrightarrow{OP}+\\lambda\\cdot\\vec{u}=\\overrightarrow{OQ}+\\mu\\cdot\\vec{v}`, gleichungen(g, mitA, true));
     H.push(ueb('Schritt 2: Die Zeilen I und II liefern λ und μ'));
-    L.push(`\\lambda\\cdot\\vec{u}-\\mu\\cdot\\vec{v}=\\vec{q}-\\vec{p}\\ \\text{ (Zeilen I und II)}:\\quad${mTex(r.M)}${r.ok ? `\\ \\longrightarrow\\ ${mTex(r.r.m)}` : ''}`);
+    L.push(`\\lambda\\cdot\\vec{u}-\\mu\\cdot\\vec{v}=\\overrightarrow{PQ}\\ \\text{ (Zeilen I und II)}:\\quad${mTex(r.M)}${r.ok ? `\\ \\longrightarrow\\ ${mTex(r.r.m)}` : ''}`);
     if (!r.ok) { H.push(hinweis(r.typ === 'keine' ? 'Die ersten beiden Zeilen widersprechen sich: Für kein $a$ schneiden sich die Geraden.' : 'Die ersten beiden Zeilen legen $\\lambda$ und $\\mu$ nicht eindeutig fest (die Projektionen in die $x_1x_2$-Ebene sind parallel). Wähle andere Werte, damit die Aufgabe eindeutig lösbar ist.', false)); return 'Mit diesen Eingaben lässt sich $a$ nicht eindeutig bestimmen.'; }
     H.push(schritteHtml(r.r), ueb('Schritt 3: Die Zeile III liefert a'));
     L.push(`\\lambda=${qt(r.lambda)},\\quad\\mu=${qt(r.mu)}`, `${qt(S.p[2])}+${kl(r.lambda)}\\cdot${kl(S.u[2])}=a+${kl(r.mu)}\\cdot${kl(S.v[2])}\\ \\Rightarrow\\ a=${qt(r.a)}`, `S${koord(r.punkt)}`);

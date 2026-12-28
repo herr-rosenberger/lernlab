@@ -58,7 +58,7 @@
    "toleranz": 0.005,
    "loesungTeX": "\\begin{pmatrix}2\\\\4\\\\2\\end{pmatrix}",
    "hinweis": "Bei einem Parallelogramm gilt $\\overrightarrow{AD}=\\overrightarrow{BC}$.",
-   "erklaerung": "$\\overrightarrow{BC}=(1\\,|\\,3\\,|\\,2)$, also $\\vec{d}=\\vec{a}+\\overrightarrow{BC}=(2\\,|\\,4\\,|\\,2)$."
+   "erklaerung": "$\\overrightarrow{BC}=(1\\,|\\,3\\,|\\,2)$, also $\\overrightarrow{OD}=\\overrightarrow{OA}+\\overrightarrow{BC}=(2\\,|\\,4\\,|\\,2)$."
   },
   {
    "id": "f4",

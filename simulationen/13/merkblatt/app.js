@@ -3,22 +3,22 @@
   // Eintrag: [Titel, TeX-Formeln (Array), Hinweis]
   const A = [
     ['vek', 'Vektoren', [
-      ['Verbindungsvektor', [r`\overrightarrow{AB}=\vec{b}-\vec{a}`], 'Spitze minus Fuß: Ortsvektor des Endpunkts minus Ortsvektor des Anfangspunkts.'],
+      ['Verbindungsvektor', [r`\overrightarrow{AB}=\overrightarrow{OB}-\overrightarrow{OA}`], 'Spitze minus Fuß: Ortsvektor des Endpunkts minus Ortsvektor des Anfangspunkts.'],
       ['Betrag (Länge)', [r`|\vec{v}|=\sqrt{v_1^2+v_2^2+v_3^2}`], r`Abstand zweier Punkte: $|\overrightarrow{AB}|$. Einheitsvektor: $\vec{v}/|\vec{v}|$.`],
-      ['Mittelpunkt einer Strecke', [r`\vec{m}=\tfrac12(\vec{a}+\vec{b})`], ''],
+      ['Mittelpunkt einer Strecke', [r`\overrightarrow{OM}=\tfrac12(\overrightarrow{OA}+\overrightarrow{OB})`], ''],
       ['Skalarprodukt', [r`\vec{a}\circ\vec{b}=a_1b_1+a_2b_2+a_3b_3=|\vec{a}|\,|\vec{b}|\cos\varphi`], r`Ergebnis ist eine Zahl. $\vec{a}\perp\vec{b}\iff\vec{a}\circ\vec{b}=0$.`],
       ['Kreuzprodukt', [r`\vec{a}\times\vec{b}=\begin{pmatrix}a_2b_3-a_3b_2\\ a_3b_1-a_1b_3\\ a_1b_2-a_2b_1\end{pmatrix}`], r`Ergebnis ist ein Vektor, der auf $\vec{a}$ und $\vec{b}$ senkrecht steht.`],
       ['Kollinear und komplanar', [r`\vec{a}=k\,\vec{b}\qquad (\vec{a}\times\vec{b})\circ\vec{c}=0`], 'Kollinear: Vielfaches voneinander. Komplanar: drei Vektoren liegen in einer Ebene (Spatprodukt gleich 0).']
     ]],
     ['ger', 'Geraden', [
-      ['Parameterform', [r`g:\ \vec{x}=\vec{p}+\lambda\,\vec{u}\qquad\lambda\in\mathbb{R}`], r`$\vec{p}$ Stützvektor, $\vec{u}$ Richtungsvektor.`],
-      ['Gerade durch zwei Punkte', [r`g:\ \vec{x}=\vec{a}+\lambda\,(\vec{b}-\vec{a})`], ''],
-      ['Punktprobe (Gerade)', [r`X\in g\iff \overrightarrow{OX}=\vec{p}+\lambda\vec{u}\ \text{ist für ein }\lambda\text{ lösbar}`], r`Alle drei Koordinatengleichungen müssen mit demselben $\lambda$ stimmen. $\overrightarrow{OX}$ ist der Ortsvektor des geprüften Punktes $X$, $\vec{p}$ der Stützvektor von $g$.`]
+      ['Parameterform', [r`g:\ \vec{x}=\overrightarrow{OA}+\lambda\,\vec{u}\qquad\lambda\in\mathbb{R}`], r`$A$ Stützpunkt (Aufpunkt) mit Ortsvektor $\overrightarrow{OA}$, $\vec{u}$ Richtungsvektor.`],
+      ['Gerade durch zwei Punkte', [r`g:\ \vec{x}=\overrightarrow{OA}+\lambda\,\overrightarrow{AB}`], ''],
+      ['Punktprobe (Gerade)', [r`X\in g\iff \overrightarrow{OX}=\overrightarrow{OA}+\lambda\vec{u}\ \text{ist für ein }\lambda\text{ lösbar}`], r`Alle drei Koordinatengleichungen müssen mit demselben $\lambda$ stimmen. $\overrightarrow{OX}$ ist der Ortsvektor des geprüften Punktes $X$, $\overrightarrow{OA}$ der Ortsvektor des Stützpunkts $A$ von $g$.`]
     ]],
     ['eb', 'Ebenen', [
-      ['Parameterform', [r`E:\ \vec{x}=\vec{p}+\lambda\,\vec{u}+\mu\,\vec{v}`], r`$\vec{u}$, $\vec{v}$ Spannvektoren, nicht kollinear.`],
-      ['Normalenform', [r`E:\ \vec{n}\circ(\vec{x}-\vec{p})=0`], r`Normalenvektor $\vec{n}$ steht senkrecht auf der Ebene.`],
-      ['Koordinatenform', [r`E:\ ax_1+bx_2+cx_3=d\qquad\vec{n}=\begin{pmatrix}a\\b\\c\end{pmatrix}`], r`Aus der Normalenform durch Ausmultiplizieren: $d=\vec{n}\circ\vec{p}$.`],
+      ['Parameterform', [r`E:\ \vec{x}=\overrightarrow{OA}+\lambda\,\vec{u}+\mu\,\vec{v}`], r`$A$ Stützpunkt, $\vec{u}$ und $\vec{v}$ Spannvektoren, nicht kollinear.`],
+      ['Normalenform', [r`E:\ \vec{n}\circ(\vec{x}-\overrightarrow{OA})=0`], r`Normalenvektor $\vec{n}$ steht senkrecht auf der Ebene.`],
+      ['Koordinatenform', [r`E:\ ax_1+bx_2+cx_3=d\qquad\vec{n}=\begin{pmatrix}a\\b\\c\end{pmatrix}`], r`Aus der Normalenform durch Ausmultiplizieren: $d=\vec{n}\circ\overrightarrow{OA}$.`],
       ['Punktprobe (Ebene)', [r`X\in E\iff ax_1+bx_2+cx_3=d\ \text{gilt für die Koordinaten von }X`], 'Die Koordinaten von $X$ in die linke Seite der Koordinatenform einsetzen und mit $d$ vergleichen.'],
       ['Normalenvektor aus Spannvektoren', [r`\vec{n}=\vec{u}\times\vec{v}`], r`Jedes Vielfache ($\ne\vec{0}$) ist ebenfalls ein Normalenvektor.`],
       ['Spurpunkte', [r`x_2=x_3=0,\quad x_1=x_3=0,\quad x_1=x_2=0`], 'Schnittpunkte der Ebene mit den Koordinatenachsen.'],
@@ -32,7 +32,7 @@
     ['abst', 'Abstände', [
       ['Punkt und Ebene', [r`d(P,E)=\dfrac{|\vec{n}\circ\overrightarrow{OP}-d|}{|\vec{n}|}`], r`Hessesche Normalenform mit $E:\ \vec{n}\circ\vec{x}=d$. Man setzt die Koordinaten von $P$ in die linke Seite der Koordinatenform ein. Das Vorzeichen ohne Betrag zeigt die Seite der Ebene.`],
       ['Punkt und Gerade', [r`d(P,g)=\dfrac{|\overrightarrow{AP}\times\vec{u}|}{|\vec{u}|}`], r`$A$ ist ein beliebiger Punkt von $g$ (zum Beispiel der Aufpunkt). Alternativ: Hilfsebene durch $P$ senkrecht zu $g$, Lotfußpunkt $F$ bestimmen, $d=|\overrightarrow{PF}|$.`],
-      ['Windschiefe Geraden', [r`d(g,h)=\dfrac{|(\vec{q}-\vec{p})\circ(\vec{u}\times\vec{v})|}{|\vec{u}\times\vec{v}|}`], r`$\vec{p},\vec{q}$ Stützvektoren, $\vec{u},\vec{v}$ Richtungsvektoren.`],
+      ['Windschiefe Geraden', [r`d(g,h)=\dfrac{|\overrightarrow{AB}\circ(\vec{u}\times\vec{v})|}{|\vec{u}\times\vec{v}|}`], r`$A$ Stützpunkt von $g$, $B$ Stützpunkt von $h$, $\vec{u}$ und $\vec{v}$ Richtungsvektoren.`],
       ['Parallele Objekte', [r`d(E_1,E_2)=d(P,E_2)\ \text{mit}\ P\in E_1`], 'Auch für Gerade und parallele Ebene: einen Punkt wählen und dessen Abstand berechnen.'],
       ['Spiegelung am Lotfuß', [r`\overrightarrow{OP'}=2\cdot\overrightarrow{OF}-\overrightarrow{OP}`], '$F$ ist Lotfußpunkt von $P$ auf Ebene oder Gerade.']
     ]],
@@ -49,11 +49,11 @@
       ['Pyramide und Tetraeder', [r`V=\tfrac13\,G\,h`, r`V_{\text{Tetraeder}}=\tfrac16\,|(\vec{a}\times\vec{b})\circ\vec{c}|`], '$G$ Grundfläche, $h$ Höhe, zum Beispiel $h=d(S,E)$.']
     ]],
     ['kug', 'Kugeln', [
-      ['Kugelgleichung', [r`K:\ |\vec{x}-\vec{m}|^2=r^2`, r`(x_1-m_1)^2+(x_2-m_2)^2+(x_3-m_3)^2=r^2`], 'Mittelpunkt $M$, Radius $r$.'],
+      ['Kugelgleichung', [r`K:\ |\vec{x}-\overrightarrow{OM}|^2=r^2`, r`(x_1-m_1)^2+(x_2-m_2)^2+(x_3-m_3)^2=r^2`], 'Mittelpunkt $M$, Radius $r$.'],
       ['Punkt und Kugel', [r`|\overrightarrow{MP}|<r,\ =r,\ >r`], 'Innerhalb, auf der Kugel, außerhalb.'],
       ['Gerade und Kugel', [r`\text{Einsetzen: }\ a\lambda^2+b\lambda+c=0`], 'Diskriminante $D>0$: Sekante (zwei Punkte), $D=0$: Tangente, $D<0$: Passante.'],
       ['Ebene und Kugel', [r`d=d(M,E)`, r`\rho=\sqrt{r^2-d^2}`], r`$d<r$: Schnittkreis mit Radius $\rho$ um den Lotfußpunkt von $M$. $d=r$: Berührpunkt. $d>r$: kein Schnitt.`],
-      ['Tangentialebene', [r`(\vec{p}-\vec{m})\circ(\vec{x}-\vec{p})=0`], r`Im Punkt $P$ der Kugel: Normalenvektor ist $\overrightarrow{MP}$.`]
+      ['Tangentialebene', [r`\overrightarrow{MP}\circ(\vec{x}-\overrightarrow{OP})=0`], r`Im Punkt $P$ der Kugel: Normalenvektor ist $\overrightarrow{MP}$.`]
     ]],
     ['lgs', 'Gleichungssysteme (Gauß)', [
       ['Zeilenumformungen', [r`Z_i\leftrightarrow Z_j\qquad Z_i\to c\cdot Z_i\ (c\ne0)\qquad Z_i\to Z_i+c\cdot Z_j`], 'Ziel: Stufenform, dann von unten nach oben auflösen.'],
@@ -68,7 +68,7 @@
     ['Normalenvektor', r`Vektor $\vec{n}\ne\vec{0}$, der auf einer Ebene senkrecht steht.`],
     ['Parameter', r`Variable ($\lambda$, $\mu$), die alle Punkte einer Geraden oder Ebene durchläuft.`],
     ['Parameterform', r`Darstellung mit Stützvektor, Richtungs- bzw. Spannvektoren und Parametern.`],
-    ['Normalenform', r`Darstellung $\vec{n}\circ(\vec{x}-\vec{p})=0$.`],
+    ['Normalenform', r`Darstellung $\vec{n}\circ(\vec{x}-\overrightarrow{OA})=0$.`],
     ['Koordinatenform', r`Darstellung $ax_1+bx_2+cx_3=d$ einer Ebene.`],
     ['Ortsvektor', r`Vektor vom Ursprung $O$ zu einem Punkt.`],
     ['Linearkombination', r`Summe von Vielfachen von Vektoren, zum Beispiel $\lambda\vec{u}+\mu\vec{v}$.`],

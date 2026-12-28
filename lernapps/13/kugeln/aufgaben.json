@@ -38,7 +38,7 @@
    "toleranz": 0.005,
    "loesungTeX": "\\begin{pmatrix}1\\\\-2\\\\3\\end{pmatrix}",
    "hinweis": "Der Koeffizient von $x_k$ ist $-2m_k$.",
-   "erklaerung": "Aus $-2m_1=-2$, $-2m_2=4$ und $-2m_3=-6$ folgt $\\vec{m}=(1\\,|\\,-2\\,|\\,3)$. Wegen $r^2=|\\vec{m}|^2-(-2)=16$ ist $r=4$."
+   "erklaerung": "Aus $-2m_1=-2$, $-2m_2=4$ und $-2m_3=-6$ folgt $\\overrightarrow{OM}=(1\\,|\\,-2\\,|\\,3)$. Wegen $r^2=|\\overrightarrow{OM}|^2-(-2)=16$ ist $r=4$."
   },
   {
    "id": "f3",
@@ -48,8 +48,8 @@
    "toleranz": 0.006,
    "einheit": "LE",
    "loesungTeX": "r=4",
-   "hinweis": "Bestimme $\\vec{m}$ und rechne $r^2=|\\vec{m}|^2-e$ mit dem Absolutglied $e$.",
-   "erklaerung": "$\\vec{m}=(1\\,|\\,-2\\,|\\,3)$, $|\\vec{m}|^2=14$. $r^2=14-(-2)=16$, also $r=4$.",
+   "hinweis": "Bestimme $\\overrightarrow{OM}$ und rechne $r^2=|\\overrightarrow{OM}|^2-e$ mit dem Absolutglied $e$.",
+   "erklaerung": "$\\overrightarrow{OM}=(1\\,|\\,-2\\,|\\,3)$, $|\\overrightarrow{OM}|^2=14$. $r^2=14-(-2)=16$, also $r=4$.",
    "diagnosen": [
     {
      "wert": 16,
@@ -111,7 +111,7 @@
    },
    "loesungTeX": "3x_1+4x_2=25",
    "hinweis": "Normalenvektor ist $\\overrightarrow{MP}$. Hier ist $M$ der Ursprung.",
-   "erklaerung": "$\\vec{n}=\\overrightarrow{MP}=(3\\,|\\,4\\,|\\,0)$ und $d=\\vec{n}\\circ\\vec{p}=9+16=25$."
+   "erklaerung": "$\\vec{n}=\\overrightarrow{MP}=(3\\,|\\,4\\,|\\,0)$ und $d=\\vec{n}\\circ\\overrightarrow{OP}=9+16=25$."
   },
   {
    "id": "f7",
@@ -142,7 +142,7 @@
    "toleranz": 0.005,
    "loesungTeX": "\\begin{pmatrix}3\\\\2\\\\1\\end{pmatrix}",
    "hinweis": "Der Mittelpunkt halbiert die Strecke $[AB]$.",
-   "erklaerung": "$\\vec{m}=\\frac{1}{2}(\\vec{a}+\\vec{b})=\\frac{1}{2}(6\\,|\\,4\\,|\\,2)=(3\\,|\\,2\\,|\\,1)$."
+   "erklaerung": "$\\overrightarrow{OM}=\\frac{1}{2}(\\overrightarrow{OA}+\\overrightarrow{OB})=\\frac{1}{2}(6\\,|\\,4\\,|\\,2)=(3\\,|\\,2\\,|\\,1)$."
   }
  ]
 }

@@ -43,7 +43,7 @@
     L.push(`\\begin{aligned}${[0, 1, 2].map(i => `x_${i + 1}&=${qt(g.p[i])}+\\lambda\\cdot${kl(g.u[i])}`).join('\\\\')}\\end{aligned}`,
       [0, 1, 2].filter(i => !X.qNull(E.n[i])).map(i => `${kl(E.n[i])}\\cdot\\left(${qt(g.p[i])}+\\lambda\\cdot${kl(g.u[i])}\\right)`).join('+') + `=${qt(E.d)}`);
     H.push(ueb('Schritt 2: Zusammenfassen'));
-    L.push(`\\underbrace{${qt(a)}}_{\\vec{n}\\circ\\vec{p}}+\\lambda\\cdot\\underbrace{${kl(b)}}_{\\vec{n}\\circ\\vec{u}}=${qt(E.d)}`);
+    L.push(`\\underbrace{${qt(a)}}_{\\vec{n}\\circ\\overrightarrow{OP}}+\\lambda\\cdot\\underbrace{${kl(b)}}_{\\vec{n}\\circ\\vec{u}}=${qt(E.d)}`);
     if (r.typ === 'schnitt') {
       H.push(ueb('Schritt 3: Nach λ auflösen und einsetzen'));
       L.push(`\\lambda=\\frac{${qt(E.d)}-${kl(a)}}{${qt(b)}}=${qt(r.lambda)}`, `\\vec{s}=${tv(g.p)}+${kl(r.lambda)}\\cdot${tv(g.u)}=${tv(r.punkt)}\\quad\\Rightarrow\\quad S${koord(r.punkt)}`);

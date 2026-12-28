@@ -42,14 +42,14 @@
       if (X.punktAufGerade([[0, 1], [0, 1], [0, 1]], g) !== null) H.push(hinweis('Der Ursprung liegt auf $g$: Die Gerade verläuft <strong>durch den Ursprung</strong>.', true));
     } else if (S.modus === 'punkt') {
       const q = S.q, ls = g.u.map((c, i) => X.qNull(c) ? null : X.qDiv(X.qSub(q[i], g.p[i]), c)), erste = ls.find(Boolean);
-      L.push(`\\overrightarrow{OX}=\\vec{p}+\\lambda\\cdot\\vec{u}\\quad\\Rightarrow\\quad${tv(q)}=${tv(g.p)}+\\lambda\\cdot${tv(g.u)}`);
+      L.push(`\\overrightarrow{OX}=\\overrightarrow{OP}+\\lambda\\cdot\\vec{u}\\quad\\Rightarrow\\quad${tv(q)}=${tv(g.p)}+\\lambda\\cdot${tv(g.u)}`);
       L.push(`\\begin{aligned}${[0, 1, 2].map(i => `${qt(q[i])}&=${qt(g.p[i])}+\\lambda\\cdot${kl(g.u[i])}\\quad\\Rightarrow\\quad${ls[i] ? `\\lambda=${qt(ls[i])}` : `${qt(q[i])}=${qt(g.p[i])}\\ \\text{(${X.qCmp(q[i], g.p[i]) === 0 ? 'wahr' : 'falsch'})}`}`).join('\\\\')}\\end{aligned}`);
       const lam = X.punktAufGerade(q, g);
       if (lam !== null) { L.push(`\\text{Probe mit }\\lambda=${qt(lam)}:\\ ${tv(g.p)}+${kl(lam)}\\cdot${tv(g.u)}=${tv(q)}`); H.push(hinweis(`$X$ liegt <strong>auf</strong> $g$ (für $\\lambda=${qt(lam)}$).`, true)); }
       else { const versch = ls.filter(Boolean).some(x => X.qCmp(x, erste) !== 0); H.push(hinweis(versch ? `$X$ liegt <strong>nicht auf</strong> $g$: Die Gleichungen liefern verschiedene Werte für $\\lambda$. Es gäbe also keinen Parameter, der alle drei Koordinaten erfüllt.` : `$X$ liegt <strong>nicht auf</strong> $g$: Eine Gleichung ohne $\\lambda$ ist falsch (Widerspruch).`, false)); }
     } else if (S.modus === 'zwei') {
       const x = punktL(g, S.lam), m = punktL(g, [1, 2]);
-      L.push(`\\vec{u}=\\overrightarrow{AB}=\\vec{b}-\\vec{a}=${tv(S.b)}-${tv(S.a)}=${tv(g.u)}`, `g:\\ \\vec{x}=${tv(S.a)}+\\lambda\\cdot${tv(g.u)}`, `\\lambda=0:\\ A,\\qquad\\lambda=1:\\ B,\\qquad\\lambda=\\tfrac12:\\ M${koord(m)}`, `\\lambda=${qt(S.lam)}:\\quad\\vec{x}=${tv(S.a)}+${kl(S.lam)}\\cdot${tv(g.u)}=${tv(x)}`);
+      L.push(`\\vec{u}=\\overrightarrow{AB}=\\overrightarrow{OB}-\\overrightarrow{OA}=${tv(S.b)}-${tv(S.a)}=${tv(g.u)}`, `g:\\ \\vec{x}=${tv(S.a)}+\\lambda\\cdot${tv(g.u)}`, `\\lambda=0:\\ A,\\qquad\\lambda=1:\\ B,\\qquad\\lambda=\\tfrac12:\\ M${koord(m)}`, `\\lambda=${qt(S.lam)}:\\quad\\vec{x}=${tv(S.a)}+${kl(S.lam)}\\cdot${tv(g.u)}=${tv(x)}`);
       const l = num(S.lam);
       H.push(hinweis(l < 0 ? `$\\lambda<0$: $X$ liegt <strong>vor $A$</strong> auf der Verlängerung der Strecke.` : l === 0 ? '$\\lambda=0$: $X$ ist der Punkt $A$.' : l < 1 ? `$0<\\lambda<1$: $X$ liegt <strong>auf der Strecke $[AB]$</strong> und teilt sie im Verhältnis $\\lambda:(1-\\lambda)=${qt(S.lam)}:${qt(X.qSub([1, 1], S.lam))}$.` : l === 1 ? '$\\lambda=1$: $X$ ist der Punkt $B$.' : `$\\lambda>1$: $X$ liegt <strong>hinter $B$</strong> auf der Verlängerung der Strecke.`, l >= 0 && l <= 1));
     } else {

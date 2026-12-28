@@ -12,10 +12,10 @@
    "typ": "auswahl",
    "frage": "Welche Formel liefert den Abstand des Punktes $P$ von der Ebene $E:\\ \\vec{n}\\circ\\vec{x}=d$?",
    "optionen": [
-    "$\\dfrac{|\\vec{n}\\circ\\vec{p}-d|}{|\\vec{n}|}$",
-    "$\\dfrac{\\vec{n}\\circ\\vec{p}-d}{\\vec{n}\\circ\\vec{n}}$",
-    "$|\\vec{n}\\circ\\vec{p}-d|\\cdot|\\vec{n}|$",
-    "$\\dfrac{|\\vec{n}\\times\\vec{p}|}{|\\vec{n}|}$"
+    "$\\dfrac{|\\vec{n}\\circ\\overrightarrow{OA}-d|}{|\\vec{n}|}$",
+    "$\\dfrac{\\vec{n}\\circ\\overrightarrow{OA}-d}{\\vec{n}\\circ\\vec{n}}$",
+    "$|\\vec{n}\\circ\\overrightarrow{OA}-d|\\cdot|\\vec{n}|$",
+    "$\\dfrac{|\\vec{n}\\times\\overrightarrow{OA}|}{|\\vec{n}|}$"
    ],
    "richtig": 0,
    "optionHinweise": [
@@ -57,10 +57,10 @@
   {
    "id": "f4",
    "typ": "auswahl",
-   "frage": "Wie berechnet man den Abstand zweier windschiefer Geraden $g$ und $h$ mit den Richtungsvektoren $\\vec{u}$ und $\\vec{v}$ und den Aufpunkten $\\vec{p}$ und $\\vec{q}$?",
+   "frage": "Wie berechnet man den Abstand zweier windschiefer Geraden $g$ und $h$ mit den Richtungsvektoren $\\vec{u}$ und $\\vec{v}$ und den Aufpunkten $\\overrightarrow{OA}$ und $\\overrightarrow{OB}$?",
    "optionen": [
-    "$\\dfrac{|(\\vec{q}-\\vec{p})\\circ(\\vec{u}\\times\\vec{v})|}{|\\vec{u}\\times\\vec{v}|}$",
-    "$|\\vec{q}-\\vec{p}|$",
+    "$\\dfrac{|\\overrightarrow{AB}\\circ(\\vec{u}\\times\\vec{v})|}{|\\vec{u}\\times\\vec{v}|}$",
+    "$|\\overrightarrow{AB}|$",
     "$\\dfrac{|\\vec{u}\\circ\\vec{v}|}{|\\vec{u}|\\cdot|\\vec{v}|}$",
     "$|\\vec{u}\\times\\vec{v}|$"
    ],
@@ -96,7 +96,7 @@
    "toleranz": 0.005,
    "loesungTeX": "\\begin{pmatrix}1\\\\2\\\\-3\\end{pmatrix}",
    "hinweis": "Die Ebene ist x₃ = 0. Das Lot ist parallel zur x₃-Achse.",
-   "erklaerung": "Der Lotfußpunkt ist $F(1\\,|\\,2\\,|\\,0)$. Mit $\\vec{p}'=2\\vec{f}-\\vec{p}=(1\\,|\\,2\\,|\\,-3)$."
+   "erklaerung": "Der Lotfußpunkt ist $F(1\\,|\\,2\\,|\\,0)$. Mit $\\overrightarrow{OA}'=2\\overrightarrow{OF}-\\overrightarrow{OA}=(1\\,|\\,2\\,|\\,-3)$."
   },
   {
    "id": "f7",

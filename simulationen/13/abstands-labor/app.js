@@ -42,7 +42,7 @@
       o.push({ t: 'gerade', p: S.p, u: S.u, name: 'g', farbe: 0 }, { t: 'gerade', p: S.q, u: S.v, name: 'h', farbe: 1 });
       if (r.typ === 'windschief') { lot(r.von, r.nach); o.push({ t: 'punkt', p: r.von, name: 'F', farbe: 3 }, { t: 'punkt', p: r.nach, name: 'G', farbe: 3 }); }
       else if (r.typ === 'schneidend') o.push({ t: 'punkt', p: r.punkt, name: 'S', farbe: 3 });
-      else if (r.typ === 'parallel') { lot(r.von, r.nach); o.push({ t: 'punkt', p: r.von, name: 'Q', farbe: 1 }, { t: 'punkt', p: r.nach, name: 'F', farbe: 3 }); }
+      else if (r.typ === 'parallel') { lot(r.von, r.nach); o.push({ t: 'punkt', p: r.von, name: 'B', farbe: 1 }, { t: 'punkt', p: r.nach, name: 'F', farbe: 3 }); }
     } else {
       o.push({ t: 'ebene', n: S.n, d: S.d, name: 'E', farbe: 0 }, { t: 'ebene', n: S.m, d: S.e, name: 'F', farbe: 1 });
       if (r.typ === 'parallel') { lot(r.von, r.nach); o.push({ t: 'punkt', p: r.von, name: 'A', farbe: 0 }, { t: 'punkt', p: r.nach, name: 'B', farbe: 3 }); }
@@ -58,19 +58,19 @@
   function abstPE(L, H, P, E, nm = 'P', ebNm = 'E') {
     const z = X.qSub(X.dot(E.n, P), E.d), k = X.qDiv(z, X.dot(E.n, E.n)), F = X.lotfussEbene(P, E);
     H.push(ueb('Schritt 1: Abstandsformel (Hessesche Normalenform)'));
-    L.push(`d=\\dfrac{|\\vec{n}\\circ\\vec{p}-d_E|}{|\\vec{n}|}=\\dfrac{|${X.qTex(X.dot(E.n, P))}-${kl(E.d)}|}{${sq(E.n)}}=\\dfrac{${qt(X.qAbs(z))}}{${sq(E.n)}}=${dTex(X.abstandPunktEbene(P, E))}`);
+    L.push(`d=\\dfrac{|\\vec{n}\\circ\\overrightarrow{OP}-d_E|}{|\\vec{n}|}=\\dfrac{|${X.qTex(X.dot(E.n, P))}-${kl(E.d)}|}{${sq(E.n)}}=\\dfrac{${qt(X.qAbs(z))}}{${sq(E.n)}}=${dTex(X.abstandPunktEbene(P, E))}`);
     if (X.qNull(z)) { H.push(hinweis(`Der Punkt $${nm}$ erfüllt die Gleichung von $${ebNm}$: Er liegt <strong>in der Ebene</strong>, der Abstand ist 0.`, true)); return; }
     H.push(ueb('Schritt 2: Lotfußpunkt über die Lotgerade'));
-    L.push(`l:\\ \\vec{x}=${tv(P)}+t\\cdot${tv(E.n)}`, `\\text{In }${ebNm}\\text{ einsetzen: }${X.qTex(X.dot(E.n, P))}+t\\cdot${X.qTex(X.dot(E.n, E.n))}=${qt(E.d)}\\ \\Rightarrow\\ t=${qt(X.qNeg(k))}`, `\\vec{f}=${tv(P)}+${kl(X.qNeg(k))}\\cdot${tv(E.n)}=${tv(F)}\\quad\\Rightarrow\\quad F${koord(F)}`);
+    L.push(`l:\\ \\vec{x}=${tv(P)}+t\\cdot${tv(E.n)}`, `\\text{In }${ebNm}\\text{ einsetzen: }${X.qTex(X.dot(E.n, P))}+t\\cdot${X.qTex(X.dot(E.n, E.n))}=${qt(E.d)}\\ \\Rightarrow\\ t=${qt(X.qNeg(k))}`, `\\overrightarrow{OF}=${tv(P)}+${kl(X.qNeg(k))}\\cdot${tv(E.n)}=${tv(F)}\\quad\\Rightarrow\\quad F${koord(F)}`);
     H.push(hinweis(`Kontrolle: $|\\overrightarrow{${nm}F}|=|t|\\cdot|\\vec{n}|$ ergibt wieder denselben Abstand.`, true));
   }
   function abstPG(L, H, P, g, nm = 'P') {
     const pp = X.vSub(P, g.p), c = X.cross(g.u, pp), l = X.qDiv(X.dot(g.u, pp), X.dot(g.u, g.u)), F = X.lotfussGerade(P, g);
     H.push(ueb('Schritt 1: Abstand über das Kreuzprodukt'));
-    L.push(`\\vec{p}_${nm}-\\vec{p}=${tv(pp)}`, `\\vec{u}\\times(\\vec{p}_${nm}-\\vec{p})=${tv(c)}`, `d=\\dfrac{|\\vec{u}\\times(\\vec{p}_${nm}-\\vec{p})|}{|\\vec{u}|}=\\dfrac{${sq(c)}}{${sq(g.u)}}=${dTex(X.abstandPunktGerade(P, g))}`);
+    L.push(`\\overrightarrow{OA}_${nm}-\\overrightarrow{OA}=${tv(pp)}`, `\\vec{u}\\times(\\overrightarrow{OA}_${nm}-\\overrightarrow{OA})=${tv(c)}`, `d=\\dfrac{|\\vec{u}\\times(\\overrightarrow{OA}_${nm}-\\overrightarrow{OA})|}{|\\vec{u}|}=\\dfrac{${sq(c)}}{${sq(g.u)}}=${dTex(X.abstandPunktGerade(P, g))}`);
     if (X.vNull(c)) { H.push(hinweis(`Das Kreuzprodukt ist der Nullvektor: Der Punkt liegt <strong>auf der Geraden</strong>, der Abstand ist 0.`, true)); return; }
     H.push(ueb('Schritt 2: Lotfußpunkt'));
-    L.push(`\\lambda=\\dfrac{\\vec{u}\\circ(\\vec{p}_${nm}-\\vec{p})}{\\vec{u}\\circ\\vec{u}}=\\dfrac{${qt(X.dot(g.u, pp))}}{${qt(X.dot(g.u, g.u))}}=${qt(l)}`, `\\vec{f}=${tv(g.p)}+${kl(l)}\\cdot${tv(g.u)}=${tv(F)}\\quad\\Rightarrow\\quad F${koord(F)}`);
+    L.push(`\\lambda=\\dfrac{\\vec{u}\\circ(\\overrightarrow{OA}_${nm}-\\overrightarrow{OA})}{\\vec{u}\\circ\\vec{u}}=\\dfrac{${qt(X.dot(g.u, pp))}}{${qt(X.dot(g.u, g.u))}}=${qt(l)}`, `\\overrightarrow{OF}=${tv(g.p)}+${kl(l)}\\cdot${tv(g.u)}=${tv(F)}\\quad\\Rightarrow\\quad F${koord(F)}`);
     H.push(hinweis('Der Lotfußpunkt ist der Punkt der Geraden, für den der Verbindungsvektor zu $P$ senkrecht auf $\\vec{u}$ steht.', true));
   }
   function rechnung() {
@@ -78,17 +78,17 @@
     if (f) H.push(hinweis(f, false));
     else {
       const r = modell(), m = S.modus;
-      if (m === 'pe') { L.push(`P${koord(S.a)},\\quad E:\\ ${eT(E_())}`); abstPE(L, H, S.a, E_()); if (S.sp && X.sVal(r.s) > 1e-9) { const sp = X.spiegelEbene(S.a, E_()); H.push(ueb('Spiegelpunkt')); L.push(`\\vec{p}'=2\\vec{f}-\\vec{p}=2\\cdot${tv(r.F)}-${tv(S.a)}=${tv(sp)}`); } fazit = `Der Abstand von $P$ und $E$ beträgt $d=${dTex(r.s)}$ LE.`; }
+      if (m === 'pe') { L.push(`P${koord(S.a)},\\quad E:\\ ${eT(E_())}`); abstPE(L, H, S.a, E_()); if (S.sp && X.sVal(r.s) > 1e-9) { const sp = X.spiegelEbene(S.a, E_()); H.push(ueb('Spiegelpunkt')); L.push(`\\overrightarrow{OP'}=2\\cdot\\overrightarrow{OF}-\\overrightarrow{OP}=2\\cdot${tv(r.F)}-${tv(S.a)}=${tv(sp)}`); } fazit = `Der Abstand von $P$ und $E$ beträgt $d=${dTex(r.s)}$ LE.`; }
       else if (m === 'pg') { L.push(`P${koord(S.a)},\\quad g:\\ \\vec{x}=${tv(S.p)}+\\lambda\\cdot${tv(S.u)}`); abstPG(L, H, S.a, g_()); fazit = `Der Abstand von $P$ und $g$ beträgt $d=${dTex(r.s)}$ LE.`; }
       else if (m === 'gg') {
         const g = g_(), h = h_(); L.push(`g:\\ \\vec{x}=${tv(g.p)}+\\lambda\\cdot${tv(g.u)}\\qquad h:\\ \\vec{x}=${tv(h.p)}+\\mu\\cdot${tv(h.u)}`);
         if (r.typ === 'schneidend') { H.push(hinweis(`Die Geraden schneiden sich im Punkt $S${koord(r.punkt)}$. Der Abstand ist <strong>0</strong>. (Die Lage untersuchst du genauer in der Simulation „Lage zweier Geraden“.)`, true)); fazit = 'Die Geraden schneiden sich, der Abstand ist 0.'; }
         else if (r.typ === 'identisch') { H.push(hinweis('Die Geraden sind identisch, der Abstand ist 0.', true)); fazit = 'Die Geraden sind identisch, der Abstand ist 0.'; }
-        else if (r.typ === 'parallel') { H.push(hinweis('Die Richtungsvektoren sind Vielfache: Die Geraden sind <strong>parallel</strong>. Der Abstand ist der Abstand des Aufpunkts $Q$ von $g$.', true)); abstPG(L, H, S.q, g, 'Q'); fazit = `Die Geraden sind parallel mit dem Abstand $d=${dTex(r.s)}$ LE.`; }
+        else if (r.typ === 'parallel') { H.push(hinweis('Die Richtungsvektoren sind Vielfache: Die Geraden sind <strong>parallel</strong>. Der Abstand ist der Abstand des Aufpunkts $B$ von h zu $g$.', true)); abstPG(L, H, S.q, g, 'B'); fazit = `Die Geraden sind parallel mit dem Abstand $d=${dTex(r.s)}$ LE.`; }
         else {
           const c = X.cross(g.u, h.u), qp = X.vSub(h.p, g.p), lp = r.lp;
           H.push(hinweis('Die Richtungsvektoren sind keine Vielfachen und die Geraden schneiden sich nicht: Die Geraden sind <strong>windschief</strong>.', true), ueb('Schritt 1: Gemeinsame Senkrechte'));
-          L.push(`\\vec{n}=\\vec{u}\\times\\vec{v}=${tv(c)}`, `\\vec{q}-\\vec{p}=${tv(qp)}`, `d=\\dfrac{|(\\vec{q}-\\vec{p})\\circ\\vec{n}|}{|\\vec{n}|}=\\dfrac{|${qt(X.dot(qp, c))}|}{${sq(c)}}=${dTex(r.s)}`);
+          L.push(`\\vec{n}=\\vec{u}\\times\\vec{v}=${tv(c)}`, `\\overrightarrow{AB}=${tv(qp)}`, `d=\\dfrac{|\\overrightarrow{AB}\\circ\\vec{n}|}{|\\vec{n}|}=\\dfrac{|${qt(X.dot(qp, c))}|}{${sq(c)}}=${dTex(r.s)}`);
           H.push(ueb('Schritt 2: Fußpunkte der kürzesten Verbindung'), '<p class="muted">Die Verbindung $\\overrightarrow{FG}$ mit $F\\in g$, $G\\in h$ steht senkrecht auf $\\vec{u}$ und $\\vec{v}$. Das ergibt ein Gleichungssystem für $\\lambda$ und $\\mu$.</p>');
           L.push(`\\begin{aligned}\\vec{u}\\circ\\overrightarrow{FG}&=0\\\\\\vec{v}\\circ\\overrightarrow{FG}&=0\\end{aligned}\\quad\\Rightarrow\\quad${mTex(lp.M)}\\ \\longrightarrow\\ ${mTex(lp.gauss.m)}`, `\\lambda=${qt(lp.lambda)},\\ \\mu=${qt(lp.mu)}\\quad\\Rightarrow\\quad F${koord(lp.F)},\\ G${koord(lp.G)}`);
           H.push(hinweis('Kontrolle: $|\\overrightarrow{FG}|$ ergibt denselben Abstand wie die Formel.', true)); fazit = `Die Geraden sind windschief mit dem Abstand $d=${dTex(r.s)}$ LE.`;

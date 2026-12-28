@@ -116,7 +116,7 @@
   // ---------- Hilfsfunktionen Text ----------
   const wortzahl = t => t.trim().split(/\s+/).filter(Boolean).length;
   const begriffe = t => D.begriffe.map(b => ({ name: b.name, da: new RegExp(b.muster, 'i').test(t) }));
-  const begriffeHtml = t => { const b = begriffe(t), n = b.filter(x => x.da).length; return `<p><strong>${n} von ${b.length}</strong> Fachbegriffen verwendet (Ziel: mindestens ${D.ziel}).</p><ul class="begriffe">${b.map(x => `<li class="${x.da ? 'da' : ''}">${x.da ? '✓' : '○'} ${esc(x.name)}</li>`).join('')}</ul>`; };
+  const begriffeHtml = t => { const b = begriffe(t); return `<p class="muted">Fachbegriffe, die du in deinem Text nutzen kannst (✓ = schon verwendet):</p><ul class="begriffe">${b.map(x => `<li class="${x.da ? 'da' : ''}">${x.da ? '✓' : '○'} ${esc(x.name)}</li>`).join('')}</ul>`; };
   const hinweiseHtml = t => D.hinweise.filter(h => new RegExp(h.muster, 'i').test(t)).map(h => `<p class="hint">${esc(h.text)}</p>`).join('');
   const grow = t => { t.style.height = 'auto'; t.style.height = Math.max(t.scrollHeight + 2, 104) + 'px'; };
   // ---------- Aussagen-Check ----------

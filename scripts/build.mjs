@@ -15,14 +15,15 @@ for (const typ of Object.keys(typen)) for (const kl of dirs(typ)) for (const app
 writeFileSync('data/apps.json', JSON.stringify(apps.map(a => a.pfad.replace(/\/$/, '')), null, 2) + '\n');
 let md = `# ${site.name}\n\n${site.claim}. Live: <${site.baseUrl}>\n\n`;
 md += `Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](${site.baseUrl})**\n\n`;
-for (const [typ, label] of Object.entries(typen)) {
-  md += `## ${label}\n\n`;
-  const ks = [...new Set(apps.filter(a => a.typ === typ).map(a => a.klasse))].sort((a, b) => a - b);
-  if (!ks.length) md += '_Noch keine Einträge._\n\n';
+const faecher = [...new Set(apps.map(a => a.fach))].sort((a, b) => a.localeCompare(b, 'de'));
+for (const fach of faecher) {
+  md += `## ${fach}\n\n`;
+  const ks = [...new Set(apps.filter(a => a.fach === fach).map(a => a.klasse))].sort((a, b) => a - b);
   for (const k of ks) {
-    md += `### Klasse ${k}\n\n| App | Fach | Lehrplanbezug |\n|---|---|---|\n`;
-    for (const a of apps.filter(a => a.typ === typ && a.klasse === k))
-      md += `| [${a.titel}](${site.baseUrl}${a.pfad}) | ${a.fach} | ${a.lehrplanBezug || ''} |\n`;
+    md += `### Klasse ${k}\n\n| Art | App | Lehrplanbezug |\n|---|---|---|\n`;
+    for (const [typ, label] of Object.entries(typen))
+      for (const a of apps.filter(a => a.fach === fach && a.klasse === k && a.typ === typ))
+        md += `| ${label === 'Simulationen' ? 'Simulation' : 'Lern-App'} | [${a.titel}](${site.baseUrl}${a.pfad}) | ${a.lehrplanBezug || ''} |\n`;
     md += '\n';
   }
 }

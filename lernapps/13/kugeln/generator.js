@@ -45,18 +45,18 @@
     { id: 'mittelpunkt_aus_gleichung', erzeuge() {
       const M = rv(-4, 4), r = ri(1, 6), e = X.qSub(X.betrag2(M), Q(r * r)), co = M.map(c => X.qMul(Q(-2), c));
       return vekAufg({ frage: `Eine Kugel hat die Gleichung $${poly(...co, e)}$. Bestimme den Ortsvektor des Mittelpunkts.`, erg: M, hint: 'Ergänze quadratisch: $x_k^2-2m_kx_k$ gehört zu $(x_k-m_k)^2$. Der Koeffizient von $x_k$ ist $-2m_k$.',
-        erk: `Der Koeffizient bei $x_k$ ist $-2m_k$, also $m_k=-\\frac{1}{2}\\cdot$ Koeffizient. Damit $\\vec{m}=${tv(M)}$ und $r^2=|\\vec{m}|^2-(${qt(e)})=${r * r}$.`,
+        erk: `Der Koeffizient bei $x_k$ ist $-2m_k$, also $m_k=-\\frac{1}{2}\\cdot$ Koeffizient. Damit $\\overrightarrow{OM}=${tv(M)}$ und $r^2=|\\overrightarrow{OM}|^2-(${qt(e)})=${r * r}$.`,
         diag: [[co, 'Du hast nicht halbiert und das Vorzeichen nicht gedreht: Der Koeffizient bei $x_k$ ist $-2m_k$.'], [V(...fn(M).map(c => -c)), 'Das Vorzeichen ist verkehrt: Der Koeffizient bei $x_k$ ist $-2m_k$, nicht $+2m_k$.']], modell: { art: 'kug_expand', k: fn(co), e: X.qVal(e), M: fn(M), r, was: 'M' } });
     } },
     { id: 'radius_aus_gleichung', erzeuge() {
       const M = rv(-4, 4), r = ri(1, 7), e = X.qSub(X.betrag2(M), Q(r * r)), co = M.map(c => X.qMul(Q(-2), c)), m2 = X.qVal(X.betrag2(M));
-      return zahlAufg({ wert: r, tex: String(r), name: 'r', frage: `Eine Kugel hat die Gleichung $${poly(...co, e)}$. Bestimme den Radius.`, hint: 'Bestimme zuerst den Mittelpunkt (Koeffizient bei $x_k$ ist $-2m_k$). Dann gilt $r^2=|\\vec{m}|^2-e$ mit dem Absolutglied $e$.',
-        erk: `$\\vec{m}=${tv(M)}$, $|\\vec{m}|^2=${m2}$, Absolutglied $e=${qt(e)}$. $r^2=${m2}-(${qt(e)})=${r * r}$, also $r=${r}$.`,
-        diag: [[r * r, 'Das ist $r^2$. Ziehe noch die Wurzel.'], [Math.sqrt(Math.abs(X.qVal(e))), 'Das Absolutglied ist nicht $r^2$. Es gilt $e=|\\vec{m}|^2-r^2$.']], modell: { art: 'kug_expand', k: fn(co), e: X.qVal(e), M: fn(M), r, was: 'r' } });
+      return zahlAufg({ wert: r, tex: String(r), name: 'r', frage: `Eine Kugel hat die Gleichung $${poly(...co, e)}$. Bestimme den Radius.`, hint: 'Bestimme zuerst den Mittelpunkt (Koeffizient bei $x_k$ ist $-2m_k$). Dann gilt $r^2=|\\overrightarrow{OM}|^2-e$ mit dem Absolutglied $e$.',
+        erk: `$\\overrightarrow{OM}=${tv(M)}$, $|\\overrightarrow{OM}|^2=${m2}$, Absolutglied $e=${qt(e)}$. $r^2=${m2}-(${qt(e)})=${r * r}$, also $r=${r}$.`,
+        diag: [[r * r, 'Das ist $r^2$. Ziehe noch die Wurzel.'], [Math.sqrt(Math.abs(X.qVal(e))), 'Das Absolutglied ist nicht $r^2$. Es gilt $e=|\\overrightarrow{OM}|^2-r^2$.']], modell: { art: 'kug_expand', k: fn(co), e: X.qVal(e), M: fn(M), r, was: 'r' } });
     } },
     { id: 'durchmesser', erzeuge() {
       const A = rv(-5, 5), B = rv(-5, 5); if (X.vGleich(A, B)) return null; const M = X.vMul(Q([1, 2]), X.vAdd(A, B)), d = X.betrag(X.vSub(B, A)), w = X.sVal(d) / 2; if (w < 0.8 || w > 9) return null;
-      if (rnd.zufall() < 0.5) return vekAufg({ frage: `Die Punkte $${pt('A', A)}$ und $${pt('B', B)}$ sind die Endpunkte eines Durchmessers einer Kugel. Bestimme den Mittelpunkt der Kugel.`, erg: M, hint: 'Der Mittelpunkt halbiert die Strecke $[AB]$.', erk: `$\\vec{m}=\\frac{1}{2}(\\vec{a}+\\vec{b})=${tv(M)}$.`,
+      if (rnd.zufall() < 0.5) return vekAufg({ frage: `Die Punkte $${pt('A', A)}$ und $${pt('B', B)}$ sind die Endpunkte eines Durchmessers einer Kugel. Bestimme den Mittelpunkt der Kugel.`, erg: M, hint: 'Der Mittelpunkt halbiert die Strecke $[AB]$.', erk: `$\\overrightarrow{OM}=\\frac{1}{2}(\\overrightarrow{OA}+\\overrightarrow{OB})=${tv(M)}$.`,
         diag: [[X.vAdd(A, B), 'Du hast nicht durch 2 geteilt: Der Mittelpunkt ist der Mittelwert der Koordinaten.'], [X.vSub(B, A), 'Das ist der Vektor $\\overrightarrow{AB}$, nicht der Mittelpunkt.']], modell: { art: 'kug_dm', A: fn(A), B: fn(B), was: 'M' } });
       return zahlAufg({ wert: w, tex: `\\frac{1}{2}\\sqrt{${qt(X.betrag2(X.vSub(B, A)))}}`, name: 'r', frage: `Die Punkte $${pt('A', A)}$ und $${pt('B', B)}$ sind die Endpunkte eines Durchmessers einer Kugel. Bestimme den Radius der Kugel.`, hint: 'Der Radius ist die Hälfte des Durchmessers $|\\overrightarrow{AB}|$.',
         erk: `$\\overrightarrow{AB}=${tv(X.vSub(B, A))}$, $|\\overrightarrow{AB}|=\\sqrt{${qt(X.betrag2(X.vSub(B, A)))}}$, $r=\\frac{1}{2}|\\overrightarrow{AB}|$.`, diag: [[2 * w, 'Das ist der Durchmesser. Der Radius ist halb so groß.']], modell: { art: 'kug_dm', A: fn(A), B: fn(B), was: 'r' } });
@@ -68,8 +68,8 @@
       if (!klein(p) || !klein(u)) return null; const g = X.Gerade(p, u), r = X.kugelGerade(K, g), idx = { keine: 0, beruehrt: 1, schnitt: 2 }[r.typ], pm = X.vSub(p, K.m);
       return { typ: 'auswahl', frage: `Gegeben sind die Kugel $${kT(K)}$ und die Gerade $${gT(p, u)}$. Wie liegen Gerade und Kugel zueinander?`, optionen: OPT_GK, richtig: idx,
         optionHinweise: [0, 1, 2].map(i => i === idx ? '' : `Setze die Gerade in die Kugelgleichung ein und bestimme die Diskriminante: $D=${qt(r.D)}$. ${idx === 0 ? 'Bei $D<0$ gibt es keine Lösung.' : idx === 1 ? 'Bei $D=0$ gibt es genau eine Lösung.' : 'Bei $D>0$ gibt es zwei Lösungen.'}`),
-        hinweis: 'Setze $\\vec{x}=\\vec{p}+\\lambda\\vec{u}$ in die Kugelgleichung ein und untersuche die quadratische Gleichung in $\\lambda$ mit der Diskriminante.',
-        erklaerung: `$\\vec{p}-\\vec{m}=${tv(pm)}$. Die Gleichung $${qt(r.a)}\\lambda^2+${qt(r.b)}\\lambda+${qt(r.c)}=0$ hat die Diskriminante $D=${qt(r.D)}$.`, modell: { art: 'kug_gl', M: fn(K.m), r: X.qVal(K.r), p: fn(p), u: fn(u), erw: idx } };
+        hinweis: 'Setze $\\vec{x}=\\overrightarrow{OP}+\\lambda\\vec{u}$ in die Kugelgleichung ein und untersuche die quadratische Gleichung in $\\lambda$ mit der Diskriminante.',
+        erklaerung: `$\\overrightarrow{MP}=${tv(pm)}$. Die Gleichung $${qt(r.a)}\\lambda^2+${qt(r.b)}\\lambda+${qt(r.c)}=0$ hat die Diskriminante $D=${qt(r.D)}$.`, modell: { art: 'kug_gl', M: fn(K.m), r: X.qVal(K.r), p: fn(p), u: fn(u), erw: idx } };
     } },
     { id: 'schnittpunkt_gerade_kugel', erzeuge() {
       const K = kugel(rnd.pick([3, 5, 7, 9])), rr = Math.round(X.qVal(K.r)), S1 = X.vAdd(K.m, vAuf(rr)), tang = rnd.zufall() < 0.4; let u, p, S, lam;
@@ -80,7 +80,7 @@
       if (tang) return vekAufg({ frage: `Die Gerade $${gT(p, u)}$ ist eine Tangente der Kugel $${kT(K)}$. Bestimme den Berührpunkt.`, erg, hint: 'Setze die Gerade in die Kugelgleichung ein. Die quadratische Gleichung hat genau eine Lösung $\\lambda$.',
         erk: `$${qt(r.a)}\\lambda^2+${qt(r.b)}\\lambda+${qt(r.c)}=0$ mit $D=0$, also $\\lambda=${qt(r.mitte)}$. Der Berührpunkt ist $${pt('B', erg)}$.`, diag: [[p, 'Das ist der Aufpunkt der Geraden ($\\lambda=0$), nicht der Berührpunkt. Setze den Wert von $\\lambda$ ein, der die Kugelgleichung erfüllt.'], [K.m, 'Das ist der Mittelpunkt der Kugel, kein Punkt der Geraden.']], modell: { art: 'kug_sg', M: fn(K.m), r: X.qVal(K.r), p: fn(p), u: fn(u), erg: fn(erg), tang: true } });
       return vekAufg({ frage: `Die Gerade $${gT(p, u)}$ schneidet die Kugel $${kT(K)}$ in zwei Punkten. Gib den Schnittpunkt an, der zum kleineren Wert von $\\lambda$ gehört.`, erg, hint: 'Setze die Gerade in die Kugelgleichung ein, löse die quadratische Gleichung in $\\lambda$ und setze den kleineren Wert in die Gerade ein.',
-        erk: `$\\vec{p}-\\vec{m}=${tv(pm)}$. $${qt(r.a)}\\lambda^2+${qt(r.b)}\\lambda+${qt(r.c)}=0$ mit $D=${qt(r.D)}$ ergibt $\\lambda_1=${qt(r.lambdas[0])}$ und $\\lambda_2=${qt(r.lambdas[1])}$. Zum kleineren Wert gehört $${pt('S_1', erg)}$ (der andere Punkt ist $${pt('S_2', andere)}$).`,
+        erk: `$\\overrightarrow{MP}=${tv(pm)}$. $${qt(r.a)}\\lambda^2+${qt(r.b)}\\lambda+${qt(r.c)}=0$ mit $D=${qt(r.D)}$ ergibt $\\lambda_1=${qt(r.lambdas[0])}$ und $\\lambda_2=${qt(r.lambdas[1])}$. Zum kleineren Wert gehört $${pt('S_1', erg)}$ (der andere Punkt ist $${pt('S_2', andere)}$).`,
         diag: [[andere, 'Das ist der Schnittpunkt zum größeren Wert von $\\lambda$. Gefragt ist der kleinere.'], [p, 'Das ist der Aufpunkt der Geraden ($\\lambda=0$), nicht ein Schnittpunkt.']], modell: { art: 'kug_sg', M: fn(K.m), r: X.qVal(K.r), p: fn(p), u: fn(u), erg: fn(erg), tang: false } });
     } },
     { id: 'kugel_beruehrt_ebene', erzeuge() {
@@ -88,14 +88,14 @@
       if (nice) { n = pythN(); k = ri(1, 6); const L = nlen(n); E = { n, d: X.qSub(X.dot(n, M), Q(k * L * rnd.pick([1, -1]))) }; } else { n = rv(-3, 3); E = { n, d: Q(ri(-9, 9)) }; }
       const s = X.abstandPunktEbene(M, E), w = X.sVal(s); if (w < 0.4 || w > 12 || X.punktAufEbene(M, E)) return null;
       return zahlAufg({ wert: w, tex: X.sTex(s), name: 'r', frage: `Eine Kugel mit dem Mittelpunkt $${pt('M', M)}$ berührt die Ebene $E:\\ ${eT(E)}$. Bestimme den Radius der Kugel.`, hint: 'Der Radius ist der Abstand des Mittelpunkts von der Ebene (Hessesche Normalenform).',
-        erk: `$r=d(M,E)=\\dfrac{|\\vec{n}\\circ\\vec{m}-d|}{|\\vec{n}|}=\\dfrac{|${qt(X.dot(n, M))}-${qt(E.d)}|}{\\sqrt{${qt(X.betrag2(n))}}}$.`,
+        erk: `$r=d(M,E)=\\dfrac{|\\vec{n}\\circ\\overrightarrow{OM}-d|}{|\\vec{n}|}=\\dfrac{|${qt(X.dot(n, M))}-${qt(E.d)}|}{\\sqrt{${qt(X.betrag2(n))}}}$.`,
         diag: [[Math.abs(X.qVal(X.qSub(X.dot(n, M), E.d))), 'Du hast nicht durch $|\\vec{n}|$ geteilt.']], modell: { art: 'abst_pe', P: fn(M), n: fn(n), d: X.qVal(E.d) } });
     } },
     { id: 'ebene_kugel_lage', erzeuge() {
       const M = rv(-3, 3), n = pythN(), L = nlen(n), r = ri(2, 7), idx = rnd.int(0, 2), k = idx === 0 ? ri(0, r - 1) : idx === 1 ? r : r + ri(1, 3), E = { n, d: X.qSub(X.dot(n, M), Q(k * L * (k === 0 ? 1 : rnd.pick([1, -1])))) }, K = X.Kugel(M, r);
       return { typ: 'auswahl', frage: `Gegeben sind die Kugel $${kT(K)}$ und die Ebene $E:\\ ${eT(E)}$. Wie liegen Ebene und Kugel zueinander?`, optionen: ['Die Ebene schneidet die Kugel in einem Kreis.', 'Die Ebene berührt die Kugel in genau einem Punkt.', 'Die Ebene und die Kugel haben keinen gemeinsamen Punkt.'], richtig: idx,
         optionHinweise: [0, 1, 2].map(i => i === idx ? '' : `Berechne den Abstand $d$ des Mittelpunkts von der Ebene und vergleiche ihn mit $r=${r}$: Hier ist $d=${k}$, ${idx === 0 ? 'also $d<r$.' : idx === 1 ? 'also $d=r$.' : 'also $d>r$.'}`),
-        hinweis: 'Vergleiche den Abstand des Mittelpunkts von der Ebene mit dem Radius.', erklaerung: `$d=\\dfrac{|\\vec{n}\\circ\\vec{m}-d_E|}{|\\vec{n}|}=\\dfrac{${qt(X.qAbs(X.qSub(X.dot(n, M), E.d)))}}{${L}}=${k}$, $r=${r}$.`, modell: { art: 'kug_ke_lage', M: fn(M), r, n: fn(n), d: X.qVal(E.d), erw: idx } };
+        hinweis: 'Vergleiche den Abstand des Mittelpunkts von der Ebene mit dem Radius.', erklaerung: `$d=\\dfrac{|\\vec{n}\\circ\\overrightarrow{OM}-d_E|}{|\\vec{n}|}=\\dfrac{${qt(X.qAbs(X.qSub(X.dot(n, M), E.d)))}}{${L}}=${k}$, $r=${r}$.`, modell: { art: 'kug_ke_lage', M: fn(M), r, n: fn(n), d: X.qVal(E.d), erw: idx } };
     } },
     { id: 'schnittkreis_radius', erzeuge() {
       const M = rv(-3, 3), nice = rnd.zufall() < 0.7; let n, rr, E;
@@ -109,19 +109,19 @@
     { id: 'schnittkreis_mittelpunkt', erzeuge() {
       const M = rv(-3, 3), n = rv(-3, 3), E = { n, d: Q(ri(-9, 9)) }, K = X.Kugel(M, ri(3, 9)), res = X.kugelEbene(K, E); if (res.typ !== 'schnitt' || !klein(res.F)) return null; const k = X.qDiv(X.qSub(X.dot(n, M), E.d), X.dot(n, n));
       return vekAufg({ frage: `Die Ebene $E:\\ ${eT(E)}$ schneidet die Kugel $${kT(K)}$ in einem Kreis. Bestimme den Ortsvektor des Mittelpunkts des Schnittkreises.`, erg: res.F, hint: 'Der Mittelpunkt des Schnittkreises ist der Lotfußpunkt von $M$ auf die Ebene. Schneide die Lotgerade durch $M$ mit Richtung $\\vec{n}$ mit $E$.',
-        erk: `Lotgerade $l:\\ \\vec{x}=${tv(M)}+t\\cdot${tv(n)}$. Einsetzen in $E$ ergibt $t=${qt(X.qNeg(k))}$ und damit $\\vec{f}=${tv(res.F)}$.`, diag: [[M, 'Das ist der Mittelpunkt der Kugel, nicht der des Schnittkreises. Er liegt in der Ebene $E$.'], [X.vAdd(M, X.vMul(k, n)), 'Das Vorzeichen von $t$ ist verkehrt. Kontrolliere durch Einsetzen von $F$ in $E$.']], modell: { art: 'lot_e', P: fn(M), n: fn(n), d: X.qVal(E.d) } });
+        erk: `Lotgerade $l:\\ \\vec{x}=${tv(M)}+t\\cdot${tv(n)}$. Einsetzen in $E$ ergibt $t=${qt(X.qNeg(k))}$ und damit $\\overrightarrow{OF}=${tv(res.F)}$.`, diag: [[M, 'Das ist der Mittelpunkt der Kugel, nicht der des Schnittkreises. Er liegt in der Ebene $E$.'], [X.vAdd(M, X.vMul(k, n)), 'Das Vorzeichen von $t$ ist verkehrt. Kontrolliere durch Einsetzen von $F$ in $E$.']], modell: { art: 'lot_e', P: fn(M), n: fn(n), d: X.qVal(E.d) } });
     } },
     { id: 'tangentialebene', erzeuge() {
       const K = kugel(rnd.pick([3, 5, 6, 7, 9])), P = X.vAdd(K.m, vAuf(Math.round(X.qVal(K.r)))), n = X.vSub(P, K.m), E = X.tangentialebene(K, P); if (!E) return null;
       return ebeneAufg({ E, frage: `Der Punkt $${pt('P', P)}$ liegt auf der Kugel $${kT(K)}$. Bestimme eine Gleichung der Tangentialebene in $P$ in Koordinatenform.`, hint: 'Der Radius $\\overrightarrow{MP}$ steht senkrecht auf der Tangentialebene und ist ein Normalenvektor. Setze dann $P$ ein.',
-        erk: `$\\vec{n}=\\overrightarrow{MP}=${tv(n)}$. $d=\\vec{n}\\circ\\vec{p}=${qt(X.dot(n, P))}$, also $T:\\ ${eT(E)}$.`, diag: [[P, 'Du hast den Ortsvektor von $P$ als Normalenvektor genommen. Der Normalenvektor ist der Radius $\\overrightarrow{MP}=\\vec{p}-\\vec{m}$.']], modell: { art: 'tang_e', M: fn(K.m), r: X.qVal(K.r), P: fn(P) } });
+        erk: `$\\vec{n}=\\overrightarrow{MP}=${tv(n)}$. $d=\\vec{n}\\circ\\overrightarrow{OP}=${qt(X.dot(n, P))}$, also $T:\\ ${eT(E)}$.`, diag: [[P, 'Du hast den Ortsvektor von $P$ als Normalenvektor genommen. Der Normalenvektor ist der Radius $\\overrightarrow{MP}=\\overrightarrow{OP}-\\overrightarrow{OM}$.']], modell: { art: 'tang_e', M: fn(K.m), r: X.qVal(K.r), P: fn(P) } });
     } },
     { id: 'tangentialebene_parallel', erzeuge() {
       const M = rv(-3, 3), n = pythN(), L = nlen(n), r = ri(1, 5), K = X.Kugel(M, r), d = X.qAdd(X.dot(n, M), Q(r * L)), E = { n, d };
       return ebeneAufg({ E, frage: `Gegeben ist die Kugel $${kT(K)}$. Bestimme die Tangentialebene, die parallel zur Ebene $${X.ebeneKoordTex({ n, d: Q(0) })}$ ist und auf der Seite liegt, in die der Normalenvektor $\\vec{n}=${tv(n)}$ von $M$ aus zeigt.`,
-        hint: 'Der Abstand des Mittelpunkts von der gesuchten Ebene ist $r$. Setze $\\vec{n}\\circ\\vec{x}=d$ an und bestimme $d$ aus $\\dfrac{|\\vec{n}\\circ\\vec{m}-d|}{|\\vec{n}|}=r$.',
+        hint: 'Der Abstand des Mittelpunkts von der gesuchten Ebene ist $r$. Setze $\\vec{n}\\circ\\vec{x}=d$ an und bestimme $d$ aus $\\dfrac{|\\vec{n}\\circ\\overrightarrow{OM}-d|}{|\\vec{n}|}=r$.',
         erk: `$|\\vec{n}|=${L}$. Aus $|${qt(X.dot(n, M))}-d|=r\\cdot|\\vec{n}|=${r * L}$ folgt $d=${qt(X.dot(n, M))}\\pm${r * L}$. Auf der Seite von $\\vec{n}$ liegt $d=${qt(d)}$: $T:\\ ${eT(E)}$.`,
-        diag: [[n, 'Der Normalenvektor stimmt. Der Wert $d$ ist falsch: Der Abstand des Mittelpunkts von der Ebene muss $r$ sein, also $|\\vec{n}\\circ\\vec{m}-d|=r\\cdot|\\vec{n}|$.']], modell: { art: 'tang_par', M: fn(M), r, n: fn(n) } });
+        diag: [[n, 'Der Normalenvektor stimmt. Der Wert $d$ ist falsch: Der Abstand des Mittelpunkts von der Ebene muss $r$ sein, also $|\\vec{n}\\circ\\overrightarrow{OM}-d|=r\\cdot|\\vec{n}|$.']], modell: { art: 'tang_par', M: fn(M), r, n: fn(n) } });
     } }
   ];
   LernLab.generatoren = G;

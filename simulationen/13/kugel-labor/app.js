@@ -49,8 +49,8 @@
       const K = K_(); L.push(`${X.kugelTex(K)}\\qquad M${koordQ(S.M)},\\ r=${qt(S.r)}`);
       if (S.modus === 'kg') {
         const g = g_(), r = X.kugelGerade(K, g), pm = X.vSub(S.p, S.M); L.push(`g:\\ \\vec{x}=${tv(S.p)}+\\lambda\\cdot${tv(S.u)}`);
-        H.push(ueb('Schritt 1: Gerade in die Kugelgleichung einsetzen'), '<p class="muted">Der Punkt $X$ der Geraden liegt auf der Kugel, wenn $|\\overrightarrow{MX}|^2=r^2$ gilt. Mit $\\overrightarrow{MX}=(\\vec{p}-\\vec{m})+\\lambda\\vec{u}$ entsteht eine quadratische Gleichung in $\\lambda$.</p>');
-        L.push(`\\vec{p}-\\vec{m}=${tv(pm)}`, `\\left|\\vec{p}-\\vec{m}+\\lambda\\vec{u}\\right|^2=r^2\\ \\Rightarrow\\ (\\vec{u}\\circ\\vec{u})\\,\\lambda^2+2\\,\\vec{u}\\circ(\\vec{p}-\\vec{m})\\,\\lambda+|\\vec{p}-\\vec{m}|^2-r^2=0`, `${qt(r.a)}\\,\\lambda^2+${kl(r.b)}\\,\\lambda+${kl(r.c)}=0`);
+        H.push(ueb('Schritt 1: Gerade in die Kugelgleichung einsetzen'), '<p class="muted">Der Punkt $X$ der Geraden liegt auf der Kugel, wenn $|\\overrightarrow{MX}|^2=r^2$ gilt. Mit $\\overrightarrow{MX}=\\overrightarrow{MP}+\\lambda\\vec{u}$ entsteht eine quadratische Gleichung in $\\lambda$.</p>');
+        L.push(`\\overrightarrow{MP}=${tv(pm)}`, `\\left|\\overrightarrow{MP}+\\lambda\\vec{u}\\right|^2=r^2\\ \\Rightarrow\\ (\\vec{u}\\circ\\vec{u})\\,\\lambda^2+2\\,\\vec{u}\\circ\\overrightarrow{MP}\\,\\lambda+|\\overrightarrow{MP}|^2-r^2=0`, `${qt(r.a)}\\,\\lambda^2+${kl(r.b)}\\,\\lambda+${kl(r.c)}=0`);
         H.push(ueb('Schritt 2: Diskriminante'));
         L.push(`D=b^2-4ac=${kl(r.b)}^2-4\\cdot${kl(r.a)}\\cdot${kl(r.c)}=${qt(r.D)}`);
         if (r.typ === 'keine') { H.push(hinweis('$D<0$: Es gibt keine Lösung. Die Gerade verfehlt die Kugel (<strong>Passante</strong>).', true)); L.push(`\\text{Abstand von }M\\text{ und }g:\\ d=${dTex(r.d)}>r=${qt(S.r)}`); fazit = 'Die Gerade ist eine Passante: kein Schnittpunkt.'; }
@@ -65,7 +65,7 @@
       } else if (S.modus === 'ke') {
         const E = E_(), r = X.kugelEbene(K, E); L.push(`E:\\ ${X.ebeneKoordTex(E)}`);
         H.push(ueb('Schritt 1: Abstand des Mittelpunkts von der Ebene'));
-        L.push(`d=\\dfrac{|\\vec{n}\\circ\\vec{m}-d_E|}{|\\vec{n}|}=\\dfrac{|${qt(X.dot(S.n, S.M))}-${kl(S.d)}|}{\\sqrt{${qt(X.betrag2(S.n))}}}=${dTex(r.d)}`);
+        L.push(`d=\\dfrac{|\\vec{n}\\circ\\overrightarrow{OM}-d_E|}{|\\vec{n}|}=\\dfrac{|${qt(X.dot(S.n, S.M))}-${kl(S.d)}|}{\\sqrt{${qt(X.betrag2(S.n))}}}=${dTex(r.d)}`);
         H.push(ueb('Schritt 2: Vergleich mit dem Radius'));
         if (r.typ === 'keine') { L.push(`d=${dTex(r.d)}>r=${qt(S.r)}`); H.push(hinweis('$d>r$: Die Ebene hat keinen Punkt mit der Kugel gemeinsam.', true)); fazit = 'Ebene und Kugel haben keinen gemeinsamen Punkt.'; }
         else if (r.typ === 'beruehrt') { L.push(`d=${dTex(r.d)}=r`); H.push(hinweis('$d=r$: Die Ebene berührt die Kugel. Der Berührpunkt ist der Lotfußpunkt von $M$.', true)); L.push(`B${koordQ(r.F)}`); fazit = `Die Ebene ist eine Tangentialebene mit dem Berührpunkt $B${koordQ(r.F)}$.`; }

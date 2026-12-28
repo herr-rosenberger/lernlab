@@ -50,7 +50,7 @@
   const zeile = t => `<p class="rz">$\\displaystyle ${t}$</p>`, hinweis = (t, ok) => `<p class="feedback ${ok ? 'ok' : ''}">${t}</p>`, text = t => `<p>${t}</p>`;
   const kreuzTeX = (a, b, na, nb) => `\\vec{${na}}\\times\\vec{${nb}}=\\begin{pmatrix}${[[1, 2], [2, 0], [0, 1]].map(([i, j]) => `${kl(a[i])}\\cdot${kl(b[j])}-${kl(a[j])}\\cdot${kl(b[i])}`).join('\\\\')}\\end{pmatrix}=${tv(X.cross(a, b))}`;
   const lhsN = w => X.ebeneKoordTex({ n: w, d: Q(0) }).replace(/x_/g, 'n_');                       // z. B. 2n_1-n_3=0
-  const dotTeX = (n, p) => `\\vec{n}\\circ\\vec{p}=${[0, 1, 2].map(i => `${kl(n[i])}\\cdot${kl(p[i])}`).join('+')}=${qt(X.dot(n, p))}`;
+  const dotTeX = (n, p) => `\\vec{n}\\circ\\overrightarrow{OP}=${[0, 1, 2].map(i => `${kl(n[i])}\\cdot${kl(p[i])}`).join('+')}=${qt(X.dot(n, p))}`;
   function formenAus(n, d, p) {                                                                    // Koordinaten- und Normalenform aus n und p
     const L = [], nk = X.kuerze(n), dk = X.dot(nk, p);
     L.push(dotTeX(n, p), `E:\\ ${X.ebeneKoordTex({ n, d })}`); if (!X.vGleich(nk, n)) L.push(`\\text{gekürzt (durch ${qt(X.qDiv(n.find(x => !X.qNull(x)), nk.find(x => !X.qNull(x))))}):}\\quad E:\\ ${X.ebeneKoordTex({ n: nk, d: dk })}`);
@@ -79,7 +79,7 @@
       L.push(...b.L, `\\lambda=${qt(S.lam)},\\ \\mu=${qt(S.mu)}:\\quad\\vec{x}=${tv(sp.p)}+${kl(S.lam)}\\cdot${tv(sp.u)}+${kl(S.mu)}\\cdot${tv(sp.v)}=${tv(x)}`, `\\vec{n}=\\vec{u}\\times\\vec{v}=${tv(n)}${X.vGleich(nk, n) ? '' : `\\ \\to\\ ${tv(nk)}`}`, `E:\\ ${X.ebeneKoordTex({ n: nk, d: X.dot(nk, sp.p) })}`);
       H.push(...b.H, hinweis(`Der Punkt $X(${zahlTex(x)})$ liegt für diese $\\lambda$ und $\\mu$ in $E$.`, true));
     } else if (m === 'normal') {
-      L.push(`E:\\ \\vec{n}\\circ\\left[\\vec{x}-\\vec{p}\\right]=0\\ \\Rightarrow\\ ${tv(S.n)}\\circ\\left[\\vec{x}-${tv(S.p)}\\right]=0`, `\\text{Ausmultiplizieren: }n_1x_1+n_2x_2+n_3x_3=\\vec{n}\\circ\\vec{p}`, ...formenAus(S.n, E.d, S.p));
+      L.push(`E:\\ \\vec{n}\\circ\\left[\\vec{x}-\\overrightarrow{OP}\\right]=0\\ \\Rightarrow\\ ${tv(S.n)}\\circ\\left[\\vec{x}-${tv(S.p)}\\right]=0`, `\\text{Ausmultiplizieren: }n_1x_1+n_2x_2+n_3x_3=\\vec{n}\\circ\\overrightarrow{OP}`, ...formenAus(S.n, E.d, S.p));
       H.push(hinweis('Der Normalenvektor ist nur bis auf einen Faktor bestimmt: Jedes Vielfache $k\\cdot\\vec{n}$ ergibt (mit $k\\cdot d$) dieselbe Ebene.', true));
     } else if (m === 'umw') {
       if (S.ein === 'koord') {
@@ -88,7 +88,7 @@
         const sg = (c, s) => X.qNull(c) ? '' : (c[0] < 0 ? '-' : '+') + (X.qCmp(X.qAbs(c), [1, 1]) === 0 ? '' : qt(X.qAbs(c))) + s;
         L.push(`E:\\ ${X.ebeneKoordTex(E)}`, `\\text{Nach }x_${i + 1}\\text{ auflösen:}\\quad x_${i + 1}=\\dfrac{${qt(S.d)}${sg(X.qNeg(n[j]), `x_${j + 1}`)}${sg(X.qNeg(n[k]), `x_${k + 1}`)}}{${qt(ni)}}`,
           `\\text{Setze }x_${j + 1}=\\lambda,\\ x_${k + 1}=\\mu:\\quad\\begin{aligned}x_${i + 1}&=${qt(p[i])}${sg(u[i], '\\lambda')}${sg(v[i], '\\mu')}\\\\x_${j + 1}&=\\lambda\\\\x_${k + 1}&=\\mu\\end{aligned}`, X.ebeneParamTex(p, u, v, 'E'),
-          `\\text{Probe: }\\vec{n}\\circ\\vec{u}=${qt(X.dot(n, u))},\\ \\vec{n}\\circ\\vec{v}=${qt(X.dot(n, v))},\\ \\vec{n}\\circ\\vec{p}=${qt(X.dot(n, p))}=d`, `E:\\ ${tv(n)}\\circ\\left[\\vec{x}-${tv(p)}\\right]=0`);
+          `\\text{Probe: }\\vec{n}\\circ\\vec{u}=${qt(X.dot(n, u))},\\ \\vec{n}\\circ\\vec{v}=${qt(X.dot(n, v))},\\ \\vec{n}\\circ\\overrightarrow{OP}=${qt(X.dot(n, p))}=d`, `E:\\ ${tv(n)}\\circ\\left[\\vec{x}-${tv(p)}\\right]=0`);
         H.push(hinweis(X.gleicheEbene(X.ebeneAusParameter(p, u, v), E) ? 'Die Probe stimmt: Beide Darstellungen beschreiben dieselbe Ebene. Die Spannvektoren sind nicht eindeutig, jede Wahl von zwei Punkten der Ebene führt zu einer anderen, richtigen Parameterform.' : 'Die Parameterform beschreibt nicht dieselbe Ebene. Prüfe die Rechnung.', true));
       } else {
         const q = sp, nm = S.ein === 'punkte' ? 'A' : 'P', w = normalenWege(q.u, q.v);
