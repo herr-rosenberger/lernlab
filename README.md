@@ -57,6 +57,7 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 | Art | App | Inhalt |
 |---|---|---|
 | Simulation | [Gleich- und Wechselstrom](https://herr-rosenberger.github.io/lernlab/simulationen/8/gleich-wechselstrom/) | Elektrischer Strom: Stromstärke, Stromrichtung, Spannung als Antrieb, Gleich- und Wechselstrom |
+| Simulation | [Leiter und Isolator](https://herr-rosenberger.github.io/lernlab/simulationen/8/leiter-isolator/) | Elektrischer Strom: Widerstand, Leiter, Isolator, Kurzschluss; Stromkreismodell mit beweglichen Ladungsträgern |
 | Simulation | [Messlabor: Kennlinien](https://herr-rosenberger.github.io/lernlab/simulationen/8/messlabor-kennlinien/) | Elektrischer Strom: Messgeräte richtig anschließen, Kennlinien aufnehmen und auswerten, Sicherheit beim Experimentieren |
 | Simulation | [Schaltungen bauen](https://herr-rosenberger.github.io/lernlab/simulationen/8/schaltungen-bauen/) | Elektrischer Strom: Schaltungen aus Widerständen aufbauen, Schaltbild zeichnen, Gesamtwiderstand, Stromstärke und Spannung bestimmen |
 | Simulation | [Schaltungen mit bis zu drei Widerständen](https://herr-rosenberger.github.io/lernlab/simulationen/8/schaltungen-drei-widerstaende/) | Elektrischer Strom: Stromstärken und Spannungen in Reihen-, Parallel- und gemischten Schaltungen mit maximal drei Widerständen |

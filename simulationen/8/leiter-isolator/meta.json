@@ -1,0 +1,15 @@
+{
+ "titel": "Leiter und Isolator",
+ "fach": "Physik",
+ "lehrplanBezug": "Elektrischer Strom: Widerstand, Leiter, Isolator, Kurzschluss; Stromkreismodell mit beweglichen Ladungsträgern",
+ "lehrplanThema": "Ph8 1 Elektrischer Strom",
+ "kurzbeschreibung": "Stoffe im Prüfstromkreis testen, vorher vermuten, Stromstärke ablesen und mit beweglichen Ladungsträgern erklären: Metalle, Graphit, Salzwasser, Glas, Kunststoff und mehr.",
+ "tags": [
+  "Leiter",
+  "Isolator",
+  "Widerstand",
+  "Ladungsträger",
+  "Messprotokoll"
+ ],
+ "dauerMin": 20
+}

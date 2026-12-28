@@ -376,3 +376,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .me .katex-display{margin:.35em 0;text-align:left}.me .katex-display>.katex{text-align:left}.me>p{margin:0 0 .1rem}
 .regel{max-width:100%;overflow-x:auto}.regel .katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .gw-werte{margin:.5rem 0;font-size:1.05rem}
+.gw-probe{display:inline-block;width:.9em;height:.9em;margin-right:.45em;border-radius:3px;border:1.5px solid var(--text);vertical-align:-.1em}
+#stoffe{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.75rem}
+#stoffe .btn[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:1px}
+#protokoll{overflow-x:auto}
+@media (max-width:600px){#protokoll .tabelle th,#protokoll .tabelle td{padding:.4rem .35rem;font-size:.85rem}}
