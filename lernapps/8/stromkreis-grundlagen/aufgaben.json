@@ -1,0 +1,362 @@
+{
+ "arbeitsblattMax": 12,
+ "runde": 8,
+ "aufgaben": [
+  {
+   "id": "g1",
+   "typ": "auswahl",
+   "frage": "Was bewegt sich im Stromkreismodell in einem Kupferdraht und bildet den elektrischen Strom?",
+   "optionen": [
+    "Ladungsträger, nämlich frei bewegliche Elektronen",
+    "Die Atomkerne des Kupfers",
+    "Die Spannung, die durch den Draht wandert",
+    "Wärme, die von der Quelle zur Lampe fließt"
+   ],
+   "richtig": 0,
+   "erklaerung": "Im Metall sind Elektronen frei beweglich. Der elektrische Strom ist die gerichtete Bewegung dieser Ladungsträger. Die Atomkerne bleiben an ihrem Platz."
+  },
+  {
+   "id": "g2",
+   "typ": "auswahl",
+   "frage": "Welche Aufgabe hat die Spannungsquelle im Stromkreismodell?",
+   "optionen": [
+    "Sie erzeugt Ladungsträger, die dann verbraucht werden.",
+    "Sie treibt die Ladungsträger im Stromkreis an.",
+    "Sie speichert die Ladungsträger, bis die Lampe sie braucht.",
+    "Sie bremst den Strom, damit die Lampe nicht durchbrennt."
+   ],
+   "richtig": 1,
+   "erklaerung": "Die Quelle wirkt wie eine Pumpe im Wasserkreislauf: Sie sorgt für den Antrieb. Die Ladungsträger sind im Draht schon vorhanden und werden nicht erzeugt."
+  },
+  {
+   "id": "g3",
+   "typ": "auswahl",
+   "frage": "Du schließt den Schalter, und die Lampe leuchtet sofort. Wie erklärt das Stromkreismodell das?",
+   "optionen": [
+    "Die Elektronen rasen in einem Augenblick von der Quelle bis zur Lampe.",
+    "Alle Ladungsträger im Leiter setzen sich gleichzeitig in Bewegung, auch die in der Lampe.",
+    "Die Spannung eilt voraus und schaltet die Lampe an, der Strom folgt später.",
+    "Der Schalter erzeugt die Elektronen erst im Moment des Schließens."
+   ],
+   "richtig": 1,
+   "erklaerung": "Der Draht ist schon überall mit beweglichen Ladungsträgern gefüllt. Wird der Antrieb eingeschaltet, bewegen sich alle zugleich. Die einzelnen Elektronen selbst sind dabei sogar ziemlich langsam."
+  },
+  {
+   "id": "g4",
+   "typ": "auswahl",
+   "frage": "Ein Stromkreis ist an einer Stelle unterbrochen, zum Beispiel durch einen geöffneten Schalter. Was gilt?",
+   "optionen": [
+    "Die Quelle ist leer, deshalb fließt kein Strom.",
+    "Es fließt ein schwächerer Strom bis zur Unterbrechungsstelle.",
+    "Es fließt nirgends im Kreis ein Strom.",
+    "Der Strom fließt nur hinter der Unterbrechung."
+   ],
+   "richtig": 2,
+   "erklaerung": "Der Kreis muss geschlossen sein, damit sich die Ladungsträger überall bewegen können. Bei einer Unterbrechung steht die Bewegung im ganzen Kreis still."
+  },
+  {
+   "id": "g5",
+   "typ": "auswahl",
+   "frage": "Was gibt die Stromstärke an?",
+   "optionen": [
+    "Wie stark die Quelle die Ladungsträger antreibt",
+    "Wie viel Ladung pro Zeit durch einen Leiterquerschnitt fließt",
+    "Wie viel Energie die Lampe pro Sekunde umsetzt",
+    "Wie gut ein Bauteil den Strom behindert"
+   ],
+   "richtig": 1,
+   "erklaerung": "Die Stromstärke I misst, wie viel Ladung in jeder Sekunde an einer Stelle des Leiters vorbeikommt. Ihre Einheit ist das Ampere (A). Der Antrieb heißt Spannung, die Behinderung Widerstand."
+  },
+  {
+   "id": "g6",
+   "typ": "auswahl",
+   "frage": "Wie ist die technische Stromrichtung festgelegt?",
+   "optionen": [
+    "Vom Minuspol der Quelle durch den Verbraucher zum Pluspol",
+    "Vom Pluspol der Quelle durch den Verbraucher zum Minuspol",
+    "Sie wechselt ständig zwischen Plus und Minus.",
+    "Sie hängt davon ab, welches Bauteil zuerst im Kreis steht."
+   ],
+   "richtig": 1,
+   "erklaerung": "Die Richtung wurde festgelegt, bevor man die Elektronen kannte: außen von Plus nach Minus. Die Elektronen in einem Metalldraht bewegen sich tatsächlich entgegengesetzt, nämlich von Minus nach Plus."
+  },
+  {
+   "id": "g7",
+   "typ": "auswahl",
+   "frage": "In einem Metalldraht fließt ein Strom in technischer Stromrichtung von links nach rechts. In welche Richtung bewegen sich die Elektronen?",
+   "optionen": [
+    "Von links nach rechts",
+    "Von rechts nach links",
+    "Sie ruhen und schwingen nur leicht.",
+    "Sie bewegen sich im Kreis um den Draht."
+   ],
+   "richtig": 1,
+   "erklaerung": "Elektronen sind negativ geladen. Sie bewegen sich entgegengesetzt zur technischen Stromrichtung."
+  },
+  {
+   "id": "g8",
+   "typ": "auswahl",
+   "frage": "An einem Reihenstromkreis aus Batterie, Schalter und Lampe misst du vor der Lampe 0,30 A. Welche Stromstärke misst du direkt nach der Lampe?",
+   "optionen": [
+    "0,15 A, weil die Lampe Strom verbraucht",
+    "0,30 A",
+    "0,00 A, weil die Lampe den ganzen Strom aufnimmt",
+    "0,60 A, weil sich der Strom durch die Lampe verdoppelt"
+   ],
+   "richtig": 1,
+   "erklaerung": "Ladungsträger gehen in der Lampe nicht verloren, im ganzen unverzweigten Kreis fließt überall derselbe Strom. Die Lampe setzt Energie um, aber sie verbraucht keinen Strom."
+  },
+  {
+   "id": "g9",
+   "typ": "zahl",
+   "frage": "Durch einen Draht fließt ein Strom von 2 A. Wie viele Coulomb Ladung fließen in 5 Sekunden durch den Querschnitt? (Ein Ampere bedeutet ein Coulomb pro Sekunde.)",
+   "richtig": 10,
+   "einheit": "C",
+   "erklaerung": "Die Stromstärke gibt die Ladung pro Zeit an: Q = I · t = 2 A · 5 s = 10 C.",
+   "toleranz": 0
+  },
+  {
+   "id": "g10",
+   "typ": "auswahl",
+   "frage": "Was beschreibt die elektrische Spannung im Stromkreismodell?",
+   "optionen": [
+    "Die Menge der Ladungsträger im Draht",
+    "Den Antrieb, der die Ladungsträger in Bewegung setzt",
+    "Das Tempo, mit dem sich ein einzelnes Elektron bewegt",
+    "Die Behinderung, die ein Bauteil dem Strom entgegensetzt"
+   ],
+   "richtig": 1,
+   "erklaerung": "Die Spannung U ist der Antrieb für den Strom. Sie wird in Volt (V) gemessen."
+  },
+  {
+   "id": "g11",
+   "typ": "auswahl",
+   "frage": "Wie schließt du ein Voltmeter richtig an, um die Spannung an einer Lampe zu messen?",
+   "optionen": [
+    "In Reihe zur Lampe, damit der ganze Strom hindurchfließt",
+    "Parallel zur Lampe, an beide Anschlüsse der Lampe",
+    "Zwischen Quelle und Schalter, dort ist die Spannung am größten",
+    "Es ist egal, die Spannung erkennt man überall im Kreis gleich."
+   ],
+   "richtig": 1,
+   "erklaerung": "Eine Spannung misst man zwischen zwei Punkten. Das Voltmeter wird deshalb parallel an die beiden Anschlüsse des Bauteils gelegt. Ein Amperemeter dagegen kommt in Reihe in den Kreis."
+  },
+  {
+   "id": "g12",
+   "typ": "auswahl",
+   "frage": "Welche Aussage über Amperemeter und Voltmeter stimmt?",
+   "optionen": [
+    "Beide werden parallel zum Bauteil angeschlossen.",
+    "Das Amperemeter kommt in Reihe in den Kreis, das Voltmeter parallel zum Bauteil.",
+    "Das Voltmeter kommt in Reihe, das Amperemeter parallel zum Bauteil.",
+    "Beide werden in Reihe in den Kreis geschaltet."
+   ],
+   "richtig": 1,
+   "erklaerung": "Die Stromstärke misst man „durch“ ein Bauteil, deshalb muss der Strom durch das Messgerät fließen: in Reihe. Die Spannung misst man „an“ einem Bauteil: parallel."
+  },
+  {
+   "id": "g13",
+   "typ": "auswahl",
+   "frage": "Was zeichnet Gleichstrom aus?",
+   "optionen": [
+    "Die Stromrichtung bleibt immer gleich.",
+    "Die Stromstärke ist immer genau 1 A.",
+    "Die Spannung ist immer genau 230 V.",
+    "Er ist ungefährlich, weil er so heißt."
+   ],
+   "richtig": 0,
+   "erklaerung": "Bei Gleichstrom fließen die Ladungsträger dauerhaft in dieselbe Richtung, zum Beispiel bei einer Batterie. Die Größe der Stromstärke kann dabei beliebig sein."
+  },
+  {
+   "id": "g14",
+   "typ": "auswahl",
+   "frage": "Was passiert bei Wechselstrom mit der Stromrichtung?",
+   "optionen": [
+    "Sie bleibt gleich, nur die Stromstärke schwankt.",
+    "Sie wechselt in regelmäßigen Abständen.",
+    "Sie wechselt nur beim Ein- und Ausschalten.",
+    "Sie kehrt sich erst nach mehreren Stunden um."
+   ],
+   "richtig": 1,
+   "erklaerung": "Bei Wechselstrom ändern sich Richtung und Stärke des Stroms periodisch. Die Ladungsträger schwingen hin und her, statt dauerhaft im Kreis zu wandern."
+  },
+  {
+   "id": "g15",
+   "typ": "auswahl",
+   "frage": "Welche Quelle liefert Gleichstrom?",
+   "optionen": [
+    "Die Steckdose im Haus",
+    "Eine Batterie",
+    "Die Hausleitung nach dem Zähler",
+    "Das Stromnetz allgemein"
+   ],
+   "richtig": 1,
+   "erklaerung": "Eine Batterie hat einen festen Plus- und Minuspol, deshalb liefert sie Gleichstrom. Das Hausnetz liefert Wechselstrom."
+  },
+  {
+   "id": "g16",
+   "typ": "auswahl",
+   "frage": "Wie ist die Netzspannung in einer deutschen Haushaltssteckdose?",
+   "optionen": [
+    "Etwa 230 V Wechselspannung mit 50 Hz",
+    "Etwa 230 V Gleichspannung",
+    "Etwa 12 V Wechselspannung mit 50 Hz",
+    "Etwa 50 V Gleichspannung"
+   ],
+   "richtig": 0,
+   "erklaerung": "Das Hausnetz liefert Wechselspannung von etwa 230 V. Die Richtung wechselt 50-mal pro Sekunde vollständig durch (50 Hz)."
+  },
+  {
+   "id": "g17",
+   "typ": "zahl",
+   "frage": "Das Hausnetz hat die Frequenz 50 Hz. Wie lange dauert eine vollständige Schwingung (Periode) in Millisekunden?",
+   "richtig": 20,
+   "einheit": "ms",
+   "erklaerung": "Eine Periode dauert T = 1/f = 1/50 s = 0,02 s = 20 ms.",
+   "toleranz": 0
+  },
+  {
+   "id": "g18",
+   "typ": "auswahl",
+   "frage": "Eine Glühlampe wird einmal an eine Batterie und einmal an eine Wechselspannung gleicher Stärke angeschlossen. Was beobachtest du?",
+   "optionen": [
+    "Sie leuchtet in beiden Fällen.",
+    "Sie leuchtet nur bei Gleichstrom.",
+    "Sie leuchtet nur bei Wechselstrom.",
+    "Sie leuchtet in keinem der beiden Fälle."
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Glühwendel wird von jedem Strom erhitzt, egal in welche Richtung er fließt. Die Lampe zeigt also keinen Unterschied. Anders ist es bei Bauteilen mit festgelegter Polung, etwa einer LED."
+  },
+  {
+   "id": "g19",
+   "typ": "auswahl",
+   "frage": "Welche Stoffe leiten den elektrischen Strom gut?",
+   "optionen": [
+    "Kupfer, Eisen und Graphit",
+    "Glas, Gummi und Porzellan",
+    "Kunststoff, Holz und trockene Luft",
+    "Papier, Keramik und Styropor"
+   ],
+   "richtig": 0,
+   "erklaerung": "Metalle und Graphit enthalten frei bewegliche Ladungsträger und sind deshalb gute Leiter. Die Stoffe der anderen Gruppen sind Isolatoren."
+  },
+  {
+   "id": "g20",
+   "typ": "auswahl",
+   "frage": "Warum sind Elektrokabel mit Kunststoff ummantelt?",
+   "optionen": [
+    "Kunststoff leitet den Strom besonders gut weiter.",
+    "Kunststoff isoliert, deshalb berührt man den Strom nicht und es entsteht kein Kontakt zwischen Leitungen.",
+    "Kunststoff erhöht die Spannung im Kabel.",
+    "Kunststoff speichert den Strom für später."
+   ],
+   "richtig": 1,
+   "erklaerung": "Die Ummantelung enthält keine frei beweglichen Ladungsträger. Sie schützt Menschen vor der Berührung und verhindert Kurzschlüsse zwischen den Leitungen."
+  },
+  {
+   "id": "g21",
+   "typ": "auswahl",
+   "frage": "Warum leitet Leitungswasser den Strom viel besser als destilliertes Wasser?",
+   "optionen": [
+    "Im Leitungswasser sind gelöste Stoffe, die bewegliche Ladungsträger bilden.",
+    "Leitungswasser ist wärmer.",
+    "Destilliertes Wasser ist schwerer.",
+    "Leitungswasser enthält mehr Elektronen."
+   ],
+   "richtig": 0,
+   "erklaerung": "Reines Wasser enthält kaum bewegliche Ladungsträger. Gelöste Salze liefern Ionen, die den Strom transportieren. Das ist auch der Grund, weshalb Strom in der Nähe von Wasser besonders gefährlich ist."
+  },
+  {
+   "id": "g22",
+   "typ": "auswahl",
+   "frage": "Was ist ein Kurzschluss?",
+   "optionen": [
+    "Eine Verbindung mit sehr kleinem Widerstand direkt zwischen den Polen der Quelle",
+    "Ein Stromkreis, der zu kurz ist, um eine Lampe zu betreiben",
+    "Ein Stromkreis, in dem der Schalter dauernd offen ist",
+    "Eine Schaltung mit sehr vielen Lampen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Bei einem Kurzschluss gibt es einen Weg ohne nennenswerten Widerstand. Die Stromstärke wird sehr groß, die Leitungen erhitzen sich stark und es droht Brandgefahr."
+  },
+  {
+   "id": "g23",
+   "typ": "auswahl",
+   "frage": "Wozu dient eine Sicherung im Stromkreis?",
+   "optionen": [
+    "Sie erhöht die Spannung bei Bedarf.",
+    "Sie unterbricht den Kreis bei zu großer Stromstärke, etwa bei einem Kurzschluss.",
+    "Sie speichert Strom für den Notfall.",
+    "Sie macht Wechselstrom zu Gleichstrom."
+   ],
+   "richtig": 1,
+   "erklaerung": "Der dünne Draht der Schmelzsicherung wird bei zu hoher Stromstärke heiß und schmilzt durch. Moderne Leitungsschutzschalter schalten ebenfalls ab. Der Kreis ist dann unterbrochen."
+  },
+  {
+   "id": "g24",
+   "typ": "auswahl",
+   "frage": "„Die Lampe verbraucht Strom.“ Wie lautet die fachlich genauere Aussage?",
+   "optionen": [
+    "Die Lampe verbraucht Spannung.",
+    "In der Lampe wird elektrische Energie in Licht und Wärme umgewandelt, der Strom fließt weiter.",
+    "Die Lampe verbraucht Ladungsträger.",
+    "Die Lampe erzeugt Strom aus Licht."
+   ],
+   "richtig": 1,
+   "erklaerung": "Ladungsträger gehen nicht verloren, und die Stromstärke ist vor und nach der Lampe gleich. Die Quelle liefert Energie, die in der Lampe umgewandelt wird."
+  },
+  {
+   "id": "g25",
+   "typ": "auswahl",
+   "frage": "„Der Strom fließt durch die Lampe, die Spannung liegt an der Lampe an.“ Welche Formulierung wäre dagegen fachlich falsch?",
+   "optionen": [
+    "Die Stromstärke durch die Lampe beträgt 0,2 A.",
+    "Die Spannung fließt durch die Lampe.",
+    "Die Spannung an der Lampe beträgt 6 V.",
+    "Durch die Lampe fließt Strom."
+   ],
+   "richtig": 1,
+   "erklaerung": "Spannung ist ein Antrieb zwischen zwei Punkten und fließt nicht. Fließen kann nur etwas Stoffliches, nämlich die Ladungsträger. Man sagt: Spannung liegt an einem Bauteil an, Strom fließt durch es."
+  },
+  {
+   "id": "g26",
+   "typ": "auswahl",
+   "frage": "Im Alltag hört man: „Die Batterie ist leer.“ Was ist damit im Modell gemeint?",
+   "optionen": [
+    "Alle Elektronen sind aus der Batterie verschwunden.",
+    "Die Batterie kann den Ladungsträgern keinen Antrieb mehr geben, weil ihr gespeicherte Energie fehlt.",
+    "Der Strom in der Batterie ist verbraucht.",
+    "Die Batterie ist zu kalt geworden."
+   ],
+   "richtig": 1,
+   "erklaerung": "Die Batterie speichert Energie in chemischer Form. Ist sie aufgebraucht, sinkt die Spannung, und der Antrieb reicht nicht mehr aus."
+  },
+  {
+   "id": "g27",
+   "typ": "auswahl",
+   "frage": "Im Wassermodell steht die Pumpe für die Quelle. Welche Aussage zeigt eine Grenze dieses Modells?",
+   "optionen": [
+    "Aus einem offenen Wasserrohr läuft Wasser aus, aus einem offenen Kabelende fließen keine Elektronen heraus.",
+    "In beiden Kreisläufen kann man den Antrieb abschalten.",
+    "In beiden Modellen kann man die Stromstärke messen.",
+    "In beiden Modellen sorgt ein Hindernis für Behinderung."
+   ],
+   "richtig": 0,
+   "erklaerung": "Elektronen bleiben im Leiter. Ein offenes Kabelende ist einfach eine Unterbrechung, das Wasser dagegen läuft heraus. Ein Modell vereinfacht, und man muss wissen, wo es nicht mehr passt."
+  },
+  {
+   "id": "g28",
+   "typ": "auswahl",
+   "frage": "Warum benutzt man in der Physik Modelle wie das Stromkreismodell?",
+   "optionen": [
+    "Weil sie genau die Wirklichkeit abbilden und nie Grenzen haben",
+    "Weil sie Unsichtbares anschaulich machen und Vorhersagen ermöglichen, aber nur begrenzt gültig sind",
+    "Weil man damit keine Messungen mehr braucht",
+    "Weil Modelle bewiesene Naturgesetze sind"
+   ],
+   "richtig": 1,
+   "erklaerung": "Ein Modell vereinfacht die Wirklichkeit. Es hilft beim Verstehen und Vorhersagen, ist aber nur so weit brauchbar, wie seine Annahmen passen. Messungen prüfen es."
+  }
+ ]
+}

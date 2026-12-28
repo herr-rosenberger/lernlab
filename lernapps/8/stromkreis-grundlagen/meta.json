@@ -1,0 +1,16 @@
+{
+ "titel": "Stromkreis-Grundlagen",
+ "fach": "Physik",
+ "lehrplanBezug": "Elektrischer Strom: Stromkreismodell, Stromstärke, Stromrichtung, Spannung als Antrieb, Gleich- und Wechselstrom, Leiter und Isolator, Alltagssprache und Fachsprache, Grenzen des Modells",
+ "lehrplanThema": "Ph8 1 Elektrischer Strom",
+ "kurzbeschreibung": "Basiswissen zum Stromkreismodell: Ladungsträger, Stromstärke, Spannung, Stromrichtung, Gleich- und Wechselstrom, Leiter und Isolator sowie genaue Fachsprache.",
+ "tags": [
+  "Stromkreismodell",
+  "Stromstärke",
+  "Spannung",
+  "Wechselstrom",
+  "Isolator",
+  "Fachsprache"
+ ],
+ "dauerMin": 15
+}
