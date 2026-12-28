@@ -1,0 +1,16 @@
+{
+ "titel": "Vererbungs-Labor",
+ "fach": "Informatik",
+ "lehrplanBezug": "Generalisierungshierarchien, Vererbung von Attributen und Methoden, Überschreiben von Methoden",
+ "lehrplanThema": "Inf9 3 Objektorientierte Modellierung und Programmierung",
+ "kurzbeschreibung": "Klassendiagramme erkunden, die Suche nach der passenden Methode Schritt für Schritt verfolgen und Oberklassen finden.",
+ "tags": [
+  "Vererbung",
+  "Oberklasse",
+  "Unterklasse",
+  "Überschreiben",
+  "Generalisierung",
+  "Java"
+ ],
+ "dauerMin": 35
+}

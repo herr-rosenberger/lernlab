@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vererbungs-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Vererbungs-Labor</h1>
+    <p>Untersuche Ober- und Unterklassen: Was wird geerbt, was wird überschrieben, und welche Methode wird ausgeführt? Lehrplanbezug: Generalisierung und Spezialisierung.</p>
+  </div>
+  <div class="app-layout">
+    <section class="panel stage" aria-label="Darstellung und Auswertung">
+      <div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="baum">1 Klassen und Erbe</button><button type="button" data-tab="aufruf">2 Welche Methode läuft?</button><button type="button" data-tab="gen">3 Oberklasse finden</button></div>
+      <div class="pad"><div id="aus" aria-live="polite"></div></div>
+    </section>
+    <aside class="panel" aria-label="Einstellungen">
+      <div data-bereich="baum"><h2>Beispiel</h2><div class="field"><label for="bsp">Klassen</label><select id="bsp"></select></div><p class="muted">Wähle eine Klasse im Diagramm.</p></div>
+      <div data-bereich="aufruf" hidden><h2>Unterklassen ändern</h2>
+        <label class="check"><input type="checkbox" id="uH" checked><span>Hund überschreibt gibLaut()</span></label><label class="check"><input type="checkbox" id="uK"><span>Katze überschreibt gibLaut()</span></label><label class="check"><input type="checkbox" id="sup"><span>Hund ruft zusätzlich super.gibLaut() auf</span></label>
+        <h2 style="margin-top:1rem">Aufruf</h2><div class="field"><label for="kl">Objekt der Klasse</label><select id="kl"><option value="Hund">Hund</option><option value="Katze">Katze</option><option value="Tier">Tier</option></select></div><div class="field"><label for="me">Methode</label><select id="me"><option value="gibLaut">gibLaut()</option><option value="gibName">gibName()</option><option value="stelleVor">stelleVor()</option><option value="holeStock">holeStock()</option></select></div><button class="btn" type="button" id="vor">Nächster Schritt</button> <button class="btn ghost" type="button" id="alle">Alle Schritte</button></div>
+      <div data-bereich="gen" hidden><h2>Aufgabe</h2><p class="muted">Gemeinsame Merkmale gehören in die Oberklasse. Was nur eine Klasse hat, bleibt in der Unterklasse.</p><button class="btn" type="button" id="pruef">Prüfen</button> <button class="btn ghost" type="button" id="neu">Neue Aufgabe</button><p id="stand" class="muted"></p></div>
+      <details><summary>Merke</summary><p>Die Unterklasse <b>erbt</b> alle Attribute und Methoden der Oberklasse und kann eigene ergänzen.</p><p><b>Generalisierung:</b> Gemeinsamkeiten in eine Oberklasse ziehen. <b>Spezialisierung:</b> eine Unterklasse mit zusätzlichen Merkmalen bilden.</p><p><b>Überschreiben:</b> Die Unterklasse vereinbart eine geerbte Methode neu. Für ihre Objekte gilt dann die neue Fassung.</p></details>
+    </aside>
+  </div>
+  <section class="panel" data-bereich="baum aufruf" aria-label="Forschungsaufträge" style="margin-bottom:3rem"><h2>Forschungsaufträge</h2>
+    <div data-bereich="baum" id="a1"></div><div data-bereich="aufruf" id="a2"></div></section>
+    <script src="../../../js/math.js"></script>
+    <script src="../../../js/labor.js"></script>
+    <script src="../../../js/java.js"></script>
+    <script src="../../../js/codefeld.js"></script>
+    <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

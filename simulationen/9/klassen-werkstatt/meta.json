@@ -1,0 +1,15 @@
+{
+ "titel": "Klassen-Werkstatt",
+ "fach": "Informatik",
+ "lehrplanBezug": "Objekte zu Klassen abstrahieren, Klassen und Objekte grafisch darstellen, Attribute und Methoden, Zustandsänderung",
+ "lehrplanThema": "Inf9 3 Objektorientierte Modellierung und Programmierung",
+ "kurzbeschreibung": "Klassen entwerfen, Objekte erzeugen und Methoden aufrufen. Klassenkarte, Objektkarte und Java-Quelltext entstehen nebeneinander.",
+ "tags": [
+  "Klasse",
+  "Objekt",
+  "Attribut",
+  "Methode",
+  "Java"
+ ],
+ "dauerMin": 35
+}

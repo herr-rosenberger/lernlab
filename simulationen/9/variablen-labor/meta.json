@@ -1,0 +1,16 @@
+{
+ "titel": "Variablen-Labor",
+ "fach": "Informatik",
+ "lehrplanBezug": "Variablenkonzept, Parameter, lokale Variable und Attribut, Wertzuweisung, Übergabe- und Rückgabewert",
+ "lehrplanThema": "Inf9 3 Objektorientierte Modellierung und Programmierung",
+ "kurzbeschreibung": "Java-Programme im Einzelschritt mit Objekten, Parametern, lokalen Variablen und Rückgabewerten verfolgen.",
+ "tags": [
+  "Variable",
+  "Parameter",
+  "Wertzuweisung",
+  "Rückgabewert",
+  "Methodenaufruf",
+  "Java"
+ ],
+ "dauerMin": 40
+}

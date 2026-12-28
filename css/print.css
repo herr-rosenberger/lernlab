@@ -33,3 +33,4 @@ h1{font-size:20pt}.muted,.app-head p{color:#333!important}
 #blatt.kompakt .me{padding:.15rem .45rem;margin-bottom:.25rem;break-inside:avoid}
 #blatt.kompakt .me-h{display:none}#blatt.kompakt .me-f{font-size:1em;margin:0}
 #blatt.kompakt .me .katex-display{margin:.1em 0}
+.quelltext,.st,.kk{border-color:#666!important;background:none!important;color:#000!important;break-inside:avoid}.quelltext{overflow:visible}.quelltext code{width:auto}.quelltext .z{white-space:pre-wrap}.quelltext span{color:#000!important}

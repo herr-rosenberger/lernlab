@@ -1,0 +1,16 @@
+{
+ "titel": "Monster-Arena",
+ "fach": "Informatik",
+ "lehrplanBezug": "Klassen, Attribute und Methoden implementieren, Algorithmen mit Kontrollstrukturen, Vererbung und Überschreiben in einem zusammenhängenden Projekt",
+ "lehrplanThema": "Inf9 3 Objektorientierte Modellierung und Programmierung",
+ "kurzbeschreibung": "In sechs Etappen entsteht ein eigenes Kampfspiel mit Pokémon in Java. Jede Etappe wird getestet, danach geht es in die Arena.",
+ "tags": [
+  "Projekt",
+  "Java",
+  "Klasse",
+  "Vererbung",
+  "Spiel",
+  "Pokémon"
+ ],
+ "dauerMin": 180
+}

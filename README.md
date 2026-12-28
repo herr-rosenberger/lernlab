@@ -4,6 +4,21 @@ Simulationen und Lern-Apps für das Gymnasium. Live: <https://herr-rosenberger.g
 
 Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenberger.github.io/lernlab/)**
 
+## Informatik
+
+### Klasse 9
+
+#### Inf9 3 Objektorientierte Modellierung und Programmierung
+
+| Art | App | Inhalt |
+|---|---|---|
+| Simulation | [Algorithmen-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/9/algorithmen-labor/) | Algorithmen mit Kontrollstrukturen formulieren, Struktogramm und Pseudocode, Algorithmen analysieren und modifizieren |
+| Simulation | [Klassen-Werkstatt](https://herr-rosenberger.github.io/lernlab/simulationen/9/klassen-werkstatt/) | Objekte zu Klassen abstrahieren, Klassen und Objekte grafisch darstellen, Attribute und Methoden, Zustandsänderung |
+| Simulation | [Variablen-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/9/variablen-labor/) | Variablenkonzept, Parameter, lokale Variable und Attribut, Wertzuweisung, Übergabe- und Rückgabewert |
+| Simulation | [Vererbungs-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/9/vererbungs-labor/) | Generalisierungshierarchien, Vererbung von Attributen und Methoden, Überschreiben von Methoden |
+| Lern-App | [Monster-Arena](https://herr-rosenberger.github.io/lernlab/lernapps/9/monster-arena/) | Klassen, Attribute und Methoden implementieren, Algorithmen mit Kontrollstrukturen, Vererbung und Überschreiben in einem zusammenhängenden Projekt |
+| Lern-App | [Programmieren üben](https://herr-rosenberger.github.io/lernlab/lernapps/9/programmieren-ueben/) | Algorithmen analysieren, interpretieren und modifizieren, Klassen und Methoden implementieren, Vererbung und Überschreiben |
+
 ## Mathematik
 
 ### Klasse 5

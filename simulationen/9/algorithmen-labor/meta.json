@@ -1,0 +1,16 @@
+{
+ "titel": "Algorithmen-Labor",
+ "fach": "Informatik",
+ "lehrplanBezug": "Algorithmen mit Kontrollstrukturen formulieren, Struktogramm und Pseudocode, Algorithmen analysieren und modifizieren",
+ "lehrplanThema": "Inf9 3 Objektorientierte Modellierung und Programmierung",
+ "kurzbeschreibung": "Einen Roboter mit Wiederholungen und bedingten Anweisungen steuern, mit Struktogramm und Einzelschritt.",
+ "tags": [
+  "Algorithmus",
+  "Struktogramm",
+  "Wiederholung",
+  "bedingte Anweisung",
+  "Pseudocode",
+  "Java"
+ ],
+ "dauerMin": 60
+}

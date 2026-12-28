@@ -1,0 +1,198 @@
+{
+ "runde": 8,
+ "aufgaben": [
+  {
+   "id": "z1",
+   "typ": "zahl",
+   "frage": "Welchen Wert hat x am Ende?",
+   "code": "int x = 4;\nint y = 3;\nx = x + y;\ny = x - 2;\nx = x * y;",
+   "richtig": 35,
+   "toleranz": 0.001,
+   "erklaerung": "x wird 7, y wird 5, danach ist x = 7 · 5.",
+   "modell": {
+    "java": "int x = 4;\nint y = 3;\nx = x + y;\ny = x - 2;\nx = x * y;",
+    "zeig": "x"
+   },
+   "hinweis": "Schreibe nach jeder Zeile die Werte von x und y auf.",
+   "diagnosen": [
+    {
+     "wert": 20,
+     "text": "Du hast mit dem alten Wert von x gerechnet."
+    }
+   ]
+  },
+  {
+   "id": "z2",
+   "typ": "zahl",
+   "frage": "Welchen Wert hat summe am Ende?",
+   "code": "int summe = 0;\nfor (int i = 1; i <= 5; i++) {\n  summe = summe + 2 * i;\n}",
+   "richtig": 30,
+   "toleranz": 0.001,
+   "erklaerung": "2 + 4 + 6 + 8 + 10 = 30",
+   "modell": {
+    "java": "int summe = 0;\nfor (int i = 1; i <= 5; i++) {\n  summe = summe + 2 * i;\n}",
+    "zeig": "summe"
+   },
+   "diagnosen": [
+    {
+     "wert": 20,
+     "text": "Der Durchlauf mit i = 5 fehlt. Die Bedingung heißt i <= 5."
+    }
+   ]
+  },
+  {
+   "id": "w1",
+   "typ": "auswahl",
+   "frage": "Was ist der Unterschied zwischen einer Klasse und einem Objekt?",
+   "optionen": [
+    "Die Klasse ist der Bauplan, das Objekt ist nach diesem Plan erzeugt.",
+    "Die Klasse hat Attributwerte, das Objekt nicht.",
+    "Zu jeder Klasse gibt es genau ein Objekt.",
+    "Objekte haben Methoden, Klassen legen nur Attribute fest."
+   ],
+   "richtig": 0,
+   "erklaerung": "Aus einer Klasse kann man mit new beliebig viele Objekte erzeugen.",
+   "optionHinweise": [
+    "",
+    "Es ist umgekehrt: Werte haben die Objekte.",
+    "Man kann viele Objekte erzeugen.",
+    "Auch die Methoden stehen in der Klasse."
+   ]
+  },
+  {
+   "id": "w2",
+   "typ": "auswahl",
+   "frage": "Welche Aussage über den Konstruktor stimmt?",
+   "optionen": [
+    "Er heißt wie die Klasse und hat keinen Rückgabetyp.",
+    "Er hat den Rückgabetyp void.",
+    "Er wird beim Löschen eines Objekts ausgeführt.",
+    "Jede Klasse hat genau einen Parameter im Konstruktor."
+   ],
+   "richtig": 0,
+   "erklaerung": "Der Konstruktor wird bei new ausgeführt und setzt meist die Anfangswerte.",
+   "optionHinweise": [
+    "",
+    "Steht void davor, ist es eine normale Methode.",
+    "Er läuft beim Erzeugen.",
+    "Die Zahl der Parameter ist frei."
+   ]
+  },
+  {
+   "id": "w3",
+   "typ": "auswahl",
+   "frage": "Welche Zeile ist ein Methodenaufruf?",
+   "optionen": [
+    "lampe1.setzeHelligkeit(8);",
+    "public void setzeHelligkeit(int stufe) {",
+    "private int helligkeit;",
+    "helligkeit = stufe;"
+   ],
+   "richtig": 0,
+   "erklaerung": "Vor dem Punkt steht das Objekt, in der Klammer der Übergabewert.",
+   "optionHinweise": [
+    "",
+    "Das ist der Methodenkopf der Definition.",
+    "Das ist die Vereinbarung eines Attributs.",
+    "Das ist eine Wertzuweisung."
+   ],
+   "optionenCode": true
+  },
+  {
+   "id": "w4",
+   "typ": "auswahl",
+   "frage": "Was bedeutet „überschreiben“?",
+   "optionen": [
+    "Eine Unterklasse vereinbart eine geerbte Methode neu.",
+    "Ein Attribut bekommt einen neuen Wert.",
+    "Eine Klasse hat zwei Oberklassen.",
+    "Eine Methode wird zweimal aufgerufen."
+   ],
+   "richtig": 0,
+   "erklaerung": "Für Objekte der Unterklasse gilt dann die neue Fassung.",
+   "optionHinweise": [
+    "",
+    "Das ist eine Wertzuweisung.",
+    "In Java gibt es nur eine direkte Oberklasse.",
+    "Mehrfache Aufrufe ändern die Methode nicht."
+   ]
+  },
+  {
+   "id": "j1",
+   "typ": "java",
+   "frage": "Schreibe die Methode verdopple. Sie soll das Attribut wert verdoppeln und nichts zurückgeben.",
+   "vorlage": "public void verdopple() {\n\n}",
+   "loesung": "public void verdopple() {\n  wert = wert * 2;\n}",
+   "tests": [
+    {
+     "code": "Zahl z = new Zahl(4);\nz.verdopple();\nSystem.out.println(z.gibWert());",
+     "soll": "8"
+    },
+    {
+     "code": "Zahl z = new Zahl(5);\nz.verdopple();\nz.verdopple();\nSystem.out.println(z.gibWert());",
+     "soll": "20"
+    }
+   ],
+   "falsch": [
+    "public void verdopple() {\n  wert = wert + 2;\n}"
+   ],
+   "erklaerung": "Rechts wird mit dem alten Wert gerechnet, dann wird das Ergebnis im Attribut gespeichert.",
+   "rahmen": "public class Zahl {\n  private int wert;\n\n  public Zahl(int w) {\n    wert = w;\n  }\n\n  public int gibWert() {\n    return wert;\n  }\n\n//ANTWORT\n}",
+   "code": "public class Zahl {\n  private int wert;\n\n  // Konstruktor und gibWert() sind schon da\n\n  // Hier steht deine Methode.\n}",
+   "hinweis": "Eine Wertzuweisung genügt."
+  },
+  {
+   "id": "j2",
+   "typ": "java",
+   "frage": "Schreibe die Methode istGerade. Sie gibt true zurück, wenn der Parameter n gerade ist, sonst false.",
+   "vorlage": "public boolean istGerade(int n) {\n\n}",
+   "loesung": "public boolean istGerade(int n) {\n  return n % 2 == 0;\n}",
+   "tests": [
+    {
+     "code": "System.out.println(new Rechner().istGerade(6));",
+     "soll": "true"
+    },
+    {
+     "code": "System.out.println(new Rechner().istGerade(7));",
+     "soll": "false"
+    },
+    {
+     "code": "System.out.println(new Rechner().istGerade(0));",
+     "soll": "true"
+    }
+   ],
+   "falsch": [
+    "public boolean istGerade(int n) {\n  return n / 2 == 0;\n}",
+    "public boolean istGerade(int n) {\n  return true;\n}"
+   ],
+   "erklaerung": "n % 2 ist der Rest beim Teilen durch 2. Der Vergleich liefert schon den Wahrheitswert.",
+   "rahmen": "public class Rechner {\n//ANTWORT\n}",
+   "hinweis": "Der Rest beim Teilen durch 2 hilft dir."
+  },
+  {
+   "id": "j3",
+   "typ": "java",
+   "frage": "Schreibe eine Klasse Lied mit den Attributen titel (String) und dauer (int), einem Konstruktor mit beiden Werten in dieser Reihenfolge und den Methoden gibTitel und gibDauer.",
+   "vorlage": "public class Lied {\n\n}",
+   "loesung": "public class Lied {\n  private String titel;\n  private int dauer;\n\n  public Lied(String titel, int dauer) {\n    this.titel = titel;\n    this.dauer = dauer;\n  }\n\n  public String gibTitel() {\n    return titel;\n  }\n\n  public int gibDauer() {\n    return dauer;\n  }\n}",
+   "tests": [
+    {
+     "code": "Lied l = new Lied(\"Regen\", 185);\nSystem.out.println(l.gibTitel());",
+     "soll": "Regen"
+    },
+    {
+     "code": "Lied l = new Lied(\"Sonne\", 200);\nSystem.out.println(l.gibDauer());",
+     "soll": "200"
+    }
+   ],
+   "falsch": [
+    "public class Lied {\n  private String titel;\n  private int dauer;\n\n  public Lied(String titel, int dauer) {\n    titel = titel;\n    dauer = dauer;\n  }\n\n  public String gibTitel() {\n    return titel;\n  }\n\n  public int gibDauer() {\n    return dauer;\n  }\n}"
+   ],
+   "erklaerung": "this.titel ist das Attribut, titel ohne this der gleichnamige Parameter."
+  }
+ ],
+ "generator": {
+  "skript": "generator.js",
+  "anteil": 0.75
+ }
+}

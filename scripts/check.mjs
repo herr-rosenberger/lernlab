@@ -44,8 +44,63 @@ const pruefeAnalysisZahl = (w, t) => {
 for (const f of dateien.filter(f => f.endsWith('meta.json'))) {
   const m = json(f); if (!m) continue;
   for (const k of ['titel', 'fach', 'lehrplanBezug', 'lehrplanThema', 'kurzbeschreibung']) if (!m[k]) err(f, `Feld "${k}" fehlt`);
-  if (m.lehrplanThema && !/^(M|Ph)\d+(\.\d+)? \S/.test(m.lehrplanThema)) err(f, 'lehrplanThema muss mit dem Lehrplan-Kürzel beginnen, z. B. "M13 3 Geraden und Ebenen im Raum"');
+  if (m.lehrplanThema && !/^(M|Ph|Inf)\d+(\.\d+)? \S/.test(m.lehrplanThema)) err(f, 'lehrplanThema muss mit dem Lehrplan-Kürzel beginnen, z. B. "M13 3 Geraden und Ebenen im Raum"');
 }
+// Informatik: Quelltext wird mit js/java.js ausgeführt. modell: {java, zeig: Ausdruck | null} (Wert bzw. Zahl der Schleifendurchläufe), {java, ausgabe: true}, {java, fehler: Zeile} oder {java} (muss fehlerfrei sein).
+// Typ "java": Die Beispiellösung besteht alle Tests, die Vorlage und jeder typische Fehlversuch in "falsch" fallen durch.
+const java = require_('../js/java.js');
+const pruefeJava = (w, t) => {
+  const m = t.modell;
+  try {
+    if (t.typ === 'java') {
+      if (!t.vorlage || !t.loesung || !Array.isArray(t.tests) || t.tests.length < 2 || !Array.isArray(t.falsch) || !t.falsch.length) return err(w, 'Java-Aufgabe braucht vorlage, loesung, mindestens 2 tests und falsch');
+      if (t.rahmen && !t.rahmen.includes('//ANTWORT')) err(w, 'rahmen braucht eine Zeile //ANTWORT');
+      const e = java.teste(t.loesung, t); if (!e.ok) err(w, `Beispiellösung fällt durch: ${e.text || `${e.ist} statt ${e.soll}`}`);
+      for (const f of [t.vorlage, ...t.falsch]) if (java.teste(f, t).ok) err(w, 'Falsche Lösung wird anerkannt: ' + f.slice(0, 80));
+      if (t.code) java.uebersetze(t.code);
+    } else if (m && m.java) {
+      if (m.java !== (t.code || t.struktogramm)) err(w, 'modell.java und code sind verschieden');
+      if (m.fehler) { let z = 0; try { java.uebersetze(m.java); } catch (e) { z = e.zeile; } if (z !== m.fehler) err(w, `Fehler in Zeile ${z} statt ${m.fehler}`); return; }
+      const P = java.uebersetze(m.java); if (m.ausgabe) { const a = java.fuehreAus(P).ausgabe.trim(); if (!t.richtig.includes(a)) err(w, `Ausgabe ${a} statt ${t.richtig}`); return; }
+      if (t.typ !== 'zahl') { java.fuehreAus(P); return; }
+      const v = m.zeig === null ? java.schritte(P).bilder.filter(b => b.was === 'zuw').length : +java.fuehreAus(java.uebersetze(`${m.java}\nSystem.out.println(${m.zeig});`)).ausgabe.trim(); if (v !== t.richtig) err(w, `Ausführen liefert ${v} statt ${t.richtig}`);
+    } else if (t.code) err(w, 'Aufgabe mit code braucht modell.java');
+  } catch (e) { err(w, 'Quelltext: ' + e.message); }
+};
+
+// Vorschläge im Code-Eingabefeld (js/vorschlag.js): | ist die Schreibmarke. Alle genannten Namen müssen vorkommen, die mit ! dürfen es nicht.
+{
+  const V = require_('../js/vorschlag.js'), w = 'js/vorschlag.js', K = 'public class Konto {\n  private int stand;\n  protected String inhaber;\n  public Konto(int start) { stand = start; }\n  public void einzahlen(int betrag) {\n    int neu = stand + betrag;\n    @\n  }\n  public Konto gibPartner() { return this; }\n}\npublic class Spar extends Konto {\n  public Spar(int s) { super(s); }\n  public void zins() { # }\n}\n', L = K.replace('@', '').replace('#', '');
+  const robo = { nativ: { Roboter: { methoden: { vor: ['void', []], istAmZiel: ['boolean', []] } } }, global: { robo: 'Roboter' } };
+  const faelle = [['robo.|', 'vor istAmZiel !robo', robo], ['if (robo.ist|', 'istAmZiel !vor', robo], ['r|', 'robo return', robo], [K.replace('#', '').replace('@', '|'), 'neu betrag stand einzahlen gibPartner !zins'], [K.replace('@', '').replace('#', 'super.|'), 'einzahlen !stand !zins'], [K.replace('@', '').replace('#', 'in|'), 'inhaber int !neu'], [K.replace('@', '').replace('#', 's|'), 'super !stand !start'],
+    [L + 'Spar s = new Spar(3);\ns.|', 'zins einzahlen inhaber !stand'], [L + 'Konto k = new Konto(3);\nk.gibPartner().|', 'einzahlen gibPartner !zins !stand'], [L + 'Konto k = new |', 'Konto Spar !int'], [L + 'public class X extends |', 'Konto Spar !X'], ['int za|', '!za !int'], ['// ro|', '!robo', robo], ['String t = "ro|', '!robo', robo], ['String t = "a";\nt.|', 'length equals charAt'], ['Math.|', 'random max'], ['int x = 3|', '!x']];
+  for (const [q, soll, u] of faelle) { const p = q.indexOf('|'), l = V.liste(q.replace('|', ''), p, u).liste.map(e => e.n); for (const s of soll.split(' ')) if (s[0] === '!' ? l.includes(s.slice(1)) : !l.includes(s)) err(w, `${JSON.stringify(q.slice(-40))}: ${s} erwartet, Liste: ${l.join(' ')}`); }
+  for (let i = 0; i <= L.length; i++) { V.liste(L.slice(0, i), i); V.liste(L, i); }
+  if (V.bilanz('{ "}" // }\n', '{', '}') !== 1) err(w, 'Klammern in Texten oder Kommentaren werden mitgezählt');
+}
+
+// Monster-Arena (lernapps/9/monster-arena): Musterlösungen bestehen, Vorlagen und typische Fehler fallen durch, Kämpfe stimmen mit einer eigenen Nachrechnung überein
+{
+  const w = 'lernapps/9/monster-arena', A = require_('../lernapps/9/monster-arena/etappen.js'), POK = require_('../lernapps/9/monster-arena/daten.js');
+  try {
+    let d = { ...A.VORLAGE };
+    A.ETAPPEN.forEach((e, i) => {
+      if (A.pruefe(i, d).ok) err(w, `Etappe ${i + 1} ist ohne Lösung schon bestanden`); d = A.loese(i, d); for (let k = 0; k <= i; k++) if (!A.pruefe(k, d).ok) err(w, `Etappe ${k + 1} fällt nach der Lösung von ${i + 1} durch`);
+      for (const [f, a, b] of e.falsch) { const m = { ...d, ...e.loesung }; if (!m[f].includes(a)) err(w, `Etappe ${i + 1}: Fehlerbeispiel passt nicht: ${a}`); m[f] = m[f].replace(a, () => b); if (A.pruefe(i, m).ok) err(w, `Etappe ${i + 1}: Fehler wird nicht erkannt: ${b}`); }
+    });
+    for (let i = 0; i < 8; i++) { const v = A.loese(i, A.VORLAGE); if (!A.pruefe(i, v).ok) err(w, `Einstieg bei Etappe ${i + 1} klappt nicht`); }
+    if (POK.length !== 30 || new Set(POK.map(p => p.nr)).size !== 30 || POK.some(p => !(p.kp > 0 && p.angriff >= 5) || p.vorstufe && !POK.some(q => q.nr === p.vorstufe))) err(w, 'daten.js: Nummern, Werte oder Vorstufen stimmen nicht');
+    const quelle = A.baue(d).P.quelle, KL = { Normal: 'Pokemon', Feuer: 'FeuerPokemon', Wasser: 'WasserPokemon', Pflanze: 'PflanzenPokemon' };
+    for (let n = 0; n < 60; n++) {
+      const t = Array.from({ length: 4 }, () => POK[Math.floor(Math.random() * 30)]), code = t.map((p, i) => `Pokemon p${i} = new ${KL[p.typ]}("P${i}", ${p.kp}, ${p.angriff});`).join('\n');
+      const ist = java.fuehreAus(java.uebersetze(`${quelle}\n${code}\nKampf k = new Kampf(new Trainer("Rot", p0, p1), new Trainer("Blau", p2, p3));\nSystem.out.println(k.kaempfe() + " " + p0.gibKp() + " " + p1.gibKp() + " " + p2.gibKp() + " " + p3.gibKp());`)).ausgabe.trim();
+      const kp = t.map(p => p.kp), an = [0, 2], weh = (z, s) => { kp[z] = Math.max(0, kp[z] - (t[z].typ === 'Wasser' ? s - Math.floor(s / 4) : s)); }; let s = 0;
+      while (kp[0] + kp[1] > 0 && kp[2] + kp[3] > 0) { const a = an[s], z = an[1 - s]; weh(z, Math.floor(t[a].angriff / 5)); if (t[a].typ === 'Feuer') weh(z, 3); if (t[a].typ === 'Pflanze') kp[a] = Math.min(t[a].kp, kp[a] + 3); if (!kp[z]) an[1 - s] = z ^ 1; s = 1 - s; }
+      const soll = `${kp[0] + kp[1] > 0 ? 'Rot' : 'Blau'} ${kp.join(' ')}`; if (ist !== soll) err(w, `Kampf ${t.map(p => p.name)}: ${ist} statt ${soll}`);
+    }
+  } catch (e) { err(w, 'Prüfung abgebrochen: ' + e.message); }
+}
+
 // Normalverteilung, unabhängig von js/stochastik.js mit der Simpson-Regel gerechnet. modell: {normal: {m, s, a, b, p}} (a oder b null = unbegrenzt) oder {normal: {m, s, c, p}} (Bereich m ± c).
 // 'x' steht für die gesuchte Größe. Ist p gesucht: faktor (z. B. 100), gegen (Gegenereignis), tol (erlaubte Rundung). {dichteFaktor: Term, von, bis}: k·Term hat das Integral 1 (bis null = unendlich)
 const simpson = (f, a, b, n = 4000) => { const h = (b - a) / n; let s = f(a) + f(b); for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(a + i * h); return s * h / 3; };
@@ -77,12 +132,14 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
           if (!Number.isFinite(d) || !Number.isFinite(v) || Math.abs(d - v) > 1e-5 * (1 + Math.abs(v))) err(w, `Ableitung von "richtig" passt bei x=${x} nicht zu f (${d} statt ${v})`); }
       } catch (e) { err(w, 'Term nicht lesbar: ' + e.message); }
     }
+    else if (t.typ === 'java') { /* pruefeJava, siehe unten */ }
     else if (t.typ === 'funktion') pruefeFunktion(w, t);
     else if (t.typ === 'text') { if (!Array.isArray(t.richtig) || !t.richtig.length) err(w, '"richtig" muss eine Liste sein'); }
     else if (t.typ === 'vektor') { if (!Array.isArray(t.richtig) || t.richtig.length !== 3 || !t.richtig.every(Number.isFinite)) err(w, '"richtig" muss drei Zahlen enthalten'); if (!t.loesungTeX) err(w, 'loesungTeX fehlt'); }
     else if (t.typ === 'gerade') { const r = t.richtig; if (!r || ![r.p, r.u].every(v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite))) err(w, '"richtig" braucht p und u mit je drei Zahlen'); else if (r.u.every(c => c === 0)) err(w, 'Richtungsvektor ist der Nullvektor'); if (!t.loesungTeX) err(w, 'loesungTeX fehlt'); }
     else if (t.typ === 'ebene') { const r = t.richtig; if (!r || !Array.isArray(r.n) || r.n.length !== 3 || !r.n.every(Number.isFinite) || !Number.isFinite(r.d) || r.n.every(c => c === 0)) err(w, '"richtig" braucht n (drei Zahlen, nicht alle 0) und d'); if (!t.loesungTeX) err(w, 'loesungTeX fehlt'); }
     else err(w, `Unbekannter typ "${t.typ}"`);
+    pruefeJava(w, t);
     if (t.bild) { if (!t.bildAlt) err(w, 'bildAlt (Alternativtext) fehlt'); if (!existsSync(join(dirname(f), t.bild))) err(w, `Bild fehlt: ${t.bild}`); }
   }
 }
@@ -194,7 +251,7 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
       let t0; try { t0 = g.erzeuge(); } catch (e) { err(f, `Generator "${g.id}" wirft einen Fehler: ${e.message}`); break; }
       if (t0 && t0.typ === 'kette') { if (!t0.kontext || !t0.frage || !Array.isArray(t0.teile) || t0.teile.length < 2 || t0.teile.length > 5 || t0.teile.some(p => p.typ === 'kette')) err(`${f} [${g.id}]`, 'Aufgabenkette: kontext, frage und 2 bis 5 Teilaufgaben nötig'); if (/undefined|NaN|null|Infinity/.test(t0.kontext || '')) err(`${f} [${g.id}]`, 'Kontext enthält undefined/NaN'); for (const m of (t0.kontext || '').matchAll(/\$([^$]+)\$/g)) { try { katex.renderToString(m[1], { throwOnError: true }); } catch (e) { err(`${f} [${g.id}]`, 'Formelfehler im Kontext: ' + m[1].slice(0, 60)); } } }
       for (const t of !t0 ? [null] : t0.typ === 'kette' ? (t0.teile || []).map((p, k) => ({ ...p, kontext: t0.kontext, teil: 'abcdef'[k] })) : [t0]) {
-      if (!t) { leer++; continue; } n++; fragen.add((t.kontext || '') + t.frage + '|' + (t.bild || '') + '|' + (t.optionen || []).join('|'));
+      if (!t) { leer++; continue; } n++; fragen.add((t.kontext || '') + t.frage + '|' + (t.code || t.struktogramm || '') + '|' + (t.bild || '') + '|' + (t.optionen || []).join('|'));
       const w = `${f} [${g.id}]`, texte = [t.frage, t.erklaerung, t.hinweis || '', ...(t.optionen || []), ...(t.optionHinweise || []), ...(t.diagnosen || []).map(x => x.text)];
       if (!t.frage || !t.erklaerung) err(w, 'frage oder erklaerung fehlt');
       for (const x of texte) { if (/undefined|NaN|null|Infinity/.test(x)) { err(w, 'Text enthält undefined/NaN: ' + x.slice(0, 80)); break; }
@@ -206,7 +263,7 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
         if (soll === null || !(Math.abs(soll * einh - t.richtig) <= Math.max(1e-6, Math.abs(t.richtig) * 5e-4))) err(w, `Gegenprobe mit dem Netzwerk-Löser weicht ab: ${soll} statt ${t.richtig} (${m.art} ${m.id || ''})`);
       }
       if (t.loesungTeX) { try { katex.renderToString(t.loesungTeX, { throwOnError: true }); } catch (e) { err(w, 'Formelfehler in loesungTeX: ' + t.loesungTeX.slice(0, 60)); } }
-      pruefeZahlModell(w, t);
+      pruefeZahlModell(w, t); pruefeJava(w, t);
       if (t.typ === 'zahl' && t.modell && t.modell.f && t.modell.ziel !== undefined) {   // Gesucht ist die obere Grenze: Das Integral bis zur Lösung muss den Zielwert ergeben
         const v = analysis.integral(term.parse(t.modell.f), t.modell.von, t.richtig); if (!(Math.abs(v - t.modell.ziel) <= 1e-6 * (1 + Math.abs(v)))) err(w, `Obere Grenze passt nicht: Integral ${v} statt ${t.modell.ziel}`);
       } else if (t.typ === 'zahl' && t.modell && t.modell.f && t.modell.uneigentlich) {   // Gegenprobe für uneigentliche Integrale: x = a + s/(1-s) (bis unendlich) oder x = a + s² (Polstelle bei a)
@@ -341,7 +398,8 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
         if (!Array.isArray(t.optionen) || t.optionen.length < 3 || new Set(t.optionen).size !== t.optionen.length) err(w, 'Optionen fehlen oder doppelt: ' + JSON.stringify(t.optionen));
         if (!Number.isInteger(t.richtig) || t.richtig < 0 || t.richtig >= (t.optionen || []).length) err(w, 'richtig ist kein gültiger Index');
         if (t.optionHinweise && t.optionHinweise.length !== t.optionen.length) err(w, 'optionHinweise passt nicht zu optionen');
-      } else err(w, 'Typ nicht erlaubt: ' + t.typ);
+      } else if (t.typ === 'text') { if (!Array.isArray(t.richtig) || !t.richtig.length || !t.modell) err(w, 'Textaufgabe braucht richtig (Liste) und modell');
+      } else if (t.typ !== 'java') err(w, 'Typ nicht erlaubt: ' + t.typ);
       }
     }
     if (n < 100) err(f, `Generator "${g.id}" liefert zu selten eine Aufgabe (${n} von 400)`);
