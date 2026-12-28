@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kollisions-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Kollisions-Labor</h1>
+    <p>Erzeuge neue Teilchen in Kollisionen, finde sie als Maximum im Massenspektrum und lies ihre Spuren im Detektor. Lehrplanbezug: Methoden der Strukturuntersuchung, Kollisionsexperimente.</p>
+  </div>
+  <div class="app-layout">
+    <section class="panel stage" aria-label="Versuch und Auswertung">
+      <div class="seg" id="reiter" role="group" aria-label="Versuch wählen">
+        <button type="button" data-tab="energie">1 Beschleuniger</button><button type="button" data-tab="masse">2 Teilchen entdecken</button><button type="button" data-tab="detektor">3 Detektor</button>
+      </div>
+      <div data-bereich="energie"><div id="stoss" class="bild"></div><canvas id="sch" role="img" aria-label="Verfügbare Energie in Abhängigkeit von der Strahlenergie, beide Achsen logarithmisch"></canvas></div>
+      <div data-bereich="masse"><canvas id="inv" role="img" aria-label="Verteilung der invarianten Masse von Myonpaaren"></canvas></div>
+      <div data-bereich="detektor"><div id="det" class="bild"></div></div>
+      <div class="pad"><div id="aus" aria-live="polite"></div></div>
+    </section>
+    <aside class="panel" aria-label="Einstellungen">
+      <div data-bereich="energie">
+        <h2>Einstellungen</h2>
+        <div class="field"><label for="art">Aufbau</label><select id="art"><option value="fix">Strahl auf ruhendes Ziel</option><option value="col">Collider: zwei Strahlen</option></select></div>
+        <div class="field"><label for="es">Energie je Proton <output id="esO"></output></label><input id="es" type="range" min="0.2" max="4" step="0.01" value="1.5"></div>
+        <p class="muted">Gemeint ist die Gesamtenergie eines Protons. Der Regler ist logarithmisch.</p>
+      </div>
+      <div data-bereich="masse">
+        <h2>Einstellungen</h2>
+        <div class="field"><label for="ber">Massenbereich</label><select id="ber"><option value="0">2 bis 5 GeV/c²</option><option value="1">8 bis 12 GeV/c²</option><option value="2">50 bis 130 GeV/c²</option></select></div>
+        <div class="aktionen"><button class="btn" type="button" id="m1">Ein Ereignis</button><button class="btn" type="button" id="m100">200 Ereignisse</button><button class="btn" type="button" id="m5000">5000 Ereignisse</button><button class="btn ghost" type="button" id="mleer">Löschen</button></div>
+        <div class="field" style="margin-top:1rem"><label for="mk">Ablesemarke <output id="mkO"></output></label><input id="mk" type="range" min="0" max="1000" step="1" value="500"></div>
+      </div>
+      <div data-bereich="detektor">
+        <h2>Teilchen senden</h2><div class="auftraege" id="teil"></div>
+        <h2>Rätsel</h2><p class="muted">Welches Teilchen war es?</p><button class="btn" type="button" id="raet">Unbekanntes Teilchen</button><div id="raetf" aria-live="polite" style="margin-top:.75rem"></div>
+      </div>
+    </aside>
+  </div>
+  <section class="panel" aria-label="Forschungsaufträge" style="margin-bottom:3rem"><h2>Forschungsaufträge</h2>
+    <div data-bereich="energie" id="a1"></div><div data-bereich="masse" id="a2"></div><div data-bereich="detektor" id="a3"></div></section>
+    <script src="../../../js/math.js"></script>
+    <script src="../../../js/plot.js"></script>
+    <script src="../../../js/labor.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

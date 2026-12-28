@@ -69,5 +69,20 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 | Lern-App | [Versuchsprotokoll-Assistent](https://herr-rosenberger.github.io/lernlab/lernapps/8/versuchsprotokoll/) | Schülerexperimente: Kennlinien aufnehmen, Stromstärken und Spannungen in Reihen- und Parallelschaltungen untersuchen, strukturiertes Versuchsprotokoll anfertigen |
 | Lern-App | [Rechnen mit R = U/I](https://herr-rosenberger.github.io/lernlab/lernapps/8/widerstand-berechnen/) | Elektrischer Strom: Widerstand als Quotient aus Spannung und Stromstärke, Gleichung umstellen, Einheiten umrechnen, sinnvoll runden |
 
+### Klasse 13
+
+#### Ph13 3 Strukturuntersuchungen zum Aufbau der Materie
+
+| Art | App | Inhalt |
+|---|---|---|
+| Simulation | [Energieniveaus-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/13/energieniveaus-labor/) | Methoden der Strukturuntersuchung (EVA), Aufnahme und Abgabe von Energie: diskrete Energieniveaus von Atomhülle, Atomkern und Hadronen, Absorption, inelastische Stöße, Emission |
+| Simulation | [Kollisions-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/13/kollisions-labor/) | Methoden der Strukturuntersuchung (EVA), Kollisionsexperimente: Schwerpunktsenergie, Erzeugung neuer Teilchen, invariante Masse, Teilchennachweis im Detektor |
+| Simulation | [Röntgen-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/13/roentgen-labor/) | Strukturuntersuchung mit Röntgenstrahlung (eA): Interferenz, Fluoreszenz, Röntgenspektralanalyse, Synchrotronstrahlung, Anforderungen an eine Röntgenquelle |
+| Simulation | [Streu-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/13/streu-labor/) | Methoden der Strukturuntersuchung (EVA), Streuexperimente: Rutherford-Streuung, Elektronenstreuung am Kern, tief inelastische Streuung am Proton |
+| Simulation | [Teilchen-Baukasten](https://herr-rosenberger.github.io/lernlab/simulationen/13/teilchen-baukasten/) | Grundaussagen des Standardmodells (EVA): Aufbau der Hadronen aus Quarks, Teilchenfamilien, fundamentale Wechselwirkungen und Austauschteilchen, Erhaltung von Leptonen- und Baryonenzahl |
+| Lern-App | [EVA-Werkstatt: Aufbau der Materie](https://herr-rosenberger.github.io/lernlab/lernapps/13/eva-materie/) | EVA: Quellen recherchieren, auswählen und analysieren, Ergebnisse als Präsentation aufbereiten, Quellen belegen und Zitate kennzeichnen; Wert physikalischer Grundlagenforschung und Großforschungseinrichtungen bewerten |
+| Lern-App | [Standardmodell üben](https://herr-rosenberger.github.io/lernlab/lernapps/13/standardmodell/) | Grundaussagen des Standardmodells (EVA): Aufbau der Hadronen aus Quarks, Teilchenfamilien, fundamentale Wechselwirkungen und Austauschteilchen, Erhaltung der Leptonen- und Baryonenzahl |
+| Lern-App | [Strukturuntersuchung der Materie](https://herr-rosenberger.github.io/lernlab/lernapps/13/strukturuntersuchung/) | Methoden der Strukturuntersuchung (EVA): Interferenz, Aufnahme und Abgabe von Energie, Streu- und Kollisionsexperimente; Röntgenstrahlung und Synchrotronstrahlung (eA) |
+
 ---
 Inhalte: CC BY-SA 4.0 · Code: MIT. Neue App anlegen: siehe `templates/`. README und `data/apps.json` werden mit `node scripts/build.mjs` erzeugt.

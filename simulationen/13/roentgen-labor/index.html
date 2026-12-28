@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Röntgen-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Röntgen-Labor</h1>
+    <p>Untersuche Kristalle mit Interferenz, bestimme Elemente mit Fluoreszenz und vergleiche Röntgenröhre und Synchrotron. Lehrplanbezug: Strukturuntersuchung mit Röntgenstrahlung (erhöhtes Anforderungsniveau).</p>
+  </div>
+  <div class="app-layout">
+    <section class="panel stage" aria-label="Versuch und Spektrum">
+      <div class="seg" id="reiter" role="group" aria-label="Versuch wählen">
+        <button type="button" data-tab="bragg">1 Interferenz am Kristall</button><button type="button" data-tab="fluoreszenz">2 Fluoreszenz</button><button type="button" data-tab="quellen">3 Röhre und Synchrotron</button>
+      </div>
+      <div data-bereich="bragg"><div id="kristall" class="bild"></div><canvas id="kurve" role="img" aria-label="Intensität der reflektierten Strahlung in Abhängigkeit vom Glanzwinkel"></canvas></div>
+      <div data-bereich="fluoreszenz"><canvas id="rfa" role="img" aria-label="Fluoreszenzspektrum der Probe"></canvas></div>
+      <div data-bereich="quellen"><canvas id="sync" role="img" aria-label="Vergleich der Spektren von Röntgenröhre und Synchrotron, logarithmisch"></canvas></div>
+      <div class="pad"><div id="aus" aria-live="polite"></div></div>
+    </section>
+    <aside class="panel" aria-label="Einstellungen">
+      <div data-bereich="bragg">
+        <h2>Einstellungen</h2>
+        <div class="field"><label for="kr">Kristall</label><select id="kr"></select></div>
+        <div class="field"><label for="la">Wellenlänge λ <output id="laO"></output></label><input id="la" type="range" min="50" max="200" step="1" value="154"></div>
+        <div class="aktionen"><button class="btn ghost kl" type="button" data-la="154">Kupfer Kα (154 pm)</button><button class="btn ghost kl" type="button" data-la="71">Molybdän Kα (71 pm)</button></div>
+        <div class="field" style="margin-top:1rem"><label for="gw">Glanzwinkel ϑ <output id="gwO"></output></label><input id="gw" type="range" min="3" max="70" step="0.1" value="10"></div>
+        <p class="muted">Der Glanzwinkel wird zwischen Strahl und Netzebene gemessen, nicht zum Lot.</p>
+      </div>
+      <div data-bereich="fluoreszenz">
+        <h2>Einstellungen</h2>
+        <div class="field"><label for="pr">Probe</label><select id="pr"></select></div>
+        <div class="field"><label for="an">Energie der Anregung <output id="anO"></output></label><input id="an" type="range" min="4" max="40" step="0.5" value="30"></div>
+        <div class="field"><label for="cu">Ablesemarke <output id="cuO"></output></label><input id="cu" type="range" min="2" max="32" step="0.02" value="12"></div>
+        <details class="merk"><summary>Kα-Energien der Elemente</summary><div id="tab"></div></details>
+      </div>
+      <div data-bereich="quellen">
+        <h2>Röntgenröhre (Kupferanode)</h2>
+        <div class="field"><label for="ub">Beschleunigungsspannung <output id="ubO"></output></label><input id="ub" type="range" min="10" max="60" step="1" value="35"></div>
+        <h2>Synchrotron</h2>
+        <div class="field"><label for="es">Elektronenenergie <output id="esO"></output></label><input id="es" type="range" min="1" max="8" step="0.1" value="6"></div>
+        <div class="field"><label for="bf">Magnetfeld <output id="bfO"></output></label><input id="bf" type="range" min="0.2" max="1.6" step="0.05" value="0.9"></div>
+      </div>
+    </aside>
+  </div>
+  <section class="panel" data-bereich="quellen" style="margin-bottom:1.25rem"><h2>Text: Was eine gute Röntgenquelle leisten muss</h2>
+    <p>Wer die Struktur eines Proteins oder eines neuen Akkumaterials aufklären will, stellt hohe Ansprüche an seine Röntgenquelle. Die Wellenlänge muss in der Größenordnung der Atomabstände liegen, also bei etwa 0,1 nm. Für Fluoreszenzmessungen soll sie sich frei einstellen lassen, damit man gezielt bestimmte Elemente anregen kann. Kleine Kristalle streuen schwach. Deshalb braucht man viele Photonen pro Sekunde, und sie sollen auf eine winzige Fläche treffen.</p>
+    <p>In einem Speicherring laufen Elektronen mit nahezu Lichtgeschwindigkeit auf einer gekrümmten Bahn. Magnete lenken sie ab und beschleunigen sie dadurch zum Zentrum hin. Beschleunigte Ladungen strahlen elektromagnetische Wellen ab. Bei so hohen Energien ist die Strahlung in einen engen Kegel nach vorn gebündelt. Ihr Spektrum reicht lückenlos vom Infraroten bis in den harten Röntgenbereich. Ein Monochromator, meist ein Kristall, wählt daraus die gewünschte Wellenlänge aus. In Undulatoren zwingen viele abwechselnd gepolte Magnete die Elektronen auf eine Schlangenbahn. Das steigert die Intensität noch einmal stark.</p>
+    <p class="muted">Eigener Text für diese App. Vertiefung: <a href="https://de.wikipedia.org/wiki/Synchrotronstrahlung" rel="noopener">Synchrotronstrahlung (Wikipedia)</a>.</p></section>
+  <section class="panel" aria-label="Forschungsaufträge" style="margin-bottom:3rem"><h2>Forschungsaufträge</h2>
+    <div data-bereich="bragg" id="a1"></div><div data-bereich="fluoreszenz" id="a2"></div><div data-bereich="quellen" id="a3"></div></section>
+    <script src="../../../js/math.js"></script>
+    <script src="../../../js/plot.js"></script>
+    <script src="../../../js/labor.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

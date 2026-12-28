@@ -1,0 +1,17 @@
+{
+ "titel": "Röntgen-Labor",
+ "fach": "Physik",
+ "lehrplanBezug": "Strukturuntersuchung mit Röntgenstrahlung (eA): Interferenz, Fluoreszenz, Röntgenspektralanalyse, Synchrotronstrahlung, Anforderungen an eine Röntgenquelle",
+ "lehrplanThema": "Ph13 3 Strukturuntersuchungen zum Aufbau der Materie",
+ "kurzbeschreibung": "Netzebenenabstände mit der Bragg-Bedingung bestimmen, Elemente am Fluoreszenzspektrum erkennen und Synchrotronstrahlung mit einer Röntgenröhre vergleichen.",
+ "tags": [
+  "Röntgenstrahlung",
+  "Bragg",
+  "Interferenz",
+  "Fluoreszenz",
+  "Röntgenspektralanalyse",
+  "Synchrotronstrahlung",
+  "erhöhtes Niveau"
+ ],
+ "dauerMin": 40
+}

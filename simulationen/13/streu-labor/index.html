@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Streu-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Streu-Labor</h1>
+    <p>Erschließe den Aufbau der Materie mit Streuexperimenten: vom Atomkern über den Kernradius bis zu den Quarks im Proton. Lehrplanbezug: Methoden der Strukturuntersuchung, Streuexperimente.</p>
+  </div>
+  <div class="app-layout">
+    <section class="panel stage" aria-label="Versuch und Auswertung">
+      <div class="seg" id="reiter" role="group" aria-label="Versuch wählen">
+        <button type="button" data-tab="rutherford">1 Atomkern (Rutherford)</button><button type="button" data-tab="kernradius">2 Kernradius</button><button type="button" data-tab="proton">3 Quarks im Proton</button>
+      </div>
+      <div data-bereich="rutherford">
+        <canvas id="bahn" role="img" aria-label="Bahnen von Alphateilchen in der Nähe eines Atomkerns"></canvas>
+        <canvas id="hist" role="img" aria-label="Häufigkeit der Streuwinkel, logarithmisch"></canvas>
+      </div>
+      <div data-bereich="kernradius"><canvas id="kern" role="img" aria-label="Streurate von Elektronen in Abhängigkeit vom Streuwinkel, logarithmisch"></canvas></div>
+      <div data-bereich="proton"><div id="bild" class="bild"></div><canvas id="ff" role="img" aria-label="Streurate im Vergleich zu einem punktförmigen Teilchen in Abhängigkeit vom Impulsübertrag"></canvas></div>
+      <div class="pad"><div id="aus" aria-live="polite"></div></div>
+    </section>
+    <aside class="panel" aria-label="Einstellungen">
+      <div data-bereich="rutherford">
+        <h2>Einstellungen</h2>
+        <div class="field"><label for="modell">Atommodell</label><select id="modell"><option value="kern">Kernmodell (Rutherford)</option><option value="thomson">Rosinenkuchenmodell (Thomson)</option></select></div>
+        <div class="field"><label for="folie">Folie</label><select id="folie"></select></div>
+        <div class="field"><label for="ea">Energie der α-Teilchen <output id="eaO"></output></label><input id="ea" type="range" min="4" max="9" step="0.1" value="5.5"></div>
+        <div class="field"><label for="b">Stoßparameter b <output id="bO"></output></label><input id="b" type="range" min="0" max="80" step="1" value="15"></div>
+        <p class="muted">Der Stoßparameter ist der Abstand, in dem das Teilchen ohne Ablenkung am Kern vorbeiflöge.</p>
+        <div class="aktionen"><button class="btn" type="button" id="viele">2000 Teilchen streuen</button><button class="btn ghost" type="button" id="reset">Zählung löschen</button></div>
+      </div>
+      <div data-bereich="kernradius">
+        <h2>Einstellungen</h2>
+        <div class="field"><label for="ziel">Zielkern</label><select id="ziel"></select></div>
+        <div class="field"><label for="ee">Elektronenenergie <output id="eeO"></output></label><input id="ee" type="range" min="150" max="800" step="10" value="420"></div>
+        <div class="field"><label for="th">Detektorwinkel ϑ <output id="thO"></output></label><input id="th" type="range" min="10" max="120" step="0.5" value="30"></div>
+        <details class="merk"><summary>Formel zum ersten Minimum</summary><div class="regeln"><div class="regel"><p>Kern als Kugel mit einheitlicher Ladungsdichte:</p>$$\sin\tfrac{\vartheta}{2}=0{,}358\cdot\frac{\lambda}{R}$$<p>Für schnelle Elektronen gilt $\lambda\approx\dfrac{hc}{E}$ mit $hc=1240\,\mathrm{MeV\,fm}$.</p></div><div class="regel"><p>Viele Schulbücher vergleichen den Kern mit einer Kreisscheibe: $\sin\vartheta=0{,}61\cdot\lambda/R$. Diese Näherung liefert etwas andere Radien.</p></div></div></details>
+      </div>
+      <div data-bereich="proton">
+        <h2>Einstellungen</h2>
+        <div class="field"><label for="ep">Elektronenenergie <output id="epO"></output></label><input id="ep" type="range" min="-1" max="1.3" step="0.01" value="-0.7"></div>
+        <label class="check"><input type="checkbox" id="elast" checked><span>elastische Streuung</span></label><br>
+        <label class="check"><input type="checkbox" id="tief"><span>tief inelastische Streuung</span></label>
+        <p class="muted">Elastisch: Das Proton bleibt ganz. Tief inelastisch: Das Proton wird zertrümmert und neue Hadronen entstehen.</p>
+        <p class="muted">Der Verlauf ist schematisch. Er gibt die Messungen am SLAC (ab 1968) vereinfacht wieder.</p>
+      </div>
+    </aside>
+  </div>
+  <section class="panel" aria-label="Forschungsaufträge" style="margin-bottom:3rem"><h2>Forschungsaufträge</h2>
+    <div data-bereich="rutherford" id="a1"></div><div data-bereich="kernradius" id="a2"></div><div data-bereich="proton" id="a3"></div></section>
+    <script src="../../../js/math.js"></script>
+    <script src="../../../js/plot.js"></script>
+    <script src="../../../js/labor.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

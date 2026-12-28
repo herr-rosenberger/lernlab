@@ -1,0 +1,17 @@
+{
+ "titel": "Strukturuntersuchung der Materie",
+ "fach": "Physik",
+ "lehrplanBezug": "Methoden der Strukturuntersuchung (EVA): Interferenz, Aufnahme und Abgabe von Energie, Streu- und Kollisionsexperimente; Röntgenstrahlung und Synchrotronstrahlung (eA)",
+ "lehrplanThema": "Ph13 3 Strukturuntersuchungen zum Aufbau der Materie",
+ "kurzbeschreibung": "Aufgaben zu Interferenz, Energieniveaus, Streuexperimenten, Kollisionen und Röntgenstrahlung, mit Rechenwegen, Fehlerdiagnosen und immer neuen Zahlen.",
+ "tags": [
+  "Strukturuntersuchung",
+  "Bragg",
+  "Rutherford",
+  "Energieniveaus",
+  "Collider",
+  "Röntgenstrahlung",
+  "Synchrotron"
+ ],
+ "dauerMin": 25
+}

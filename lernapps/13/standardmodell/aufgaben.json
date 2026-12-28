@@ -1,0 +1,187 @@
+{
+ "runde": 10,
+ "generator": {
+  "skript": "generator.js",
+  "anteil": 0.6,
+  "module": [
+   "teilchen.js"
+  ]
+ },
+ "aufgaben": [
+  {
+   "id": "m1",
+   "typ": "auswahl",
+   "frage": "Welche Teilchen gelten im Standardmodell als elementar?",
+   "optionen": [
+    "Quarks und Leptonen",
+    "Protonen und Neutronen",
+    "Mesonen und Baryonen",
+    "Atomkerne und Elektronen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Protonen, Neutronen und Mesonen sind aus Quarks zusammengesetzt. Zu den Elementarteilchen gehören außerdem die Austauschteilchen und das Higgs-Boson."
+  },
+  {
+   "id": "m2",
+   "typ": "auswahl",
+   "frage": "Warum beobachtet man keine einzelnen Quarks?",
+   "optionen": [
+    "Beim Trennen wird so viel Energie nötig, dass neue Quark-Antiquark-Paare entstehen.",
+    "Quarks sind zu leicht, um sie nachzuweisen.",
+    "Quarks haben keine Ladung.",
+    "Quarks zerfallen in Elektronen."
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Kraft zwischen Quarks nimmt mit dem Abstand nicht ab. Statt freier Quarks entstehen neue Hadronen. Das heißt Confinement."
+  },
+  {
+   "id": "m3",
+   "typ": "auswahl",
+   "frage": "Welches Austauschteilchen gehört zur starken Wechselwirkung?",
+   "optionen": [
+    "Gluon",
+    "Photon",
+    "W-Boson",
+    "Graviton"
+   ],
+   "richtig": 0,
+   "erklaerung": "Gluonen wirken zwischen Farbladungen und tragen selbst Farbladung."
+  },
+  {
+   "id": "m4",
+   "typ": "auswahl",
+   "frage": "Welche Wechselwirkung ist für den β-Zerfall verantwortlich?",
+   "optionen": [
+    "die schwache",
+    "die starke",
+    "die elektromagnetische",
+    "die Gravitation"
+   ],
+   "richtig": 0,
+   "erklaerung": "Nur die schwache Wechselwirkung kann ein d-Quark in ein u-Quark umwandeln."
+  },
+  {
+   "id": "m5",
+   "typ": "auswahl",
+   "frage": "Was geschieht beim β⁻-Zerfall des Neutrons im Quarkbild?",
+   "optionen": [
+    "Ein d-Quark wird zum u-Quark und sendet ein W⁻ aus.",
+    "Ein u-Quark wird zum d-Quark und sendet ein W⁺ aus.",
+    "Ein Quark verlässt das Neutron.",
+    "Ein Gluon wird zum Elektron."
+   ],
+   "richtig": 0,
+   "erklaerung": "Das W⁻ zerfällt sofort in ein Elektron und ein Anti-Elektron-Neutrino."
+  },
+  {
+   "id": "m6",
+   "typ": "auswahl",
+   "frage": "Warum hat die elektromagnetische Wechselwirkung eine unbegrenzte Reichweite?",
+   "optionen": [
+    "Das Photon hat keine Masse.",
+    "Das Photon hat eine große Masse.",
+    "Das Photon trägt Farbladung.",
+    "Es gibt acht verschiedene Photonen."
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Masse der Austauschteilchen begrenzt die Reichweite. W- und Z-Bosonen sind schwer, deshalb reicht die schwache Wechselwirkung nur etwa $10^{-18}$ m weit."
+  },
+  {
+   "id": "m7",
+   "typ": "auswahl",
+   "frage": "Welche Teilchen gehören alle zur ersten Familie?",
+   "optionen": [
+    "u, d, e⁻, νₑ",
+    "u, c, t, e⁻",
+    "e⁻, μ⁻, τ⁻, νₑ",
+    "d, s, b, νₑ"
+   ],
+   "richtig": 0,
+   "erklaerung": "Eine Familie enthält je zwei Quarks und zwei Leptonen. Die gewöhnliche Materie besteht aus der ersten Familie."
+  },
+  {
+   "id": "m8",
+   "typ": "auswahl",
+   "frage": "Welche Wechselwirkung wird vom Standardmodell nicht beschrieben?",
+   "optionen": [
+    "die Gravitation",
+    "die schwache",
+    "die starke",
+    "die elektromagnetische"
+   ],
+   "richtig": 0,
+   "erklaerung": "Eine Quantentheorie der Gravitation ist noch offen. Auch die Dunkle Materie erklärt das Standardmodell nicht."
+  },
+  {
+   "id": "m9",
+   "typ": "auswahl",
+   "frage": "Wozu braucht man die Farbladung?",
+   "optionen": [
+    "Sie erklärt, wie Quarks aneinander gebunden sind und warum es Teilchen aus drei gleichen Quarks gibt.",
+    "Sie erklärt die sichtbare Farbe von Stoffen.",
+    "Sie bestimmt die elektrische Ladung.",
+    "Sie unterscheidet Elektronen und Myonen."
+   ],
+   "richtig": 0,
+   "erklaerung": "Das Δ⁺⁺ besteht aus drei u-Quarks. Nach dem Pauli-Prinzip müssen sie sich in einer Eigenschaft unterscheiden: der Farbladung."
+  },
+  {
+   "id": "m10",
+   "typ": "auswahl",
+   "frage": "Welche Rolle spielt das Higgs-Feld im Standardmodell?",
+   "optionen": [
+    "Es verleiht den Elementarteilchen ihre Masse.",
+    "Es hält die Quarks im Proton zusammen.",
+    "Es vermittelt die Gravitation.",
+    "Es erzeugt die elektrische Ladung."
+   ],
+   "richtig": 0,
+   "erklaerung": "Das zugehörige Higgs-Boson wurde 2012 am LHC nachgewiesen. Die Masse des Protons stammt dagegen größtenteils aus der Bindungsenergie der Quarks und Gluonen."
+  },
+  {
+   "id": "m11",
+   "typ": "auswahl",
+   "frage": "Warum zerfällt ein freies Neutron, ein freies Proton aber nicht?",
+   "optionen": [
+    "Das Neutron ist schwerer, das Proton ist das leichteste Baryon.",
+    "Das Proton enthält keine Quarks.",
+    "Das Neutron hat keine Baryonenzahl.",
+    "Das Proton ist ein Lepton."
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Baryonenzahl bleibt erhalten. Für das Proton gibt es kein leichteres Baryon, in das es zerfallen könnte."
+  },
+  {
+   "id": "m12",
+   "typ": "auswahl",
+   "frage": "Was unterscheidet ein Myon von einem Elektron?",
+   "optionen": [
+    "Es ist rund 200-mal schwerer und instabil.",
+    "Es ist positiv geladen.",
+    "Es besteht aus Quarks.",
+    "Es spürt die starke Wechselwirkung."
+   ],
+   "richtig": 0,
+   "erklaerung": "$105{,}7\\,\\mathrm{MeV}/c^2$ gegenüber $0{,}511\\,\\mathrm{MeV}/c^2$. Ladung und Wechselwirkungen stimmen überein."
+  },
+  {
+   "id": "m13",
+   "typ": "zahl",
+   "frage": "Wie groß ist die Baryonenzahl eines Mesons?",
+   "richtig": 0,
+   "toleranz": 0.001,
+   "einheit": "",
+   "erklaerung": "Quark $+\\tfrac13$ und Antiquark $-\\tfrac13$ heben sich auf."
+  },
+  {
+   "id": "m14",
+   "typ": "text",
+   "frage": "Wie heißt der Oberbegriff für Teilchen, die aus Quarks bestehen (Einzahl oder Mehrzahl)?",
+   "richtig": [
+    "Hadronen",
+    "Hadron"
+   ],
+   "erklaerung": "Hadronen teilt man in Baryonen (drei Quarks) und Mesonen (Quark und Antiquark) ein."
+  }
+ ]
+}

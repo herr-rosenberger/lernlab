@@ -1,0 +1,16 @@
+{
+ "titel": "Standardmodell üben",
+ "fach": "Physik",
+ "lehrplanBezug": "Grundaussagen des Standardmodells (EVA): Aufbau der Hadronen aus Quarks, Teilchenfamilien, fundamentale Wechselwirkungen und Austauschteilchen, Erhaltung der Leptonen- und Baryonenzahl",
+ "lehrplanThema": "Ph13 3 Strukturuntersuchungen zum Aufbau der Materie",
+ "kurzbeschreibung": "Aufgaben zu Quarks, Hadronen, Leptonen, Austauschteilchen und Erhaltungssätzen, mit Erklärungen und immer neuen Reaktionen.",
+ "tags": [
+  "Standardmodell",
+  "Quarks",
+  "Hadronen",
+  "Leptonen",
+  "Austauschteilchen",
+  "Erhaltungssätze"
+ ],
+ "dauerMin": 20
+}

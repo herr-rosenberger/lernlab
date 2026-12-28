@@ -1,0 +1,17 @@
+{
+ "titel": "Teilchen-Baukasten",
+ "fach": "Physik",
+ "lehrplanBezug": "Grundaussagen des Standardmodells (EVA): Aufbau der Hadronen aus Quarks, Teilchenfamilien, fundamentale Wechselwirkungen und Austauschteilchen, Erhaltung von Leptonen- und Baryonenzahl",
+ "lehrplanThema": "Ph13 3 Strukturuntersuchungen zum Aufbau der Materie",
+ "kurzbeschreibung": "Hadronen aus Quarks bauen, die Teilchen des Standardmodells erkunden und mit den Erhaltungssätzen prüfen, welche Reaktionen möglich sind.",
+ "tags": [
+  "Standardmodell",
+  "Quarks",
+  "Hadronen",
+  "Leptonen",
+  "Austauschteilchen",
+  "Wechselwirkungen",
+  "Erhaltungssätze"
+ ],
+ "dauerMin": 30
+}

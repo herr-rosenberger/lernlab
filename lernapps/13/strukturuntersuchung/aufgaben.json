@@ -1,0 +1,209 @@
+{
+ "runde": 10,
+ "generator": {
+  "skript": "generator.js",
+  "anteil": 0.5
+ },
+ "aufgaben": [
+  {
+   "id": "s1",
+   "typ": "auswahl",
+   "frage": "Beim Goldfolienversuch flogen die meisten α-Teilchen fast ungehindert durch die Folie. Was folgt daraus?",
+   "optionen": [
+    "Das Atom ist größtenteils leer.",
+    "Das Atom ist elektrisch neutral.",
+    "α-Teilchen sind ungeladen.",
+    "Gold hat keine Atomkerne."
+   ],
+   "richtig": 0,
+   "erklaerung": "Fast die gesamte Masse und die positive Ladung sitzen in einem winzigen Kern. Dazwischen ist nur die Elektronenhülle."
+  },
+  {
+   "id": "s2",
+   "typ": "auswahl",
+   "frage": "Welche Beobachtung widerlegte das Rosinenkuchenmodell?",
+   "optionen": [
+    "Einige α-Teilchen wurden um mehr als 90° abgelenkt.",
+    "Die meisten α-Teilchen wurden kaum abgelenkt.",
+    "Die α-Teilchen erzeugten Lichtblitze auf dem Schirm.",
+    "Die Folie wurde warm."
+   ],
+   "richtig": 0,
+   "erklaerung": "Eine über das ganze Atom verteilte Ladung übt keine so große Kraft aus. Dafür braucht es einen kleinen, schweren, geladenen Kern."
+  },
+  {
+   "id": "s3",
+   "typ": "auswahl",
+   "frage": "Warum braucht man zur Untersuchung kleinerer Strukturen höhere Teilchenenergien?",
+   "optionen": [
+    "Weil die Wellenlänge der Teilchen mit wachsender Energie kleiner wird.",
+    "Weil schnelle Teilchen eine größere Ladung haben.",
+    "Weil langsame Teilchen nicht gestreut werden.",
+    "Weil hohe Energien die Struktur vergrößern."
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Wellenlänge muss etwa so groß sein wie die Struktur oder kleiner: $\\lambda=\\dfrac{h}{p}$."
+  },
+  {
+   "id": "s4",
+   "typ": "auswahl",
+   "frage": "Bei tief inelastischer Streuung von Elektronen an Protonen bleibt die Streurate auch bei großem Impulsübertrag hoch. Was zeigt das?",
+   "optionen": [
+    "Im Proton gibt es punktförmige Bausteine.",
+    "Das Proton ist eine gleichmäßig geladene Kugel.",
+    "Elektronen bestehen aus Quarks.",
+    "Das Proton ist ungeladen."
+   ],
+   "richtig": 0,
+   "erklaerung": "Harte Stöße unter großen Winkeln verraten kleine, harte Streuzentren. Das ist derselbe Gedanke wie bei Rutherford."
+  },
+  {
+   "id": "s5",
+   "typ": "auswahl",
+   "frage": "Worin unterscheiden sich die Anregung durch Photonen und durch Elektronen?",
+   "optionen": [
+    "Ein Photon wird nur bei passender Energie absorbiert, ein Elektron kann einen Teil seiner Energie abgeben.",
+    "Ein Elektron wird nur bei passender Energie absorbiert, ein Photon kann einen Teil abgeben.",
+    "Beide geben immer ihre gesamte Energie ab.",
+    "Elektronen können Atome nicht anregen."
+   ],
+   "richtig": 0,
+   "erklaerung": "Das Photon wird dabei ganz absorbiert. Das Elektron fliegt mit der restlichen Energie weiter."
+  },
+  {
+   "id": "s6",
+   "typ": "auswahl",
+   "frage": "Das Proton besitzt angeregte Zustände, zum Beispiel $\\Delta(1232)$. Was schließt man daraus?",
+   "optionen": [
+    "Das Proton ist aus Bausteinen zusammengesetzt.",
+    "Das Proton ist elementar.",
+    "Das Proton enthält Elektronen.",
+    "Das Proton hat keine Ruheenergie."
+   ],
+   "richtig": 0,
+   "erklaerung": "Diskrete Anregungen treten bei gebundenen Systemen auf. Im Proton sind Quarks gebunden."
+  },
+  {
+   "id": "s7",
+   "typ": "auswahl",
+   "frage": "Welcher Vergleich der typischen Anregungsenergien ist richtig?",
+   "optionen": [
+    "Hülle: eV, Kern: MeV, Proton: einige 100 MeV",
+    "Hülle: MeV, Kern: eV, Proton: keV",
+    "Hülle: keV, Kern: keV, Proton: keV",
+    "Hülle: einige 100 MeV, Kern: MeV, Proton: eV"
+   ],
+   "richtig": 0,
+   "erklaerung": "Je kleiner das gebundene System, desto größer sind die Abstände der Energieniveaus."
+  },
+  {
+   "id": "s8",
+   "typ": "auswahl",
+   "frage": "Warum erreichen Collider größere Schwerpunktsenergien als Anlagen mit ruhendem Ziel?",
+   "optionen": [
+    "Weil der Gesamtimpuls verschwindet und keine Energie in der Bewegung des Schwerpunkts steckt.",
+    "Weil die Teilchen dort schneller als Licht sind.",
+    "Weil ruhende Teilchen keine Energie haben.",
+    "Weil in Collidern keine Energieerhaltung gilt."
+   ],
+   "richtig": 0,
+   "erklaerung": "Beim ruhenden Ziel fliegen die Produkte nach vorn weiter. Diese Bewegungsenergie fehlt für die Erzeugung neuer Teilchen."
+  },
+  {
+   "id": "s9",
+   "typ": "auswahl",
+   "frage": "Wie entsteht charakteristische Röntgenstrahlung bei der Fluoreszenz?",
+   "optionen": [
+    "Ein Elektron der K-Schale wird entfernt, ein Elektron aus einer höheren Schale rückt nach.",
+    "Ein Atomkern zerfällt.",
+    "Ein Elektron wird im Magnetfeld abgelenkt.",
+    "Ein freies Elektron wird im Feld des Kerns abgebremst."
+   ],
+   "richtig": 0,
+   "erklaerung": "Die frei werdende Energie hängt von der Kernladungszahl ab. Deshalb verrät sie das Element. Abbremsen erzeugt dagegen Bremsstrahlung."
+  },
+  {
+   "id": "s10",
+   "typ": "auswahl",
+   "frage": "Was misst die Röntgenfluoreszenzanalyse?",
+   "optionen": [
+    "Welche Elemente in einer Probe vorkommen",
+    "Den Abstand der Netzebenen im Kristall",
+    "Die Halbwertszeit einer Probe",
+    "Die Geschwindigkeit der Elektronen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Den Netzebenenabstand liefert die Interferenz (Bragg), nicht die Fluoreszenz."
+  },
+  {
+   "id": "s11",
+   "typ": "auswahl",
+   "frage": "Wodurch entsteht Synchrotronstrahlung?",
+   "optionen": [
+    "Schnelle geladene Teilchen werden im Magnetfeld abgelenkt und dadurch beschleunigt.",
+    "Elektronen treffen auf eine Metallanode.",
+    "Atomkerne verschmelzen.",
+    "Elektronen fallen auf tiefere Energieniveaus."
+   ],
+   "richtig": 0,
+   "erklaerung": "Auch eine Richtungsänderung ist eine Beschleunigung. Beschleunigte Ladungen strahlen elektromagnetische Wellen ab."
+  },
+  {
+   "id": "s12",
+   "typ": "auswahl",
+   "frage": "Welche Eigenschaft der Synchrotronstrahlung ist wichtig, um gezielt ein bestimmtes Element zur Fluoreszenz anzuregen?",
+   "optionen": [
+    "Das lückenlose Spektrum, aus dem man die Wellenlänge wählen kann",
+    "Die geringe Intensität",
+    "Die Aussendung in alle Richtungen",
+    "Das reine Linienspektrum"
+   ],
+   "richtig": 0,
+   "erklaerung": "Ein Monochromator wählt die passende Photonenenergie knapp oberhalb der Absorptionskante aus."
+  },
+  {
+   "id": "s13",
+   "typ": "auswahl",
+   "frage": "Warum lässt sich ein Salzkristall mit sichtbarem Licht nicht auf seine Netzebenen untersuchen?",
+   "optionen": [
+    "Die Wellenlänge ist viel größer als der doppelte Netzebenenabstand.",
+    "Sichtbares Licht zeigt keine Interferenz.",
+    "Salz absorbiert sichtbares Licht vollständig.",
+    "Sichtbares Licht hat zu viel Energie."
+   ],
+   "richtig": 0,
+   "erklaerung": "Aus $\\sin\\vartheta\\le 1$ folgt $\\lambda\\le2d$. Licht hat etwa 500 nm, der Abstand beträgt etwa 0,3 nm."
+  },
+  {
+   "id": "s14",
+   "typ": "auswahl",
+   "frage": "Im Massenspektrum von Myonpaaren tritt bei 91 GeV/c² ein Maximum auf. Wie ist es zu deuten?",
+   "optionen": [
+    "Viele Paare stammen aus dem Zerfall des Z-Bosons.",
+    "Myonen haben eine Masse von 91 GeV/c².",
+    "Der Detektor ist bei dieser Energie defekt.",
+    "Dort gilt die Energieerhaltung nicht."
+   ],
+   "richtig": 0,
+   "erklaerung": "Zerfallsprodukte desselben kurzlebigen Teilchens ergeben immer etwa dieselbe invariante Masse."
+  },
+  {
+   "id": "s15",
+   "typ": "zahl",
+   "frage": "Ein Elektron mit 12,0 eV regt ein Quecksilberatom um 4,89 eV an. Wie groß ist seine Bewegungsenergie danach?",
+   "richtig": 7.11,
+   "toleranz": 0.02,
+   "einheit": "eV",
+   "erklaerung": "$12{,}0\\,\\mathrm{eV}-4{,}89\\,\\mathrm{eV}=7{,}11\\,\\mathrm{eV}$."
+  },
+  {
+   "id": "s16",
+   "typ": "zahl",
+   "frage": "Am LHC stoßen zwei Protonenstrahlen mit je 6,8 TeV zusammen. Wie groß ist die Schwerpunktsenergie?",
+   "richtig": 13.6,
+   "toleranz": 0.05,
+   "einheit": "TeV",
+   "erklaerung": "Beim Collider mit gleichen Strahlen gilt $E_\\mathrm{S}=2E$."
+  }
+ ]
+}

@@ -1,0 +1,605 @@
+{
+ "themen": [
+  {
+   "id": "interferenz",
+   "titel": "Interferenz",
+   "kurz": "Kristalle und Moleküle mit Wellen vermessen",
+   "sim": [
+    "roentgen-labor"
+   ],
+   "fragen": [
+    "Warum muss die Wellenlänge zur untersuchten Struktur passen? Nenne Größenordnungen.",
+    "Wie entsteht ein Maximum bei der Reflexion an Netzebenen? Erkläre mit dem Gangunterschied.",
+    "Welche Strukturen hat man so aufgeklärt? Beschreibe ein Beispiel.",
+    "Wo liegen die Grenzen der Methode?"
+   ],
+   "begriffe": [
+    "Wellenlänge",
+    "Gangunterschied",
+    "Netzebene",
+    "Bragg",
+    "Kristall",
+    "Maximum"
+   ]
+  },
+  {
+   "id": "energie",
+   "titel": "Aufnahme und Abgabe von Energie",
+   "kurz": "Von Spektrallinien zu angeregten Protonen",
+   "sim": [
+    "energieniveaus-labor"
+   ],
+   "fragen": [
+    "Was verraten Linienspektren über die Atomhülle?",
+    "Wie unterscheiden sich Anregung durch Photonen und durch Stöße?",
+    "Woran erkennt man, dass auch Kerne und Protonen angeregt werden können?",
+    "Wie hängt die Anregungsenergie mit der Größe des Systems zusammen?"
+   ],
+   "begriffe": [
+    "Energieniveau",
+    "Photon",
+    "Absorption",
+    "Emission",
+    "inelastisch",
+    "Grundzustand"
+   ]
+  },
+  {
+   "id": "streuung",
+   "titel": "Streuexperimente",
+   "kurz": "Von Rutherford bis zu den Quarks",
+   "sim": [
+    "streu-labor"
+   ],
+   "fragen": [
+    "Wie war der Goldfolienversuch aufgebaut, und was wurde beobachtet?",
+    "Warum widerlegte er das Rosinenkuchenmodell?",
+    "Wie bestimmt man mit schnellen Elektronen Kernradien?",
+    "Wie wies man mit tief inelastischer Streuung die Quarks nach?"
+   ],
+   "begriffe": [
+    "Atomkern",
+    "Streuwinkel",
+    "Wellenlänge",
+    "Elektron",
+    "Quark",
+    "inelastisch"
+   ]
+  },
+  {
+   "id": "kollision",
+   "titel": "Kollisionsexperimente",
+   "kurz": "Neue Teilchen aus Energie",
+   "sim": [
+    "kollisions-labor"
+   ],
+   "fragen": [
+    "Warum nutzt man Collider statt ruhender Ziele?",
+    "Wie wird aus Bewegungsenergie ein neues Teilchen?",
+    "Wie weist man ein Teilchen nach, das sofort zerfällt?",
+    "Welche Aufgabe haben die Schichten eines Detektors?"
+   ],
+   "begriffe": [
+    "Collider",
+    "Schwerpunktsenergie",
+    "Detektor",
+    "Ruheenergie",
+    "Zerfall",
+    "Masse"
+   ]
+  },
+  {
+   "id": "standardmodell",
+   "titel": "Standardmodell",
+   "kurz": "Bausteine und Wechselwirkungen",
+   "sim": [
+    "teilchen-baukasten"
+   ],
+   "fragen": [
+    "Wie sind Hadronen aus Quarks aufgebaut? Zeige Beispiele.",
+    "Wie sind Quarks und Leptonen in Familien geordnet?",
+    "Welche Wechselwirkungen gibt es, und welche Austauschteilchen gehören dazu?",
+    "Welche Reaktion ist wegen der Erhaltung von Baryonen- oder Leptonenzahl unmöglich? Welche Fragen lässt das Modell offen?"
+   ],
+   "begriffe": [
+    "Quark",
+    "Lepton",
+    "Hadron",
+    "Austauschteilchen",
+    "Baryonenzahl",
+    "Leptonenzahl"
+   ]
+  },
+  {
+   "id": "roentgen",
+   "titel": "Röntgen- und Synchrotronstrahlung (eA)",
+   "kurz": "Anforderungen an eine Röntgenquelle",
+   "sim": [
+    "roentgen-labor"
+   ],
+   "fragen": [
+    "Welche Anforderungen stellt die Strukturuntersuchung an eine Röntgenquelle?",
+    "Wie entsteht Synchrotronstrahlung?",
+    "Begründe, dass Synchrotronstrahlung die Anforderungen erfüllt.",
+    "Wie erkennt man Elemente mit Röntgenfluoreszenz? Beschreibe eine Anwendung."
+   ],
+   "begriffe": [
+    "Wellenlänge",
+    "Intensität",
+    "Spektrum",
+    "Magnetfeld",
+    "Fluoreszenz",
+    "beschleunigt"
+   ]
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Standardmodell",
+   "herausgeber": "Wikipedia",
+   "url": "https://de.wikipedia.org/wiki/Standardmodell",
+   "niveau": "anspruchsvoll",
+   "beschreibung": "Überblick über Elementarteilchen, Wechselwirkungen, Higgs-Mechanismus und offene Fragen.",
+   "themen": [
+    "standardmodell"
+   ]
+  },
+  {
+   "titel": "Netzwerk Teilchenwelt",
+   "herausgeber": "Netzwerk Teilchenwelt (mit CERN und DESY)",
+   "url": "https://www.teilchenwelt.de/",
+   "niveau": "einfach",
+   "beschreibung": "Portal für Jugendliche und Lehrkräfte mit Materialien und Masterclasses zur Teilchenphysik.",
+   "themen": [
+    "standardmodell",
+    "kollision"
+   ]
+  },
+  {
+   "titel": "Rutherford-Streuung",
+   "herausgeber": "Wikipedia",
+   "url": "https://de.wikipedia.org/wiki/Rutherford-Streuung",
+   "niveau": "mittel bis anspruchsvoll",
+   "beschreibung": "Aufbau und Deutung des Goldfolienversuchs. Die Herleitung der Streuformel geht über den Unterricht hinaus.",
+   "themen": [
+    "streuung"
+   ]
+  },
+  {
+   "titel": "Tief inelastische Streuung",
+   "herausgeber": "Wikipedia",
+   "url": "https://de.wikipedia.org/wiki/Tief_inelastische_Streuung",
+   "niveau": "anspruchsvoll",
+   "beschreibung": "Leptonen als Sonde für die Quarkstruktur von Protonen und Neutronen.",
+   "themen": [
+    "streuung"
+   ]
+  },
+  {
+   "titel": "Large Hadron Collider",
+   "herausgeber": "CERN (englisch)",
+   "url": "https://home.cern/science/accelerators/large-hadron-collider",
+   "niveau": "mittel",
+   "beschreibung": "Aufbau, Energien, Baukosten und Stromverbrauch des LHC. Herausgeber ist der Betreiber selbst.",
+   "themen": [
+    "kollision",
+    "standpunkt"
+   ]
+  },
+  {
+   "titel": "Teilchendetektor in Millimeterarbeit ausgebaut",
+   "herausgeber": "Welt der Physik",
+   "url": "https://www.weltderphysik.de/teilchen/cern-lhc/ausbau-eines-teilchendetektors",
+   "niveau": "einfach bis mittel",
+   "beschreibung": "Bericht über den Ausbau des Spurdetektors am CMS-Experiment im November 2026.",
+   "themen": [
+    "kollision"
+   ]
+  },
+  {
+   "titel": "Die Entschlüsselung der Materie",
+   "herausgeber": "DESY",
+   "url": "https://www.desy.de/forschung/index_ger.html",
+   "niveau": "einfach",
+   "beschreibung": "Überblick über die Forschungsbereiche des Zentrums in Hamburg und Zeuthen, auch zur Finanzierung.",
+   "themen": [
+    "roentgen",
+    "interferenz",
+    "standpunkt"
+   ]
+  },
+  {
+   "titel": "Photon Science",
+   "herausgeber": "DESY (englisch)",
+   "url": "https://photon-science.desy.de/",
+   "niveau": "mittel",
+   "beschreibung": "Anlagen wie PETRA III und Beispiele für Strukturuntersuchungen mit Röntgenlicht.",
+   "themen": [
+    "roentgen",
+    "interferenz"
+   ]
+  },
+  {
+   "titel": "Synchrotronstrahlung",
+   "herausgeber": "Wikipedia",
+   "url": "https://de.wikipedia.org/wiki/Synchrotronstrahlung",
+   "niveau": "anspruchsvoll",
+   "beschreibung": "Entstehung, Eigenschaften und Anwendungen der Strahlung aus Speicherringen.",
+   "themen": [
+    "roentgen"
+   ]
+  },
+  {
+   "titel": "Röntgenfluoreszenzanalyse",
+   "herausgeber": "Wikipedia",
+   "url": "https://de.wikipedia.org/wiki/R%C3%B6ntgenfluoreszenzanalyse",
+   "niveau": "mittel bis anspruchsvoll",
+   "beschreibung": "Wie man mit Röntgenstrahlung Elemente bestimmt.",
+   "themen": [
+    "roentgen",
+    "energie"
+   ]
+  },
+  {
+   "titel": "Contribute to society",
+   "herausgeber": "CERN (englisch)",
+   "url": "https://home.cern/about/what-we-do/our-impact",
+   "niveau": "mittel",
+   "beschreibung": "Anwendungen aus der CERN-Forschung. Eigendarstellung: Lies sie kritisch.",
+   "themen": [
+    "standpunkt"
+   ]
+  },
+  {
+   "titel": "The birth of the Web",
+   "herausgeber": "CERN (englisch)",
+   "url": "https://home.cern/science/computing/the-birth-of-the-web/",
+   "niveau": "einfach",
+   "beschreibung": "Wie das World Wide Web 1989 am CERN entstand.",
+   "themen": [
+    "standpunkt"
+   ]
+  }
+ ],
+ "kriterien": [
+  [
+   "Urheber",
+   "Ist klar, wer den Text verantwortet, und ist diese Stelle fachkundig?"
+  ],
+  [
+   "Aktualität",
+   "Ist ein Datum angegeben, und passt der Stand zur Frage?"
+  ],
+  [
+   "Belege",
+   "Werden Aussagen durch Quellen oder Messdaten gestützt?"
+  ],
+  [
+   "Interesse",
+   "Verfolgt der Herausgeber eigene Ziele, und hast du das berücksichtigt?"
+  ],
+  [
+   "Verständlichkeit",
+   "Kannst du die Argumentation in eigenen Worten wiedergeben?"
+  ],
+  [
+   "Relevanz",
+   "Beantwortet die Quelle eine deiner Leitfragen?"
+  ]
+ ],
+ "zitate": [
+  {
+   "t": "Du übernimmst einen Satz wörtlich aus einem Artikel. Was ist nötig?",
+   "o": [
+    "Anführungszeichen und Quellenangabe",
+    "Nur eine Quellenangabe am Ende der Präsentation",
+    "Nichts, wenn der Satz kurz ist"
+   ],
+   "r": 0,
+   "e": "Wörtliche Zitate stehen in Anführungszeichen, die Quelle steht direkt dabei."
+  },
+  {
+   "t": "Du gibst den Gedanken eines Artikels in eigenen Worten wieder. Was ist nötig?",
+   "o": [
+    "Nichts, es sind ja deine Worte",
+    "Eine Quellenangabe, zum Beispiel mit „vgl.“",
+    "Anführungszeichen"
+   ],
+   "r": 1,
+   "e": "Auch sinngemäße Übernahmen brauchen einen Beleg. Der Gedanke stammt nicht von dir."
+  },
+  {
+   "t": "Welche Angabe zu einer Internetquelle ist vollständig?",
+   "o": [
+    "www.desy.de",
+    "Google-Suche, Bild 3",
+    "DESY: Die Entschlüsselung der Materie, https://www.desy.de/forschung/index_ger.html, abgerufen am 12.01.2027"
+   ],
+   "r": 2,
+   "e": "Nötig sind Herausgeber oder Autor, Titel, genaue Adresse und Abrufdatum."
+  },
+  {
+   "t": "Du zeigst ein Foto des LHC auf einer Folie. Was gilt?",
+   "o": [
+    "Bilder aus dem Internet darf man immer frei verwenden",
+    "Urheber und Quelle stehen am Bild, und die Lizenz erlaubt die Nutzung",
+    "Es genügt, das Bild zu spiegeln"
+   ],
+   "r": 1,
+   "e": "Auch Bilder sind geschützt. Am sichersten sind eigene Skizzen oder Bilder mit freier Lizenz."
+  },
+  {
+   "t": "Ein KI-Chatbot liefert dir eine Zahl zu den Kosten des LHC. Was machst du?",
+   "o": [
+    "Ich übernehme sie und nenne den Chatbot als Beleg",
+    "Ich suche eine nachprüfbare Quelle und belege die Zahl damit",
+    "Ich runde sie, dann ist sie sicher richtig"
+   ],
+   "r": 1,
+   "e": "KI-Antworten können falsch sein und sind kein Beleg. Prüfe die Aussage an einer verlässlichen Quelle und gib die Nutzung an, wenn deine Schule das verlangt."
+  }
+ ],
+ "folien": [
+  [
+   "Einstieg",
+   "Welche Frage oder welches Bild weckt Interesse?"
+  ],
+  [
+   "Fragestellung und Größenordnung",
+   "Um welche Struktur geht es, und wie klein ist sie?"
+  ],
+  [
+   "Prinzip der Methode",
+   "Schematische Darstellung mit höchstens fünf Beschriftungen"
+  ],
+  [
+   "Experiment und Ergebnis",
+   "Was wurde gemessen, und was folgt daraus?"
+  ],
+  [
+   "Einordnung",
+   "Bezug zum Standardmodell oder zu anderen Methoden, Grenzen"
+  ],
+  [
+   "Zusammenfassung und Quellen",
+   "Eine Kernaussage und das Quellenverzeichnis"
+  ]
+ ],
+ "argumente": [
+  {
+   "id": "g1",
+   "seite": "pro",
+   "t": "Grundlagenforschung erweitert unser Wissen über die Welt. Das ist ein kultureller Wert, auch ohne Anwendung.",
+   "art": "Wertargument"
+  },
+  {
+   "id": "g2",
+   "seite": "pro",
+   "t": "Aus der Forschung entstanden unerwartete Anwendungen. Das World Wide Web wurde 1989 am CERN erfunden.",
+   "art": "Sachargument",
+   "q": "https://home.cern/science/computing/the-birth-of-the-web/"
+  },
+  {
+   "id": "g3",
+   "seite": "pro",
+   "t": "Beschleuniger und Detektoren werden auch in der Medizin genutzt, etwa für die Bildgebung mit PET.",
+   "art": "Sachargument",
+   "q": "https://home.cern/about/what-we-do/our-impact"
+  },
+  {
+   "id": "g4",
+   "seite": "pro",
+   "t": "Am CERN arbeiten Menschen aus vielen Ländern friedlich zusammen. Die Einrichtung hat 25 Mitgliedstaaten.",
+   "art": "Sach- und Wertargument",
+   "q": "https://home.cern/about/what-we-do/our-impact"
+  },
+  {
+   "id": "g5",
+   "seite": "contra",
+   "t": "Der Bau des LHC kostete mehr als 4 Milliarden Schweizer Franken. Das Geld fehlt an anderer Stelle.",
+   "art": "Sach- und Wertargument",
+   "q": "https://home.cern/science/accelerators/large-hadron-collider"
+  },
+  {
+   "id": "g6",
+   "seite": "contra",
+   "t": "Der LHC und seine Experimente benötigen etwa 600 GWh elektrische Energie pro Jahr.",
+   "art": "Sachargument",
+   "q": "https://home.cern/science/accelerators/large-hadron-collider"
+  },
+  {
+   "id": "g7",
+   "seite": "contra",
+   "t": "Niemand kann garantieren, dass neue Anlagen neue Entdeckungen bringen oder dass daraus ein Nutzen entsteht.",
+   "art": "Sachargument"
+  },
+  {
+   "id": "g8",
+   "seite": "contra",
+   "t": "Drängende Probleme wie Klimawandel und Krankheiten sollten bei der Förderung Vorrang haben.",
+   "art": "Wertargument"
+  }
+ ],
+ "fragen": [
+  {
+   "frage": "Welchen Wert hat die Grundlagenforschung für die Gesellschaft?"
+  },
+  {
+   "frage": "Was spricht gegen Großforschungseinrichtungen?"
+  },
+  {
+   "frage": "Welchen Standpunkt beziehst du, und warum?"
+  }
+ ],
+ "aussagen": [
+  {
+   "id": "nutzen",
+   "titel": "Wert für die Gesellschaft",
+   "leitfrage": 0,
+   "teile": [
+    {
+     "gruppen": [
+      [
+       "forschung",
+       "forschen",
+       "cern",
+       "teilchenphysik",
+       "lhc"
+      ],
+      [
+       "wissen",
+       "erkenntnis",
+       "verstehen",
+       "medizin",
+       "web",
+       "anwendung",
+       "technik",
+       "nutzen"
+      ]
+     ],
+     "ort": "satz2",
+     "lob": "Du nennst einen Wert der Forschung.",
+     "frage": "Welchen Wert hat die Forschung? Denke an Erkenntnis und an Anwendungen."
+    }
+   ]
+  },
+  {
+   "id": "beispiel",
+   "titel": "Konkretes Beispiel",
+   "leitfrage": 0,
+   "teile": [
+    {
+     "gruppen": [
+      [
+       "world wide web",
+       "www",
+       "web",
+       "medizin",
+       "bildgebung",
+       "strahlentherapie",
+       "krebs",
+       "detektor",
+       "synchrotron",
+       "material"
+      ]
+     ],
+     "ort": "text",
+     "lob": "Du belegst den Nutzen mit einem Beispiel.",
+     "frage": "Welches konkrete Beispiel belegt den Nutzen?"
+    }
+   ]
+  },
+  {
+   "id": "gegen",
+   "titel": "Gegenargument",
+   "leitfrage": 1,
+   "teile": [
+    {
+     "gruppen": [
+      [
+       "kosten",
+       "kostet",
+       "teuer",
+       "geld",
+       "milliarden",
+       "franken",
+       "energie",
+       "strom",
+       "klima",
+       "risiko",
+       "ungewiss",
+       "garantie",
+       "garantieren"
+      ]
+     ],
+     "ort": "text",
+     "lob": "Du gehst auf ein Gegenargument ein.",
+     "frage": "Was wenden Kritikerinnen und Kritiker ein?"
+    }
+   ]
+  },
+  {
+   "id": "abwaegung",
+   "titel": "Abwägung",
+   "leitfrage": 2,
+   "teile": [
+    {
+     "gruppen": [
+      [
+       "aber",
+       "jedoch",
+       "dennoch",
+       "trotzdem",
+       "allerdings",
+       "andererseits",
+       "überwiegt",
+       "überwiegen",
+       "wiegt",
+       "abwägen",
+       "gegenüber"
+      ]
+     ],
+     "ort": "text",
+     "lob": "Du wägst Argumente gegeneinander ab.",
+     "frage": "Welche Argumente wiegen für dich schwerer? Verbinde Pro und Contra, zum Beispiel mit „dennoch“."
+    }
+   ]
+  },
+  {
+   "id": "standpunkt",
+   "titel": "Begründeter Standpunkt",
+   "leitfrage": 2,
+   "teile": [
+    {
+     "gruppen": [
+      [
+       "meiner meinung",
+       "meiner ansicht",
+       "ich halte",
+       "ich finde",
+       "ich bin",
+       "aus meiner sicht",
+       "ich befürworte",
+       "ich lehne",
+       "halte ich",
+       "finde ich",
+       "bin ich",
+       "befürworte ich",
+       "lehne ich",
+       "mein standpunkt"
+      ]
+     ],
+     "ort": "text",
+     "lob": "Du beziehst klar Stellung.",
+     "frage": "Was ist deine eigene Position? Schreibe sie ausdrücklich auf."
+    },
+    {
+     "gruppen": [
+      [
+       "weil",
+       "denn",
+       "deshalb",
+       "daher",
+       "da ",
+       "darum",
+       "aus diesem grund"
+      ]
+     ],
+     "ort": "text",
+     "lob": "Du begründest deine Position.",
+     "frage": "Womit begründest du deine Position?"
+    }
+   ]
+  }
+ ],
+ "fehlvorstellungen": [
+  {
+   "muster": "(urknall|schwarze|schwarzes|schwarzen).{0,60}(zerstor|vernicht|verschling)",
+   "text": "Gefahr durch Schwarze Löcher am LHC: Kosmische Strahlung trifft seit Milliarden Jahren mit noch höheren Energien auf die Erde, ohne Schaden anzurichten."
+  },
+  {
+   "muster": "cern.{0,40}(atombombe|kernwaffe|atomwaffe)",
+   "text": "Das CERN betreibt zivile Grundlagenforschung und veröffentlicht seine Ergebnisse. Prüfe die Quelle dieser Aussage."
+  }
+ ]
+}

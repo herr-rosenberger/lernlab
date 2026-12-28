@@ -1,0 +1,16 @@
+{
+ "titel": "Kollisions-Labor",
+ "fach": "Physik",
+ "lehrplanBezug": "Methoden der Strukturuntersuchung (EVA), Kollisionsexperimente: Schwerpunktsenergie, Erzeugung neuer Teilchen, invariante Masse, Teilchennachweis im Detektor",
+ "lehrplanThema": "Ph13 3 Strukturuntersuchungen zum Aufbau der Materie",
+ "kurzbeschreibung": "Strahl auf ruhendes Ziel und Collider vergleichen, Teilchen im Massenspektrum von Myonpaaren entdecken und Spuren in den Detektorschichten deuten.",
+ "tags": [
+  "Kollisionsexperiment",
+  "Collider",
+  "LHC",
+  "Schwerpunktsenergie",
+  "invariante Masse",
+  "Detektor"
+ ],
+ "dauerMin": 40
+}

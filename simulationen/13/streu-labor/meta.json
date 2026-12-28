@@ -1,0 +1,16 @@
+{
+ "titel": "Streu-Labor",
+ "fach": "Physik",
+ "lehrplanBezug": "Methoden der Strukturuntersuchung (EVA), Streuexperimente: Rutherford-Streuung, Elektronenstreuung am Kern, tief inelastische Streuung am Proton",
+ "lehrplanThema": "Ph13 3 Strukturuntersuchungen zum Aufbau der Materie",
+ "kurzbeschreibung": "Alphateilchen an Atomkernen streuen, Kernradien aus Elektronenstreuung bestimmen und mit hochenergetischen Elektronen Quarks im Proton nachweisen.",
+ "tags": [
+  "Streuexperiment",
+  "Rutherford",
+  "Kernradius",
+  "Elektronenstreuung",
+  "Quarks",
+  "Auflösung"
+ ],
+ "dauerMin": 40
+}
