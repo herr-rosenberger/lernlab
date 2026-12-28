@@ -375,3 +375,4 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .ms h2{font-size:1.45rem}.me{padding:.45rem .9rem;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 var(--radius-s) var(--radius-s) 0}
 .me .katex-display{margin:.35em 0;text-align:left}.me .katex-display>.katex{text-align:left}.me>p{margin:0 0 .1rem}
 .regel{max-width:100%;overflow-x:auto}.regel .katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.gw-werte{margin:.5rem 0;font-size:1.05rem}

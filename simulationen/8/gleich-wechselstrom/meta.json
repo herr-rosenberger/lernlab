@@ -1,0 +1,15 @@
+{
+ "titel": "Gleich- und Wechselstrom",
+ "fach": "Physik",
+ "lehrplanBezug": "Elektrischer Strom: Stromstärke, Stromrichtung, Spannung als Antrieb, Gleich- und Wechselstrom",
+ "lehrplanThema": "Ph8 1 Elektrischer Strom",
+ "kurzbeschreibung": "Batterie und Steckdose vergleichen: Spannung und Stromstärke im Zeitverlauf, Frequenz und Periodendauer, Stromrichtung und schwingende Elektronen, träge Glühlampe.",
+ "tags": [
+  "Gleichstrom",
+  "Wechselstrom",
+  "Frequenz",
+  "Periodendauer",
+  "Stromrichtung"
+ ],
+ "dauerMin": 20
+}
