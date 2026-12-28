@@ -1,0 +1,14 @@
+{
+ "titel": "Messwerte-Labor",
+ "fach": "Mathematik",
+ "lehrplanBezug": "Diskrete und stetige Zufallsgrößen, Histogramme; glockenförmige Verteilung von Messwerten",
+ "lehrplanThema": "M13 2 Normalverteilung",
+ "kurzbeschreibung": "Messwerte aufnehmen, Klassenbreite ändern und beurteilen, ob eine Glockenkurve zu den Daten passt.",
+ "tags": [
+  "Normalverteilung",
+  "Histogramm",
+  "Messwerte",
+  "Zufallsgröße"
+ ],
+ "dauerMin": 25
+}

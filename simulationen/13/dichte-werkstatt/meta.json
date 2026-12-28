@@ -1,0 +1,14 @@
+{
+ "titel": "Dichte-Werkstatt",
+ "fach": "Mathematik",
+ "lehrplanBezug": "Wahrscheinlichkeitsverteilungen mit Histogrammen, Dichtefunktionen und kumulativen Verteilungsfunktionen darstellen",
+ "lehrplanThema": "M13 2 Normalverteilung",
+ "kurzbeschreibung": "Dichtefunktionen prüfen, Wahrscheinlichkeiten als Fläche ablesen und mit der Verteilungsfunktion vergleichen.",
+ "tags": [
+  "Dichtefunktion",
+  "Verteilungsfunktion",
+  "Zufallsgröße",
+  "Integral"
+ ],
+ "dauerMin": 30
+}

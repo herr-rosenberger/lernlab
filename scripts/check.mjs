@@ -46,6 +46,19 @@ for (const f of dateien.filter(f => f.endsWith('meta.json'))) {
   for (const k of ['titel', 'fach', 'lehrplanBezug', 'lehrplanThema', 'kurzbeschreibung']) if (!m[k]) err(f, `Feld "${k}" fehlt`);
   if (m.lehrplanThema && !/^(M|Ph)\d+(\.\d+)? \S/.test(m.lehrplanThema)) err(f, 'lehrplanThema muss mit dem Lehrplan-Kürzel beginnen, z. B. "M13 3 Geraden und Ebenen im Raum"');
 }
+// Normalverteilung, unabhängig von js/stochastik.js mit der Simpson-Regel gerechnet. modell: {normal: {m, s, a, b, p}} (a oder b null = unbegrenzt) oder {normal: {m, s, c, p}} (Bereich m ± c).
+// 'x' steht für die gesuchte Größe. Ist p gesucht: faktor (z. B. 100), gegen (Gegenereignis), tol (erlaubte Rundung). {dichteFaktor: Term, von, bis}: k·Term hat das Integral 1 (bis null = unendlich)
+const simpson = (f, a, b, n = 4000) => { const h = (b - a) / n; let s = f(a) + f(b); for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(a + i * h); return s * h / 3; };
+const pruefeNormal = (w, t) => {
+  const r = t.richtig;
+  if (t.modell.dichteFaktor) { const m = t.modell, g = term.parse(m.dichteFaktor), v = r * simpson(g, m.von, m.bis === null ? 200 : m.bis, 20000); if (!(Math.abs(v - 1) < 2e-5)) err(w, `Dichte mit k=${r} hat das Integral ${v} (${m.dichteFaktor})`); return; }
+  const n = t.modell.normal, q = k => n[k] === 'x' ? r : n[k], m = q('m'), s = q('s'), c = q('c'), z = v => (v - m) / s, lo = c !== undefined ? -c / s : n.a === null ? -10 : Math.max(-10, z(q('a'))), hi = c !== undefined ? c / s : n.b === null ? 10 : Math.min(10, z(q('b')));
+  let p = simpson(u => Math.exp(-u * u / 2) / Math.sqrt(2 * Math.PI), lo, hi); if (n.gegen) p = 1 - p;
+  if (![m, s, lo, hi, p].every(Number.isFinite) || !(s > 0) || !(hi > lo)) return err(w, 'Modell zur Normalverteilung unvollständig');
+  if (n.p === 'x') { const v = p * (n.faktor || 1); if (!(Math.abs(v - r) <= (n.tol || 1e-4))) err(w, `Wahrscheinlichkeit weicht ab: ${v} statt ${r}`); } else if (!(Math.abs(p - n.p) < 2e-5)) err(w, `Mit der Lösung ${r} ist die Wahrscheinlichkeit ${p} statt ${n.p}`);
+};
+const pruefeZahlModell = (w, t) => { const m = t.modell; if (t.typ !== 'zahl' || !m) return; if (m.normal || m.dichteFaktor) pruefeNormal(w, t); else if (m.max || m.min || m.loest || m.wert) pruefeAnalysisZahl(w, t); };
+
 for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
   const d = json(f); if (!d) continue;
   if (!Array.isArray(d.aufgaben) || d.aufgaben.length < 3) { err(f, 'Mindestens 3 Aufgaben unter "aufgaben" nötig'); continue; }
@@ -55,7 +68,7 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
     if (!t.id) err(w, 'id fehlt'); else if (ids.has(t.id)) err(w, 'id doppelt'); ids.add(t.id);
     if (!t.frage) err(w, 'frage fehlt');
     if (t.typ === 'auswahl') { if (!Array.isArray(t.optionen) || t.optionen.length < 2) err(w, 'optionen fehlen'); else if (!Number.isInteger(t.richtig) || t.richtig < 0 || t.richtig >= t.optionen.length) err(w, '"richtig" ist kein gültiger Index'); }
-    else if (t.typ === 'zahl') { if (typeof t.richtig !== 'number') err(w, '"richtig" muss eine Zahl sein'); }
+    else if (t.typ === 'zahl') { if (typeof t.richtig !== 'number') err(w, '"richtig" muss eine Zahl sein'); else pruefeZahlModell(w, t); }
     else if (t.typ === 'term') {
       if (typeof t.richtig !== 'string' || typeof t.f !== 'string') err(w, '"richtig" und "f" müssen Terme (Text) sein');
       else try {
@@ -89,6 +102,8 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
   liste('Nullstellen', A.nullstellen(x => (x + 2) * (x - 1) * (x - 3), -4, 4), [-2, 1, 3]); liste('doppelte Nullstelle', A.nullstellen(x => (x - 1.234) ** 2 * (x + 3), -4, 4), [-3, 1.234]); liste('Polstelle ist keine Nullstelle', A.nullstellen(x => 1 / (x - 0.3), -2, 2), []); liste('keine Nullstelle', A.nullstellen(x => x * x + 0.01, -2, 2), []);
   const ex = A.extrema(x => x ** 3 - 3 * x, -3, 3); liste('Extremstellen', ex.map(e => e.x), [-1, 1]); if (ex.map(e => e.art).join() !== 'max,min') err('js/analysis.js', 'Art der Extrema falsch'); liste('Sattelpunkt ist kein Extremum', A.extrema(x => x ** 3, -2, 2).map(e => e.x), []); liste('Wendestellen', A.wendestellen(x => x ** 3 - 3 * x * x, -2, 4), [1]);
   nah('Kugelvolumen', A.volumen(x => Math.sqrt(Math.max(0, 4 - x * x)), -2, 2), 32 * Math.PI / 3, 1e-6); nah('Zylinderscheiben', A.scheiben(x => x, 0, 3, 2000), 9 * Math.PI, 1e-6); nah('Polynomintegral', A.poly.integral(A.poly.ausNullstellen([0, 2], 3), 0, 2), -4);
+  { const St = createRequire(import.meta.url)('../js/stochastik.js'); for (const z of [-6, -3.2, -3, -2.99, -1, 0, .5, 1.96, 2.999, 3, 3.001, 4.5]) nah('Phi(' + z + ')', St.Phi(5 + 2 * z, 5, 2), simpson(u => Math.exp(-u * u / 2) / Math.sqrt(2 * Math.PI), -12, z, 20000), 1e-10); for (const p of [.001, .1, .5, .975, .9999]) nah('Umkehrung ' + p, St.Phi(St.grenze(p, 10, 3), 10, 3), p, 1e-12);
+    let b = 0; for (let k = 0; k <= 12; k++) b += St.binomial(12, .3, k); nah('Binomialverteilung', b, 1); nah('Binomial 10, 5', St.binomial(10, .5, 5), 252 / 1024); const K = St.klassen([1, 1.5, 2, 3.9], 0, 4, 2); nah('Klassen', K[0].n * 10 + K[1].n, 22); nah('Säulenfläche', K.reduce((s, c) => s + c.d * 2, 0), 1); let q = 1; const l = Array.from({ length: 20000 }, () => St.normal(7, 2, () => (q = q * 48271 % 2147483647) / 2147483647)), kw = St.kennwerte(l); nah('Zufall Mittelwert', kw.m, 7, .01); nah('Zufall Streuung', kw.s, 2, .02); }
   { const G = A.gauss([[0, 2, 1], [1, 1, 1], [2, 0, -1]], [7, 6, -1]); liste('Gauß eindeutig', G.x || [], [1, 2, 3]); if (A.gauss([[1, 1], [2, 2]], [1, 3]).art !== 'keine' || A.gauss([[1, 1], [2, 2]], [1, 2]).art !== 'unendlich' || A.gauss([[1, 1], [1, -1], [2, 0]], [3, 1, 4]).art !== 'eindeutig') err('js/analysis.js', 'Lösbarkeit des Gleichungssystems falsch erkannt');
     const ex3 = [3, 2, 1, 0], z = (k, x) => A.steckbriefZeile(ex3, k, x), L = A.gauss([z(0, 0), z(1, 0), z(0, 2), z(1, 2)], [0, 0, 4, 0]); liste('Steckbrief', L.x || [], [-1, 3, 0, 0]); liste('Zeile für das Integral', z(-1, 2), [4, 8 / 3, 2, 2]); liste('Zeile für f\'\' bei 0', z(2, 0), [0, 2, 0, 0]); }
   const g = term.parse('a*x^2+kx', ['a', 'k']); nah('Parameter', g(3, { a: 2, k: -1 }), 15); nah('Parameter neu gesetzt', g(3, { a: 1, k: 2 }), 15); nah('Parameter neben Funktionsnamen', term.parse('asin(x)+abs(x)', ['a'])(2, { a: 3 }), 3 * Math.sin(2) + 2);
@@ -191,7 +206,7 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
         if (soll === null || !(Math.abs(soll * einh - t.richtig) <= Math.max(1e-6, Math.abs(t.richtig) * 5e-4))) err(w, `Gegenprobe mit dem Netzwerk-Löser weicht ab: ${soll} statt ${t.richtig} (${m.art} ${m.id || ''})`);
       }
       if (t.loesungTeX) { try { katex.renderToString(t.loesungTeX, { throwOnError: true }); } catch (e) { err(w, 'Formelfehler in loesungTeX: ' + t.loesungTeX.slice(0, 60)); } }
-      if (t.typ === 'zahl' && t.modell && (t.modell.max || t.modell.min || t.modell.loest || t.modell.wert)) pruefeAnalysisZahl(w, t);
+      pruefeZahlModell(w, t);
       if (t.typ === 'zahl' && t.modell && t.modell.f && t.modell.ziel !== undefined) {   // Gesucht ist die obere Grenze: Das Integral bis zur Lösung muss den Zielwert ergeben
         const v = analysis.integral(term.parse(t.modell.f), t.modell.von, t.richtig); if (!(Math.abs(v - t.modell.ziel) <= 1e-6 * (1 + Math.abs(v)))) err(w, `Obere Grenze passt nicht: Integral ${v} statt ${t.modell.ziel}`);
       } else if (t.typ === 'zahl' && t.modell && t.modell.f && t.modell.uneigentlich) {   // Gegenprobe für uneigentliche Integrale: x = a + s/(1-s) (bis unendlich) oder x = a + s² (Polstelle bei a)

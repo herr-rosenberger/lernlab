@@ -1,0 +1,50 @@
+(() => {
+  const { $, fmt, reiter, auftraege, achsen } = LernLab.labor, St = LernLab.stochastik, P = LernLab.plot($('g'), 800, 430); let tab;
+  const pick = l => l[Math.floor(Math.random() * l.length)], mische = l => l.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]), pz = (v, d = 1) => fmt(100 * v, d) + ' %';
+  const kz = l => `<div class="kennzahlen">${l.map(([g, w]) => `<div class="kennzahl"><span class="gr">${g}</span><span class="wert">${w}</span></div>`).join('')}</div>`, N = (m, s) => () => St.normal(m, s), expo = m => () => -m * Math.log(1 - Math.random());
+  // n Name, e Einheit, x Bereich, w Klassenbreiten, z Zufallswert, d Nachkommastellen
+  const GR = [
+    { n: 'Länge von Schrauben', e: 'mm', x: [49, 51], w: [.05, .1, .2, .5], z: N(50, .25), d: 2, ok: true },
+    { n: 'Füllmenge von Flaschen', e: 'ml', x: [484, 516], w: [1, 2, 4, 8], z: N(500, 4), d: 1, ok: true },
+    { n: 'Körpergröße (gleiches Alter und Geschlecht)', e: 'cm', x: [146, 194], w: [1, 2, 4, 8], z: N(170, 6.5), d: 1, ok: true },
+    { n: 'Wartezeit an einer Hotline', e: 'min', x: [0, 24], w: [.5, 1, 2, 4], z: expo(4), d: 1 },
+    { n: 'Monatseinkommen', e: '€', x: [0, 10000], w: [250, 500, 1000, 2000], z: () => 2800 * Math.exp(St.normal(0, .5)), d: 0 },
+    { n: 'Augenzahl beim Würfeln', e: '', x: [.5, 6.5], w: [1, 1, 1, 1], z: () => 1 + Math.floor(Math.random() * 6), d: 2, diskret: true }];
+  const SZ = [
+    { t: 'Eine Maschine füllt Zuckertüten. Gewogen wurden 500 Tüten (Masse in g).', x: [980, 1020], w: 2, z: N(1002, 5), ok: true, g: 'Viele kleine zufällige Einflüsse wirken zusammen. Kleine Abweichungen sind häufig, große selten, und beide Richtungen kommen etwa gleich oft vor.' },
+    { t: 'Eine Klasse misst 500-mal dieselbe Fallzeit mit der Lichtschranke (in ms).', x: [440, 460], w: 1, z: N(450, 2.5), ok: true, g: 'Messfehler streuen symmetrisch um einen mittleren Wert.' },
+    { t: '500 Bolzen aus einer Fertigung, Durchmesser in mm.', x: [7.9, 8.1], w: .01, z: N(8, .025), ok: true, g: 'Die Säulen bilden ungefähr eine symmetrische Glocke.' },
+    { t: 'Dauer von 500 Telefonaten in Minuten.', x: [0, 30], w: 1.5, z: expo(5), ok: false, g: 'Die Verteilung ist schief: viele kurze, wenige sehr lange Gespräche. Eine Glockenkurve hätte sogar einen Anteil unter 0 Minuten.' },
+    { t: 'Ein Glücksrad wird 500-mal gedreht. Notiert wird der Winkel in Grad.', x: [0, 360], w: 20, z: () => 360 * Math.random(), ok: false, g: 'Alle Winkel sind gleich wahrscheinlich. Es gibt keinen Gipfel in der Mitte.' },
+    { t: 'Körpergröße von 500 Personen: Grundschulkinder und Erwachsene gemischt (in cm).', x: [100, 210], w: 5, z: () => Math.random() < .5 ? St.normal(131, 7) : St.normal(174, 8), ok: false, g: 'Es gibt zwei Gipfel, weil zwei verschiedene Gruppen gemischt sind. Jede Gruppe für sich könnte normalverteilt sein.' },
+    { t: 'Vermögen von 500 Haushalten in Tausend Euro.', x: [0, 1000], w: 50, z: () => 120 * Math.exp(St.normal(0, 1)), ok: false, g: 'Wenige Haushalte haben ein sehr großes Vermögen. Die Verteilung ist stark schief.' }];
+  let daten = [], g = GR[0], sz = null, szD = [], beurteilt = false, gut = 0, ges = 0;
+  GR.forEach((q, i) => $('gr').add(new Option(q.n, i)));
+  function hist(l, x, w, glocke, xT) {
+    const k = St.klassen(l, x[0], x[1], w), q = l.length ? St.kennwerte(l) : null, zeig = glocke && q && q.s > 0; const top = Math.max(1e-9, ...k.map(c => c.d), zeig ? St.dichte(q.m, q.m, q.s) : 0); P.view(x[0], x[1], 0, l.length ? top * 1.15 : 1); P.clear(); P.axes(); k.forEach(c => c.n && P.rect(c.von, c.bis, 0, c.d, P.farbe('--accent'), .4));
+    if (zeig) P.curve(t => St.dichte(t, q.m, q.s), P.farbe('--f-mathematik'), 3.5); achsen(P, xT, 'relative Häufigkeit ÷ Klassenbreite', 800, 430); return { k, q };
+  }
+  function mess() {
+    const w = g.w[+$('br').value], xT = g.n.replace(/ \(.*/, '') + (g.e ? ` in ${g.e}` : ''); $('brO').textContent = fmt(w, 2) + ' ' + g.e; $('br').disabled = !!g.diskret; const { k, q } = hist(daten, g.x, w, $('glocke').checked, xT); $('g').setAttribute('aria-label', `Histogramm mit ${daten.length} Messwerten: ${g.n}`);
+    if (!q) { $('aus').innerHTML = '<p class="meldung">Noch keine Messwerte. Nimm rechts welche auf.</p>'; return; }
+    const an = j => daten.filter(x => Math.abs(x - q.m) <= j * q.s).length / q.n, gm = k.reduce((a, b) => b.n > a.n ? b : a);
+    $('aus').innerHTML = kz([['Messwerte', fmt(q.n, 0)], ['Mittelwert', `${fmt(q.m, g.d)} ${g.e}`], ['Standardabweichung', `${fmt(q.s, g.d + 1)} ${g.e}`], ['Anteil im Abstand einer Standardabweichung', pz(an(1))], ['Anteil im Abstand zweier Standardabweichungen', pz(an(2))]]) + `<p class="muted">Häufigste Klasse: ${fmt(gm.von, 2)} bis ${fmt(gm.bis, 2)} ${g.e} mit ${pz(gm.h)} der Werte. Die Daten sind simuliert.</p>`;
+  }
+  const passt = () => { hist(szD, sz.x, sz.w, beurteilt, 'Messwert'); $('g').setAttribute('aria-label', 'Histogramm der 500 Messwerte' + (beurteilt ? ' mit Glockenkurve' : '')); };
+  const neueSz = () => { let n; do n = pick(SZ); while (n === sz); sz = n; szD = Array.from({ length: 500 }, sz.z); beurteilt = false; $('szene').textContent = sz.t; $('aus').innerHTML = ''; passt(); };
+  const urteil = a => { const ok = a === sz.ok; if (!beurteilt) { ges++; if (ok) gut++; } beurteilt = true; $('stand').textContent = `${gut} von ${ges} beim ersten Versuch richtig`; $('aus').innerHTML = `<p class="meldung ${ok ? 'ok' : 'nok'}"><b>${ok ? 'Richtig.' : 'Nicht ganz.'}</b> ${sz.g}</p><p class="muted">Orange: Glockenkurve mit gleichem Mittelwert und gleicher Standardabweichung.</p>`; passt(); };
+  const KA = [['Anzahl der Tore in einem Fußballspiel', 1, 'Tore zählt man: 0, 1, 2, …'], ['Laufzeit beim 100-m-Lauf', 0, 'Zwischen zwei Zeiten ist immer noch eine weitere möglich. Nur die Uhr rundet.'], ['Masse eines Apfels', 0, 'Jeder Zwischenwert ist möglich.'], ['Zahl der Wappen bei 20 Münzwürfen', 1, 'Möglich sind nur die Werte 0 bis 20.'], ['Außentemperatur um 12 Uhr', 0, 'Die Temperatur kann jeden Zwischenwert annehmen.'], ['Schuhgröße (europäisch)', 1, 'Es gibt nur bestimmte Größen, auch wenn halbe dabei sind. Die Fußlänge dagegen ist stetig.'], ['Fußlänge', 0, 'Eine Länge kann jeden Zwischenwert annehmen.'], ['Zahl der defekten Geräte in einer Lieferung', 1, 'Geräte zählt man.'], ['Lebensdauer einer Batterie', 0, 'Eine Dauer kann jeden Zwischenwert annehmen.'], ['Augensumme zweier Würfel', 1, 'Möglich sind nur die Werte 2 bis 12.'], ['Position, an der ein Seil reißt', 0, 'Es kann an jeder Stelle reißen.'], ['Zahl der Würfe bis zur ersten Sechs', 1, 'Das sind unendlich viele mögliche Werte, aber man kann sie abzählen: 1, 2, 3, …']];
+  function karten() { $('aus').innerHTML = ''; $('karten').innerHTML = mische(KA).slice(0, 6).map(([t, d, e], i) => `<fieldset class="frage" data-d="${d}" data-e="${e}"><legend>Karte ${i + 1}</legend><p>${t}</p><div class="aktionen"><button type="button" class="btn ghost kl" data-w="1">diskret</button><button type="button" class="btn ghost kl" data-w="0">stetig</button></div><div class="fa-fb" aria-live="polite"></div></fieldset>`).join('');
+    $('karten').querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const f = b.closest('fieldset'), ok = b.dataset.w === f.dataset.d; f.querySelector('.fa-fb').innerHTML = `<p class="meldung ${ok ? 'ok' : 'nok'}">${ok ? '<b>Richtig.</b> ' : 'Noch nicht. '}${f.dataset.e}</p>`; }); }
+  document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { const n = Math.min(+b.dataset.n, 20000 - daten.length); for (let i = 0; i < n; i++) daten.push(g.z()); mess(); });
+  $('leer').onclick = () => { daten = []; mess(); }; $('gr').onchange = () => { g = GR[+$('gr').value]; daten = Array.from({ length: 100 }, g.z); mess(); }; ['br', 'glocke'].forEach(i => $(i).addEventListener('input', mess));
+  $('ja').onclick = () => urteil(true); $('nein').onclick = () => urteil(false); $('neu').onclick = neueSz; $('neuK').onclick = karten;
+  auftraege($('a1'), [
+    { t: 'Nimm bei „Länge von Schrauben“ erst 10, dann mehr als 2000 Werte auf. Was passiert mit dem Histogramm?', typ: 'wahl', optionen: ['Es bekommt nach und nach die Form einer Glocke.', 'Alle Säulen werden gleich hoch.', 'Es wird immer unregelmäßiger.', 'Der Mittelwert wächst mit der Zahl der Werte.'], richtig: 0, warum: ['', 'Werte nahe am Mittelwert bleiben häufiger.', 'Bei wenigen Werten ist der Zufall besonders gut sichtbar. Mit mehr Werten wird das Bild ruhiger.', 'Der Mittelwert pendelt sich bei etwa 50 mm ein.'], erkl: 'Mit vielen Werten zeigt sich die Verteilung immer deutlicher.' },
+    { t: 'Eine Säule reicht von 498 bis 502 ml und ist 0,095 hoch. Welcher Anteil der Flaschen liegt in dieser Klasse? Gib ihn in Prozent an.', typ: 'zahl', richtig: 38, tol: .005, einheit: '%', tipp: 'Anteil = Flächeninhalt = Breite · Höhe', erkl: '$4\\cdot0{,}095=0{,}38$, also 38 %.' },
+    { t: 'Warum trägt man die relative Häufigkeit geteilt durch die Klassenbreite ab und nicht einfach die Häufigkeit?', typ: 'wahl', optionen: ['Dann ist die Gesamtfläche immer 1, egal wie breit die Klassen sind.', 'Dann sind alle Säulen gleich hoch.', 'Dann braucht man weniger Messwerte.', 'Dann wird die Verteilung symmetrisch.'], richtig: 0, warum: ['', 'Die Höhen bleiben verschieden.', 'Die Zahl der Werte hat damit nichts zu tun.', 'Eine schiefe Verteilung bleibt schief.'], erkl: 'Nur so passt das Histogramm bei jeder Klassenbreite zur gleichen Kurve. Probiere den Regler aus.' },
+    { t: 'Vergleiche Schrauben und Wartezeit (je über 2000 Werte): Wie groß ist bei den Schrauben etwa der Anteil im Abstand einer Standardabweichung?', typ: 'zahl', richtig: 68, tol: .03, einheit: '%', tipp: 'Lies die Kennzahl unter dem Histogramm ab.', erkl: 'Bei glockenförmigen Daten sind es immer etwa 68 %. Bei der Wartezeit sind es etwa 86 %, weil die Verteilung schief ist.' }]);
+  daten = Array.from({ length: 100 }, g.z);
+  const zeige = neu => { if (tab === 'mess') mess(); else if (tab === 'passt') { if (neu) neueSz(); else passt(); } else if (neu) karten(); };
+  reiter('reiter', t => { tab = t; zeige(true); }); LernLab.plot.onTheme(() => zeige(false));
+})();

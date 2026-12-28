@@ -29,6 +29,16 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 | Lern-App | [Flächen, Volumen und Bestand](https://herr-rosenberger.github.io/lernlab/lernapps/13/integral-anwenden/) | Bestimmtes Integral anwenden: Flächen, Rotationsvolumen, uneigentliche Integrale, Gesamtänderung, Integralfunktion |
 | Lern-App | [Stammfunktionen und Integrale üben](https://herr-rosenberger.github.io/lernlab/lernapps/13/integrale-ueben/) | Integralrechnung: Stammfunktionen, bestimmtes Integral, Integrationsregeln |
 
+#### M13 2 Normalverteilung
+
+| Art | App | Inhalt |
+|---|---|---|
+| Simulation | [Dichte-Werkstatt](https://herr-rosenberger.github.io/lernlab/simulationen/13/dichte-werkstatt/) | Wahrscheinlichkeitsverteilungen mit Histogrammen, Dichtefunktionen und kumulativen Verteilungsfunktionen darstellen |
+| Simulation | [Glockenkurven-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/13/glockenkurven-labor/) | Eigenschaften der Dichtefunktion und der kumulativen Verteilungsfunktion; Erwartungswert und Standardabweichung aus dem Term entnehmen |
+| Simulation | [Intervall-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/13/intervall-labor/) | Wahrscheinlichkeiten normalverteilter Zufallsgrößen für Intervalle bestimmen, Intervalle zu Wahrscheinlichkeiten ermitteln, Sigma-Regeln |
+| Simulation | [Messwerte-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/13/messwerte-labor/) | Diskrete und stetige Zufallsgrößen, Histogramme; glockenförmige Verteilung von Messwerten |
+| Lern-App | [Normalverteilung üben](https://herr-rosenberger.github.io/lernlab/lernapps/13/normalverteilung-ueben/) | Wahrscheinlichkeiten und Intervalle bei normalverteilten Zufallsgrößen, Sigma-Regeln, Eigenschaften der Dichte- und Verteilungsfunktion |
+
 #### M13 3 Geraden und Ebenen im Raum
 
 | Art | App | Inhalt |

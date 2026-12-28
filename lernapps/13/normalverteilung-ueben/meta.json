@@ -1,0 +1,14 @@
+{
+ "titel": "Normalverteilung üben",
+ "fach": "Mathematik",
+ "lehrplanBezug": "Wahrscheinlichkeiten und Intervalle bei normalverteilten Zufallsgrößen, Sigma-Regeln, Eigenschaften der Dichte- und Verteilungsfunktion",
+ "lehrplanThema": "M13 2 Normalverteilung",
+ "kurzbeschreibung": "Wahrscheinlichkeiten, Grenzen, Sigma-Regeln und mehrteilige Sachaufgaben zur Normalverteilung mit immer neuen Werten.",
+ "tags": [
+  "Normalverteilung",
+  "Sigma-Regeln",
+  "Dichtefunktion",
+  "Verteilungsfunktion"
+ ],
+ "dauerMin": 35
+}

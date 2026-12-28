@@ -404,3 +404,8 @@ fieldset.frage{min-width:0}.fa-fb .meldung{margin:.3rem 0 0}.frage p{margin:0}
 /* Steckbrief-Werkstatt: zwei Zahlenfelder nebeneinander */
 .sb-zahlen{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
 .sb-zahlen [hidden]{display:none}
+/* Φ-Tabelle */
+.phiwrap{position:relative;max-height:22rem;overflow:auto;padding:0;border:1px solid var(--line);border-radius:var(--radius-s)}
+.tabelle.phi{margin:0;font-size:.88rem;font-variant-numeric:tabular-nums}.tabelle.phi th,.tabelle.phi td{padding:.3rem .5rem;text-align:right;white-space:nowrap}
+.phi thead th{position:sticky;top:0;z-index:1;background:var(--surface)}.phi th:first-child{position:sticky;left:0;background:var(--surface)}.phi thead th:first-child{z-index:2}
+.tabelle.phi th.spur{color:var(--on-accent);background:var(--accent)}.phi td.an{color:var(--on-accent);background:var(--accent);font-weight:700}

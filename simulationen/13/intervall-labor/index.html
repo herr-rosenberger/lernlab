@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intervall-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Intervall-Labor</h1>
+    <p>Bestimme Wahrscheinlichkeiten zu Intervallen und Intervalle zu Wahrscheinlichkeiten. Lehrplanbezug: Normalverteilung und Sigma-Regeln.</p>
+  </div>
+  <div class="app-layout">
+    <section class="panel stage" aria-label="Darstellung und Auswertung">
+      <div class="seg" id="reiter" role="group" aria-label="Versuch wählen"><button type="button" data-tab="wkt">1 Wahrscheinlichkeit</button><button type="button" data-tab="gren">2 Grenzen finden</button><button type="button" data-tab="sig">3 Sigma-Regeln</button></div>
+      <canvas id="g" role="img"></canvas>
+      <div class="pad"><div id="aus" aria-live="polite"></div></div>
+    </section>
+    <aside class="panel" aria-label="Einstellungen">
+      <h2>Zufallsgröße</h2><div class="field"><label for="kx">Beispiel</label><select id="kx"></select></div><div class="sb-zahlen"><div class="field"><label for="mu">μ</label><input id="mu" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="si">σ</label><input id="si" type="text" inputmode="decimal" autocomplete="off"></div></div><p id="fehler" class="muted" aria-live="polite"></p>
+      <div data-bereich="wkt"><h2>Bereich</h2><div class="field"><label for="art">Gesucht ist</label><select id="art"><option value="z">P(a ≤ X ≤ b)</option><option value="h">P(X ≤ b)</option><option value="m">P(X ≥ a)</option><option value="n">P(X < a oder X > b)</option></select></div><div id="aF"><div class="field"><label for="a">Grenze a <output id="aO"></output></label><input id="a" type="range" min="-4" max="4" step="0.01" value="-1"></div></div><div id="bF"><div class="field"><label for="b">Grenze b <output id="bO"></output></label><input id="b" type="range" min="-4" max="4" step="0.01" value="1.5"></div></div></div>
+      <div data-bereich="gren"><h2>Vorgabe</h2><div class="field"><label for="lage">Lage des Bereichs</label><select id="lage"><option value="s">symmetrisch um μ</option><option value="l">höchstens c (links)</option><option value="r">mindestens c (rechts)</option></select></div><div class="field"><label for="p">Wahrscheinlichkeit</label><select id="p"><option value=".5">50 %</option><option value=".8">80 %</option><option value=".9">90 %</option><option value=".95">95 %</option><option value=".99">99 %</option></select></div><div class="field"><label for="c">Grenze <output id="cO"></output></label><input id="c" type="range" min="0" max="4" step="0.01" value="0.5"></div><div class="aktionen"><button class="btn" type="button" id="genau">Genau berechnen</button></div></div>
+      <div data-bereich="sig"><h2>Bereich</h2><div class="field"><label for="kS">Vielfaches k <output id="kSO"></output></label><input id="kS" type="range" min="0" max="4" step="0.01" value="1"></div><div class="aktionen"><button class="btn ghost" type="button" data-k="1">1σ</button><button class="btn ghost" type="button" data-k="2">2σ</button><button class="btn ghost" type="button" data-k="3">3σ</button></div></div>
+      <details class="merk"><summary>Mit dem Taschenrechner</summary><p>Der Rechner braucht untere Grenze, obere Grenze, $\sigma$ und $\mu$. Fehlt eine Grenze, nimm eine sehr kleine oder sehr große Zahl. Die Umkehrung liefert zu einer Wahrscheinlichkeit $p$ die Grenze $c$ mit $P(X\le c)=p$.</p><p>Symmetrischer Bereich mit Wahrscheinlichkeit $p$: Links bleibt $\frac{1-p}{2}$ übrig.</p></details>
+    </aside>
+  </div>
+  <section class="panel" aria-label="Forschungsaufträge" style="margin-bottom:3rem"><h2>Forschungsaufträge</h2>
+    <div data-bereich="wkt" id="a1"></div><div data-bereich="gren" id="a2"></div><div data-bereich="sig" id="a3"></div></section>
+    <script src="../../../js/math.js"></script>
+    <script src="../../../js/plot.js"></script>
+    <script src="../../../js/analysis.js"></script>
+    <script src="../../../js/stochastik.js"></script>
+    <script src="../../../js/labor.js"></script>
+    <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

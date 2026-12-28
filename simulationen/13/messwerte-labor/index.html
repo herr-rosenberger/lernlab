@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Messwerte-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Messwerte-Labor</h1>
+    <p>Nimm Hunderte Messwerte auf und beobachte, wie das Histogramm seine Form bekommt. Lehrplanbezug: Zufallsgrößen, Histogramme und Bedeutung der Normalverteilung.</p>
+  </div>
+  <div class="app-layout">
+    <section class="panel stage" aria-label="Darstellung und Auswertung">
+      <div class="seg" id="reiter" role="group" aria-label="Versuch wählen"><button type="button" data-tab="mess">1 Messreihe</button><button type="button" data-tab="passt">2 Passt die Glocke?</button><button type="button" data-tab="sorte">3 Diskret oder stetig?</button></div>
+      <div data-bereich="passt"><div class="pad"><p id="szene"></p></div></div>
+      <div data-bereich="mess passt"><canvas id="g" role="img"></canvas></div>
+      <div data-bereich="sorte"><div class="pad" id="karten"></div></div>
+      <div class="pad"><div id="aus" aria-live="polite"></div></div>
+    </section>
+    <aside class="panel" aria-label="Einstellungen">
+      <div data-bereich="mess"><h2>Messung</h2><div class="field"><label for="gr">Gemessene Größe</label><select id="gr"></select></div><div class="aktionen"><button class="btn" type="button" data-n="10">+10</button><button class="btn" type="button" data-n="100">+100</button><button class="btn" type="button" data-n="1000">+1000</button><button class="btn ghost" type="button" id="leer">Neu beginnen</button></div>
+        <h2 style="margin-top:1.2rem">Histogramm</h2><div class="field"><label for="br">Klassenbreite <output id="brO"></output></label><input id="br" type="range" min="0" max="3" step="1" value="1"></div><label class="check"><input type="checkbox" id="glocke"><span>Glockenkurve mit gleichem Mittelwert und gleicher Standardabweichung zeigen</span></label></div>
+      <div data-bereich="passt"><h2>Deine Entscheidung</h2><p>Beschreibt eine Glockenkurve diese Daten gut?</p><div class="aktionen"><button class="btn" type="button" id="ja">Ja</button><button class="btn" type="button" id="nein">Nein</button><button class="btn ghost" type="button" id="neu">Neue Daten</button></div><p id="stand" class="muted" aria-live="polite"></p></div>
+      <div data-bereich="sorte"><h2>Zuordnen</h2><p><strong>Diskret:</strong> Die Werte lassen sich abzählen.</p><p><strong>Stetig:</strong> In einem Bereich ist jeder Zwischenwert möglich.</p><div class="aktionen"><button class="btn" type="button" id="neuK">Neue Karten</button></div></div>
+      <details class="merk"><summary>So liest du ein Histogramm</summary><p>Der <strong>Flächeninhalt</strong> einer Säule ist die relative Häufigkeit der Klasse. Die Höhe ist also relative Häufigkeit geteilt durch Klassenbreite. Alle Säulen zusammen haben den Inhalt 1. So kann man das Histogramm direkt mit einer Kurve vergleichen.</p></details>
+    </aside>
+  </div>
+  <section class="panel" data-bereich="mess" aria-label="Forschungsaufträge" style="margin-bottom:3rem"><h2>Forschungsaufträge</h2>
+    <div data-bereich="mess" id="a1"></div></section>
+    <script src="../../../js/math.js"></script>
+    <script src="../../../js/plot.js"></script>
+    <script src="../../../js/analysis.js"></script>
+    <script src="../../../js/stochastik.js"></script>
+    <script src="../../../js/labor.js"></script>
+    <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

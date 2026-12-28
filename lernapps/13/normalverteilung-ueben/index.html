@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Normalverteilung üben – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Normalverteilung üben</h1>
+    <p>Berechne Wahrscheinlichkeiten und Grenzen, nutze die Sigma-Regeln und löse Sachaufgaben mit mehreren Teilen. Lehrplanbezug: Normalverteilung.</p>
+  </div>
+  <details class="merk"><summary>Das Wichtigste zur Normalverteilung</summary><div class="regeln">
+    <div class="regel"><p><strong>Dichtefunktion</strong></p>$$\varphi(x)=\frac{1}{\sigma\sqrt{2\pi}}\;e^{-\frac{(x-\mu)^2}{2\sigma^2}}$$</div>
+    <div class="regel"><p><strong>Verteilungsfunktion</strong> $\Phi(x)=P(X\le x)$</p>$$P(a\le X\le b)=\Phi(b)-\Phi(a)$$$$P(X\ge a)=1-\Phi(a)$$</div>
+    <div class="regel"><p><strong>Sigma-Regeln</strong></p><p>$\mu\pm\sigma$: etwa 68,3 %</p><p>$\mu\pm2\sigma$: etwa 95,4 %</p><p>$\mu\pm3\sigma$: etwa 99,7 %</p></div>
+    <div class="regel"><p><strong>Symmetrischer Bereich</strong> mit Wahrscheinlichkeit $p$: Links und rechts bleibt je $\frac{1-p}{2}$ übrig.</p></div>
+  </div></details>
+  <details class="noprint" id="rechner" style="margin-bottom:1rem"><summary><strong>Rechner für die Normalverteilung</strong> (falls du keinen Taschenrechner hast)</summary><div class="panel" style="margin-top:.6rem">
+    <div class="sb-zahlen"><div class="field"><label for="nm">μ</label><input id="nm" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="ns">σ</label><input id="ns" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="na">untere Grenze a (leer: keine)</label><input id="na" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="nb">obere Grenze b (leer: keine)</label><input id="nb" type="text" inputmode="decimal" autocomplete="off"></div></div><p id="nP" aria-live="polite" class="muted"></p>
+    <div class="sb-zahlen"><div class="field"><label for="np">Umkehrung: Φ(c) =</label><input id="np" type="text" inputmode="decimal" autocomplete="off"></div></div><p id="nC" aria-live="polite" class="muted"></p></div></details>
+  <details class="noprint" id="tafel" style="margin-bottom:1rem"><summary><strong>Φ-Tabelle</strong> (Standardnormalverteilung)</summary><div class="panel" style="margin-top:.6rem">
+    <p>Die Tabelle gilt für $\mu=0$ und $\sigma=1$. Rechne andere Werte zuerst um:</p>$$z=\frac{x-\mu}{\sigma}$$$$\Phi_{0;1}(-z)=1-\Phi_{0;1}(z)$$
+    <h2 style="font-size:1rem">Wahrscheinlichkeit ablesen</h2>
+    <div class="sb-zahlen"><div class="field"><label for="tm">μ</label><input id="tm" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="ts">σ</label><input id="ts" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="tx">Grenze x</label><input id="tx" type="text" inputmode="decimal" autocomplete="off"></div></div><p id="tZ" aria-live="polite"></p>
+    <h2 style="font-size:1rem">Rückwärts ablesen</h2>
+    <div class="sb-zahlen"><div class="field"><label for="tp">Gegebene Wahrscheinlichkeit Φ(x)</label><input id="tp" type="text" inputmode="decimal" autocomplete="off"></div></div><p id="tP" aria-live="polite"></p>
+    <div class="tabwrap phiwrap" tabindex="0" role="region" aria-label="Tabelle der Standardnormalverteilung"><table class="tabelle phi" id="phi"></table></div>
+    <p class="muted">Zeile: z bis zur ersten Dezimalstelle. Spalte: zweite Dezimalstelle. Ab z = 3,5 ist der Wert größer als 0,9997.</p></div></details>
+  <div class="app-layout einspaltig">
+    <section class="panel" id="quiz" aria-live="polite"><noscript>Diese Lern-App braucht JavaScript.</noscript></section>
+    <script src="../../../js/math.js"></script>
+    <script src="../../../js/stochastik.js"></script>
+    <script src="../../../js/labor.js"></script>
+    <script src="../../../js/lernapp.js"></script>
+  </div>
+    <script src="rechner.js"></script>
+    <script src="tabelle.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

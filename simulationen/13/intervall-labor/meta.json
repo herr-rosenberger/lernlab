@@ -1,0 +1,14 @@
+{
+ "titel": "Intervall-Labor",
+ "fach": "Mathematik",
+ "lehrplanBezug": "Wahrscheinlichkeiten normalverteilter Zufallsgrößen für Intervalle bestimmen, Intervalle zu Wahrscheinlichkeiten ermitteln, Sigma-Regeln",
+ "lehrplanThema": "M13 2 Normalverteilung",
+ "kurzbeschreibung": "Grenzen verschieben und Wahrscheinlichkeiten ablesen, passende Intervalle finden und die Sigma-Regeln entdecken.",
+ "tags": [
+  "Normalverteilung",
+  "Sigma-Regeln",
+  "Intervall",
+  "Wahrscheinlichkeit"
+ ],
+ "dauerMin": 30
+}

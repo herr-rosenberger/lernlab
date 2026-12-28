@@ -1,0 +1,14 @@
+{
+ "titel": "Glockenkurven-Labor",
+ "fach": "Mathematik",
+ "lehrplanBezug": "Eigenschaften der Dichtefunktion und der kumulativen Verteilungsfunktion; Erwartungswert und Standardabweichung aus dem Term entnehmen",
+ "lehrplanThema": "M13 2 Normalverteilung",
+ "kurzbeschreibung": "Einfluss von Erwartungswert und Standardabweichung erkunden, Werte am Graphen und im Term ablesen.",
+ "tags": [
+  "Normalverteilung",
+  "Glockenkurve",
+  "Erwartungswert",
+  "Standardabweichung"
+ ],
+ "dauerMin": 25
+}
