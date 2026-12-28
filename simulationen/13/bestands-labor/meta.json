@@ -1,0 +1,14 @@
+{
+ "titel": "Bestands-Labor",
+ "fach": "Mathematik",
+ "lehrplanBezug": "Bestimmtes Integral als Gesamtänderung: Bestand aus der Änderungsrate, Weg aus der Geschwindigkeit",
+ "lehrplanThema": "M13 1 Flächeninhalt und bestimmtes Integral",
+ "kurzbeschreibung": "Stausee, Fahrt und Messwerte: aus der momentanen Änderungsrate die Gesamtänderung und den Bestand bestimmen.",
+ "tags": [
+  "Integral",
+  "Änderungsrate",
+  "Bestand",
+  "Geschwindigkeit"
+ ],
+ "dauerMin": 30
+}

@@ -1,0 +1,14 @@
+{
+ "titel": "Graphen-Detektiv",
+ "fach": "Mathematik",
+ "lehrplanBezug": "Integralfunktion: Zusammenhang der Graphen von Integranden- und Integralfunktion",
+ "lehrplanThema": "M13 1 Flächeninhalt und bestimmtes Integral",
+ "kurzbeschreibung": "Integralfunktionen am Graphen erkennen, selbst skizzieren und Aussagen mit der Flächenbilanz begründen.",
+ "tags": [
+  "Integralfunktion",
+  "Flächenbilanz",
+  "Hauptsatz",
+  "Graphen"
+ ],
+ "dauerMin": 25
+}

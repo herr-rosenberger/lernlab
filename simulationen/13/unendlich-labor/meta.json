@@ -1,0 +1,14 @@
+{
+ "titel": "Unendlich-Labor",
+ "fach": "Mathematik",
+ "lehrplanBezug": "Uneigentliche Integrale: unbegrenzte Intervalle und Polstellen, Grenzwert der Integralfunktion",
+ "lehrplanThema": "M13 1 Flächeninhalt und bestimmtes Integral",
+ "kurzbeschreibung": "Grenze gegen unendlich oder an eine Polstelle schieben und entscheiden, ob die Fläche einen endlichen Inhalt hat.",
+ "tags": [
+  "uneigentliches Integral",
+  "Grenzwert",
+  "Polstelle",
+  "Fläche"
+ ],
+ "dauerMin": 25
+}

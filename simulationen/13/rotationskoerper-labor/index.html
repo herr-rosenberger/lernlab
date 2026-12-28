@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rotationskörper-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Rotationskörper-Labor</h1>
+    <p>Lass einen Graphen um die x-Achse rotieren, zerlege den Körper in Zylinderscheiben und fülle Gefäße. Lehrplanbezug: Volumen von Rotationskörpern um die x-Achse.</p>
+  </div>
+  <div class="app-layout">
+    <section class="panel stage" aria-label="Darstellung und Auswertung">
+      <div class="seg" id="reiter" role="group" aria-label="Versuch wählen"><button type="button" data-tab="koerper">1 Zylinderscheiben</button><button type="button" data-tab="gefaess">2 Gefäße füllen</button></div>
+      <div data-bereich="koerper"><canvas id="raum" role="img" style="touch-action:pan-y;cursor:grab"></canvas></div>
+      <canvas id="graph" role="img"></canvas>
+      <div class="pad"><div id="aus" aria-live="polite"></div></div>
+    </section>
+    <aside class="panel" aria-label="Einstellungen">
+      <div data-bereich="koerper"><h2>Einstellungen</h2><div class="field"><label for="fn">Funktion</label><select id="fn"></select></div><div class="field"><label for="eigen">f(x) =</label><input id="eigen" type="text" spellcheck="false" autocapitalize="off" autocomplete="off"></div><p id="fehler" class="muted" aria-live="polite"></p><div class="field"><label for="a">Untere Grenze a <output id="aO"></output></label><input id="a" type="range" min="-4" max="6" step="0.5" value="0"></div><div class="field"><label for="b">Obere Grenze b <output id="bO"></output></label><input id="b" type="range" min="-4" max="6" step="0.5" value="4"></div><div class="field"><label for="n">Anzahl der Scheiben n <output id="nO"></output></label><input id="n" type="range" min="1" max="40" step="1" value="6"></div><div class="field"><label for="w">Drehwinkel <output id="wO"></output></label><input id="w" type="range" min="0" max="360" step="10" value="360"></div><div class="field"><label for="blick">Blickrichtung <output id="blickO"></output></label><input id="blick" type="range" min="-80" max="80" step="5" value="35"></div><label class="check"><input type="checkbox" id="glatt"><span>glatten Körper statt Scheiben zeigen</span></label>
+        <p class="muted">Du kannst den Körper auch mit der Maus oder dem Finger waagrecht drehen.</p>
+        <details class="merk"><summary>Formel</summary><div class="regeln"><div class="regel"><p>Eine Scheibe an der Stelle $x$ hat den Radius $|f(x)|$ und die Dicke $\Delta x$, also das Volumen $\pi\cdot(f(x))^2\cdot\Delta x$. Aus der Summe wird das Integral:</p>$$V=\pi\int_a^b (f(x))^2\,dx$$</div></div></details></div>
+      <div data-bereich="gefaess"><h2>Einstellungen</h2><div class="field"><label for="form">Gefäß</label><select id="form"></select></div><div class="field"><label for="h">Füllhöhe h <output id="hO"></output></label><input id="h" type="range" min="0" max="10" step="0.1" value="5"></div><p class="muted">Das Gefäß entsteht durch Rotation des Graphen von f. Die x-Achse zeigt hier nach oben, alle Längen sind in cm.</p></div>
+    </aside>
+  </div>
+  <section class="panel" aria-label="Forschungsaufträge" style="margin-bottom:3rem"><h2>Forschungsaufträge</h2>
+    <div data-bereich="koerper" id="a1"></div><div data-bereich="gefaess" id="a2"></div></section>
+    <script src="../../../js/math.js"></script>
+    <script src="../../../js/term.js"></script>
+    <script src="../../../js/plot.js"></script>
+    <script src="../../../js/analysis.js"></script>
+    <script src="../../../js/labor.js"></script>
+    <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

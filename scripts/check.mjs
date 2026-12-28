@@ -3,6 +3,7 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname, resolve, basename } from 'node:path';
 import { createRequire } from 'node:module';
 const term = createRequire(import.meta.url)('../js/term.js');
+const analysis = createRequire(import.meta.url)('../js/analysis.js');
 const textcheck = createRequire(import.meta.url)('../js/textcheck.js');
 const require_ = createRequire(import.meta.url);
 let fehler = 0;
@@ -12,6 +13,16 @@ const walk = (d, out = []) => { for (const e of readdirSync(d, { withFileTypes: 
   const p = join(d, e.name); e.isDirectory() ? walk(p, out) : out.push(p); } return out; };
 const dateien = walk('.');
 const json = f => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch (e) { err(f, 'Kein gültiges JSON: ' + e.message); return null; } };
+
+// "funktion": Lösung lesbar, zu sich selbst gleich, stimmt mit dem numerischen Integral des Modells {f, von, plus?} überein, Diagnosen sind wirklich falsch
+const pruefeFunktion = (w, t) => {
+  try {
+    const punkte = t.punkte || [-1.5, -0.4, 0.7, 1.8, 2.9], r = term.parse(t.richtig); if (!term.gleich(t.richtig, t.richtig, { punkte: t.punkte })) err(w, 'Funktionsterm ist an zu wenigen Stellen definiert: ' + t.richtig);
+    if (!t.loesungTeX) err(w, 'loesungTeX fehlt'); if (!t.modell) err(w, 'modell {f, von} fehlt');
+    else { const f = term.parse(t.modell.f); for (const x of punkte) { const v = analysis.integral(f, t.modell.von, x) + (t.modell.plus || 0); if (!(Math.abs(v - r(x)) <= 1e-6 * (1 + Math.abs(v)))) err(w, `Gegenprobe weicht bei x=${x} ab: ${v} statt ${r(x)} (${t.richtig})`); } }
+    for (const d of t.diagnosen || []) if (!d.text || term.gleich(d.term, t.richtig, { punkte: t.punkte })) err(w, 'ungültige Diagnose oder Diagnose gilt für die richtige Lösung: ' + d.term);
+  } catch (e) { err(w, 'Funktionsterm nicht lesbar: ' + e.message + ' (' + t.richtig + ')'); }
+};
 
 for (const f of dateien.filter(f => f.endsWith('meta.json'))) {
   const m = json(f); if (!m) continue;
@@ -36,6 +47,7 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
           if (!Number.isFinite(d) || !Number.isFinite(v) || Math.abs(d - v) > 1e-5 * (1 + Math.abs(v))) err(w, `Ableitung von "richtig" passt bei x=${x} nicht zu f (${d} statt ${v})`); }
       } catch (e) { err(w, 'Term nicht lesbar: ' + e.message); }
     }
+    else if (t.typ === 'funktion') pruefeFunktion(w, t);
     else if (t.typ === 'text') { if (!Array.isArray(t.richtig) || !t.richtig.length) err(w, '"richtig" muss eine Liste sein'); }
     else if (t.typ === 'vektor') { if (!Array.isArray(t.richtig) || t.richtig.length !== 3 || !t.richtig.every(Number.isFinite)) err(w, '"richtig" muss drei Zahlen enthalten'); if (!t.loesungTeX) err(w, 'loesungTeX fehlt'); }
     else if (t.typ === 'gerade') { const r = t.richtig; if (!r || ![r.p, r.u].every(v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite))) err(w, '"richtig" braucht p und u mit je drei Zahlen'); else if (r.u.every(c => c === 0)) err(w, 'Richtungsvektor ist der Nullvektor'); if (!t.loesungTeX) err(w, 'loesungTeX fehlt'); }
@@ -50,6 +62,19 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
   const faelle = [['Reihe 100+220 Ω', [B, R('R1', 100, 'T1', 'x'), R('R2', 220, 'x', 'T2')], 320], ['Parallel 200∥300 Ω', [B, R('R1', 200, 'T1', 'T2'), R('R2', 300, 'T1', 'T2')], 120],
     ['Gemischt 100+(300∥600) Ω', [B, R('R1', 100, 'T1', 'x'), R('R2', 300, 'x', 'T2'), R('R3', 600, 'x', 'T2')], 300]];
   for (const [name, netz, soll] of faelle) { const e = sch.analysiereNetz(netz); if (!e.baum || Math.abs(e.rges - soll) > 1e-9 || Math.abs(e.iges - 6 / soll) > 1e-9) err('js/schaltung.js', `Beispiel "${name}": R_ges=${e.rges}, I_ges=${e.iges}, erwartet ${soll}`); }
+}
+// Formelparser mit Parametern (js/term.js) und Analysis-Modul (js/analysis.js): bekannte Werte
+{
+  const A = analysis, nah = (name, ist, soll, tol = 1e-7) => { if (!(Math.abs(ist - soll) <= tol * (1 + Math.abs(soll)))) err('js/analysis.js', `${name}: ${ist} statt ${soll}`); }, wahr = (name, b) => { if (!b) err('js/term.js', name); };
+  nah('∫ x²', A.integral(x => x * x, 0, 3), 9); nah('∫ rückwärts', A.integral(x => x * x, 3, 0), -9); nah('∫ e^(-x²)', A.integral(x => Math.exp(-x * x), -8, 8), Math.sqrt(Math.PI)); nah('∫ 1/x', A.integral(x => 1 / x, 1, Math.E), 1); wahr('∫ über eine Definitionslücke muss NaN sein', Number.isNaN(A.integral(Math.log, -1, 1)));
+  nah('Fläche sin', A.flaeche(Math.sin, 0, 2 * Math.PI), 4); nah('J für cos', A.integralfunktion(Math.cos, 1, -3, 5)(2.345), Math.sin(2.345) - Math.sin(1)); nah("f'", A.ableitung(x => x ** 4)(1.5), 13.5); nah("f''", A.ableitung2(x => x ** 4)(1.5), 27, 1e-6);
+  const liste = (name, ist, soll) => { if (ist.length !== soll.length || ist.some((x, i) => Math.abs(x - soll[i]) > 1e-4)) err('js/analysis.js', `${name}: [${ist}] statt [${soll}]`); };
+  liste('Nullstellen', A.nullstellen(x => (x + 2) * (x - 1) * (x - 3), -4, 4), [-2, 1, 3]); liste('doppelte Nullstelle', A.nullstellen(x => (x - 1.234) ** 2 * (x + 3), -4, 4), [-3, 1.234]); liste('Polstelle ist keine Nullstelle', A.nullstellen(x => 1 / (x - 0.3), -2, 2), []); liste('keine Nullstelle', A.nullstellen(x => x * x + 0.01, -2, 2), []);
+  const ex = A.extrema(x => x ** 3 - 3 * x, -3, 3); liste('Extremstellen', ex.map(e => e.x), [-1, 1]); if (ex.map(e => e.art).join() !== 'max,min') err('js/analysis.js', 'Art der Extrema falsch'); liste('Sattelpunkt ist kein Extremum', A.extrema(x => x ** 3, -2, 2).map(e => e.x), []); liste('Wendestellen', A.wendestellen(x => x ** 3 - 3 * x * x, -2, 4), [1]);
+  nah('Kugelvolumen', A.volumen(x => Math.sqrt(Math.max(0, 4 - x * x)), -2, 2), 32 * Math.PI / 3, 1e-6); nah('Zylinderscheiben', A.scheiben(x => x, 0, 3, 2000), 9 * Math.PI, 1e-6); nah('Polynomintegral', A.poly.integral(A.poly.ausNullstellen([0, 2], 3), 0, 2), -4);
+  const g = term.parse('a*x^2+kx', ['a', 'k']); nah('Parameter', g(3, { a: 2, k: -1 }), 15); nah('Parameter neu gesetzt', g(3, { a: 1, k: 2 }), 15); nah('Parameter neben Funktionsnamen', term.parse('asin(x)+abs(x)', ['a'])(2, { a: 3 }), 3 * Math.sin(2) + 2);
+  wahr('gleichwertige Terme', term.gleich('(x-1)(x+1)', 'x^2-1')); wahr('Konstante zählt', !term.gleich('x^2', 'x^2-1')); wahr('Definitionsbereich zählt', !term.gleich('ln(x)', 'ln|x|')); wahr('Terme mit Parameter', term.gleich('a(x+2)', '2a+ax', { parameter: ['a'] }) && !term.gleich('ax', 'x', { parameter: ['a'] })); wahr('+C ist nicht gleich', !term.gleich('x^2+C', 'x^2', { parameter: ['c'] }));
+  let warf = false; try { term.parse('a*x'); } catch (e) { warf = true; } wahr('unbekannter Parameter muss gemeldet werden', warf);
 }
 // Vektorrechnung (js/vektor.js): bekannte Werte und exakte Identitäten mit Zufallswerten
 {
@@ -147,7 +172,12 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
         if (soll === null || !(Math.abs(soll * einh - t.richtig) <= Math.max(1e-6, Math.abs(t.richtig) * 5e-4))) err(w, `Gegenprobe mit dem Netzwerk-Löser weicht ab: ${soll} statt ${t.richtig} (${m.art} ${m.id || ''})`);
       }
       if (t.loesungTeX) { try { katex.renderToString(t.loesungTeX, { throwOnError: true }); } catch (e) { err(w, 'Formelfehler in loesungTeX: ' + t.loesungTeX.slice(0, 60)); } }
-      if (t.modell && t.modell.f) {   // Gegenprobe: bestimmtes Integral numerisch (Simpson-Regel) nachrechnen
+      if (t.typ === 'zahl' && t.modell && t.modell.f && t.modell.ziel !== undefined) {   // Gesucht ist die obere Grenze: Das Integral bis zur Lösung muss den Zielwert ergeben
+        const v = analysis.integral(term.parse(t.modell.f), t.modell.von, t.richtig); if (!(Math.abs(v - t.modell.ziel) <= 1e-6 * (1 + Math.abs(v)))) err(w, `Obere Grenze passt nicht: Integral ${v} statt ${t.modell.ziel}`);
+      } else if (t.typ === 'zahl' && t.modell && t.modell.f && t.modell.uneigentlich) {   // Gegenprobe für uneigentliche Integrale: x = a + s/(1-s) (bis unendlich) oder x = a + s² (Polstelle bei a)
+        try { const fn = term.parse(t.modell.f), a = t.modell.von, u = t.modell.uneigentlich, g = u === 'unendlich' ? s => fn(a + s / (1 - s)) / (1 - s) ** 2 : s => 2 * s * fn(a + s * s), ende = u === 'unendlich' ? 1 : Math.sqrt(t.modell.bis - a), n = 20000; let sum = 0;
+          for (let i = 0; i < n; i++) sum += g((i + .5) / n * ende); sum *= ende / n; if (!(Math.abs(sum - t.richtig) <= 1e-4 * (1 + Math.abs(sum)))) err(w, `Uneigentliches Integral weicht ab: ${sum} statt ${t.richtig} (${t.modell.f})`); } catch (e) { err(w, 'Gegenprobe nicht möglich: ' + e.message); }
+      } else if (t.typ === 'zahl' && t.modell && t.modell.f) {   // Gegenprobe: bestimmtes Integral numerisch (Simpson-Regel) nachrechnen
         try { const fn = term.parse(t.modell.f), a = t.modell.von, b = t.modell.bis, n = 2000, h = (b - a) / n; let s = fn(a) + fn(b); for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * fn(a + i * h);
           const wert = s * h / 3 + (t.modell.plus || 0); if (!Number.isFinite(wert) || Math.abs(wert - t.richtig) > 2e-5 * (1 + Math.abs(wert))) err(w, `Numerische Gegenprobe weicht ab: ${wert} statt ${t.richtig} (${t.modell.f} von ${a} bis ${b})`); } catch (e) { err(w, 'Gegenprobe nicht möglich: ' + e.message); }
       }
@@ -267,7 +297,8 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
       } else if (t.typ === 'term') {
         try { const r = term.parse(t.richtig), ff = term.parse(t.f); if (!t.loesungTeX) err(w, 'loesungTeX fehlt');
           for (const x of t.punkte || term.STANDARD) { const h = 1e-5, d = (r(x + h) - r(x - h)) / (2 * h), v = ff(x); if (!Number.isFinite(d) || !Number.isFinite(v) || Math.abs(d - v) > 1e-5 * (1 + Math.abs(v))) err(w, `Ableitung der Lösung passt bei x=${x} nicht zu f (${d} statt ${v}): ${t.f}  →  ${t.richtig}`); } } catch (e) { err(w, 'Term nicht lesbar: ' + e.message + ' (' + t.richtig + ')'); }
-      } else if (t.typ === 'zahl') {
+      } else if (t.typ === 'funktion') pruefeFunktion(w, t);
+      else if (t.typ === 'zahl') {
         if (!Number.isFinite(t.richtig) || !(t.toleranz > 0) || (!t.einheit && !t.modell)) err(w, 'Zahlaufgabe unvollständig');
         for (const x of t.diagnosen || []) if (!Number.isFinite(x.wert) || !x.text) err(w, 'ungültige Diagnose');
         for (const x of t.diagnosen || []) if (Math.abs(x.wert - t.richtig) <= Math.max(t.toleranz, Math.abs(t.richtig) * 0.01)) err(w, `Diagnose liegt bei der richtigen Lösung (${x.wert})`);

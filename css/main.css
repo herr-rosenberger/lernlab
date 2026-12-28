@@ -396,3 +396,8 @@ fieldset.frage{min-width:0}.fa-fb .meldung{margin:.3rem 0 0}.frage p{margin:0}
 .reakt{font-size:clamp(1.2rem,3vw,1.7rem);font-weight:700;text-align:center;margin:.5rem 0 1rem;min-height:1.6em}
 @media (max-width:600px){.sm-t .nm{display:none}}
 [data-bereich][hidden]{display:none!important}
+/* Graphen-Detektiv: vier Vorschläge als Knöpfe mit Diagramm */
+.gd-wahl{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+.antwort.gd{display:block;width:100%;margin:0;padding:.5rem}
+.antwort.gd canvas{display:block;width:100%;height:auto}
+@media (max-width:480px){.gd-wahl{gap:.4rem}.antwort.gd{padding:.25rem}}

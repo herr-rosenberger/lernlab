@@ -1,0 +1,15 @@
+{
+ "titel": "Flächen, Volumen und Bestand",
+ "fach": "Mathematik",
+ "lehrplanBezug": "Bestimmtes Integral anwenden: Flächen, Rotationsvolumen, uneigentliche Integrale, Gesamtänderung, Integralfunktion",
+ "lehrplanThema": "M13 1 Flächeninhalt und bestimmtes Integral",
+ "kurzbeschreibung": "Flächen zwischen Graphen, Rotationsvolumen, uneigentliche Integrale, Bestände und Integralfunktionen mit immer neuen Werten üben.",
+ "tags": [
+  "Integral",
+  "Fläche",
+  "Rotationskörper",
+  "uneigentliches Integral",
+  "Bestand"
+ ],
+ "dauerMin": 30
+}

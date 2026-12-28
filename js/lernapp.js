@@ -1,6 +1,7 @@
 // LernLab Mini-Framework für Lern-Apps. Aufgaben stehen in aufgaben.json neben der index.html.
 // Typen: "auswahl" {optionen[], richtig:Index} · "zahl" {richtig:Zahl, toleranz?, einheit?, exakt?} · "text" {richtig:[Strings]}
 // · "term" {richtig:"x^2/2", f:"x", punkte?[]}: Stammfunktion eintippen, geprüft bis auf +C (braucht js/term.js). loesungTeX? überschreibt die angezeigte Lösung.
+// · "funktion" {richtig:"x^2-4", links?:"J(x)", punkte?[], diagnosen?:[{term, text}]}: Funktionsterm eintippen, jeder gleichwertige Term zählt, eine Konstante ist nicht frei (braucht js/term.js).
 // · "vektor" {richtig:[x,y,z], toleranz?, diagnosen?:[{vektor:[x,y,z], text}]}: drei Koordinaten eintippen. Mit senkrecht:[[x,y,z],…] zählt jeder Vektor ≠ 0, der auf allen angegebenen senkrecht steht (richtig = Beispiel).
 //   Mit ebene:{n,d} zählt jeder Ortsvektor eines Punktes dieser Ebene (richtig = Beispiel).
 //   Auch mit parallel:true: jeder Vektor ≠ 0, der zu richtig parallel ist (Vielfache zählen).
@@ -22,7 +23,8 @@
   const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const mathe = el => (window.LernLab && LernLab.mathe) ? LernLab.mathe(el) : null;
   const bild = t => t.bild ? `<figure class="fig"><img src="${esc(t.bild)}" alt="${esc(t.bildAlt || '')}">${t.bildText ? `<details class="bildtext"><summary>Grafik als Text beschreiben</summary><p>${esc(t.bildText)}</p></details>` : ''}</figure>` : '';
-  const hilfe = t => t.typ === 'term' ? '<p class="muted">Schreibweise: x^2, e^(2x), ln|x|, sin(3x), Brüche mit /. Setze Klammern, wenn der Nenner oder Exponent aus mehreren Zeichen besteht. Ein +C darfst du anhängen.</p>'
+  const hilfe = t => t.typ === 'funktion' ? '<p class="muted">Schreibweise: x^2, e^(2x), ln(x), sin(3x), Brüche mit /. Setze Klammern, wenn der Nenner oder Exponent aus mehreren Zeichen besteht. Jeder gleichwertige Term zählt.</p>'
+    : t.typ === 'term' ? '<p class="muted">Schreibweise: x^2, e^(2x), ln|x|, sin(3x), Brüche mit /. Setze Klammern, wenn der Nenner oder Exponent aus mehreren Zeichen besteht. Ein +C darfst du anhängen.</p>'
     : t.typ === 'vektor' ? '<p class="muted">Trage die drei Koordinaten ein. Erlaubt sind ganze Zahlen, Brüche wie 3/5 und Dezimalzahlen wie 0,6.' + (t.parallel ? ' Jeder Vektor mit der gesuchten Richtung ist richtig, auch ein Vielfaches.' : t.ebene ? ' Jeder Punkt der Ebene ist richtig.' : '') + '</p>'
     : t.typ === 'gerade' ? '<p class="muted">Trage Stützvektor und Richtungsvektor ein. Jede richtige Darstellung der Geraden zählt, auch mit einem anderen Punkt oder einem Vielfachen als Richtungsvektor. Erlaubt sind ganze Zahlen, Brüche wie 3/5 und Dezimalzahlen wie 0,6.</p>'
     : t.typ === 'ebene' ? '<p class="muted">Schreibe die Gleichung in Koordinatenform, zum Beispiel <code>2x1 - x2 + 3x3 = 4</code>. Gleichwertige Gleichungen (auch umgestellt oder mit anderem Faktor) zählen. Brüche schreibst du mit /.</p>'
@@ -52,11 +54,12 @@
     : t.typ === 'vektor' ? vektorOk(t, v)
     : t.typ === 'gerade' ? geradeOk(t.richtig, v)
     : t.typ === 'ebene' ? ebeneOk(t.richtig, v)
+    : t.typ === 'funktion' ? LernLab.term.gleich(v, t.richtig, { punkte: t.punkte, parameter: ['c'] })   // c als Parameter: „+ C“ zählt hier nicht
     : t.typ === 'term' ? LernLab.term.istStammfunktion(v, t.richtig, t.punkte)
     : t.typ === 'zahl' ? Math.abs(num(v) - t.richtig) <= (t.toleranz || 0) + 1e-9
     : t.richtig.map(norm).includes(norm(v));
   const loesung = t => t.loesungTeX ? '$' + t.loesungTeX + '$' : t.typ === 'auswahl' ? t.optionen[t.richtig]
-    : t.typ === 'term' ? t.richtig
+    : t.typ === 'term' || t.typ === 'funktion' ? t.richtig
     : t.typ === 'zahl' ? String(t.richtig).replace('.', ',') + (t.einheit ? ' ' + t.einheit : '')
     : t.typ === 'gerade' || t.typ === 'ebene' ? '(Lösung fehlt)'
     : t.typ === 'vektor' ? '(' + t.richtig.map(x => String(x).replace('.', ',')).join(' | ') + ')' : t.richtig[0];
@@ -98,7 +101,7 @@
     } else if (t.typ === 'ebene') {
       eingabe = `<label class="visually-hidden" for="a">Ebenengleichung in Koordinatenform</label><div class="row"><span>E:</span><input id="a" name="a" type="text" class="ebene" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="2x1 - x2 + 3x3 = 4"></div>${hilfe(t)}`;
     } else {
-      eingabe = `<label class="visually-hidden" for="a">Deine Antwort</label><div class="row">${t.typ === 'term' ? '<span>F(x) =</span>' : ''}<input id="a" name="a" type="text" class="${t.typ}" ${t.typ === 'zahl' && !t.exakt ? 'inputmode="decimal"' : ''} spellcheck="false" autocapitalize="off" autocomplete="off">${t.einheit ? `<span>${esc(t.einheit)}</span>` : ''}</div>${hilfe(t)}`;
+      eingabe = `<label class="visually-hidden" for="a">Deine Antwort</label><div class="row">${t.typ === 'term' ? '<span>F(x) =</span>' : t.typ === 'funktion' ? `<span>${esc(t.links || 'f(x)')} =</span>` : ''}<input id="a" name="a" type="text" class="${t.typ === 'funktion' ? 'term' : t.typ}" ${t.typ === 'zahl' && !t.exakt ? 'inputmode="decimal"' : ''} spellcheck="false" autocapitalize="off" autocomplete="off">${t.einheit ? `<span>${esc(t.einheit)}</span>` : ''}</div>${hilfe(t)}`;
     }
     root.innerHTML = `<p class="muted">Aufgabe ${run.i + 1} von ${n}${t.teil ? ' · Teilaufgabe ' + t.teil + ')' : ''}</p>${t.kontext ? `<div class="kontext">${esc(t.kontext)}</div>` : ''}<h2 id="f-titel" tabindex="-1">${t.teil ? esc(t.teil) + ') ' : ''}${esc(t.frage)}</h2>${bild(t)}
       <form id="f" novalidate>${eingabe}<div class="row"><button class="btn" id="ok" type="submit">Prüfen</button>
@@ -131,13 +134,14 @@
     }
     if (v === undefined || String(v).trim() === '') { fb.innerHTML = '<p class="feedback nok">Gib zuerst eine Antwort ein.</p>'; return; }
     if (t.typ === 'zahl' && isNaN(num(v))) { fb.innerHTML = '<p class="feedback nok">Das ist keine Zahl. Schreibe zum Beispiel 3,5.</p>'; return; }
-    if (t.typ === 'term') { try { LernLab.term.parse(v); } catch (e) { fb.innerHTML = `<p class="feedback nok">Das kann ich nicht lesen: ${esc(e.message)}. Prüfe Klammern und Schreibweise.</p>`; return; } }
+    if (t.typ === 'term' || t.typ === 'funktion') { try { LernLab.term.parse(v); } catch (e) { fb.innerHTML = `<p class="feedback nok">Das kann ich nicht lesen: ${esc(e.message)}. Prüfe Klammern und Schreibweise.</p>`; return; } }
     const vz = t.typ === 'vektor' ? v.map(num) : t.typ === 'gerade' ? { p: v.p.map(num), u: v.u.map(num) } : t.typ === 'ebene' ? E : v, ok = korrekt(t, vz);
     if (t.erzeugt) ok ? schwachGen.delete(t.familie) : schwachGen.add(t.familie); else ok ? schwach.delete(t.id) : schwach.add(t.id);
     if (ok) run.punkte++; else run.falsch.push(t);
     f.querySelectorAll('input').forEach(i => i.disabled = true);
     let diag = '';   // typischer Fehler erkannt?
     if (!ok && t.typ === 'zahl' && t.diagnosen) { const w = num(v), h = t.diagnosen.find(x => Math.abs(w - x.wert) <= Math.max(1e-9, Math.abs(x.wert) * 0.01)); if (h) diag = `<p class="muted"><strong>Möglicher Fehler:</strong> ${esc(h.text)}</p>`; }
+    else if (!ok && t.typ === 'funktion') { const h = (t.diagnosen || []).find(x => LernLab.term.gleich(v, x.term, { punkte: t.punkte })); if (h) diag = `<p class="muted"><strong>Möglicher Fehler:</strong> ${esc(h.text)}</p>`; }
     else if (!ok && t.typ === 'vektor' && t.diagnosen) { const h = t.diagnosen.find(x => x.vektor.every((c, i) => Math.abs(vz[i] - c) <= Math.max(1e-9, Math.abs(c) * 0.01, t.toleranz || 0.005))); if (h) diag = `<p class="muted"><strong>Möglicher Fehler:</strong> ${esc(h.text)}</p>`; }
     else if (!ok && t.typ === 'gerade') { const t1 = diagGerade(t, vz); if (t1) diag = `<p class="muted"><strong>Möglicher Fehler:</strong> ${esc(t1)}</p>`; }
     else if (!ok && t.typ === 'ebene') { const t1 = diagEbene(t, vz); if (t1) diag = `<p class="muted"><strong>Möglicher Fehler:</strong> ${esc(t1)}</p>`; }
@@ -187,7 +191,7 @@
     document.querySelector('.app-layout').classList.add('einspaltig');
     root.innerHTML = `<div class="row noprint"><button class="btn" type="button" onclick="print()">Drucken</button></div>
       <h2>${mitLoesung ? 'Lösungen' : 'Arbeitsblatt'}</h2><p>Name: ______________________ Datum: ____________</p>
-      <ol class="ab">${tasks.map(t => `<li>${esc(t.frage)}${bild(t)}${t.typ === 'auswahl' ? '<ul class="ab-opt">' + t.optionen.map(o => `<li>${esc(o)}</li>`).join('') + '</ul>' : t.typ === 'gerade' ? '<br>g: x = (&nbsp;' + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;|&nbsp;'.repeat(2) + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;) + λ · (&nbsp;' + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;|&nbsp;'.repeat(2) + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;)' : t.typ === 'ebene' ? '<br>E: <span class="ab-line" style="min-width:12rem"></span>' : t.typ === 'vektor' ? '<br>(&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;|&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;|&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;)' : '<br>' + (t.typ === 'term' ? 'F(x) = ' : '') + '<span class="ab-line"></span> ' + esc(t.einheit || '')}${mitLoesung ? `<div class="ab-lsg">Lösung: ${esc(loesung(t))}</div>` : ''}</li>`).join('')}</ol>`;
+      <ol class="ab">${tasks.map(t => `<li>${esc(t.frage)}${bild(t)}${t.typ === 'auswahl' ? '<ul class="ab-opt">' + t.optionen.map(o => `<li>${esc(o)}</li>`).join('') + '</ul>' : t.typ === 'gerade' ? '<br>g: x = (&nbsp;' + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;|&nbsp;'.repeat(2) + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;) + λ · (&nbsp;' + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;|&nbsp;'.repeat(2) + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;)' : t.typ === 'ebene' ? '<br>E: <span class="ab-line" style="min-width:12rem"></span>' : t.typ === 'vektor' ? '<br>(&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;|&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;|&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;)' : '<br>' + (t.typ === 'term' ? 'F(x) = ' : t.typ === 'funktion' ? esc(t.links || 'f(x)') + ' = ' : '') + '<span class="ab-line"></span> ' + esc(t.einheit || '')}${mitLoesung ? `<div class="ab-lsg">Lösung: ${esc(loesung(t))}</div>` : ''}</li>`).join('')}</ol>`;
     mathe(root);
   }
 

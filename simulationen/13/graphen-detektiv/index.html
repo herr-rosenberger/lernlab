@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graphen-Detektiv – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Graphen-Detektiv</h1>
+    <p>Schließe vom Graphen einer Funktion auf den Graphen ihrer Integralfunktion und umgekehrt. Lehrplanbezug: Integralfunktion, Flächenbilanz, Zusammenhang der Graphen.</p>
+  </div>
+  <div class="app-layout">
+    <section class="panel stage" aria-label="Darstellung und Auswertung">
+      <div class="seg" id="reiter" role="group" aria-label="Übung wählen"><button type="button" data-tab="zuordnen">1 Zuordnen</button><button type="button" data-tab="skizze">2 Skizzieren</button><button type="button" data-tab="urteil">3 Argumentieren</button></div>
+      <canvas id="geg" role="img"></canvas>
+      <div data-bereich="zuordnen"><div class="pad"><p id="frage"></p><div class="gd-wahl" id="wahl"></div></div></div>
+      <div data-bereich="skizze"><canvas id="sk" tabindex="0" role="application" aria-label="Zeichenfläche für die Integralfunktion. Mit den Pfeiltasten links und rechts wählst du einen Punkt, mit oben und unten verschiebst du ihn." style="touch-action:none;cursor:ns-resize"></canvas></div>
+      <div data-bereich="urteil"><div class="pad" id="aussagen"></div></div>
+      <div class="pad"><div id="aus" aria-live="polite"></div></div>
+    </section>
+    <aside class="panel" aria-label="Einstellungen">
+      <div data-bereich="zuordnen"><h2>Zuordnen</h2><div class="field"><label for="richtung">Gegeben ist der Graph von</label><select id="richtung"><option value="fJ">f, gesucht ist J</option><option value="Jf">J, gesucht ist f</option></select></div><p class="muted">J ist die Integralfunktion von f zur unteren Grenze a.</p></div>
+      <div data-bereich="skizze"><h2>Skizzieren</h2><p>Oben siehst du den Graphen von f. Ziehe unten die neun Punkte so, dass der Graph der Integralfunktion J entsteht.</p><p class="muted">Tipp: Zähle Kästchen, um die Flächeninhalte abzuschätzen. Mit der Tastatur: ← → wählt einen Punkt, ↑ ↓ verschiebt ihn.</p><p id="punkt" class="muted" aria-live="polite"></p>
+        <div class="aktionen"><button class="btn" type="button" id="pruef">Prüfen</button><button class="btn ghost" type="button" id="loes">Lösung zeigen</button></div></div>
+      <div data-bereich="urteil"><h2>Argumentieren</h2><p>Entscheide nur mit dem Graphen von f, welche Aussagen über die Integralfunktion J stimmen.</p></div>
+      <div class="aktionen"><button class="btn" type="button" id="neu">Neuer Graph</button></div>
+      <p id="stand" class="muted" aria-live="polite"></p>
+      <details class="merk"><summary>Merkhilfe</summary><div class="regeln"><div class="regel"><p>Integralfunktion von f zur unteren Grenze a:</p>$$J(x)=\int_a^x f(t)\,dt,\quad J'(x)=f(x)$$</div><div class="regel"><ul><li>$J(a)=0$</li><li>$f>0$: $J$ steigt, $f<0$: $J$ fällt</li><li>$f$ wechselt das Vorzeichen: $J$ hat eine Extremstelle</li><li>$f$ hat eine Extremstelle: $J$ hat eine Wendestelle</li><li>Links von $a$ dreht sich das Vorzeichen der Flächenbilanz um.</li></ul></div></div></details>
+    </aside>
+  </div>
+
+    <script src="../../../js/math.js"></script>
+    <script src="../../../js/plot.js"></script>
+    <script src="../../../js/analysis.js"></script>
+    <script src="../../../js/labor.js"></script>
+    <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

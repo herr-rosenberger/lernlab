@@ -1,0 +1,250 @@
+{
+ "aufgaben": [
+  {
+   "id": "f1",
+   "typ": "zahl",
+   "frage": "Berechne den Inhalt der Fläche, die die Graphen von $f(x)=x^2$ und $g(x)=x+2$ einschließen.",
+   "richtig": 4.5,
+   "toleranz": 0.005,
+   "erklaerung": "Schnittstellen: $x^2=x+2$ liefert $x=-1$ und $x=2$. $\\int_{-1}^{2}(x+2-x^2)\\,dx=\\left[\\frac{x^2}{2}+2x-\\frac{x^3}{3}\\right]_{-1}^{2}=4{,}5$.",
+   "einheit": "FE",
+   "hinweis": "Bestimme zuerst die Schnittstellen der beiden Graphen."
+  },
+  {
+   "id": "f2",
+   "typ": "zahl",
+   "frage": "Berechne den Inhalt der Fläche, die der Graph von $f(x)=x^3-4x$ mit der $x$-Achse einschließt.",
+   "richtig": 8,
+   "toleranz": 0.005,
+   "erklaerung": "Nullstellen: $-2$, $0$ und $2$. $\\int_{-2}^{0}f(x)\\,dx=4$ und $\\int_{0}^{2}f(x)\\,dx=-4$. Der Flächeninhalt ist $4+4=8$.",
+   "einheit": "FE",
+   "hinweis": "Zerlege die Fläche an den Nullstellen.",
+   "diagnosen": [
+    {
+     "wert": 0,
+     "text": "Das ist die Flächenbilanz. Die Teilflächen heben sich im Integral auf, für den Inhalt musst du die Beträge addieren."
+    },
+    {
+     "wert": 4,
+     "text": "Das ist nur eine der beiden Teilflächen."
+    }
+   ]
+  },
+  {
+   "id": "f3",
+   "typ": "zahl",
+   "frage": "Die Graphen von $f(x)=e^x$ und $g(x)=1$ sowie die Gerade $x=1$ begrenzen eine Fläche. Berechne ihren Inhalt.",
+   "richtig": 0.71828,
+   "toleranz": 0.005,
+   "erklaerung": "Schnittstelle: $e^x=1$ für $x=0$. $\\int_0^1(e^x-1)\\,dx=[e^x-x]_0^1=e-2\\approx0{,}72$.",
+   "einheit": "FE",
+   "exakt": true,
+   "loesungTeX": "e-2\\approx0{,}72"
+  },
+  {
+   "id": "f4",
+   "typ": "auswahl",
+   "frage": "Zwischen $x=0$ und $x=6$ gilt $\\int_0^6 f(x)\\,dx=0$. Was folgt daraus?",
+   "optionen": [
+    "Die Flächen über und unter der $x$-Achse sind in diesem Bereich gleich groß.",
+    "$f(x)=0$ für alle $x$ zwischen 0 und 6.",
+    "Der Graph ist punktsymmetrisch.",
+    "Der Graph schließt mit der $x$-Achse keine Fläche ein."
+   ],
+   "richtig": 0,
+   "erklaerung": "Das Integral ist die Flächenbilanz. Sie ist null, wenn sich positive und negative Anteile ausgleichen.",
+   "optionHinweise": [
+    "",
+    "Das wäre nur ein Sonderfall. Zum Beispiel hat auch $\\sin$ über eine volle Periode das Integral 0.",
+    "Symmetrie ist eine mögliche Ursache, aber nicht nötig.",
+    "Es kann durchaus Flächen geben, sie gleichen sich nur in der Bilanz aus."
+   ]
+  },
+  {
+   "id": "r1",
+   "typ": "zahl",
+   "frage": "Der Graph von $f(x)=2\\sqrt{x}$ rotiert für $0\\le x\\le 3$ um die $x$-Achse. Berechne das Volumen.",
+   "richtig": 56.54867,
+   "toleranz": 0.01,
+   "erklaerung": "$V=\\pi\\int_0^3 4x\\,dx=\\pi[2x^2]_0^3=18\\pi\\approx56{,}55$.",
+   "einheit": "VE",
+   "exakt": true,
+   "loesungTeX": "18\\pi\\approx56{,}55",
+   "hinweis": "Quadriere zuerst: $(2\\sqrt{x})^2=4x$.",
+   "diagnosen": [
+    {
+     "wert": 18,
+     "text": "Der Faktor $\\pi$ fehlt."
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "typ": "zahl",
+   "frage": "Eine Vase entsteht, wenn der Graph von $f(x)=\\frac{1}{10}x^2+2$ für $0\\le x\\le 10$ um die $x$-Achse rotiert (Längen in cm). Berechne ihr Fassungsvermögen.",
+   "richtig": 1172.86129,
+   "toleranz": 1.5,
+   "erklaerung": "$(f(x))^2=\\frac{x^4}{100}+\\frac{2}{5}x^2+4$. $V=\\pi\\left[\\frac{x^5}{500}+\\frac{2}{15}x^3+4x\\right]_0^{10}=\\pi\\left(200+\\frac{400}{3}+40\\right)=\\frac{1120}{3}\\pi\\approx1173$.",
+   "einheit": "cm³",
+   "exakt": true,
+   "loesungTeX": "\\frac{1120}{3}\\pi\\approx1173",
+   "hinweis": "Binomische Formel beim Quadrieren nicht vergessen."
+  },
+  {
+   "id": "r3",
+   "typ": "auswahl",
+   "frage": "Welcher Körper entsteht, wenn der Graph von $f(x)=\\sqrt{9-x^2}$ um die $x$-Achse rotiert?",
+   "optionen": [
+    "eine Kugel mit Radius 3",
+    "eine Kugel mit Radius 9",
+    "ein Kegel mit Höhe 3",
+    "ein Zylinder mit Radius 3"
+   ],
+   "richtig": 0,
+   "erklaerung": "Aus $y=\\sqrt{9-x^2}$ folgt $x^2+y^2=9$. Der Graph ist ein Halbkreis mit Radius 3.",
+   "optionHinweise": [
+    "",
+    "Im Term steht $r^2=9$, also ist $r=3$.",
+    "Für einen Kegel müsste der Graph eine Strecke sein, die auf der $x$-Achse beginnt.",
+    "Für einen Zylinder müsste $f$ konstant sein."
+   ]
+  },
+  {
+   "id": "u1",
+   "typ": "zahl",
+   "frage": "Berechne $\\int_1^{\\infty}\\frac{6}{x^3}\\,dx$.",
+   "richtig": 3,
+   "toleranz": 0.005,
+   "erklaerung": "$\\left[-\\frac{3}{x^2}\\right]_1^b=3-\\frac{3}{b^2}\\to3$ für $b\\to\\infty$.",
+   "exakt": true,
+   "hinweis": "Rechne zuerst mit der oberen Grenze $b$ und lasse dann $b$ gegen unendlich gehen."
+  },
+  {
+   "id": "u2",
+   "typ": "auswahl",
+   "frage": "Warum hat $\\int_1^{\\infty}\\frac1x\\,dx$ keinen endlichen Wert?",
+   "optionen": [
+    "Weil $\\ln b$ für $b\\to\\infty$ über alle Grenzen wächst.",
+    "Weil $\\frac1x$ nicht gegen null geht.",
+    "Weil $\\frac1x$ keine Stammfunktion hat.",
+    "Weil unendlich lange Flächen nie einen endlichen Inhalt haben."
+   ],
+   "richtig": 0,
+   "erklaerung": "$\\int_1^b\\frac1x\\,dx=\\ln b$, und $\\ln b$ wird größer als jede Zahl.",
+   "optionHinweise": [
+    "",
+    "$\\frac1x$ geht gegen null, aber zu langsam.",
+    "$\\ln|x|$ ist eine Stammfunktion.",
+    "$\\int_1^{\\infty}\\frac{1}{x^2}\\,dx=1$ ist ein Gegenbeispiel."
+   ]
+  },
+  {
+   "id": "b1",
+   "typ": "zahl",
+   "frage": "In ein Becken mit 200 Litern Inhalt fließt Wasser mit der Rate $r(t)=30-0{,}6t$ (in Liter pro Minute, $t$ in Minuten). Wie viel Wasser ist nach 20 Minuten im Becken?",
+   "richtig": 680,
+   "toleranz": 0.5,
+   "erklaerung": "$\\int_0^{20}(30-0{,}6t)\\,dt=[30t-0{,}3t^2]_0^{20}=600-120=480$. Mit dem Anfangsbestand: $200+480=680$ Liter.",
+   "einheit": "Liter",
+   "diagnosen": [
+    {
+     "wert": 480,
+     "text": "Das ist nur die Gesamtänderung. Der Anfangsbestand kommt noch dazu."
+    },
+    {
+     "wert": 18,
+     "text": "Das ist die Rate nach 20 Minuten, nicht der Bestand."
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "typ": "auswahl",
+   "frage": "$w(t)$ beschreibt die Wachstumsgeschwindigkeit einer Pflanze in cm pro Tag. Was bedeutet $\\int_{10}^{20}w(t)\\,dt=15$?",
+   "optionen": [
+    "Die Pflanze wächst zwischen Tag 10 und Tag 20 um 15 cm.",
+    "Die Pflanze ist am Tag 20 genau 15 cm hoch.",
+    "Die Pflanze wächst 15 cm pro Tag.",
+    "Die Wachstumsgeschwindigkeit nimmt um 15 cm pro Tag zu."
+   ],
+   "richtig": 0,
+   "erklaerung": "Das Integral einer Änderungsrate ist die Gesamtänderung im Intervall.",
+   "optionHinweise": [
+    "",
+    "Dafür müsste man die Höhe am Tag 10 kennen.",
+    "Die Einheit passt nicht: Das Integral hat die Einheit cm, nicht cm pro Tag.",
+    "Das wäre die Änderung $w(20)-w(10)$."
+   ]
+  },
+  {
+   "id": "j1",
+   "typ": "funktion",
+   "links": "J(x)",
+   "frage": "Gib einen integralfreien Term an: $J(x)=\\int_1^x (2t+3)\\,dt$.",
+   "richtig": "x^2+3x-4",
+   "loesungTeX": "J(x)=x^2+3x-4",
+   "erklaerung": "$J(x)=[t^2+3t]_1^x=x^2+3x-4$. Probe: $J(1)=0$.",
+   "diagnosen": [
+    {
+     "term": "x^2+3x",
+     "text": "Das ist eine Stammfunktion, aber $J(1)$ muss 0 sein. Ziehe den Wert an der unteren Grenze ab."
+    }
+   ],
+   "modell": {
+    "f": "2x+3",
+    "von": 1
+   }
+  },
+  {
+   "id": "j2",
+   "typ": "auswahl",
+   "frage": "Welche Aussage über Integralfunktionen und Stammfunktionen ist richtig?",
+   "optionen": [
+    "Jede Integralfunktion einer stetigen Funktion $f$ ist eine Stammfunktion von $f$.",
+    "Jede Stammfunktion von $f$ ist auch eine Integralfunktion von $f$.",
+    "Eine Funktion $f$ hat genau eine Integralfunktion.",
+    "Integralfunktionen haben nie Nullstellen."
+   ],
+   "richtig": 0,
+   "erklaerung": "Nach dem Hauptsatz gilt $J'(x)=f(x)$. Die Umkehrung stimmt nicht immer: $F(x)=x^2+1$ ist eine Stammfunktion von $f(x)=2x$, hat aber keine Nullstelle und ist deshalb keine Integralfunktion von $f$.",
+   "optionHinweise": [
+    "",
+    "Eine Integralfunktion hat an der unteren Grenze immer eine Nullstelle. $F(x)=x^2+1$ hat keine.",
+    "Zu jeder unteren Grenze gehört eine eigene Integralfunktion.",
+    "An der unteren Grenze ist der Wert immer 0."
+   ]
+  },
+  {
+   "id": "j3",
+   "typ": "auswahl",
+   "frage": "$f$ hat bei $x=2$ eine Nullstelle mit Vorzeichenwechsel von plus nach minus. Was gilt für jede Integralfunktion $J$ von $f$?",
+   "optionen": [
+    "$J$ hat bei $x=2$ einen Hochpunkt.",
+    "$J$ hat bei $x=2$ einen Tiefpunkt.",
+    "$J$ hat bei $x=2$ eine Nullstelle.",
+    "$J$ hat bei $x=2$ eine Wendestelle."
+   ],
+   "richtig": 0,
+   "erklaerung": "$J'=f$ wechselt von plus nach minus: $J$ steigt erst und fällt dann.",
+   "optionHinweise": [
+    "",
+    "Dafür müsste $f$ von minus nach plus wechseln.",
+    "Eine Nullstelle hat $J$ sicher nur an der unteren Grenze.",
+    "Wendestellen von $J$ liegen bei den Extremstellen von $f$."
+   ]
+  },
+  {
+   "id": "g1",
+   "typ": "zahl",
+   "frage": "Für welche Zahl $b>0$ gilt $\\int_0^b 3x^2\\,dx=64$?",
+   "richtig": 4,
+   "toleranz": 0.005,
+   "erklaerung": "$\\int_0^b 3x^2\\,dx=b^3$. Aus $b^3=64$ folgt $b=4$.",
+   "hinweis": "Berechne das Integral mit $b$ als Grenze und löse dann die Gleichung."
+  }
+ ],
+ "generator": {
+  "skript": "generator.js",
+  "anteil": 0.6
+ }
+}

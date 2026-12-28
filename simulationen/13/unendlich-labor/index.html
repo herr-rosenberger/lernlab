@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unendlich-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Unendlich-Labor</h1>
+    <p>Kann eine Fläche, die niemals endet, einen endlichen Inhalt haben? Schiebe die Grenze immer weiter und beobachte das Integral. Lehrplanbezug: uneigentliche Integrale.</p>
+  </div>
+  <div class="app-layout">
+    <section class="panel stage" aria-label="Darstellung und Auswertung">
+      <div class="seg" id="reiter" role="group" aria-label="Versuch wählen"><button type="button" data-tab="weit">1 Grenze gegen unendlich</button><button type="button" data-tab="pol">2 Rand an einer Polstelle</button><button type="button" data-tab="horn">3 Endloses Horn</button></div>
+      <canvas id="fl" role="img"></canvas>
+      <canvas id="gr" role="img"></canvas>
+      <div class="pad"><div id="aus" aria-live="polite"></div></div>
+    </section>
+    <aside class="panel" aria-label="Einstellungen">
+      <div data-bereich="weit"><h2>Einstellungen</h2><div class="field"><label for="fn">Funktion</label><select id="fn"><option value="pot">1/x^k, Start bei x = 1</option><option value="exp">e^(−kx), Start bei x = 0</option><option value="gl">2x · e^(−x²), Start bei x = 0</option></select></div></div>
+      <div data-bereich="pol"><h2>Einstellungen</h2><p>f(x) = 1/x<sup>k</sup> auf ]0; 1]. Bei x = 0 liegt eine Polstelle.</p></div>
+      <div data-bereich="weit pol"><div id="kfeld"><div class="field"><label for="k">Exponent k <output id="kO"></output></label><input id="k" type="range" min="0.25" max="3" step="0.25" value="2"></div></div></div>
+      <div data-bereich="horn"><h2>Einstellungen</h2><p>Der Graph von f(x) = 1/x rotiert ab x = 1 um die x-Achse. Es entsteht ein Horn, das nie aufhört.</p></div>
+      <div class="field"><label for="g">Grenze <output id="gO"></output></label><input id="g" type="range" min="0" max="6" step="0.05" value="0.6"></div>
+      <details class="merk"><summary>So rechnest du</summary><div class="regeln"><div class="regel"><p>Rechne zuerst mit einer festen Grenze und bilde dann den Grenzwert:</p>$$\int_1^{\infty}\frac{1}{x^2}\,dx=\lim_{b\to\infty}\left[-\frac1x\right]_1^b=\lim_{b\to\infty}\left(1-\frac1b\right)=1$$</div><div class="regel"><p>Existiert kein endlicher Grenzwert, dann hat das uneigentliche Integral keinen Wert.</p></div></div></details>
+    </aside>
+  </div>
+  <section class="panel" aria-label="Forschungsaufträge" style="margin-bottom:3rem"><h2>Forschungsaufträge</h2>
+    <div data-bereich="weit" id="a1"></div><div data-bereich="pol" id="a2"></div><div data-bereich="horn" id="a3"></div></section>
+    <script src="../../../js/math.js"></script>
+    <script src="../../../js/plot.js"></script>
+    <script src="../../../js/analysis.js"></script>
+    <script src="../../../js/labor.js"></script>
+    <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

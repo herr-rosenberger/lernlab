@@ -30,3 +30,7 @@ Gleichungen eintippen: Aufgabentyp `"gerade"` (`richtig: {p:[x,y,z], u:[x,y,z]}`
 Raum und Vektoren, Ergänzung: `LernLab.vektor.spurgeradenEbene(E)` liefert die Schnittgeraden einer Ebene mit den Koordinatenebenen, `LernLab.raum3d` kennt zusätzlich das Objekt `{t:'polygon', punkte:[…]}`. Beispiel: `simulationen/13/ebenen-im-raum`.
 Labor-Simulationen mit mehreren Versuchen: `js/labor.js` liefert Reiter (`data-tab`, `data-bereich`), Forschungsaufträge mit Selbstkontrolle (`LernLab.labor.auftraege`) und Achsenbeschriftungen für `js/plot.js`. Beispiel: `simulationen/13/streu-labor`.
 Standardmodell: `js/teilchen.js` enthält Teilchendaten, den Hadronen-Baukasten (`hadron`) und die Prüfung von Reaktionen mit Erhaltungssätzen (`pruefe`). Es wird von `simulationen/13/teilchen-baukasten` und dem Generator von `lernapps/13/standardmodell` genutzt.
+
+**Analysis:** `js/analysis.js` (`LernLab.analysis`) liefert Ableitung, Integral, Integralfunktion, Flächeninhalt, Nullstellen, Extrem- und Wendestellen, Polynome und Rotationsvolumen, im Browser und in Node. `js/term.js` liest Terme auch mit Parametern: `LernLab.term.parse("a*x^2+k", ["a", "k"])(x, {a: 2, k: 1})`, und vergleicht Terme mit `LernLab.term.gleich`.
+
+**Aufgabentyp `funktion`:** Schüler tippen einen Funktionsterm ein, jeder gleichwertige Term zählt. Felder: `richtig`, `links` (z. B. `J(x)`), `loesungTeX`, `diagnosen: [{term, text}]` und für die Gegenprobe `modell: {f, von}`.

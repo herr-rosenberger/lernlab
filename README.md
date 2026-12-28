@@ -20,8 +20,13 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 
 | Art | App | Inhalt |
 |---|---|---|
+| Simulation | [Bestands-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/13/bestands-labor/) | Bestimmtes Integral als Gesamtänderung: Bestand aus der Änderungsrate, Weg aus der Geschwindigkeit |
+| Simulation | [Graphen-Detektiv](https://herr-rosenberger.github.io/lernlab/simulationen/13/graphen-detektiv/) | Integralfunktion: Zusammenhang der Graphen von Integranden- und Integralfunktion |
 | Simulation | [Fläche und Integralfunktion](https://herr-rosenberger.github.io/lernlab/simulationen/13/integralfunktion/) | Integralrechnung: bestimmtes Integral, Integralfunktion, Hauptsatz |
 | Simulation | [Ober- und Untersummen](https://herr-rosenberger.github.io/lernlab/simulationen/13/ober-untersumme/) | Integralrechnung: Näherung durch Rechtecke, Einführung des Integrals |
+| Simulation | [Rotationskörper-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/13/rotationskoerper-labor/) | Volumen eines Körpers, der durch Rotation eines Funktionsgraphen um die x-Achse entsteht |
+| Simulation | [Unendlich-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/13/unendlich-labor/) | Uneigentliche Integrale: unbegrenzte Intervalle und Polstellen, Grenzwert der Integralfunktion |
+| Lern-App | [Flächen, Volumen und Bestand](https://herr-rosenberger.github.io/lernlab/lernapps/13/integral-anwenden/) | Bestimmtes Integral anwenden: Flächen, Rotationsvolumen, uneigentliche Integrale, Gesamtänderung, Integralfunktion |
 | Lern-App | [Stammfunktionen und Integrale üben](https://herr-rosenberger.github.io/lernlab/lernapps/13/integrale-ueben/) | Integralrechnung: Stammfunktionen, bestimmtes Integral, Integrationsregeln |
 
 #### M13 3 Geraden und Ebenen im Raum

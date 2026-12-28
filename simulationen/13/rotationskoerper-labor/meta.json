@@ -1,0 +1,14 @@
+{
+ "titel": "Rotationskörper-Labor",
+ "fach": "Mathematik",
+ "lehrplanBezug": "Volumen eines Körpers, der durch Rotation eines Funktionsgraphen um die x-Achse entsteht",
+ "lehrplanThema": "M13 1 Flächeninhalt und bestimmtes Integral",
+ "kurzbeschreibung": "Rotationskörper in 3D: mit Zylinderscheiben annähern, die Volumenformel verstehen und Gefäße füllen.",
+ "tags": [
+  "Rotationskörper",
+  "Volumen",
+  "Integral",
+  "3D"
+ ],
+ "dauerMin": 25
+}
