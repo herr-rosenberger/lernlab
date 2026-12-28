@@ -380,4 +380,4 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 #stoffe{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.75rem}
 #stoffe .btn[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:1px}
 #protokoll{overflow-x:auto}
-@media (max-width:600px){#protokoll .tabelle th,#protokoll .tabelle td{padding:.4rem .35rem;font-size:.85rem}}
+@media (max-width:600px){#protokoll .tabelle th,#protokoll .tabelle td{padding:.35rem .25rem;font-size:.78rem;white-space:normal}}

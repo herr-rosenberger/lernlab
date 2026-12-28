@@ -27,7 +27,7 @@
   const mk = (tag, a, p) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); if (p) p.appendChild(n); return n; };
   const strom = s => U / (RL + s.R);
   const art = I => I >= 0.05 ? 'guter Leiter' : I >= 0.0003 ? 'schlechter Leiter' : 'Isolator';
-  const iText = I => I < 1e-6 ? 'praktisch 0 A' : I < 0.1 ? `${fmt(I * 1000, I < 0.01 ? 2 : 1)} mA` : `${fmt(I, 3)} A`;
+  const iText = I => I < 1e-6 ? '≈ 0 A' : I < 0.1 ? `${fmt(I * 1000, I < 0.01 ? 2 : 1)} mA` : `${fmt(I, 3)} A`;
   const ist = I => I >= 0.0003 ? 'Leiter' : 'Isolator';
 
   function kreis() {
@@ -99,7 +99,7 @@
     $('warum').innerHTML = `<p><b>Warum?</b> ${s.w}</p>`;
   }
   function protokoll() {
-    $('protokoll').innerHTML = state.log.length ? `<table class="tabelle"><thead><tr><th scope="col">Stoff</th><th scope="col">Vermutung</th><th scope="col">Stromstärke</th><th scope="col">Ergebnis</th></tr></thead><tbody>` +
+    $('protokoll').innerHTML = state.log.length ? `<table class="tabelle"><thead><tr><th scope="col">Stoff</th><th scope="col">Tipp</th><th scope="col">Strom</th><th scope="col">Ergebnis</th></tr></thead><tbody>` +
       state.log.map(e => `<tr><th scope="row">${e.n}</th><td>${e.tipp ? e.tipp + (e.tipp === ist(e.I) ? ' ✓' : ' ✗') : '–'}</td><td>${iText(e.I)}</td><td>${e.art}</td></tr>`).join('') + '</tbody></table>'
       : '<p class="muted">Noch nichts geprüft.</p>';
   }
