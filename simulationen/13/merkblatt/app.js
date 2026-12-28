@@ -94,6 +94,7 @@
   ];
   let abfrage = false, filter = '';
   const norm = s => s.toLowerCase().replace(/\$[^$]*\$/g, ' ').replace(/\\[a-z]+/g, ' ');
+  const lt = s => String(s).replace(/</g, '&lt;');
   const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
   function bau() {
     const blatt = $('blatt'); blatt.innerHTML = ''; let n = 0;
@@ -104,8 +105,8 @@
       const sec = el('section', 'ms'); sec.id = 'ab-' + id; sec.appendChild(el('h2', '', titel));
       hit.forEach(([t, fs, h]) => {
         n++; const box = el('div', 'regel me'); box.appendChild(el('p', '', '<strong>' + t + '</strong>'));
-        const fb = el('div', 'me-formel'); fs.forEach(f => fb.appendChild(el('p', 'me-f', '$$' + f + '$$')));
-        if (h) fb.appendChild(el('p', 'me-h muted', h));
+        const fb = el('div', 'me-formel'); fs.forEach(f => fb.appendChild(el('p', 'me-f', '$$' + lt(f) + '$$')));
+        if (h) fb.appendChild(el('p', 'me-h muted', lt(h)));
         if (abfrage) { fb.hidden = true; const b = el('button', 'btn ghost noprint', 'Aufdecken'); b.type = 'button'; b.onclick = () => { fb.hidden = !fb.hidden; b.textContent = fb.hidden ? 'Aufdecken' : 'Verdecken'; if (!fb.hidden && LernLab.mathe) LernLab.mathe(fb); }; box.appendChild(b); }
         box.appendChild(fb); sec.appendChild(box);
       });
@@ -115,7 +116,7 @@
     if (fh.length) {
       const sec = el('section', 'ms'); sec.id = 'ab-begr'; sec.appendChild(el('h2', '', 'Fachbegriffe'));
       const dl = el('dl', 'me-dl');
-      fh.forEach(([b, d]) => { n++; dl.appendChild(el('dt', '', b)); const dd = el('dd', '', d); if (abfrage) { dd.hidden = true; const bt = el('button', 'btn ghost noprint', 'Aufdecken'); bt.type = 'button'; bt.onclick = () => { dd.hidden = !dd.hidden; bt.textContent = dd.hidden ? 'Aufdecken' : 'Verdecken'; if (!dd.hidden && LernLab.mathe) LernLab.mathe(dd); }; dl.lastChild.appendChild(document.createTextNode(' ')); dl.lastChild.appendChild(bt); } dl.appendChild(dd); });
+      fh.forEach(([b, d]) => { n++; dl.appendChild(el('dt', '', b)); const dd = el('dd', '', lt(d)); if (abfrage) { dd.hidden = true; const bt = el('button', 'btn ghost noprint', 'Aufdecken'); bt.type = 'button'; bt.onclick = () => { dd.hidden = !dd.hidden; bt.textContent = dd.hidden ? 'Aufdecken' : 'Verdecken'; if (!dd.hidden && LernLab.mathe) LernLab.mathe(dd); }; dl.lastChild.appendChild(document.createTextNode(' ')); dl.lastChild.appendChild(bt); } dl.appendChild(dd); });
       sec.appendChild(dl); blatt.appendChild(sec);
     }
     $('treffer').textContent = n ? n + (n === 1 ? ' Eintrag' : ' Einträge') : 'Kein Eintrag gefunden. Versuche einen anderen Suchbegriff.';

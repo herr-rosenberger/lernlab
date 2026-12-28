@@ -22,3 +22,9 @@ h1{font-size:20pt}.muted,.app-head p{color:#333!important}
 .tabelle th,.tabelle td{border-bottom:1px solid #999!important;color:#000!important}
 .fig details{display:none}
 .qr-voll{display:none!important}
+
+.app-head p{max-width:calc(100% - 3.4cm)}
+.ms h2,h2,h3{break-after:avoid}
+.me{break-inside:avoid}
+#blatt .ms>.me{break-inside:avoid}.me-dl dt{break-after:avoid}.me-f{overflow:visible!important}
+.me{padding:.3rem .6rem;margin-bottom:.35rem}.me .katex-display{margin:.2em 0}

@@ -94,7 +94,7 @@
     { id: 'ebene_kugel_lage', erzeuge() {
       const M = rv(-3, 3), n = pythN(), L = nlen(n), r = ri(2, 7), idx = rnd.int(0, 2), k = idx === 0 ? ri(0, r - 1) : idx === 1 ? r : r + ri(1, 3), E = { n, d: X.qSub(X.dot(n, M), Q(k * L * (k === 0 ? 1 : rnd.pick([1, -1])))) }, K = X.Kugel(M, r);
       return { typ: 'auswahl', frage: `Gegeben sind die Kugel $${kT(K)}$ und die Ebene $E:\\ ${eT(E)}$. Wie liegen Ebene und Kugel zueinander?`, optionen: ['Die Ebene schneidet die Kugel in einem Kreis.', 'Die Ebene berührt die Kugel in genau einem Punkt.', 'Die Ebene und die Kugel haben keinen gemeinsamen Punkt.'], richtig: idx,
-        optionHinweise: [0, 1, 2].map(i => i === idx ? '' : `Berechne den Abstand $d$ des Mittelpunkts von der Ebene und vergleiche ihn mit $r=${r}$: Hier ist $d=${k}$, ${idx === 0 ? 'also $d<r$.' : idx === 1 ? 'also $d=r$.' : 'also $d>r$.'}`),
+        optionHinweise: [0, 1, 2].map(i => i === idx ? '' : `Berechne den Abstand $d$ des Mittelpunkts von der Ebene und vergleiche ihn mit $r=${r}$: Hier ist $d=${k}$, ${idx === 0 ? 'also $d\\lt r$.' : idx === 1 ? 'also $d=r$.' : 'also $d>r$.'}`),
         hinweis: 'Vergleiche den Abstand des Mittelpunkts von der Ebene mit dem Radius.', erklaerung: `$d=\\dfrac{|\\vec{n}\\circ\\overrightarrow{OM}-d_E|}{|\\vec{n}|}=\\dfrac{${qt(X.qAbs(X.qSub(X.dot(n, M), E.d)))}}{${L}}=${k}$, $r=${r}$.`, modell: { art: 'kug_ke_lage', M: fn(M), r, n: fn(n), d: X.qVal(E.d), erw: idx } };
     } },
     { id: 'schnittkreis_radius', erzeuge() {

@@ -70,7 +70,7 @@
         if (r.typ === 'keine') { L.push(`d=${dTex(r.d)}>r=${qt(S.r)}`); H.push(hinweis('$d>r$: Die Ebene hat keinen Punkt mit der Kugel gemeinsam.', true)); fazit = 'Ebene und Kugel haben keinen gemeinsamen Punkt.'; }
         else if (r.typ === 'beruehrt') { L.push(`d=${dTex(r.d)}=r`); H.push(hinweis('$d=r$: Die Ebene berührt die Kugel. Der Berührpunkt ist der Lotfußpunkt von $M$.', true)); L.push(`B${koordQ(r.F)}`); fazit = `Die Ebene ist eine Tangentialebene mit dem Berührpunkt $B${koordQ(r.F)}$.`; }
         else {
-          const rho = X.sqrtQ(r.rho2); L.push(`d=${dTex(r.d)}<r=${qt(S.r)}`); H.push(hinweis('$d<r$: Die Ebene schneidet die Kugel in einem <strong>Schnittkreis</strong>. Sein Mittelpunkt ist der Lotfußpunkt $F$ von $M$ auf $E$.', true));
+          const rho = X.sqrtQ(r.rho2); L.push(`d=${dTex(r.d)}\\lt r=${qt(S.r)}`); H.push(hinweis('$d\\lt r$: Die Ebene schneidet die Kugel in einem <strong>Schnittkreis</strong>. Sein Mittelpunkt ist der Lotfußpunkt $F$ von $M$ auf $E$.', true));
           H.push(ueb('Schritt 3: Mittelpunkt und Radius des Schnittkreises'));
           L.push(`F=M+t\\,\\vec{n}:\\quad F${koordQ(r.F)}`, `\\rho=\\sqrt{r^2-d^2}=\\sqrt{${qt(K.r2)}-${qt(r.d2)}}=\\sqrt{${qt(r.rho2)}}=${dTex(rho)}`);
           fazit = `Schnittkreis mit dem Mittelpunkt $F${koordQ(r.F)}$ und dem Radius $\\rho=${dTex(rho)}$ LE.`;
@@ -80,7 +80,7 @@
         if (l === 'auf') {
           const T = X.tangentialebene(K, S.a); H.push(hinweis('$P$ liegt <strong>auf der Kugel</strong>. Der Radius $\\overrightarrow{MP}$ steht senkrecht auf der Tangentialebene und ist deshalb ihr Normalenvektor.', true), ueb('Tangentialebene in P'));
           L.push(`T:\\ ${tv(pm)}\\circ\\left[\\vec{x}-${tv(S.a)}\\right]=0`, `T:\\ ${X.ebeneKoordTex(T)}`); fazit = `Die Tangentialebene in $P$ lautet $T:\\ ${X.ebeneKoordTex(T)}$.`;
-        } else if (l === 'innen') { H.push(hinweis('$|\\overrightarrow{MP}|<r$: $P$ liegt <strong>innerhalb</strong> der Kugel. Dort gibt es keine Tangentialebene.', true)); fazit = 'P liegt innerhalb der Kugel, es gibt keine Tangentialebene durch P.'; }
+        } else if (l === 'innen') { H.push(hinweis('$|\\overrightarrow{MP}|\\lt r$: $P$ liegt <strong>innerhalb</strong> der Kugel. Dort gibt es keine Tangentialebene.', true)); fazit = 'P liegt innerhalb der Kugel, es gibt keine Tangentialebene durch P.'; }
         else { H.push(hinweis('$|\\overrightarrow{MP}|>r$: $P$ liegt <strong>außerhalb</strong> der Kugel. Eine Tangentialebene in $P$ gibt es nicht, weil $P$ nicht auf der Kugel liegt. (Man kann aber Tangentialebenen durch $P$ an die Kugel legen.)', true)); fazit = 'P liegt außerhalb der Kugel, es gibt keine Tangentialebene in P.'; }
       }
     }
