@@ -356,7 +356,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 
 /* Gauß-Werkstatt: Eingabegitter und Umformungsfelder */
 .lgs-grid { display: grid; gap: .4rem; align-items: center; }
-.lgs-grid input { width: 100%; min-width: 0; text-align: center; }
+.lgs-grid input, .opbox input { font: inherit; color: var(--text); background: var(--field); border: 1.5px solid var(--line); border-radius: 10px; padding: .45rem .3rem; min-width: 0; text-align: center; }
+.lgs-grid input { width: 100%; }
+.lgs-grid input:focus, .opbox input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .lgs-grid .lgs-kopf { font-size: .85rem; color: var(--muted, inherit); text-align: center; }
 .opbox { display: grid; gap: .6rem; margin: .6rem 0; }
 .opbox .op { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
@@ -369,3 +371,4 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 #blatt-nav{display:flex;flex-wrap:wrap;gap:.35rem;margin:.8rem 0}#suche{min-width:14rem}
 .ms h2{font-size:1.45rem}.me{padding:.45rem .9rem;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 var(--radius-s) var(--radius-s) 0}
 .me .katex-display{margin:.35em 0;text-align:left}.me .katex-display>.katex{text-align:left}.me>p{margin:0 0 .1rem}
+.regel{max-width:100%;overflow-x:auto}.regel .katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}
