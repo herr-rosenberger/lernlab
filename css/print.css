@@ -28,3 +28,8 @@ h1{font-size:20pt}.muted,.app-head p{color:#333!important}
 .me{break-inside:avoid}
 #blatt .ms>.me{break-inside:avoid}.me-dl dt{break-after:avoid}.me-f{overflow:visible!important}
 .me{padding:.3rem .6rem;margin-bottom:.35rem}.me .katex-display{margin:.2em 0}
+#blatt.kompakt{column-count:2;column-gap:.7cm;font-size:11pt}
+#blatt.kompakt .ms{display:block}#blatt.kompakt .ms h2{font-size:12pt;margin:.5rem 0 .25rem;break-after:avoid}
+#blatt.kompakt .me{padding:.15rem .45rem;margin-bottom:.25rem;break-inside:avoid}
+#blatt.kompakt .me-h{display:none}#blatt.kompakt .me-f{font-size:1em;margin:0}
+#blatt.kompakt .me .katex-display{margin:.1em 0}

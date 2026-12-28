@@ -92,15 +92,16 @@
     ['Diskriminante', r`Ausdruck $D=b^2-4ac$ unter der Wurzel der Lösungsformel; entscheidet über die Anzahl der Lösungen.`],
     ['Stufenform', r`Gleichungssystem nach dem Gauß-Verfahren, in dem von Zeile zu Zeile mehr Variablen fehlen.`]
   ];
-  let abfrage = false, filter = '';
+  let abfrage = false, filter = '', kompakt = false;
+  const KOMPAKT = new Set(['vek:Verbindungsvektor', 'vek:Betrag (Länge)', 'vek:Skalarprodukt', 'vek:Kreuzprodukt', 'ger:Parameterform', 'eb:Parameterform', 'eb:Normalenform', 'eb:Koordinatenform', 'eb:Normalenvektor aus Spannvektoren', 'lage:Gerade und Ebene', 'lage:Ebene und Ebene', 'abst:Punkt und Ebene', 'abst:Punkt und Gerade', 'abst:Windschiefe Geraden', 'abst:Spiegelung am Lotfuß', 'wink:Gerade und Gerade', 'wink:Gerade und Ebene', 'wink:Ebene und Ebene', 'fl:Parallelogramm', 'fl:Dreieck', 'fl:Spat (Parallelepiped)', 'fl:Pyramide und Tetraeder', 'kug:Kugelgleichung', 'kug:Gerade und Kugel', 'kug:Ebene und Kugel', 'kug:Tangentialebene']);
   const norm = s => s.toLowerCase().replace(/\$[^$]*\$/g, ' ').replace(/\\[a-z]+/g, ' ');
   const lt = s => String(s).replace(/</g, '&lt;');
   const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
   function bau() {
-    const blatt = $('blatt'); blatt.innerHTML = ''; let n = 0;
+    const blatt = $('blatt'); blatt.innerHTML = ''; blatt.classList.toggle('kompakt', kompakt); let n = 0;
     const q = filter.trim().toLowerCase();
     A.forEach(([id, titel, eintraege]) => {
-      const hit = eintraege.filter(e => !q || (titel + ' ' + e[0] + ' ' + e[2]).toLowerCase().includes(q));
+      const hit = eintraege.filter(e => (!kompakt || KOMPAKT.has(id + ':' + e[0])) && (!q || (titel + ' ' + e[0] + ' ' + e[2]).toLowerCase().includes(q)));
       if (!hit.length) return;
       const sec = el('section', 'ms'); sec.id = 'ab-' + id; sec.appendChild(el('h2', '', titel));
       hit.forEach(([t, fs, h]) => {
@@ -112,7 +113,7 @@
       });
       blatt.appendChild(sec);
     });
-    const fh = F.filter(([b, d]) => !q || (b + ' ' + norm(d)).toLowerCase().includes(q));
+    const fh = kompakt ? [] : F.filter(([b, d]) => !q || (b + ' ' + norm(d)).toLowerCase().includes(q));
     if (fh.length) {
       const sec = el('section', 'ms'); sec.id = 'ab-begr'; sec.appendChild(el('h2', '', 'Fachbegriffe'));
       const dl = el('dl', 'me-dl');
@@ -129,5 +130,6 @@
   $('suche').addEventListener('input', e => { filter = e.target.value; bau(); });
   $('abfrage').addEventListener('click', e => { abfrage = !abfrage; e.target.setAttribute('aria-pressed', abfrage); e.target.textContent = abfrage ? 'Abfragemodus beenden' : 'Abfragemodus: Formeln verdecken'; bau(); });
   $('druck').addEventListener('click', () => { if (abfrage) { abfrage = false; $('abfrage').setAttribute('aria-pressed', false); $('abfrage').textContent = 'Abfragemodus: Formeln verdecken'; bau(); } window.print(); });
+  $('kompakt').addEventListener('click', e => { kompakt = !kompakt; e.target.setAttribute('aria-pressed', kompakt); e.target.textContent = kompakt ? 'Vollständiges Merkblatt zeigen' : 'Kompaktansicht (zum Drucken)'; $('blatt-nav').hidden = kompakt; bau(); });
   inhalt(); bau();
 })();
