@@ -181,7 +181,9 @@
     document.getElementById('f-titel').focus(); document.getElementById('neu').onclick = neueRunde; mathe(root);
   }
 
+  let MAXAB = 0;
   function arbeitsblatt(mitLoesung) {
+    const alle = tasks; if (MAXAB > 0 && tasks.length > MAXAB && !q.has('alle')) tasks = Array.from({ length: MAXAB }, (_, i) => alle[Math.floor(i * alle.length / MAXAB)]);
     document.querySelector('.app-layout').classList.add('einspaltig');
     root.innerHTML = `<div class="row noprint"><button class="btn" type="button" onclick="print()">Drucken</button></div>
       <h2>${mitLoesung ? 'Lösungen' : 'Arbeitsblatt'}</h2><p>Name: ______________________ Datum: ____________</p>
@@ -189,7 +191,7 @@
     mathe(root);
   }
 
-  fetch('aufgaben.json').then(r => r.json()).then(d => { tasks = d.aufgaben; if (d.runde > 0) RUNDE = d.runde; const merk = document.querySelector('.merk'); if (q.has('arbeitsblatt')) { if (merk) merk.remove(); return arbeitsblatt(q.has('loesung')); } if (merk) mathe(merk);
+  fetch('aufgaben.json').then(r => r.json()).then(d => { tasks = d.aufgaben; if (d.runde > 0) RUNDE = d.runde; MAXAB = d.arbeitsblattMax || 0; const merk = document.querySelector('.merk'); if (q.has('arbeitsblatt')) { if (merk) merk.remove(); return arbeitsblatt(q.has('loesung')); } if (merk) mathe(merk);
       return (async () => {
         const geladen = new Set(); if (tasks.some(t => t.typ === 'ebene') && !(window.LernLab && LernLab.vektor)) { try { await skript(new URL('vektor.js', SRC)); geladen.add('vektor.js'); } catch (e) { /* Ebenen-Aufgaben melden den Fehler beim Prüfen */ } }
         if (d.generator) { try { if (!(window.LernLab && LernLab.gen)) await skript(new URL('generator.js', SRC)); for (const m of d.generator.module || []) if (!geladen.has(m)) await skript(new URL(m, SRC)); await skript(new URL(d.generator.skript, location.href)); gen = LernLab.generatoren || []; genAnteil = d.generator.anteil == null ? 0.5 : d.generator.anteil; } catch (e) { gen = []; } }

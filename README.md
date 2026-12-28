@@ -8,7 +8,7 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 
 ### Klasse 5
 
-#### M5 4 Größen und ihre Einheiten
+#### M5 4.1 Geld, Länge, Masse und Zeit
 
 | Art | App | Inhalt |
 |---|---|---|
