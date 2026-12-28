@@ -1,1 +1,15 @@
-{ "titel": "Schaltungen berechnen und erklären", "fach": "Physik", "lehrplanBezug": "Elektrischer Strom: Stromstärken und Spannungen in Schaltungen mit maximal drei Widerständen, Erläuterung mit Modell und Rechnung", "kurzbeschreibung": "Stromstärken und Spannungen in Reihen-, Parallel- und gemischten Schaltungen berechnen und mit dem Stromkreismodell begründen.", "tags": ["Reihenschaltung", "Parallelschaltung", "Widerstand", "Spannung", "Stromstärke"], "dauerMin": 30 }
+{
+ "titel": "Schaltungen berechnen und erklären",
+ "fach": "Physik",
+ "lehrplanBezug": "Elektrischer Strom: Stromstärken und Spannungen in Schaltungen mit maximal drei Widerständen, Erläuterung mit Modell und Rechnung",
+ "lehrplanThema": "Ph8 1 Elektrischer Strom",
+ "kurzbeschreibung": "Stromstärken und Spannungen in Reihen-, Parallel- und gemischten Schaltungen berechnen und mit dem Stromkreismodell begründen.",
+ "tags": [
+  "Reihenschaltung",
+  "Parallelschaltung",
+  "Widerstand",
+  "Spannung",
+  "Stromstärke"
+ ],
+ "dauerMin": 30
+}

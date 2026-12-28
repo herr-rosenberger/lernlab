@@ -2,6 +2,7 @@
  "titel": "Ebenen im Raum",
  "fach": "Mathematik",
  "lehrplanBezug": "Geraden und Ebenen im Raum: Parameter-, Normalen- und Koordinatenform von Ebenen, Umwandlungen, besondere Lagen, Spurpunkte und Spurgeraden",
+ "lehrplanThema": "M13 3 Geraden und Ebenen im Raum",
  "kurzbeschreibung": "Ebenen im Raum erkunden: Parameterform, Normalenform und Koordinatenform ineinander umwandeln (mit zwei Wegen zum Normalenvektor), besondere Lagen erkennen, Spurpunkte und Spurgeraden bestimmen. Mit Schrägbild und Befehlen zur Kontrolle in GeoGebra.",
  "tags": [
   "Ebene",

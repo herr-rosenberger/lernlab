@@ -2,6 +2,7 @@
  "titel": "Abstands-Labor",
  "fach": "Mathematik",
  "lehrplanBezug": "Geraden und Ebenen im Raum: Abstände von Punkt und Ebene, Punkt und Gerade, Geraden (parallel und windschief) und Ebenen, Lotfußpunkt, Spiegelpunkt",
+ "lehrplanThema": "M13 3 Geraden und Ebenen im Raum",
  "kurzbeschreibung": "Abstände im Raum erkunden: Lotfußpunkt und Lotstrecke im Schrägbild, Rechenweg mit exakten Werten für Punkt–Ebene, Punkt–Gerade, parallele und windschiefe Geraden und parallele Ebenen. Mit Befehlen zur Kontrolle in GeoGebra.",
  "tags": [
   "Abstand",

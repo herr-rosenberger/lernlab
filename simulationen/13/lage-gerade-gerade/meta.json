@@ -2,6 +2,7 @@
  "titel": "Lage zweier Geraden",
  "fach": "Mathematik",
  "lehrplanBezug": "Geraden und Ebenen im Raum: Lagebeziehungen von Geraden (identisch, parallel, schneidend, windschief), Schnittpunkt, lineares Gleichungssystem",
+ "lehrplanThema": "M13 3 Geraden und Ebenen im Raum",
  "kurzbeschreibung": "Zwei Geraden im Raum untersuchen: Richtungsvektoren vergleichen, Gleichungssystem lösen, Schnittpunkt berechnen und die Lage (identisch, parallel, schneidend, windschief) begründen. Mit Schrägbild und Befehlen zur Kontrolle in GeoGebra.",
  "tags": [
   "Gerade",

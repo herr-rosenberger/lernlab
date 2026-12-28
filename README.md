@@ -8,30 +8,39 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 
 ### Klasse 5
 
-| Art | App | Lehrplanbezug |
+#### M5 4 Größen und ihre Einheiten
+
+| Art | App | Inhalt |
 |---|---|---|
 | Lern-App | [Größen umrechnen](https://herr-rosenberger.github.io/lernlab/lernapps/5/groessen-umrechnen/) | Größen und Messen |
 
 ### Klasse 13
 
-| Art | App | Lehrplanbezug |
+#### M13 1 Flächeninhalt und bestimmtes Integral
+
+| Art | App | Inhalt |
+|---|---|---|
+| Simulation | [Fläche und Integralfunktion](https://herr-rosenberger.github.io/lernlab/simulationen/13/integralfunktion/) | Integralrechnung: bestimmtes Integral, Integralfunktion, Hauptsatz |
+| Simulation | [Ober- und Untersummen](https://herr-rosenberger.github.io/lernlab/simulationen/13/ober-untersumme/) | Integralrechnung: Näherung durch Rechtecke, Einführung des Integrals |
+| Lern-App | [Stammfunktionen und Integrale üben](https://herr-rosenberger.github.io/lernlab/lernapps/13/integrale-ueben/) | Integralrechnung: Stammfunktionen, bestimmtes Integral, Integrationsregeln |
+
+#### M13 3 Geraden und Ebenen im Raum
+
+| Art | App | Inhalt |
 |---|---|---|
 | Simulation | [Abstands-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/13/abstands-labor/) | Geraden und Ebenen im Raum: Abstände von Punkt und Ebene, Punkt und Gerade, Geraden (parallel und windschief) und Ebenen, Lotfußpunkt, Spiegelpunkt |
 | Simulation | [Ebenen im Raum](https://herr-rosenberger.github.io/lernlab/simulationen/13/ebenen-im-raum/) | Geraden und Ebenen im Raum: Parameter-, Normalen- und Koordinatenform von Ebenen, Umwandlungen, besondere Lagen, Spurpunkte und Spurgeraden |
 | Simulation | [Gauß-Werkstatt](https://herr-rosenberger.github.io/lernlab/simulationen/13/gauss-werkstatt/) | Geraden und Ebenen im Raum: lineare Gleichungssysteme mit dem Gauß-Verfahren, Lösungsmenge, geometrische Deutung als Schnitt von Ebenen |
 | Simulation | [Geraden im Raum](https://herr-rosenberger.github.io/lernlab/simulationen/13/geraden-im-raum/) | Geraden und Ebenen im Raum: Parameterform von Geraden, Punktprobe, Gerade durch zwei Punkte, Spurpunkte |
-| Simulation | [Fläche und Integralfunktion](https://herr-rosenberger.github.io/lernlab/simulationen/13/integralfunktion/) | Integralrechnung: bestimmtes Integral, Integralfunktion, Hauptsatz |
 | Simulation | [Kugel-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/13/kugel-labor/) | Geraden und Ebenen im Raum: Kugeln, Lage von Kugel und Gerade (Sekante, Tangente, Passante), Schnittkreis von Kugel und Ebene, Tangentialebene |
 | Simulation | [Gerade und Ebene, Ebene und Ebene](https://herr-rosenberger.github.io/lernlab/simulationen/13/lage-ebenen/) | Geraden und Ebenen im Raum: Lagebeziehungen von Gerade und Ebene sowie von zwei Ebenen, Schnittpunkt, Schnittgerade |
 | Simulation | [Lage zweier Geraden](https://herr-rosenberger.github.io/lernlab/simulationen/13/lage-gerade-gerade/) | Geraden und Ebenen im Raum: Lagebeziehungen von Geraden (identisch, parallel, schneidend, windschief), Schnittpunkt, lineares Gleichungssystem |
 | Simulation | [Merkblatt und Fachbegriffe](https://herr-rosenberger.github.io/lernlab/simulationen/13/merkblatt/) | Geraden und Ebenen im Raum: Formelsammlung und Fachbegriffe zu Vektoren, Geraden, Ebenen, Lage, Abständen, Winkeln, Flächen, Volumen, Kugeln und Gauß-Verfahren |
 | Simulation | [Methoden-Navigator](https://herr-rosenberger.github.io/lernlab/simulationen/13/methoden-navigator/) | Geraden und Ebenen im Raum: Wahl des passenden Verfahrens für Aufstellen, Umformen, Lage, Schnitt, Abstand, Winkel, Flächen und Volumen, Kugeln und Gleichungssysteme |
-| Simulation | [Ober- und Untersummen](https://herr-rosenberger.github.io/lernlab/simulationen/13/ober-untersumme/) | Integralrechnung: Näherung durch Rechtecke, Einführung des Integrals |
 | Simulation | [Vektor-Werkstatt](https://herr-rosenberger.github.io/lernlab/simulationen/13/vektor-werkstatt/) | Geraden und Ebenen im Raum: Grundlagen der Vektorrechnung (Addition, Vielfache, Skalarprodukt, Kreuzprodukt, Parallelogrammfläche, Spatprodukt) |
 | Lern-App | [Abstände berechnen](https://herr-rosenberger.github.io/lernlab/lernapps/13/abstaende/) | M13 3 Geraden und Ebenen im Raum: Abstände von Punkt und Ebene, Punkt und Gerade, parallelen Ebenen und Geraden sowie windschiefen Geraden, Lotfußpunkt und Spiegelpunkt |
 | Lern-App | [Ebenengleichungen umwandeln und besondere Lage](https://herr-rosenberger.github.io/lernlab/lernapps/13/ebenengleichungen/) | M13 3 Geraden und Ebenen im Raum: Parameterform, Normalenform und Koordinatenform von Ebenen, Spurpunkte, besondere Lagen im Koordinatensystem |
 | Lern-App | [Geraden und Ebenen aufstellen](https://herr-rosenberger.github.io/lernlab/lernapps/13/geraden-ebenen-aufstellen/) | M13 3 Geraden und Ebenen im Raum: Gleichungen von Geraden und Ebenen aufstellen (Parameterform, Koordinatenform), Punktprobe, Spurpunkte, Normalenvektor |
-| Lern-App | [Stammfunktionen und Integrale üben](https://herr-rosenberger.github.io/lernlab/lernapps/13/integrale-ueben/) | Integralrechnung: Stammfunktionen, bestimmtes Integral, Integrationsregeln |
 | Lern-App | [Kugeln](https://herr-rosenberger.github.io/lernlab/lernapps/13/kugeln/) | M13 3 Geraden und Ebenen im Raum: Kugelgleichung, Lage von Punkt, Gerade und Ebene zur Kugel, Schnittpunkte, Schnittkreis, Tangentialebene |
 | Lern-App | [Lagebeziehungen untersuchen](https://herr-rosenberger.github.io/lernlab/lernapps/13/lagebeziehungen/) | M13 3 Geraden und Ebenen im Raum: Lagebeziehungen von Geraden und Ebenen, Schnittpunkte, Schnittgerade, Parameter bestimmen |
 | Lern-App | [Lösungsweg-Assistent](https://herr-rosenberger.github.io/lernlab/lernapps/13/loesungsweg/) | M13 3 Geraden und Ebenen im Raum: mehrteilige Aufgaben im Abiturstil, Wahl des Verfahrens, Verknüpfung von Ebenen, Geraden, Abständen, Winkeln und Kugeln |
@@ -43,7 +52,9 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 
 ### Klasse 8
 
-| Art | App | Lehrplanbezug |
+#### Ph8 1 Elektrischer Strom
+
+| Art | App | Inhalt |
 |---|---|---|
 | Simulation | [Messlabor: Kennlinien](https://herr-rosenberger.github.io/lernlab/simulationen/8/messlabor-kennlinien/) | Elektrischer Strom: Messgeräte richtig anschließen, Kennlinien aufnehmen und auswerten, Sicherheit beim Experimentieren |
 | Simulation | [Schaltungen bauen](https://herr-rosenberger.github.io/lernlab/simulationen/8/schaltungen-bauen/) | Elektrischer Strom: Schaltungen aus Widerständen aufbauen, Schaltbild zeichnen, Gesamtwiderstand, Stromstärke und Spannung bestimmen |

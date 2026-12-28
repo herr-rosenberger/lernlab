@@ -1,1 +1,16 @@
-{ "titel": "Schaltungen bauen", "fach": "Physik", "lehrplanBezug": "Elektrischer Strom: Schaltungen aus Widerständen aufbauen, Schaltbild zeichnen, Gesamtwiderstand, Stromstärke und Spannung bestimmen", "kurzbeschreibung": "Baukasten: Schaltungen aus Batterien, Widerständen, Kabeln, Amperemeter und Voltmeter selbst bauen. Das Schaltbild und die Berechnungen werden automatisch erstellt.", "tags": ["Schaltung", "Baukasten", "Schaltbild", "Reihenschaltung", "Parallelschaltung", "Messgeräte"], "dauerMin": 30 }
+{
+ "titel": "Schaltungen bauen",
+ "fach": "Physik",
+ "lehrplanBezug": "Elektrischer Strom: Schaltungen aus Widerständen aufbauen, Schaltbild zeichnen, Gesamtwiderstand, Stromstärke und Spannung bestimmen",
+ "lehrplanThema": "Ph8 1 Elektrischer Strom",
+ "kurzbeschreibung": "Baukasten: Schaltungen aus Batterien, Widerständen, Kabeln, Amperemeter und Voltmeter selbst bauen. Das Schaltbild und die Berechnungen werden automatisch erstellt.",
+ "tags": [
+  "Schaltung",
+  "Baukasten",
+  "Schaltbild",
+  "Reihenschaltung",
+  "Parallelschaltung",
+  "Messgeräte"
+ ],
+ "dauerMin": 30
+}

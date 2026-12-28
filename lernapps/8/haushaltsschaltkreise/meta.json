@@ -1,1 +1,14 @@
-{ "titel": "Sicherheit im Haushaltsstromkreis", "fach": "Physik", "lehrplanBezug": "Schaltkreise im Haushalt und Sicherheit: recherchieren, als Schaltbild und Fachtext darstellen", "kurzbeschreibung": "In vorgegebenen Quellen recherchieren, Haushaltsschaltbilder mit Sicherung, Schalter, Schutzleiter und FI vervollständigen und einen Fachtext schreiben.", "tags": ["Stromkreis", "Sicherheit", "Schaltbild", "Recherche"], "dauerMin": 45 }
+{
+ "titel": "Sicherheit im Haushaltsstromkreis",
+ "fach": "Physik",
+ "lehrplanBezug": "Schaltkreise im Haushalt und Sicherheit: recherchieren, als Schaltbild und Fachtext darstellen",
+ "lehrplanThema": "Ph8 1 Elektrischer Strom",
+ "kurzbeschreibung": "In vorgegebenen Quellen recherchieren, Haushaltsschaltbilder mit Sicherung, Schalter, Schutzleiter und FI vervollständigen und einen Fachtext schreiben.",
+ "tags": [
+  "Stromkreis",
+  "Sicherheit",
+  "Schaltbild",
+  "Recherche"
+ ],
+ "dauerMin": 45
+}

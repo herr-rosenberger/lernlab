@@ -15,7 +15,8 @@ const json = f => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch (e
 
 for (const f of dateien.filter(f => f.endsWith('meta.json'))) {
   const m = json(f); if (!m) continue;
-  for (const k of ['titel', 'fach', 'lehrplanBezug', 'kurzbeschreibung']) if (!m[k]) err(f, `Feld "${k}" fehlt`);
+  for (const k of ['titel', 'fach', 'lehrplanBezug', 'lehrplanThema', 'kurzbeschreibung']) if (!m[k]) err(f, `Feld "${k}" fehlt`);
+  if (m.lehrplanThema && !/^(M|Ph)\d+(\.\d+)? \S/.test(m.lehrplanThema)) err(f, 'lehrplanThema muss mit dem Lehrplan-Kürzel beginnen, z. B. "M13 3 Geraden und Ebenen im Raum"');
 }
 for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
   const d = json(f); if (!d) continue;

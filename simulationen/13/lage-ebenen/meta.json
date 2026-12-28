@@ -2,6 +2,7 @@
  "titel": "Gerade und Ebene, Ebene und Ebene",
  "fach": "Mathematik",
  "lehrplanBezug": "Geraden und Ebenen im Raum: Lagebeziehungen von Gerade und Ebene sowie von zwei Ebenen, Schnittpunkt, Schnittgerade",
+ "lehrplanThema": "M13 3 Geraden und Ebenen im Raum",
  "kurzbeschreibung": "Lage einer Geraden zu einer Ebene und zweier Ebenen zueinander untersuchen: Einsetzen der Geraden in die Koordinatengleichung, Schnittpunkt, Schnittgerade über ein Gleichungssystem, parallel oder identisch. Mit Schrägbild und Befehlen zur Kontrolle in GeoGebra.",
  "tags": [
   "Gerade",

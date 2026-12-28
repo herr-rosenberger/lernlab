@@ -1,1 +1,2 @@
-{ "titel": "Titel", "fach": "Physik", "lehrplanBezug": "Thema laut LehrplanPLUS", "kurzbeschreibung": "Ein Satz, was man hier tut.", "tags": [], "dauerMin": 15 }
+{ "titel": "Titel", "fach": "Physik", "lehrplanBezug": "Thema laut LehrplanPLUS",
+  "lehrplanThema": "Ph8 1 Elektrischer Strom", "kurzbeschreibung": "Ein Satz, was man hier tut.", "tags": [], "dauerMin": 15 }

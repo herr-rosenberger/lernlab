@@ -2,6 +2,7 @@
  "titel": "Vektorrechnung auffrischen",
  "fach": "Mathematik",
  "lehrplanBezug": "Grundlagen für „Geraden und Ebenen im Raum“: Vektoren, Skalarprodukt, Kreuzprodukt, Flächen- und Volumenberechnung, Linearkombination (Wiederholung aus Klasse 12)",
+ "lehrplanThema": "M13 3 Geraden und Ebenen im Raum",
  "kurzbeschreibung": "Übungen zur Vektorrechnung mit immer neuen Aufgaben: Addition, Länge, Skalarprodukt, Winkel, Kreuzprodukt, Flächeninhalt, Spatprodukt und Komplanarität. Mit Rückmeldung zu typischen Fehlern.",
  "tags": [
   "Vektoren",

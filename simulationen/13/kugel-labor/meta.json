@@ -2,6 +2,7 @@
  "titel": "Kugel-Labor",
  "fach": "Mathematik",
  "lehrplanBezug": "Geraden und Ebenen im Raum: Kugeln, Lage von Kugel und Gerade (Sekante, Tangente, Passante), Schnittkreis von Kugel und Ebene, Tangentialebene",
+ "lehrplanThema": "M13 3 Geraden und Ebenen im Raum",
  "kurzbeschreibung": "Kugeln im Raum erkunden: Schnittpunkte mit einer Geraden über die quadratische Gleichung, Schnittkreis mit einer Ebene und Tangentialebene in einem Punkt der Kugel, mit Rechenweg und Schrägbild. Mit Befehlen zur Kontrolle in GeoGebra.",
  "tags": [
   "Kugel",

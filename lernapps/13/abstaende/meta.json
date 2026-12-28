@@ -2,6 +2,7 @@
  "titel": "Abstände berechnen",
  "fach": "Mathematik",
  "lehrplanBezug": "M13 3 Geraden und Ebenen im Raum: Abstände von Punkt und Ebene, Punkt und Gerade, parallelen Ebenen und Geraden sowie windschiefen Geraden, Lotfußpunkt und Spiegelpunkt",
+ "lehrplanThema": "M13 3 Geraden und Ebenen im Raum",
  "kurzbeschreibung": "Übungen mit immer neuen Aufgaben: Abstand eines Punktes von Ebene oder Gerade, Abstand paralleler Ebenen und Geraden, Abstand windschiefer Geraden, Lotfußpunkt und Spiegelpunkt. Mit Rückmeldung zu typischen Fehlern wie vergessener Normierung.",
  "tags": [
   "Abstand",

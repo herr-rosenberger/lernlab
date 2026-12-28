@@ -20,11 +20,15 @@ for (const fach of faecher) {
   md += `## ${fach}\n\n`;
   const ks = [...new Set(apps.filter(a => a.fach === fach).map(a => a.klasse))].sort((a, b) => a - b);
   for (const k of ks) {
-    md += `### Klasse ${k}\n\n| Art | App | Lehrplanbezug |\n|---|---|---|\n`;
-    for (const [typ, label] of Object.entries(typen))
-      for (const a of apps.filter(a => a.fach === fach && a.klasse === k && a.typ === typ))
-        md += `| ${label === 'Simulationen' ? 'Simulation' : 'Lern-App'} | [${a.titel}](${site.baseUrl}${a.pfad}) | ${a.lehrplanBezug || ''} |\n`;
-    md += '\n';
+    md += `### Klasse ${k}\n\n`;
+    const themen = [...new Set(apps.filter(a => a.fach === fach && a.klasse === k).map(a => a.lehrplanThema || 'Weitere Themen'))].sort((a, b) => a.localeCompare(b, 'de', { numeric: true }));
+    for (const th of themen) {
+      md += `#### ${th}\n\n| Art | App | Inhalt |\n|---|---|---|\n`;
+      for (const [typ, label] of Object.entries(typen))
+        for (const a of apps.filter(a => a.fach === fach && a.klasse === k && (a.lehrplanThema || 'Weitere Themen') === th && a.typ === typ))
+          md += `| ${label === 'Simulationen' ? 'Simulation' : 'Lern-App'} | [${a.titel}](${site.baseUrl}${a.pfad}) | ${a.lehrplanBezug || ''} |\n`;
+      md += '\n';
+    }
   }
 }
 md += `---\nInhalte: CC BY-SA 4.0 · Code: MIT. Neue App anlegen: siehe \`templates/\`. README und \`data/apps.json\` werden mit \`node scripts/build.mjs\` erzeugt.\n`;

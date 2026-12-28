@@ -1,1 +1,14 @@
-{ "titel": "Rechnen mit R = U/I", "fach": "Physik", "lehrplanBezug": "Elektrischer Strom: Widerstand als Quotient aus Spannung und Stromstärke, Gleichung umstellen, Einheiten umrechnen, sinnvoll runden", "kurzbeschreibung": "Widerstand, Spannung und Stromstärke berechnen, die Gleichung umstellen, mA und kΩ umrechnen und Ergebnisse sinnvoll angeben.", "tags": ["Widerstand", "Rechnen", "Einheiten", "Ohm"], "dauerMin": 25 }
+{
+ "titel": "Rechnen mit R = U/I",
+ "fach": "Physik",
+ "lehrplanBezug": "Elektrischer Strom: Widerstand als Quotient aus Spannung und Stromstärke, Gleichung umstellen, Einheiten umrechnen, sinnvoll runden",
+ "lehrplanThema": "Ph8 1 Elektrischer Strom",
+ "kurzbeschreibung": "Widerstand, Spannung und Stromstärke berechnen, die Gleichung umstellen, mA und kΩ umrechnen und Ergebnisse sinnvoll angeben.",
+ "tags": [
+  "Widerstand",
+  "Rechnen",
+  "Einheiten",
+  "Ohm"
+ ],
+ "dauerMin": 25
+}

@@ -1,1 +1,12 @@
-{ "titel": "Größen umrechnen", "fach": "Mathematik", "lehrplanBezug": "Größen und Messen", "kurzbeschreibung": "Längen, Massen und Zeiten in andere Einheiten umrechnen.", "tags": ["Einheiten", "Dezimalzahlen"], "dauerMin": 10 }
+{
+ "titel": "Größen umrechnen",
+ "fach": "Mathematik",
+ "lehrplanBezug": "Größen und Messen",
+ "lehrplanThema": "M5 4 Größen und ihre Einheiten",
+ "kurzbeschreibung": "Längen, Massen und Zeiten in andere Einheiten umrechnen.",
+ "tags": [
+  "Einheiten",
+  "Dezimalzahlen"
+ ],
+ "dauerMin": 10
+}
