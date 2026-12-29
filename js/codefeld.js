@@ -1,5 +1,5 @@
 // Darstellung für Informatik: Quelltext mit Zeilennummern, Eingabefeld für Code, Struktogramm, Pseudocode, Klassen- und Objektkarten. Braucht js/java.js, das Eingabefeld außerdem js/vorschlag.js.
-// LernLab.code.html(quelle, {an: Zeile, nok: Zeile}) · .editor(textarea, {umfeld}) → {wert(), setze(q), marke(zeile, 'nok'|'an')} · .struktogramm(anweisungen, {an}) · .klassenkarte(k) · .objektkarte(o)
+// LernLab.code.html(quelle, {an: Zeile, nok: Zeile}) · .editor(textarea, {umfeld, sprache: LernLab.sql.sprache für SQL, sonst Java}) → {wert(), setze(q), marke(zeile, 'nok'|'an')} · .struktogramm(anweisungen, {an}) · .klassenkarte(k) · .objektkarte(o)
 (() => {
   const J = LernLab.java, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const farbig = z => { let o = '', i = 0; const R = /(\/\/.*|\/\*.*?\*\/)|("(?:[^"\\]|\\.)*"?|'(?:[^'\\]|\\.)*'?)|(\d+(?:\.\d+)?)|([A-Za-zÄÖÜäöüß_][\wÄÖÜäöüß]*)/g;
@@ -10,7 +10,7 @@
   // Damit die Tastatur nicht gefangen ist: Nach Esc verlässt Tab das Feld wie gewohnt. o.umfeld: () => {davor, danach, nativ, global}
   let nummer = 0;
   function editor(ta, o = {}) {
-    const box = document.createElement('div'), nr = document.createElement('div'), S = LernLab.vorschlag, id = 'cf' + (++nummer); box.className = 'cf'; nr.className = 'cf-nr'; nr.setAttribute('aria-hidden', 'true'); ta.before(box); box.append(nr, ta); ta.wrap = 'off';
+    const box = document.createElement('div'), nr = document.createElement('div'), S = o.sprache || LernLab.vorschlag, id = 'cf' + (++nummer); box.className = 'cf'; nr.className = 'cf-nr'; nr.setAttribute('aria-hidden', 'true'); ta.before(box); box.append(nr, ta); ta.wrap = 'off';
     const hilfe = document.createElement('p'); hilfe.className = 'cf-hilfe'; hilfe.id = id + 'h'; hilfe.innerHTML = '<kbd>Tab</kbd> rückt ein, <kbd>Umschalt</kbd>+<kbd>Tab</kbd> rückt aus. <kbd>Strg</kbd>+<kbd>Leertaste</kbd> zeigt Vorschläge. Mit <kbd>Esc</kbd> und dann <kbd>Tab</kbd> verlässt du das Feld.'; box.after(hilfe);
     for (const [k, v] of [['spellcheck', 'false'], ['autocapitalize', 'off'], ['autocomplete', 'off'], ['autocorrect', 'off'], ['aria-describedby', hilfe.id], ['aria-autocomplete', 'list']]) ta.setAttribute(k, v); let mz = 0, mk = '';
     const zeichne = () => { const n = ta.value.split('\n').length; nr.innerHTML = Array.from({ length: n }, (_, i) => i + 1 === mz ? `<span class="${mk}">${i + 1}</span>` : i + 1).join('\n') + '\n '; nr.style.height = ta.offsetHeight + 'px'; nr.scrollTop = ta.scrollTop; };
@@ -55,7 +55,7 @@
     // ---------- Klammern ---------- (beforeinput statt keydown, damit es auch mit Bildschirmtastaturen klappt)
     const PAAR = { '(': ')', '[': ']', '{': '}', '"': '"', "'": "'" };
     ta.addEventListener('beforeinput', e => {
-      const c = e.data; if (intern || ta.readOnly || e.isComposing || e.inputType !== 'insertText' || !c || c.length !== 1 || !'()[]{}"\''.includes(c) || !S) return;
+      const c = e.data; if (S && S.klammern && !S.klammern.includes(c)) return; if (intern || ta.readOnly || e.isComposing || e.inputType !== 'insertText' || !c || c.length !== 1 || !'()[]{}"\''.includes(c) || !S) return;
       const a = ta.selectionStart, b = ta.selectionEnd, v = ta.value, wo = S.lage(v, a), n = v[b] || '', mach = f => { e.preventDefault(); zu(); f(); }; if (wo === 'kommentar') return;
       const q = c === '"' || c === "'"; if (q ? wo !== 'code' : wo === 'text' || wo === 'zeichen') { if (q && a === b && n === c && wo === (c === '"' ? 'text' : 'zeichen') && v[a - 1] !== '\\') mach(() => ta.setSelectionRange(a + 1, a + 1)); return; }
       if (a !== b) { if (PAAR[c]) mach(() => fuege(c + v.slice(a, b) + PAAR[c], a, b, a + 1, b + 1)); return; }

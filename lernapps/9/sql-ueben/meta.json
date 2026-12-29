@@ -1,0 +1,17 @@
+{
+ "titel": "SQL üben",
+ "fach": "Informatik",
+ "lehrplanBezug": "Abfragen konzipieren, Ergebnistabellen vorhersagen, Fachbegriffe zu relationalen Datenbanken",
+ "lehrplanThema": "Inf9 2 Datenmodellierung und relationale Datenbanksysteme",
+ "kurzbeschreibung": "Abfragen lesen, Fehler finden und eigene SQL-Abfragen schreiben. Jede richtige Schreibweise zählt.",
+ "tags": [
+  "SQL",
+  "Datenbank",
+  "Abfrage",
+  "Üben",
+  "LIKE",
+  "GROUP BY",
+  "Aggregatfunktion"
+ ],
+ "dauerMin": 45
+}

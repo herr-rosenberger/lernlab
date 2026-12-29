@@ -9,6 +9,8 @@
 // · "ebene" {richtig:{n:[x,y,z], d}, spann?:[[…],[…]], spannNamen?:[TeX,TeX], punkte?:[{name,p}], diagnosen?:[{normale:[…]|ebene:{n,d}, text}]}: Koordinatengleichung wie 2x1 - x2 + 3x3 = 4 eintippen (braucht js/vektor.js). Jede gleichwertige Gleichung zählt.
 //   Beide Typen brauchen loesungTeX. Bei „ebene“ erkennt die App typische Fehler selbst: richtiger Normalenvektor mit falschem d, Normalenvektor nicht senkrecht zu den Spannvektoren, Punkte der Ebene erfüllen die Gleichung nicht.
 // · "java" {vorlage, rahmen?, tests:[{code, soll, text?}], muss?:[[Muster, Hinweis]], loesung}: Java-Quelltext schreiben, geprüft mit Testaufrufen (braucht js/java.js und js/codefeld.js). Bei Fehlern darf man es noch einmal versuchen.
+// · "sql" {tabelle, loesung, vorlage?, muss?:[[Muster, Hinweis]], nicht?:[…], namen?}: SQL-Abfrage schreiben, geprüft wird die Ergebnistabelle, auch mit veränderten Daten (braucht js/sql.js, js/sql-daten.js, js/vorschlag.js und js/codefeld.js).
+// SQL, bei jedem Typ: tabelle (Name aus js/sql-daten.js, wird angezeigt), sql (Abfrage anzeigen), ergebnis (Abfrage, deren Ergebnistabelle angezeigt wird).
 // Informatik, bei jedem Typ: code (Quelltext unter der Frage), struktogramm (Quelltext, als Struktogramm gezeigt), optionenCode:true (Antworten als Code). Bei "text" mit genau:true zählt Groß- und Kleinschreibung.
 // Optional je Aufgabe: hinweis, erklaerung, bild + bildAlt (Alternativtext Pflicht), optional bildText (Werte der Grafik als Text, aufklappbar für Screenreader). Formeln: $…$ (KaTeX). Arbeitsblatt: ?arbeitsblatt bzw. ?arbeitsblatt&loesung.
 // Falsch beantwortete Aufgaben kommen in der nächsten Runde bevorzugt wieder (nur im Speicher, es wird nichts gespeichert).
@@ -26,7 +28,10 @@
   const mathe = el => (window.LernLab && LernLab.mathe) ? LernLab.mathe(el) : null;
   const bild = t => t.bild ? `<figure class="fig"><img src="${esc(t.bild)}" alt="${esc(t.bildAlt || '')}">${t.bildText ? `<details class="bildtext"><summary>Grafik als Text beschreiben</summary><p>${esc(t.bildText)}</p></details>` : ''}</figure>` : '';
   const CO = () => window.LernLab && LernLab.code;
-  const quell = t => (t.code ? CO().html(t.code) : '') + (t.struktogramm ? CO().struktogramm(LernLab.java.lies(t.struktogramm).haupt) : '');
+  const quell = t => (t.code ? CO().html(t.code) : '') + (t.struktogramm ? CO().struktogramm(LernLab.java.lies(t.struktogramm).haupt) : '') + sqlTeil(t);
+  const SQ = () => LernLab.sql, db = t => LernLab.sqlDaten.db(t.tabelle), selbst = t => t.typ === 'java' || t.typ === 'sql', beispiel = t => t.typ === 'sql' ? SQ().html(t.loesung) : CO().html(t.loesung);
+  const ergebnisTab = (e, titel) => SQ().ergebnis(e, titel);
+  const sqlTeil = t => (t.tabelle ? (T => SQ().tabelle(T.spalten, T.zeilen, { titel: 'Tabelle ' + T.name }))(LernLab.sqlDaten.TAB[t.tabelle]) : '') + (t.sql ? SQ().html(t.sql) : '') + (t.ergebnis ? ergebnisTab(SQ().fuehreAus(t.ergebnis, db(t)), 'Ergebnistabelle') : '');
   const opt = (t, o) => t.optionenCode ? `<code class="oc">${esc(o)}</code>` : esc(o);
   const hilfe = t => t.typ === 'funktion' ? '<p class="muted">Schreibweise: x^2, e^(2x), ln(x), sin(3x), Brüche mit /. Setze Klammern, wenn der Nenner oder Exponent aus mehreren Zeichen besteht. Jeder gleichwertige Term zählt.</p>'
     : t.typ === 'term' ? '<p class="muted">Schreibweise: x^2, e^(2x), ln|x|, sin(3x), Brüche mit /. Setze Klammern, wenn der Nenner oder Exponent aus mehreren Zeichen besteht. Ein +C darfst du anhängen.</p>'
@@ -63,7 +68,7 @@
     : t.typ === 'term' ? LernLab.term.istStammfunktion(v, t.richtig, t.punkte)
     : t.typ === 'zahl' ? Math.abs(num(v) - t.richtig) <= (t.toleranz || 0) + 1e-9
     : t.genau ? t.richtig.some(x => x.replace(/\s+/g, '') === String(v).replace(/\s+/g, '')) : t.richtig.map(norm).includes(norm(v));
-  const loesung = t => t.typ === 'java' ? 'siehe Beispiellösung' : t.loesungTeX ? '$' + t.loesungTeX + '$' : t.typ === 'auswahl' ? t.optionen[t.richtig]
+  const loesung = t => selbst(t) ?  'siehe Beispiellösung' : t.loesungTeX ? '$' + t.loesungTeX + '$' : t.typ === 'auswahl' ? t.optionen[t.richtig]
     : t.typ === 'term' || t.typ === 'funktion' ? t.richtig
     : t.typ === 'zahl' ? String(t.richtig).replace('.', ',') + (t.einheit ? ' ' + t.einheit : '')
     : t.typ === 'gerade' || t.typ === 'ebene' ? '(Lösung fehlt)'
@@ -75,8 +80,8 @@
     for (let i = 0, versuche = 0; out.length < n && versuche < n * 12; versuche++) {
       const f = reihe[i++ % reihe.length]; let t = null;
       try { t = f.erzeuge(); } catch (e) { t = null; }
-      if (!t || !t.frage || gesehen.has(t.frage + (t.code || ''))) continue;
-      gesehen.add(t.frage + (t.code || '')); t.id = 'gen:' + f.id + ':' + (++genZaehler); t.familie = f.id; t.erzeugt = true; out.push(t);
+      if (!t || !t.frage || gesehen.has(t.frage + (t.code || t.sql || ''))) continue;
+      gesehen.add(t.frage + (t.code || t.sql || '')); t.id = 'gen:' + f.id + ':' + (++genZaehler); t.familie = f.id; t.erzeugt = true; out.push(t);
     }
     return out;
   }
@@ -107,6 +112,8 @@
       eingabe = `<label class="visually-hidden" for="a">Ebenengleichung in Koordinatenform</label><div class="row"><span>E:</span><input id="a" name="a" type="text" class="ebene" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="2x1 - x2 + 3x3 = 4"></div>${hilfe(t)}`;
     } else if (t.typ === 'java') {
       eingabe = `<label class="visually-hidden" for="a">Dein Quelltext</label><textarea id="a" name="a" rows="${Math.max(8, t.vorlage.split('\n').length + 2)}">${esc(t.vorlage)}</textarea><p class="muted">Dein Quelltext wird mit mehreren Testaufrufen geprüft. Du kannst es beliebig oft versuchen.</p>`;
+    } else if (t.typ === 'sql') {
+      eingabe = `<label class="visually-hidden" for="a">Deine SQL-Abfrage</label><textarea id="a" name="a" rows="5">${esc(t.vorlage || '')}</textarea>`;
     } else {
       eingabe = `<label class="visually-hidden" for="a">Deine Antwort</label><div class="row">${t.typ === 'term' ? '<span>F(x) =</span>' : t.typ === 'funktion' ? `<span>${esc(t.links || 'f(x)')} =</span>` : ''}<input id="a" name="a" type="text" class="${t.typ === 'funktion' ? 'term' : t.typ}" ${t.typ === 'zahl' && !t.exakt ? 'inputmode="decimal"' : ''} spellcheck="false" autocapitalize="off" autocomplete="off">${t.einheit ? `<span>${esc(t.einheit)}</span>` : ''}</div>${hilfe(t)}`;
     }
@@ -115,6 +122,7 @@
       ${t.hinweis ? '<button class="btn ghost" id="hint" type="button">Hinweis</button>' : ''}</div></form>
       <p class="hint" id="hinweis" hidden>${esc(t.hinweis || '')}</p><div id="fb" aria-live="polite"></div>`;
     if (t.typ === 'java') { const [davor, danach] = (t.rahmen || '//ANTWORT').split('//ANTWORT'); t.feld = CO().editor(document.getElementById('a'), { umfeld: () => ({ davor, danach }) }); }
+    if (t.typ === 'sql') t.feld = CO().editor(document.getElementById('a'), { sprache: SQ().sprache, umfeld: () => ({ db: db(t) }) });
     document.getElementById('f-titel').focus(); mathe(root);
     if (t.hinweis) document.getElementById('hint').onclick = () => document.getElementById('hinweis').hidden = false;
     document.getElementById('f').onsubmit = e => { e.preventDefault(); run.beantwortet ? weiter() : pruefen(t); };
@@ -125,6 +133,7 @@
     const v = t.typ === 'auswahl' ? (f.querySelector('input:checked') || {}).value : t.typ === 'vektor' ? [1, 2, 3].map(i => f.elements['a' + i].value) : t.typ === 'gerade' ? { p: [1, 2, 3].map(i => f.elements['p' + i].value), u: [1, 2, 3].map(i => f.elements['u' + i].value) } : el.value;
     const fb = document.getElementById('fb');
     if (t.typ === 'java') return pruefeJava(t, el.value, fb);
+    if (t.typ === 'sql') return pruefeSql(t, el.value, fb);
     if (t.typ === 'vektor') {
       if (v.some(x => String(x).trim() === '')) { fb.innerHTML = '<p class="feedback nok">Fülle alle drei Koordinaten aus.</p>'; return; }
       if (v.some(x => isNaN(num(x)))) { fb.innerHTML = '<p class="feedback nok">Eine Koordinate ist keine Zahl. Schreibe zum Beispiel 3, -1,5 oder 3/5.</p>'; return; }
@@ -160,15 +169,26 @@
     run.beantwortet = true; mathe(fb);
   }
 
-  // Java: Testaufrufe ausführen. Nach einem Fehler bleibt die Aufgabe offen; „Lösung zeigen“ wertet sie als nicht gelöst.
+  // Java und SQL: Nach einem Fehler bleibt die Aufgabe offen; „Lösung zeigen“ wertet sie als nicht gelöst.
+  function abschluss(t, fb, ok, lob, dazu = '') {
+    if (t.erzeugt) ok && !t.patzer ? schwachGen.delete(t.familie) : schwachGen.add(t.familie); else ok && !t.patzer ? schwach.delete(t.id) : schwach.add(t.id); if (ok) run.punkte++; else run.falsch.push(t); document.getElementById('a').readOnly = true; run.beantwortet = true;
+    fb.innerHTML = `<p class="feedback ${ok ? 'ok' : 'nok'}"><strong>${ok ? 'Richtig.' : 'Beispiellösung'}</strong>${ok ? ' ' + lob : ''}</p>${dazu}${t.erklaerung ? `<p class="muted">${esc(t.erklaerung)}</p>` : ''}${ok ? '<details><summary>Beispiellösung vergleichen</summary>' : ''}${beispiel(t)}${ok ? '</details>' : ''}`;
+    const b = document.getElementById('ok'); b.textContent = run.i + 1 < run.liste.length ? 'Weiter' : 'Ergebnis'; b.focus();
+  }
+  const ZEIGEN = '<div class="row"><button class="btn ghost" type="button" id="zeig">Lösung zeigen</button></div>';
+  function pruefeSql(t, v, fb) {
+    if (!v.trim() || v.trim() === (t.vorlage || '').trim()) { fb.innerHTML = '<p class="feedback nok">Schreibe zuerst eine Abfrage.</p>'; return; }
+    const e = SQ().pruefe(v, { ...t, db: db(t) }); t.feld.marke(e.ok ? 0 : e.zeile || 0); const h = (e.hinweise || []).map(x => `<p class="muted">${esc(x)}</p>`).join('');
+    if (e.ok) return abschluss(t, fb, true, 'Deine Abfrage liefert die gesuchte Ergebnistabelle.', ergebnisTab(e.ist, 'Dein Ergebnis')); t.patzer = true;
+    fb.innerHTML = `<div class="feedback nok">${e.art === 'fehler' ? `<strong>Zeile ${e.zeile}:</strong> ` : '<strong>Noch nicht ganz.</strong> '}${esc(e.text)}</div>${h}${e.ist ? ergebnisTab(e.ist, 'Dein Ergebnis') : ''}${ZEIGEN}`;
+    document.getElementById('zeig').onclick = () => abschluss(t, fb, false, '', ergebnisTab(SQ().fuehreAus(t.loesung, db(t)), 'Gesuchte Ergebnistabelle'));
+  }
   function pruefeJava(t, v, fb) {
     if (!v.trim() || v.trim() === t.vorlage.trim()) { fb.innerHTML = '<p class="feedback nok">Ergänze zuerst den Quelltext.</p>'; return; }
     const e = LernLab.java.teste(v, t); t.feld.marke(e.ok ? 0 : e.zeile || 0);
-    const ende = ok => { if (t.erzeugt) ok && !t.patzer ? schwachGen.delete(t.familie) : schwachGen.add(t.familie); else ok && !t.patzer ? schwach.delete(t.id) : schwach.add(t.id); if (ok) run.punkte++; else run.falsch.push(t); document.getElementById('a').readOnly = true; run.beantwortet = true;
-      fb.innerHTML = `<p class="feedback ${ok ? 'ok' : 'nok'}"><strong>${ok ? 'Richtig.' : 'Beispiellösung'}</strong>${ok ? ` Alle ${t.tests.length} Testaufrufe liefern das erwartete Ergebnis.` : ''}</p>${t.erklaerung ? `<p class="muted">${esc(t.erklaerung)}</p>` : ''}${ok ? '<details><summary>Beispiellösung vergleichen</summary>' : ''}${CO().html(t.loesung)}${ok ? '</details>' : ''}`;
-      const b = document.getElementById('ok'); b.textContent = run.i + 1 < run.liste.length ? 'Weiter' : 'Ergebnis'; b.focus(); };
+    const ende = ok => abschluss(t, fb, ok, `Alle ${t.tests.length} Testaufrufe liefern das erwartete Ergebnis.`);
     if (e.ok) return ende(true); t.patzer = true;
-    fb.innerHTML = `<div class="feedback nok">${e.art === 'fehler' ? `<strong>${e.zeile ? `Zeile ${e.zeile}:` : e.test ? 'Beim Testaufruf:' : 'Fehler:'}</strong> ${esc(e.text)}${e.test ? CO().html(e.test.code) : ''}` : `<strong>Ein Testaufruf liefert noch nicht das erwartete Ergebnis.</strong>${CO().html(e.test.code)}<p>Erwartet: <code>${esc(e.soll)}</code><br>Dein Ergebnis: <code>${esc(e.ist || '(keine Ausgabe)')}</code></p>${e.test.text ? `<p>${esc(e.test.text)}</p>` : ''}`}</div><div class="row"><button class="btn ghost" type="button" id="zeig">Lösung zeigen</button></div>`;
+    fb.innerHTML = `<div class="feedback nok">${e.art === 'fehler' ? `<strong>${e.zeile ? `Zeile ${e.zeile}:` : e.test ? 'Beim Testaufruf:' : 'Fehler:'}</strong> ${esc(e.text)}${e.test ? CO().html(e.test.code) : ''}` : `<strong>Ein Testaufruf liefert noch nicht das erwartete Ergebnis.</strong>${CO().html(e.test.code)}<p>Erwartet: <code>${esc(e.soll)}</code><br>Dein Ergebnis: <code>${esc(e.ist || '(keine Ausgabe)')}</code></p>${e.test.text ? `<p>${esc(e.test.text)}</p>` : ''}`}</div>${ZEIGEN}`;
     document.getElementById('zeig').onclick = () => ende(false);
   }
 
@@ -201,7 +221,7 @@
   function ergebnis() {
     const n = run.liste.length;
     root.innerHTML = `<h2 id="f-titel" tabindex="-1">Runde geschafft</h2><p class="readout">${run.punkte} von ${n} richtig</p>
-      ${run.falsch.length ? '<h3>Das üben wir weiter</h3><ul>' + run.falsch.map(t => `<li>${esc(t.frage)} ${t.typ === 'java' ? `<details><summary>Beispiellösung</summary>${CO().html(t.loesung)}</details>` : `${quell(t)}<span class="muted">Lösung: ${esc(loesung(t))}</span>`}</li>`).join('') + '</ul>' : '<p>Alles richtig. Stark!</p>'}
+      ${run.falsch.length ? '<h3>Das üben wir weiter</h3><ul>' + run.falsch.map(t => `<li>${esc(t.frage)} ${selbst(t) ? `<details><summary>Beispiellösung</summary>${beispiel(t)}</details>` : `${quell(t)}<span class="muted">Lösung: ${esc(loesung(t))}</span>`}</li>`).join('') + '</ul>' : '<p>Alles richtig. Stark!</p>'}
       <button class="btn" id="neu" type="button">Neue Runde</button>`;
     document.getElementById('f-titel').focus(); document.getElementById('neu').onclick = neueRunde; mathe(root);
   }
@@ -212,7 +232,7 @@
     document.querySelector('.app-layout').classList.add('einspaltig');
     root.innerHTML = `<div class="row noprint"><button class="btn" type="button" onclick="print()">Drucken</button></div>
       <h2>${mitLoesung ? 'Lösungen' : 'Arbeitsblatt'}</h2><p>Name: ______________________ Datum: ____________</p>
-      <ol class="ab">${tasks.map(t => `<li>${esc(t.frage)}${quell(t)}${bild(t)}${t.typ === 'java' ? CO().html(t.vorlage) + '<br><span class="ab-line" style="min-width:100%"></span>'.repeat(4) : t.typ === 'auswahl' ? '<ul class="ab-opt">' + t.optionen.map(o => `<li>${opt(t, o)}</li>`).join('') + '</ul>' : t.typ === 'gerade' ? '<br>g: x = (&nbsp;' + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;|&nbsp;'.repeat(2) + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;) + λ · (&nbsp;' + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;|&nbsp;'.repeat(2) + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;)' : t.typ === 'ebene' ? '<br>E: <span class="ab-line" style="min-width:12rem"></span>' : t.typ === 'vektor' ? '<br>(&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;|&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;|&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;)' : '<br>' + (t.typ === 'term' ? 'F(x) = ' : t.typ === 'funktion' ? esc(t.links || 'f(x)') + ' = ' : '') + '<span class="ab-line"></span> ' + esc(t.einheit || '')}${mitLoesung ? `<div class="ab-lsg">Lösung: ${t.typ === 'java' ? CO().html(t.loesung) : esc(loesung(t))}</div>` : ''}</li>`).join('')}</ol>`;
+      <ol class="ab">${tasks.map(t => `<li>${esc(t.frage)}${quell(t)}${bild(t)}${t.typ === 'sql' ? '<br><span class="ab-line" style="min-width:100%"></span>'.repeat(3) : t.typ === 'java' ? CO().html(t.vorlage) + '<br><span class="ab-line" style="min-width:100%"></span>'.repeat(4) : t.typ === 'auswahl' ? '<ul class="ab-opt">' + t.optionen.map(o => `<li>${opt(t, o)}</li>`).join('') + '</ul>' : t.typ === 'gerade' ? '<br>g: x = (&nbsp;' + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;|&nbsp;'.repeat(2) + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;) + λ · (&nbsp;' + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;|&nbsp;'.repeat(2) + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;)' : t.typ === 'ebene' ? '<br>E: <span class="ab-line" style="min-width:12rem"></span>' : t.typ === 'vektor' ? '<br>(&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;|&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;|&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;)' : '<br>' + (t.typ === 'term' ? 'F(x) = ' : t.typ === 'funktion' ? esc(t.links || 'f(x)') + ' = ' : '') + '<span class="ab-line"></span> ' + esc(t.einheit || '')}${mitLoesung ? `<div class="ab-lsg">Lösung: ${t.typ === 'java' ? CO().html(t.loesung) : esc(loesung(t))}</div>` : ''}</li>`).join('')}</ol>`;
     mathe(root);
   }
 

@@ -8,6 +8,15 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 
 ### Klasse 9
 
+#### Inf9 2 Datenmodellierung und relationale Datenbanksysteme
+
+| Art | App | Inhalt |
+|---|---|---|
+| Simulation | [Abfrage-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/9/abfrage-labor/) | SQL-Abfragen mit select, from und where konzipieren, Bedingungen verknüpfen, Ergebnistabelle deuten |
+| Simulation | [Tabellen-Werkstatt](https://herr-rosenberger.github.io/lernlab/simulationen/9/tabellen-werkstatt/) | Klassen in Tabellenschemata überführen, Datentypen und Primärschlüssel festlegen, eigene Tabelle anlegen |
+| Lern-App | [Projekt Pokédex](https://herr-rosenberger.github.io/lernlab/lernapps/9/pokedex/) | Abfragen an eine größere Tabelle konzipieren und Ergebnisse auswerten, in einem zusammenhängenden Projekt |
+| Lern-App | [SQL üben](https://herr-rosenberger.github.io/lernlab/lernapps/9/sql-ueben/) | Abfragen konzipieren, Ergebnistabellen vorhersagen, Fachbegriffe zu relationalen Datenbanken |
+
 #### Inf9 3 Objektorientierte Modellierung und Programmierung
 
 | Art | App | Inhalt |

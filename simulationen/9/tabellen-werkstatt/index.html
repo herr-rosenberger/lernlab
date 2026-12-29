@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tabellen-Werkstatt – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Tabellen-Werkstatt</h1>
+    <p>Mache aus einer Klasse eine Datenbanktabelle, wähle Datentypen und einen Primärschlüssel und lege eine eigene Tabelle an. Lehrplanbezug: relationales Datenmodell.</p>
+  </div>
+  <div class="app-layout einspaltig">
+    <section class="panel stage" aria-label="Werkstatt">
+      <div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="modell">1 Von der Klasse zur Tabelle</button><button type="button" data-tab="schluessel">2 Primärschlüssel testen</button><button type="button" data-tab="eigene">3 Eigene Tabelle</button></div>
+      <div class="pad">
+      <div data-bereich="modell"><div class="field"><label for="fall">Klasse</label><select id="fall"></select></div><div id="karte"></div>
+        <h2>Tabellenschema festlegen</h2><p>Wähle für jede Spalte den Datentyp und danach den Primärschlüssel. Er muss jeden Datensatz eindeutig kennzeichnen.</p>
+        <div class="sq-bau" id="typen"></div><details><summary>Datentypen</summary><ul id="typleg"></ul></details><div class="field"><label for="schl">Primärschlüssel</label><select id="schl"></select></div>
+        <div class="aktionen"><button class="btn" type="button" id="fok">Prüfen</button></div><div id="fmeld" aria-live="polite"></div><div id="fertig"></div></div>
+      <div data-bereich="schluessel" hidden><p>Welche Spalten taugen als Primärschlüssel? Kreuze an und melde danach neue Mitglieder an.</p><fieldset class="opts"><legend>Primärschlüssel aus</legend><div class="ma-form" id="pk"></div></fieldset>
+        <div class="aktionen"><button class="btn" type="button" id="pkneu">Neues Mitglied anmelden</button><button class="btn ghost" type="button" id="pkreset">Von vorn</button></div><div id="pkmeld" aria-live="polite"></div><div id="pktab"></div></div>
+      <div data-bereich="eigene" hidden><p>Lege eine Tabelle zu einem Thema deiner Wahl an, zum Beispiel Lieblingsspiele. Verwende keine echten Daten von anderen Personen.</p>
+        <div class="field"><label for="tname">Name der Tabelle</label><input id="tname" type="text" value="spiel" maxlength="20" autocomplete="off" spellcheck="false" autocapitalize="off"></div>
+        <div class="sq-bau" id="sp" role="group" aria-label="Spalten"></div><div class="aktionen"><button class="btn ghost" type="button" id="spneu">Spalte ergänzen</button><button class="btn" type="button" id="anlegen">Tabelle anlegen</button></div><div id="ameld" aria-live="polite"></div>
+        <div id="daten" hidden><h2>Datensätze</h2><form class="sq-form" id="neu" novalidate></form><div id="dmeld" aria-live="polite"></div><div id="etab"></div>
+          <h2>Abfragen</h2><label class="visually-hidden" for="code">Deine Abfrage</label><textarea id="code" rows="4"></textarea><div class="aktionen"><button class="btn" type="button" id="los">Ausführen</button></div><div id="erg" aria-live="polite"></div>
+          <details><summary>So legt man die Tabelle in einem echten Datenbanksystem an</summary><div id="create"></div></details><p class="muted">Die Tabelle bleibt nur erhalten, solange diese Seite offen ist. Nichts wird übertragen.</p></div></div>
+      </div>
+    </section>
+  </div>
+  <section class="panel" data-bereich="modell schluessel" aria-label="Forschungsaufträge" style="margin-bottom:3rem"><h2>Forschungsaufträge</h2><div data-bereich="modell" id="a1"></div><div data-bereich="schluessel" id="a2" hidden></div></section>
+    <script src="../../../js/math.js"></script>
+    <script src="../../../js/labor.js"></script>
+    <script src="../../../js/sql.js"></script>
+    <script src="../../../js/sql-daten.js"></script>
+    <script src="../../../js/codefeld.js"></script>
+    <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

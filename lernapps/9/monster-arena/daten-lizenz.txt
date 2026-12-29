@@ -1,5 +1,7 @@
 Die Werte und deutschen Namen in daten.js stammen von der PokéAPI (https://pokeapi.co, https://github.com/PokeAPI/pokeapi).
-Sie wurden im Dezember 2026 einmalig abgerufen und gekürzt. Es wurden keine Bilder übernommen.
+Sie wurden im Dezember 2026 einmalig abgerufen und gekürzt. Die Bilder in ../pokedex/sprites/ stammen aus https://github.com/PokeAPI/sprites (front_default).
+Dort steht: „All image contents within are Copyright The Pokémon Company.“ Die BSD-Lizenz unten und die Lizenz CC BY-SA 4.0
+dieser Website gelten nicht für die Bilder.
 Pokémon und die Namen der Figuren sind Marken von Nintendo. Die Monster-Arena ist ein inoffizielles Unterrichtsprojekt
 und steht in keiner Verbindung zu Nintendo, The Pokémon Company oder PokéAPI.
 

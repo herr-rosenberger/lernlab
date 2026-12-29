@@ -1,0 +1,16 @@
+{
+ "titel": "Abfrage-Labor",
+ "fach": "Informatik",
+ "lehrplanBezug": "SQL-Abfragen mit select, from und where konzipieren, Bedingungen verknüpfen, Ergebnistabelle deuten",
+ "lehrplanThema": "Inf9 2 Datenmodellierung und relationale Datenbanksysteme",
+ "kurzbeschreibung": "SQL-Abfragen schreiben und Schritt für Schritt verfolgen, von der Bedingung bis zur Gruppe.",
+ "tags": [
+  "SQL",
+  "Datenbank",
+  "Abfrage",
+  "WHERE",
+  "GROUP BY",
+  "Ergebnistabelle"
+ ],
+ "dauerMin": 60
+}

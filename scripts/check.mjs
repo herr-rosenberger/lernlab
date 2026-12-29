@@ -68,6 +68,41 @@ const pruefeJava = (w, t) => {
   } catch (e) { err(w, 'Quelltext: ' + e.message); }
 };
 
+// SQL: Abfragen laufen mit js/sql.js. modell: {sql, zeig: 'zelle' | 'zeilen' | 'spalten'} (Antwort ist der einzige Wert bzw. die Anzahl), {sql, fehler: true} (muss abgelehnt werden),
+// {wie: Abfrage, name?} bei Auswahl aus Abfragen (nur die richtige Option liefert dasselbe) oder {begriff: true} (Fachwissen, keine Abfrage). Typ "sql": Beispiellösung besteht, "falsch" fällt durch.
+const sql = require_('../js/sql.js'), sqlDaten = require_('../js/sql-daten.js');
+const pruefeSql = (w, t) => {
+  if (t.typ !== 'sql' && !t.tabelle && !t.sql) return; const m = t.modell, T = sqlDaten.TAB[t.tabelle], db = T && sqlDaten.db(t.tabelle); if (!T && !(m && m.begriff)) return err(w, 'tabelle fehlt oder ist unbekannt');
+  try {
+    if (t.typ === 'sql') { const a = { ...t, db }, e = sql.pruefe(t.loesung, a); if (!e.ok) err(w, `Beispiellösung fällt durch: ${e.text}`); else if (!e.ist.zeilen.length) err(w, 'Beispiellösung liefert keine Zeile: ' + t.loesung); if (!Array.isArray(t.falsch) || !t.falsch.length) return err(w, 'falsch fehlt'); for (const f of t.falsch) { const r = sql.pruefe(f, a); if (r.ok) err(w, `Falsche Abfrage wird anerkannt: ${f} (${t.loesung})`); } return; }
+    if (!m) return err(w, 'modell fehlt'); if (m.begriff) return; const gleich = q => { try { return !sql.unterschied(sql.fuehreAus(q, db), sql.fuehreAus(m.wie, db)); } catch (e) { if (e instanceof sql.SqlFehler) return false; throw e; } };
+    if (m.wie) { t.optionen.forEach((o, i) => { if (gleich(o) !== (i === t.richtig)) err(w, `Option ${i + 1} ist ${i === t.richtig ? 'nicht richtig' : 'auch richtig'}: ${o}`); }); return; }
+    if (m.fehler) { let f = false; try { sql.fuehreAus(m.sql, db); } catch (e) { f = e instanceof sql.SqlFehler; } if (!f) err(w, 'Abfrage sollte einen Fehler enthalten: ' + m.sql); return; }
+    if (t.sql && m.sql !== t.sql) err(w, 'modell.sql und sql sind verschieden'); const e = sql.fuehreAus(m.sql, db), v = m.zeig === 'zeilen' ? e.zeilen.length : m.zeig === 'spalten' ? e.spalten.length : e.zeilen.length === 1 && e.spalten.length === 1 ? e.zeilen[0][0] : undefined;
+    if (t.typ === 'zahl' ? !(Math.abs(v - t.richtig) <= t.toleranz + 1e-9) : t.typ === 'text' ? !t.richtig.includes(String(v)) : false) err(w, `Abfrage liefert ${v} statt ${t.richtig}: ${m.sql}`);
+  } catch (e) { err(w, 'SQL: ' + e.message + ' ' + JSON.stringify(m || t.loesung)); }
+};
+
+// SQL-Baustein: bekannte Ergebnisse (in SQLite nachgerechnet), Fehlermeldungen mit Zeile, Vorschläge und die Projektdaten des Pokédex
+{
+  const w = 'js/sql.js', D = sqlDaten, N = { name: 't', spalten: [{ n: 'nr', typ: 'INT', pk: true }, { n: 'ort', typ: 'VARCHAR(9)' }, { n: 'a', typ: 'INT' }, { n: 'b', typ: 'DOUBLE' }], zeilen: [[1, 'Ulm', 4, 1.5], [2, 'Öd', 0, 2], [3, 'Ulm', 7, 0.5], [4, 'Zell', null, 3], [5, 'Rom', 4, 0.1]] }, db = { t: N };
+  const faelle = [['SELECT nr FROM t WHERE a = 4', [[1], [5]]], ["SELECT nr FROM t WHERE ort = 'ulm'", [[1], [3]]], ['SELECT DISTINCT a FROM t ORDER BY a', [[null], [0], [4], [7]]], ["SELECT nr FROM t WHERE nr = 1 OR nr = 2 AND a > 100", [[1]]], ["SELECT nr FROM t WHERE (nr = 1 OR nr = 2) AND a > 100", []], ['SELECT nr FROM t WHERE NOT a = 4', [[2], [3]]], ["SELECT ort FROM t WHERE ort LIKE '_l%'", [['Ulm'], ['Ulm']]], ["SELECT ort FROM t WHERE ort NOT LIKE '%m'", [['Öd'], ['Zell']]],
+    ['SELECT COUNT(*), COUNT(a), COUNT(DISTINCT a), SUM(a), AVG(a), MIN(a), MAX(ort) FROM t', [[5, 4, 3, 15, 3.75, 0, 'Zell']]], ['SELECT ort, SUM(b) AS s FROM t GROUP BY ort ORDER BY s DESC', [['Zell', 3], ['Ulm', 2], ['Öd', 2], ['Rom', .1]]], ['SELECT 7 / 2, 2 + 3 * 4, (2 + 3) * 4, 0.1 + 0.2, 1 / 0, -a FROM t WHERE nr = 1', [[3.5, 14, 20, .3, null, -4]]], ["SELECT CONCAT(ort, '-', b, '!') AS x FROM t WHERE nr < 3", [['Ulm-1.5!'], ['Öd-2!']]], ['SELECT ort FROM t ORDER BY ort', [['Öd'], ['Rom'], ['Ulm'], ['Ulm'], ['Zell']]], ['SELECT SUM(a), COUNT(*) FROM t WHERE nr > 9', [[null, 0]]], ['select nr from T where a is_null', null], ['SELECT nr FROM t WHERE ort = "ulm" AND NOT ort LIKE "Z%"', [[1], [3]]], [`SELECT CONCAT("it's ", 'ein "Test" ', "a""b") AS "neu" FROM t WHERE nr = 1`, [['it\'s ein "Test" a"b']]], ["SELECT CONCAT('it''s', a) FROM t WHERE nr = 3 -- Rest", [["it's7"]]]];
+  for (const [q, soll] of faelle) { let ist = null; try { ist = sql.fuehreAus(q, db).zeilen; } catch (e) { if (!(e instanceof sql.SqlFehler)) err(w, `${q}: ${e.message}`); } if (JSON.stringify(ist) !== JSON.stringify(soll)) err(w, `${q}: ${JSON.stringify(ist)} statt ${JSON.stringify(soll)}`); }
+  for (const [q, z, m] of [['SELECT nr\nFROM t\nWHERE ort = Ulm', 3, /'Ulm'/], ['SELECT nr\nFROM x', 2, /gibt es nicht/], ['SELECT nr, FROM t', 1, /Komma zu viel/], ['SELECT nr\nWHERE a = 1\nFROM t', 2, /FROM/], ['SELECT ort, COUNT(*) FROM t', 1, /GROUP BY ort/], ['SELECT nr FROM t WHERE COUNT(*) > 1', 1, /nicht in WHERE/], ["SELECT nr FROM t WHERE ort = 'Ulm' OR 'Rom'", 1, /ort = 'Rom'/], ["SELECT nr FROM t WHERE a = '4'", 1, /ohne Anführungszeichen/], ['SELECT nr FROM t WHERE ort = "Ulm\'', 1, /nicht mit " beendet/], ['SELECT nr FROM t WHERE ort = „Ulm“', 1, /gerade/], ['SELECT a * 2 AS d FROM t WHERE d > 3', 1, /vor SELECT/], ['DELETE FROM t', 1, /verändert/], ['SELECT a b FROM t', 1, /Komma/], ["SELECT ort + 'x' FROM t", 1, /CONCAT/], ['SELECT nr FROM t WHERE a > 1,5', 1, /Punkt/], ['SELECT nr FROM t ORDER BY nr LIMIT 3', 1, /LIMIT/], ['', 1, /SELECT/]]) { let e = null; try { sql.fuehreAus(q, db); } catch (x) { e = x; } if (!e || !(e instanceof sql.SqlFehler) || e.zeile !== z || !m.test(e.message)) err(w, `Fehlermeldung zu „${q}“: ${e && e.zeile} ${e && e.message}`); }
+  // Abgeschnittene und verstümmelte Abfragen dürfen nur SqlFehler auslösen, auch die Vorschläge müssen damit zurechtkommen
+  for (const [q] of faelle) for (let i = 0; i <= q.length; i++) for (const x of [q.slice(0, i), q.slice(0, i) + q.slice(i + 1)]) { try { sql.fuehreAus(x, db); } catch (e) { if (!(e instanceof sql.SqlFehler)) err(w, `Absturz bei „${x}“: ${e.message}`); } sql.sprache.liste(x, Math.min(i, x.length), { db }); }
+  for (const [q, soll] of [['SELECT o| FROM t', 'ort'], ['SELECT * FROM |', 't'], ['SEL|', 'SELECT'], ['SELECT ort FROM t GR|', 'GROUP BY'], ["SELECT ort FROM t WHERE ort = 'o|", ''], ['SELECT ort FROM t WHERE ort = "o|', ''], ['SELECT a * 2 AS dop FROM t ORDER BY d|', 'dop'], ['SELECT CO| FROM t', 'COUNT']]) { const p = q.indexOf('|'), l = sql.sprache.liste(q.replace('|', ''), p, { db }).liste; if (soll ? !l.some(x => x.n === soll) : l.length) err(w, `Vorschläge zu „${q}“: ${l.map(x => x.n)}`); }
+  for (const t of Object.values(D.TAB)) { if (t.zeilen.some(z => z.length !== t.spalten.length)) err('js/sql-daten.js', t.name + ': Zeile mit falscher Länge'); if (new Set(t.zeilen.map(z => z[0])).size !== t.zeilen.length) err('js/sql-daten.js', t.name + ': Primärschlüssel doppelt'); }
+  const p = 'lernapps/9/pokedex', T = require_('../lernapps/9/pokedex/daten.js'), P = require_('../lernapps/9/pokedex/auftraege.js'), A = require_('../lernapps/9/monster-arena/daten.js'), pdb = { pokemon: T };
+  for (let n = 1; n <= 386; n++) { const f = `lernapps/9/pokedex/sprites/${n}.png`; if (!existsSync(f) || readFileSync(f).readUInt32BE(0) !== 0x89504e47) err(f, 'Sprite fehlt oder ist kein PNG'); }
+  if (T.zeilen.length !== 386 || T.zeilen.some((z, i) => z[0] !== i + 1 || z.length !== T.spalten.length || z[8] !== (i < 151 ? 1 : i < 251 ? 2 : 3) || !z.slice(3, 7).every(x => Number.isInteger(x) && x > 0)) || new Set(T.zeilen.map(z => z[1])).size !== 386) err(p, 'Der Pokédex ist unvollständig oder fehlerhaft'); for (const a of A) { const z = T.zeilen.find(x => x[0] === a.nr); if (!z || z[1] !== a.name || z[3] !== a.kp || z[4] !== a.angriff || (a.typ === 'Normal' ? ['Feuer', 'Wasser', 'Pflanze'].includes(z[2]) : z[2] !== a.typ)) err(p, `${a.name} weicht von der Monster-Arena ab`); }
+  // Kein Befehl vor seiner Einführung: Musterabfragen verwenden nur, was in „lernt“ dieses oder eines früheren Kapitels steht
+  { const da = new Set(['BY', 'DESC']); for (const k of P.KAPITEL) { for (const x of k.lernt.split(/[ ,]+/)) da.add(x); for (const a of k.l) for (const t of sql.zerlege(a.loesung)) if ((t.t === 'wort' || sql.AGG.includes(t.g) || t.g === 'CONCAT') && !da.has(t.g || t.v)) err(p, `${t.v} kommt vor der Einführung vor: ${a.t}`); } }
+  for (const k of P.KAPITEL) for (const a of k.l) { const x = { ...a, db: pdb }, e = sql.pruefe(a.loesung, x); if (!e.ok) err(p, `Musterabfrage fällt durch: ${a.t} ${e.text}`); if (!a.tipp || !a.falsch.length) err(p, 'tipp oder falsch fehlt: ' + a.t); for (const f of a.falsch) { sql.fuehreAus(f, pdb); if (sql.pruefe(f, x).ok) err(p, 'Falsche Abfrage wird anerkannt: ' + f); } }
+  for (let i = 0; i < 150; i++) { const f = P.fall(sql, T); if (!f) { err(p, 'kein Detektivfall gefunden'); break; } const x = { ...f, db: pdb }, e = sql.pruefe(f.loesung, x); if (!e.ok || e.ist.zeilen.length !== 1 || e.ist.zeilen[0][0] !== f.name) err(p, 'Detektivfall ist nicht eindeutig: ' + f.loesung); if (sql.pruefe(`SELECT name FROM pokemon WHERE name LIKE "${f.name}"`, x).ok || sql.pruefe(`SELECT name FROM pokemon WHERE name = '${f.name}'`, x).ok || sql.pruefe(`SELECT name FROM pokemon WHERE nr = ${f.nr}`, x).ok) err(p, 'Detektivfall lässt sich mit dem Namen lösen'); for (const h of f.hinweise) if (sql.pruefe(`SELECT name FROM pokemon WHERE ${f.hinweise.filter(y => y !== h).map(y => y.q).join(' AND ')}`, x).ok) err(p, 'Überflüssiger Hinweis: ' + h.q); }
+}
+
 // Vorschläge im Code-Eingabefeld (js/vorschlag.js): | ist die Schreibmarke. Alle genannten Namen müssen vorkommen, die mit ! dürfen es nicht.
 {
   const V = require_('../js/vorschlag.js'), w = 'js/vorschlag.js', K = 'public class Konto {\n  private int stand;\n  protected String inhaber;\n  public Konto(int start) { stand = start; }\n  public void einzahlen(int betrag) {\n    int neu = stand + betrag;\n    @\n  }\n  public Konto gibPartner() { return this; }\n}\npublic class Spar extends Konto {\n  public Spar(int s) { super(s); }\n  public void zins() { # }\n}\n', L = K.replace('@', '').replace('#', '');
@@ -132,14 +167,14 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
           if (!Number.isFinite(d) || !Number.isFinite(v) || Math.abs(d - v) > 1e-5 * (1 + Math.abs(v))) err(w, `Ableitung von "richtig" passt bei x=${x} nicht zu f (${d} statt ${v})`); }
       } catch (e) { err(w, 'Term nicht lesbar: ' + e.message); }
     }
-    else if (t.typ === 'java') { /* pruefeJava, siehe unten */ }
+    else if (t.typ === 'java' || t.typ === 'sql') { /* pruefeJava und pruefeSql, siehe unten */ }
     else if (t.typ === 'funktion') pruefeFunktion(w, t);
     else if (t.typ === 'text') { if (!Array.isArray(t.richtig) || !t.richtig.length) err(w, '"richtig" muss eine Liste sein'); }
     else if (t.typ === 'vektor') { if (!Array.isArray(t.richtig) || t.richtig.length !== 3 || !t.richtig.every(Number.isFinite)) err(w, '"richtig" muss drei Zahlen enthalten'); if (!t.loesungTeX) err(w, 'loesungTeX fehlt'); }
     else if (t.typ === 'gerade') { const r = t.richtig; if (!r || ![r.p, r.u].every(v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite))) err(w, '"richtig" braucht p und u mit je drei Zahlen'); else if (r.u.every(c => c === 0)) err(w, 'Richtungsvektor ist der Nullvektor'); if (!t.loesungTeX) err(w, 'loesungTeX fehlt'); }
     else if (t.typ === 'ebene') { const r = t.richtig; if (!r || !Array.isArray(r.n) || r.n.length !== 3 || !r.n.every(Number.isFinite) || !Number.isFinite(r.d) || r.n.every(c => c === 0)) err(w, '"richtig" braucht n (drei Zahlen, nicht alle 0) und d'); if (!t.loesungTeX) err(w, 'loesungTeX fehlt'); }
     else err(w, `Unbekannter typ "${t.typ}"`);
-    pruefeJava(w, t);
+    pruefeJava(w, t); pruefeSql(w, t);
     if (t.bild) { if (!t.bildAlt) err(w, 'bildAlt (Alternativtext) fehlt'); if (!existsSync(join(dirname(f), t.bild))) err(w, `Bild fehlt: ${t.bild}`); }
   }
 }
@@ -251,7 +286,7 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
       let t0; try { t0 = g.erzeuge(); } catch (e) { err(f, `Generator "${g.id}" wirft einen Fehler: ${e.message}`); break; }
       if (t0 && t0.typ === 'kette') { if (!t0.kontext || !t0.frage || !Array.isArray(t0.teile) || t0.teile.length < 2 || t0.teile.length > 5 || t0.teile.some(p => p.typ === 'kette')) err(`${f} [${g.id}]`, 'Aufgabenkette: kontext, frage und 2 bis 5 Teilaufgaben nötig'); if (/undefined|NaN|null|Infinity/.test(t0.kontext || '')) err(`${f} [${g.id}]`, 'Kontext enthält undefined/NaN'); for (const m of (t0.kontext || '').matchAll(/\$([^$]+)\$/g)) { try { katex.renderToString(m[1], { throwOnError: true }); } catch (e) { err(`${f} [${g.id}]`, 'Formelfehler im Kontext: ' + m[1].slice(0, 60)); } } }
       for (const t of !t0 ? [null] : t0.typ === 'kette' ? (t0.teile || []).map((p, k) => ({ ...p, kontext: t0.kontext, teil: 'abcdef'[k] })) : [t0]) {
-      if (!t) { leer++; continue; } n++; fragen.add((t.kontext || '') + t.frage + '|' + (t.code || t.struktogramm || '') + '|' + (t.bild || '') + '|' + (t.optionen || []).join('|'));
+      if (!t) { leer++; continue; } n++; fragen.add((t.kontext || '') + t.frage + '|' + (t.code || t.struktogramm || t.sql || '') + '|' + (t.bild || '') + '|' + (t.optionen || []).join('|'));
       const w = `${f} [${g.id}]`, texte = [t.frage, t.erklaerung, t.hinweis || '', ...(t.optionen || []), ...(t.optionHinweise || []), ...(t.diagnosen || []).map(x => x.text)];
       if (!t.frage || !t.erklaerung) err(w, 'frage oder erklaerung fehlt');
       for (const x of texte) { if (/undefined|NaN|null|Infinity/.test(x)) { err(w, 'Text enthält undefined/NaN: ' + x.slice(0, 80)); break; }
@@ -263,7 +298,7 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
         if (soll === null || !(Math.abs(soll * einh - t.richtig) <= Math.max(1e-6, Math.abs(t.richtig) * 5e-4))) err(w, `Gegenprobe mit dem Netzwerk-Löser weicht ab: ${soll} statt ${t.richtig} (${m.art} ${m.id || ''})`);
       }
       if (t.loesungTeX) { try { katex.renderToString(t.loesungTeX, { throwOnError: true }); } catch (e) { err(w, 'Formelfehler in loesungTeX: ' + t.loesungTeX.slice(0, 60)); } }
-      pruefeZahlModell(w, t); pruefeJava(w, t);
+      pruefeZahlModell(w, t); pruefeJava(w, t); pruefeSql(w, t);
       if (t.typ === 'zahl' && t.modell && t.modell.f && t.modell.ziel !== undefined) {   // Gesucht ist die obere Grenze: Das Integral bis zur Lösung muss den Zielwert ergeben
         const v = analysis.integral(term.parse(t.modell.f), t.modell.von, t.richtig); if (!(Math.abs(v - t.modell.ziel) <= 1e-6 * (1 + Math.abs(v)))) err(w, `Obere Grenze passt nicht: Integral ${v} statt ${t.modell.ziel}`);
       } else if (t.typ === 'zahl' && t.modell && t.modell.f && t.modell.uneigentlich) {   // Gegenprobe für uneigentliche Integrale: x = a + s/(1-s) (bis unendlich) oder x = a + s² (Polstelle bei a)
@@ -399,7 +434,7 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
         if (!Number.isInteger(t.richtig) || t.richtig < 0 || t.richtig >= (t.optionen || []).length) err(w, 'richtig ist kein gültiger Index');
         if (t.optionHinweise && t.optionHinweise.length !== t.optionen.length) err(w, 'optionHinweise passt nicht zu optionen');
       } else if (t.typ === 'text') { if (!Array.isArray(t.richtig) || !t.richtig.length || !t.modell) err(w, 'Textaufgabe braucht richtig (Liste) und modell');
-      } else if (t.typ !== 'java') err(w, 'Typ nicht erlaubt: ' + t.typ);
+      } else if (t.typ !== 'java' && t.typ !== 'sql') err(w, 'Typ nicht erlaubt: ' + t.typ);
       }
     }
     if (n < 100) err(f, `Generator "${g.id}" liefert zu selten eine Aufgabe (${n} von 400)`);

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abfrage-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Abfrage-Labor</h1>
+    <p>Schreibe SQL-Abfragen und sieh in Zwischenschritten, wie aus einer Tabelle die Ergebnistabelle entsteht. Lehrplanbezug: Abfragen an eine Datenbank.</p>
+  </div>
+  <div class="app-layout einspaltig">
+    <section class="panel stage" aria-label="Labor">
+      <div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="ablauf">1 Schritt für Schritt</button><button type="button" data-tab="logik">2 Bedingungen verknüpfen</button><button type="button" data-tab="zeilen">3 Welche Zeilen bleiben?</button></div>
+      <div class="pad">
+      <div data-bereich="ablauf"><div class="ma-form"><div class="field"><label for="tab">Tabelle</label><select id="tab"></select></div><div class="field"><label for="bsp">Beispiel</label><select id="bsp"></select></div></div>
+        <p id="schema"></p>
+        <label for="code"><b>Deine Abfrage</b></label><textarea id="code" rows="6"></textarea>
+        <div class="aktionen"><button class="btn" type="button" id="los">Ausführen</button><button class="btn ghost" type="button" id="einzeln">Von Anfang an zeigen</button></div><div id="meld" aria-live="polite"></div>
+        <div id="ablauf" hidden><h2>So arbeitet die Datenbank</h2><ol class="sq-schr" id="stufen"></ol><p id="satz" aria-live="polite"></p><div id="bild"></div><div class="aktionen"><button class="btn ghost kl" type="button" id="rueck">Schritt zurück</button><button class="btn kl" type="button" id="vor">Nächster Schritt</button></div></div>
+        <details><summary><b>Alle Befehle im Überblick</b></summary><div class="tabwrap"><table class="tabelle al-tab"><thead><tr><th scope="col">Befehl</th><th scope="col">Wirkung</th></tr></thead><tbody>
+          <tr><th scope="row"><code>SELECT … FROM …</code></th><td>Spalten aus einer Tabelle, <code>*</code> steht für alle</td></tr><tr><th scope="row"><code>SELECT DISTINCT</code></th><td>jede Ergebniszeile nur einmal</td></tr><tr><th scope="row"><code>WHERE</code></th><td>nur Zeilen, die eine Bedingung erfüllen: <code>= &lt;&gt; &lt; &gt; &lt;= &gt;=</code></td></tr><tr><th scope="row"><code>AND, OR, NOT</code></th><td>Bedingungen verknüpfen, AND bindet stärker als OR</td></tr><tr><th scope="row"><code>LIKE</code></th><td>Muster: <code>%</code> beliebig viele Zeichen, <code>_</code> genau ein Zeichen</td></tr><tr><th scope="row"><code>ORDER BY … DESC</code></th><td>sortieren, mit DESC absteigend</td></tr><tr><th scope="row"><code>COUNT, SUM, AVG, MIN, MAX</code></th><td>Anzahl, Summe, Durchschnitt, kleinster und größter Wert</td></tr><tr><th scope="row"><code>GROUP BY</code></th><td>Gruppen bilden und jede einzeln auswerten</td></tr><tr><th scope="row"><code>+ - * /</code></th><td>mit Spalten rechnen</td></tr><tr><th scope="row"><code>CONCAT(a, ' ', b)</code></th><td>Texte verbinden</td></tr><tr><th scope="row"><code>AS</code></th><td>Spalte im Ergebnis benennen</td></tr></tbody></table></div></details></div>
+      <div data-bereich="logik" hidden><p>Wähle zwei Bedingungen und verknüpfe sie. Beobachte, welche Zeilen übrig bleiben.</p>
+        <div class="ma-form"><div class="field"><label for="btab">Tabelle</label><select id="btab"></select></div><div class="field"><label for="ba">Bedingung A</label><select id="ba"></select></div><div class="field"><label for="bv">Verknüpfung</label><select id="bv"></select></div><div class="field"><label for="bb">Bedingung B</label><select id="bb"></select></div></div>
+        <div class="al-zwei"><div id="bsql"></div><div id="bvier"></div></div><p id="bsatz" aria-live="polite"></p><div id="btabelle"></div></div>
+      <div data-bereich="zeilen" hidden><p>Du bist die Datenbank: Prüfe jede Zeile und kreuze an, was übrig bleibt.</p><div class="field"><label for="ztab">Tabelle</label><select id="ztab"></select></div>
+        <div id="zsql"></div><div id="ztabelle" class="sq-klick"></div><div class="aktionen"><button class="btn" type="button" id="zok">Prüfen</button><button class="btn ghost" type="button" id="zneu">Andere Bedingung</button></div><p id="zstand" class="muted"></p><div id="zmeld" aria-live="polite"></div></div>
+      </div>
+    </section>
+  </div>
+  <section class="panel" data-bereich="ablauf logik" aria-label="Forschungsaufträge" style="margin-bottom:3rem"><h2>Forschungsaufträge</h2><div data-bereich="ablauf" id="a1"></div><div data-bereich="logik" id="a2" hidden></div>
+    <details><summary>Für Lehrkräfte</summary><p>Der Lehrplan der 9. Klasse verlangt <code>select</code>, <code>from</code>, <code>where</code> und verknüpfte Bedingungen. DISTINCT, ORDER BY, LIKE, Aggregatfunktionen, GROUP BY, Rechnen und CONCAT gehen darüber hinaus.</p><p>Die Abfragen verhalten sich wie in MySQL und MariaDB: <code>/</code> liefert Kommazahlen, Textvergleiche achten nicht auf Groß- und Kleinschreibung. Alle Daten sind erfunden, nichts verlässt den Browser.</p></details></section>
+    <script src="../../../js/math.js"></script>
+    <script src="../../../js/labor.js"></script>
+    <script src="../../../js/sql.js"></script>
+    <script src="../../../js/sql-daten.js"></script>
+    <script src="../../../js/codefeld.js"></script>
+    <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

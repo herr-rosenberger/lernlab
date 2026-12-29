@@ -1,0 +1,15 @@
+{
+ "titel": "Projekt Pokédex",
+ "fach": "Informatik",
+ "lehrplanBezug": "Abfragen an eine größere Tabelle konzipieren und Ergebnisse auswerten, in einem zusammenhängenden Projekt",
+ "lehrplanThema": "Inf9 2 Datenmodellierung und relationale Datenbanksysteme",
+ "kurzbeschreibung": "In sieben Kapiteln werten Schüler einen Pokédex mit SQL aus, lösen Detektivfälle und stellen ein Team für die Monster-Arena zusammen.",
+ "tags": [
+  "Projekt",
+  "SQL",
+  "Datenbank",
+  "Pokémon",
+  "Abfrage"
+ ],
+ "dauerMin": 120
+}

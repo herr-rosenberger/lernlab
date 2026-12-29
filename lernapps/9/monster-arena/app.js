@@ -4,7 +4,8 @@
   const { $, reiter } = LernLab.labor, J = LernLab.java, C = LernLab.code, A = LernLab.arena, esc = C.esc, E = A.ETAPPEN;
   const KL = { Normal: 'Pokemon', Feuer: 'FeuerPokemon', Wasser: 'WasserPokemon', Pflanze: 'PflanzenPokemon' }, z = n => Math.floor(Math.random() * n);
   let dateien = { ...A.VORLAGE }, eigene = [], et = 0, datei = 'Pokemon', tab = 'bauen', ergebnis = [], tippNr = 0, alt = null, geaendert = false, ed = null;
-  const alle = () => [...LernLab.pokemon, ...eigene], poke = nr => alle().find(p => p.nr === +nr);
+  const PD = LernLab.pokedexTabelle.zeilen, GAST = (new URLSearchParams(location.search).get('team') || '').split(',').map(n => PD.find(z => z[0] === +n)).filter((z, i, l) => z && l.indexOf(z) === i && !LernLab.pokemon.some(p => p.nr === z[0])).slice(0, 2).map(([nr, name, typ, kp, angriff]) => ({ nr, name, typ: Object.hasOwn(KL, typ) ? typ : 'Normal', kp, angriff, vorstufe: 0 }));   // Team aus dem Pokédex, das nicht zu den 30 der Arena gehört
+  const alle = () => [...LernLab.pokemon, ...GAST, ...eigene], poke = nr => alle().find(p => p.nr === +nr);
   const holeText = () => { if (dateien[datei] !== ed.wert()) { dateien[datei] = ed.wert(); geaendert = true; } };
   const pruefeAlle = () => { ergebnis = E.map((_, i) => A.pruefe(i, dateien)); };
   const fehlerText = f => `<b>${f.datei}, Zeile ${f.zeile}:</b> ${esc(f.text)}`;
@@ -70,12 +71,15 @@
 
   // ---------- Arena: zwei Trainer mit je zwei Pokémon ----------
   const AR = { wahl: [4, 25, 7, 1], gegner: 'computer', S: null, dran: 1, ende: '', lauf: 0 };
+  // ?team=4,25 kommt aus dem Projekt Pokédex und besetzt Trainer Rot vor
+  const TEAM = (new URLSearchParams(location.search).get('team') || '').split(',').map(Number), teamDa = TEAM.length === 2 && TEAM[0] !== TEAM[1] && TEAM.every(n => poke(n)); if (teamDa) AR.wahl = [...TEAM, ...[7, 1, 25, 4].filter(n => !TEAM.includes(n)).slice(0, 2)];
+  const teamText = () => teamDa && AR.wahl[0] === TEAM[0] && AR.wahl[1] === TEAM[1] ? `<p class="meldung ok">Dein Team aus dem Pokédex steht bereit: <b>${TEAM.map(n => esc(poke(n).name)).join(' und ')}</b>.</p>` : '';
   const tr = n => { const o = AR.S.wert('trainer' + n); return { o, aktiv: o.attr.aktiv, reserve: o.attr.reserve }; }, tot = o => o.attr.kp <= 0, pkVon = o => AR.poke.get(o);
   const name = n => n === 1 ? 'Rot' : 'Blau';
   function arena() {
     AR.lauf++; const g = [0, 1, 2, 4].find(i => !A.pruefe(i, dateien).ok);
-    if (g !== undefined) { AR.S = null; $('arena').innerHTML = `<h2>Die Arena ist noch zu</h2><p>Für einen Kampf mit Wechsel brauchst du die Etappen 1 bis 3 und Etappe 5. Als Nächstes fehlt <b>Etappe ${g + 1}: ${E[g].titel}</b>.</p><button class="btn" type="button" id="hin">Zu Etappe ${g + 1}</button>`; $('hin').onclick = () => { $('reiter').querySelector('[data-tab=bauen]').click(); oeffne(g); $('titel').focus(); }; return; }
-    if (AR.S && AR.stand === JSON.stringify(dateien)) return zeichne(); aufstellung();
+    if (g !== undefined) { AR.S = null; $('arena').innerHTML = `<h2>Die Arena ist noch zu</h2>${teamText()}<p>${teamDa ? 'Lade oben dein gespeichertes Projekt oder programmiere weiter. ' : ''}Für einen Kampf mit Wechsel brauchst du die Etappen 1 bis 3 und Etappe 5. Als Nächstes fehlt <b>Etappe ${g + 1}: ${E[g].titel}</b>.</p><button class="btn" type="button" id="hin">Zu Etappe ${g + 1}</button>`; $('hin').onclick = () => { $('reiter').querySelector('[data-tab=bauen]').click(); oeffne(g); $('titel').focus(); }; return; }
+    if (AR.S && AR.stand === JSON.stringify(dateien)) return zeichne(); aufstellung(teamText());
   }
   function aufstellung(m = '') {
     AR.S = null; AR.lauf++;

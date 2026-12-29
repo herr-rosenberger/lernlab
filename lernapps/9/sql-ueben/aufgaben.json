@@ -1,0 +1,384 @@
+{
+ "runde": 8,
+ "arbeitsblattMax": 12,
+ "generator": {
+  "skript": "generator.js",
+  "module": [
+   "sql.js",
+   "sql-daten.js"
+  ],
+  "anteil": 0.7
+ },
+ "aufgaben": [
+  {
+   "id": "b1",
+   "typ": "auswahl",
+   "frage": "Was ist ein Datensatz?",
+   "optionen": [
+    "eine Zeile einer Tabelle",
+    "eine Spalte einer Tabelle",
+    "die ganze Tabelle",
+    "ein einzelner Wert"
+   ],
+   "richtig": 0,
+   "erklaerung": "Ein Datensatz beschreibt genau ein Objekt.",
+   "optionHinweise": [
+    "",
+    "Eine Spalte gehört zu einem Attribut.",
+    "Eine Tabelle enthält viele Datensätze.",
+    "Ein Datensatz besteht aus mehreren Werten."
+   ],
+   "modell": {
+    "begriff": true
+   }
+  },
+  {
+   "id": "b2",
+   "typ": "auswahl",
+   "frage": "Wozu dient ein Primärschlüssel?",
+   "optionen": [
+    "Er kennzeichnet jeden Datensatz eindeutig.",
+    "Er schützt die Tabelle mit einem Passwort.",
+    "Er legt die Sortierung der Tabelle fest.",
+    "Er verschlüsselt die Daten."
+   ],
+   "richtig": 0,
+   "erklaerung": "Kein Wert des Primärschlüssels darf doppelt vorkommen.",
+   "optionHinweise": [
+    "",
+    "Mit Passwörtern hat er nichts zu tun.",
+    "Sortiert wird mit ORDER BY.",
+    "Der Name täuscht. Verschlüsselt wird nichts."
+   ],
+   "modell": {
+    "begriff": true
+   }
+  },
+  {
+   "id": "b3",
+   "typ": "auswahl",
+   "frage": "Was ist der Unterschied zwischen einer Datenbank und einem Datenbankmanagementsystem?",
+   "optionen": [
+    "Die Datenbank enthält die Daten, das Managementsystem ist das Programm, das sie verwaltet.",
+    "Es gibt keinen Unterschied.",
+    "Die Datenbank ist ein Programm, das Managementsystem enthält die Daten.",
+    "Ein Managementsystem kann nur eine Tabelle speichern."
+   ],
+   "richtig": 0,
+   "erklaerung": "Beide zusammen bilden das Datenbanksystem.",
+   "optionHinweise": [
+    "",
+    "Es sind zwei verschiedene Teile. Zusammen heißen sie Datenbanksystem.",
+    "Es ist genau umgekehrt.",
+    "Es kann viele Datenbanken mit vielen Tabellen verwalten."
+   ],
+   "modell": {
+    "begriff": true
+   }
+  },
+  {
+   "id": "b4",
+   "typ": "auswahl",
+   "frage": "Eine Abfrage kann man als Funktion auffassen. Was ist dann die Ausgabe?",
+   "optionen": [
+    "eine neue Tabelle, die Ergebnistabelle",
+    "die veränderte ursprüngliche Tabelle",
+    "immer genau eine Zahl",
+    "der Primärschlüssel"
+   ],
+   "richtig": 0,
+   "erklaerung": "Eingabe ist eine Tabelle, Ausgabe ist wieder eine Tabelle.",
+   "optionHinweise": [
+    "",
+    "Eine Abfrage mit SELECT verändert die gespeicherte Tabelle nicht.",
+    "Auch ein einzelner Wert steht in einer Tabelle mit einer Zeile.",
+    "Der Schlüssel gehört zum Schema der Tabelle."
+   ],
+   "modell": {
+    "begriff": true
+   }
+  },
+  {
+   "id": "b5",
+   "typ": "auswahl",
+   "frage": "Welcher Teil der Abfrage wählt Zeilen aus?",
+   "optionen": [
+    "WHERE",
+    "SELECT",
+    "FROM",
+    "ORDER BY"
+   ],
+   "richtig": 0,
+   "erklaerung": "WHERE prüft jede Zeile einzeln.",
+   "optionHinweise": [
+    "",
+    "SELECT wählt Spalten aus.",
+    "FROM nennt die Tabelle.",
+    "ORDER BY ändert nur die Reihenfolge."
+   ],
+   "modell": {
+    "begriff": true
+   }
+  },
+  {
+   "id": "b6",
+   "typ": "auswahl",
+   "frage": "Was steht in einem Tabellenschema?",
+   "optionen": [
+    "Name der Tabelle, Spalten, Datentypen und Primärschlüssel",
+    "alle Datensätze der Tabelle",
+    "nur die Anzahl der Zeilen",
+    "die gespeicherten Abfragen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Das Schema ist der Bauplan der Tabelle, ähnlich wie eine Klasse für Objekte.",
+   "optionHinweise": [
+    "",
+    "Das Schema beschreibt den Aufbau, nicht den Inhalt.",
+    "Die Anzahl der Zeilen ändert sich ständig.",
+    "Abfragen gehören nicht zum Schema."
+   ],
+   "modell": {
+    "begriff": true
+   }
+  },
+  {
+   "id": "b7",
+   "typ": "auswahl",
+   "frage": "Welche Bedingung findet alle Namen mit genau vier Buchstaben, die mit K beginnen?",
+   "optionen": [
+    "name LIKE 'K___'",
+    "name LIKE 'K%'",
+    "name = 'K___'",
+    "name LIKE '____K'"
+   ],
+   "richtig": 0,
+   "erklaerung": "Ein Unterstrich steht für genau ein Zeichen.",
+   "optionHinweise": [
+    "",
+    "% steht für beliebig viele Zeichen.",
+    "Bei = ist _ ein gewöhnliches Zeichen.",
+    "Hier steht das K am Ende."
+   ],
+   "modell": {
+    "begriff": true
+   }
+  },
+  {
+   "id": "b8",
+   "typ": "auswahl",
+   "frage": "Du brauchst den Namen aus AS in einer Bedingung nach WHERE. Warum klappt das nicht?",
+   "optionen": [
+    "WHERE wird ausgeführt, bevor SELECT die Namen vergibt.",
+    "AS gilt nur für Zahlen.",
+    "Namen aus AS müssen in Anführungszeichen stehen.",
+    "AS geht nur zusammen mit GROUP BY."
+   ],
+   "richtig": 0,
+   "erklaerung": "Wiederhole in WHERE den ganzen Ausdruck.",
+   "optionHinweise": [
+    "",
+    "AS geht bei jeder Spalte.",
+    "Anführungszeichen machen daraus einen Text.",
+    "AS geht in jeder Abfrage."
+   ],
+   "modell": {
+    "begriff": true
+   }
+  },
+  {
+   "id": "s1",
+   "typ": "sql",
+   "tabelle": "buch",
+   "frage": "Gib die ganze Tabelle buch aus.",
+   "loesung": "SELECT *\nFROM buch",
+   "falsch": [
+    "SELECT titel FROM buch",
+    "SELECT * FROM buch WHERE seiten > 300"
+   ],
+   "hinweis": "Für alle Spalten gibt es ein Zeichen.",
+   "erklaerung": "Der Stern steht für alle Spalten."
+  },
+  {
+   "id": "s2",
+   "typ": "sql",
+   "tabelle": "mitglied",
+   "frage": "Aus welchen Orten kommen die Mitglieder? Jeder Ort soll nur einmal erscheinen.",
+   "loesung": "SELECT DISTINCT ort\nFROM mitglied",
+   "falsch": [
+    "SELECT ort FROM mitglied"
+   ],
+   "hinweis": "Doppelte Zeilen entfernst du direkt nach SELECT.",
+   "erklaerung": "DISTINCT entfernt doppelte Zeilen aus dem Ergebnis."
+  },
+  {
+   "id": "s3",
+   "typ": "sql",
+   "tabelle": "vorstellung",
+   "frage": "Wie viele verschiedene Filme laufen? Gib nur diese Zahl aus.",
+   "loesung": "SELECT COUNT(DISTINCT film)\nFROM vorstellung",
+   "falsch": [
+    "SELECT COUNT(film) FROM vorstellung",
+    "SELECT DISTINCT film FROM vorstellung",
+    "SELECT COUNT(*) FROM vorstellung"
+   ],
+   "hinweis": "DISTINCT darf auch in der Klammer von COUNT stehen.",
+   "erklaerung": "Ohne DISTINCT würde jede Vorstellung gezählt."
+  },
+  {
+   "id": "s4",
+   "typ": "sql",
+   "tabelle": "mitglied",
+   "frage": "Gib vorname und sparte aller Mitglieder aus, die in Ansbach oder Roth wohnen und nach 2010 geboren sind.",
+   "loesung": "SELECT vorname, sparte\nFROM mitglied\nWHERE (ort = 'Ansbach' OR ort = 'Roth') AND jahrgang > 2010",
+   "falsch": [
+    "SELECT vorname, sparte FROM mitglied WHERE ort = 'Ansbach' OR ort = 'Roth' AND jahrgang > 2010",
+    "SELECT vorname, sparte FROM mitglied WHERE ort = 'Ansbach' AND ort = 'Roth' AND jahrgang > 2010"
+   ],
+   "hinweis": "AND bindet stärker als OR. Du brauchst Klammern.",
+   "erklaerung": "Ohne Klammern gälte die Bedingung zum Jahrgang nur für Roth."
+  },
+  {
+   "id": "s5",
+   "typ": "sql",
+   "tabelle": "vorstellung",
+   "frage": "Gib für jeden Film die gesamten Einnahmen aus. Einnahmen sind Preis mal Besucher. Die Spalten heißen film und einnahmen, der Film mit den höchsten Einnahmen steht oben.",
+   "loesung": "SELECT film, SUM(preis * besucher) AS einnahmen\nFROM vorstellung\nGROUP BY film\nORDER BY einnahmen DESC",
+   "falsch": [
+    "SELECT film, SUM(preis) * SUM(besucher) AS einnahmen FROM vorstellung GROUP BY film ORDER BY einnahmen DESC",
+    "SELECT film, SUM(preis * besucher) AS einnahmen FROM vorstellung GROUP BY film",
+    "SELECT film, SUM(preis * besucher) AS einnahmen FROM vorstellung GROUP BY film ORDER BY einnahmen"
+   ],
+   "hinweis": "In der Klammer von SUM darf gerechnet werden.",
+   "erklaerung": "Erst wird jede Vorstellung ausgerechnet, dann je Film addiert."
+  },
+  {
+   "id": "s6",
+   "typ": "sql",
+   "tabelle": "buch",
+   "frage": "Gib für jedes Buch titel und die Zahl der Ausleihen pro 100 Seiten aus. Die berechnete Spalte soll quote heißen.",
+   "loesung": "SELECT titel, ausleihen / seiten * 100 AS quote\nFROM buch",
+   "falsch": [
+    "SELECT titel, ausleihen / 100 AS quote FROM buch",
+    "SELECT titel, seiten / ausleihen * 100 AS quote FROM buch"
+   ],
+   "hinweis": "Teile die Ausleihen durch die Seiten und rechne das Ergebnis auf 100 Seiten hoch.",
+   "erklaerung": "Auch ausleihen * 100 / seiten ist richtig."
+  },
+  {
+   "id": "s7",
+   "typ": "sql",
+   "tabelle": "mitglied",
+   "frage": "Gib name und vorname aller Mitglieder aus, nach dem Namen sortiert. Bei gleichem Namen entscheidet der Vorname.",
+   "loesung": "SELECT name, vorname\nFROM mitglied\nORDER BY name, vorname",
+   "falsch": [
+    "SELECT name, vorname FROM mitglied ORDER BY vorname, name",
+    "SELECT name, vorname FROM mitglied ORDER BY vorname",
+    "SELECT name, vorname FROM mitglied"
+   ],
+   "hinweis": "Nach ORDER BY dürfen mehrere Spalten stehen.",
+   "erklaerung": "Die zweite Spalte zählt nur, wenn die erste gleich ist."
+  },
+  {
+   "id": "s8",
+   "typ": "sql",
+   "tabelle": "buch",
+   "frage": "Welche Autoren haben Krimis geschrieben? Gib autor und die Anzahl der Krimis aus. Die zweite Spalte soll krimis heißen.",
+   "loesung": "SELECT autor, COUNT(*) AS krimis\nFROM buch\nWHERE genre = 'Krimi'\nGROUP BY autor",
+   "falsch": [
+    "SELECT autor, COUNT(*) AS krimis FROM buch GROUP BY autor",
+    "SELECT genre, COUNT(*) AS krimis FROM buch WHERE genre = 'Krimi' GROUP BY genre"
+   ],
+   "hinweis": "Erst filtern, dann gruppieren.",
+   "erklaerung": "WHERE wirkt auf einzelne Zeilen, bevor die Gruppen entstehen."
+  },
+  {
+   "id": "z1",
+   "typ": "zahl",
+   "tabelle": "vorstellung",
+   "frage": "Wie viele Zeilen hat die Ergebnistabelle?",
+   "sql": "SELECT DISTINCT genre\nFROM vorstellung",
+   "richtig": 4,
+   "toleranz": 0.001,
+   "erklaerung": "Komödie, Drama, Doku und Action: Jedes Genre erscheint einmal.",
+   "modell": {
+    "sql": "SELECT DISTINCT genre\nFROM vorstellung",
+    "zeig": "zeilen"
+   },
+   "diagnosen": [
+    {
+     "wert": 12,
+     "text": "DISTINCT entfernt doppelte Zeilen."
+    }
+   ]
+  },
+  {
+   "id": "z2",
+   "typ": "zahl",
+   "tabelle": "mitglied",
+   "frage": "Wie viele Zeilen hat die Ergebnistabelle?",
+   "sql": "SELECT sparte, COUNT(*)\nFROM mitglied\nGROUP BY sparte",
+   "richtig": 4,
+   "toleranz": 0.001,
+   "erklaerung": "Für jede Sparte entsteht genau eine Zeile.",
+   "modell": {
+    "sql": "SELECT sparte, COUNT(*)\nFROM mitglied\nGROUP BY sparte",
+    "zeig": "zeilen"
+   },
+   "diagnosen": [
+    {
+     "wert": 16,
+     "text": "Das wäre die Zahl der Zeilen ohne GROUP BY."
+    },
+    {
+     "wert": 2,
+     "text": "Das ist die Zahl der Spalten."
+    }
+   ]
+  },
+  {
+   "id": "z3",
+   "typ": "zahl",
+   "tabelle": "buch",
+   "frage": "Wie viele Zeilen hat die Ergebnistabelle?",
+   "sql": "SELECT titel\nFROM buch\nWHERE titel LIKE 'Stern%'",
+   "richtig": 2,
+   "toleranz": 0.001,
+   "erklaerung": "Sternenstaub und Sternenwanderer beginnen mit „Stern“.",
+   "modell": {
+    "sql": "SELECT titel\nFROM buch\nWHERE titel LIKE 'Stern%'",
+    "zeig": "zeilen"
+   },
+   "diagnosen": [
+    {
+     "wert": 14,
+     "text": "Das Muster lässt nur passende Titel übrig."
+    }
+   ]
+  },
+  {
+   "id": "z4",
+   "typ": "zahl",
+   "tabelle": "mitglied",
+   "frage": "Welche Zahl steht in der Ergebnistabelle?",
+   "sql": "SELECT SUM(beitrag) * 12 AS jahr\nFROM mitglied\nWHERE sparte = 'Tennis'",
+   "richtig": 540,
+   "toleranz": 0.001,
+   "erklaerung": "3 Mitglieder zahlen je 15 Euro im Monat: 45 · 12 = 540.",
+   "modell": {
+    "sql": "SELECT SUM(beitrag) * 12 AS jahr\nFROM mitglied\nWHERE sparte = 'Tennis'",
+    "zeig": "zelle"
+   },
+   "diagnosen": [
+    {
+     "wert": 45,
+     "text": "Das ist die Summe für einen Monat."
+    },
+    {
+     "wert": 180,
+     "text": "Das ist der Jahresbeitrag eines einzelnen Mitglieds."
+    }
+   ]
+  }
+ ]
+}

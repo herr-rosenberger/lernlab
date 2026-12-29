@@ -1,0 +1,15 @@
+{
+ "titel": "Tabellen-Werkstatt",
+ "fach": "Informatik",
+ "lehrplanBezug": "Klassen in Tabellenschemata überführen, Datentypen und Primärschlüssel festlegen, eigene Tabelle anlegen",
+ "lehrplanThema": "Inf9 2 Datenmodellierung und relationale Datenbanksysteme",
+ "kurzbeschreibung": "Aus Klassen werden Tabellen: Datentypen wählen, Primärschlüssel testen und eine eigene Tabelle anlegen.",
+ "tags": [
+  "Datenbank",
+  "Tabellenschema",
+  "Primärschlüssel",
+  "Datentyp",
+  "Datensatz"
+ ],
+ "dauerMin": 45
+}

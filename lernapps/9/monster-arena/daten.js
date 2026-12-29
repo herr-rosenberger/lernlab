@@ -1,6 +1,6 @@
 // 30 Pokémon für die Monster-Arena: Nummer, deutscher Name, Klasse im Projekt, KP, Angriff, Nummer der Vorstufe (0 = keine in dieser Auswahl).
 // Einmalig abgerufen von der PokéAPI (https://pokeapi.co). Copyright (c) 2013–2023 Paul Hallett and PokéAPI contributors, BSD 3-Clause, Wortlaut in daten-lizenz.txt.
-// Pokémon und die Namen der Figuren sind Marken von Nintendo. Bilder werden nicht verwendet, die Figuren zeichnet figuren.js.
+// Pokémon und die Namen der Figuren sind Marken von Nintendo. Die Bilder in ../pokedex/sprites/ sind Copyright The Pokémon Company.
 // „Normal“ steht hier für alle Typen ohne eigene Unterklasse. Die Nummern sind die späteren Primär- und Fremdschlüssel (Inf10 1).
 (() => {
   const POKEMON = [
