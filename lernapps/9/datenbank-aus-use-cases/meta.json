@@ -1,0 +1,17 @@
+{
+ "titel": "Datenbank aus Use-Cases",
+ "fach": "Informatik",
+ "lehrplanBezug": "Datenbestände analysieren und objektorientiert modellieren, in Tabellenschemata überführen, gezielt mit SQL abfragen",
+ "lehrplanThema": "Inf9 2 Datenmodellierung und relationale Datenbanksysteme",
+ "kurzbeschreibung": "Von der Beschreibung zur Datenbank: Klassen und Attribute im Text finden, Tabellen mit Datentypen und Primärschlüssel anlegen und abfragen.",
+ "tags": [
+  "Datenbank",
+  "Use-Case",
+  "Anwendungsfall",
+  "Tabellenschema",
+  "Primärschlüssel",
+  "Modellierung",
+  "SQL"
+ ],
+ "dauerMin": 60
+}

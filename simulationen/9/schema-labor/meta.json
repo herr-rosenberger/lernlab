@@ -1,0 +1,15 @@
+{
+ "titel": "Schema-Labor",
+ "fach": "Informatik",
+ "lehrplanBezug": "Tabellenschema lesen und beurteilen, Datentypen begründet wählen, Primärschlüssel festlegen",
+ "lehrplanThema": "Inf9 2 Datenmodellierung und relationale Datenbanksysteme",
+ "kurzbeschreibung": "Tabellenschemata untersuchen: Bestandteile lesen, Datentypen mit echten Werten testen und schlechte Schemata verbessern.",
+ "tags": [
+  "Datenbank",
+  "Tabellenschema",
+  "Datentyp",
+  "Primärschlüssel",
+  "Modellierung"
+ ],
+ "dauerMin": 40
+}

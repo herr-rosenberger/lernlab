@@ -1,0 +1,15 @@
+{
+ "titel": "Tabellenschema üben",
+ "fach": "Informatik",
+ "lehrplanBezug": "Objektorientierte Datenmodelle in Tabellenschemata überführen, Datentyp und Primärschlüssel begründet wählen",
+ "lehrplanThema": "Inf9 2 Datenmodellierung und relationale Datenbanksysteme",
+ "kurzbeschreibung": "Datentypen und Primärschlüssel wählen, fehlerhafte Datensätze erkennen und Tabellenschemata selbst zusammenstellen.",
+ "tags": [
+  "Datenbank",
+  "Tabellenschema",
+  "Datentyp",
+  "Primärschlüssel",
+  "Datensatz"
+ ],
+ "dauerMin": 25
+}

@@ -50,18 +50,12 @@
     const el = $('sp'); el.querySelectorAll('[data-n]').forEach(x => { x.oninput = () => { sp[+x.dataset.n].n = x.value.trim(); }; }); el.querySelectorAll('[data-t]').forEach(x => { x.onchange = () => { sp[+x.dataset.t].typ = x.value; }; }); el.querySelectorAll('[data-p]').forEach(x => { x.onchange = () => { sp.forEach((s, i) => { s.pk = i === +x.dataset.p; }); }; });
     el.querySelectorAll('[data-w]').forEach(x => { x.onclick = () => { const [w] = sp.splice(+x.dataset.w, 1); if (w.pk) sp[0].pk = true; spalten(); $('spneu').focus(); }; });
   }
-  const NAME = /^[A-Za-zÄÖÜäöüß][\wÄÖÜäöüß]*$/, belegt = n => ['SELECT', 'DISTINCT', 'FROM', 'WHERE', 'GROUP', 'ORDER', 'BY', 'ASC', 'DESC', 'AS', 'AND', 'OR', 'NOT', 'LIKE', 'CONCAT', 'HAVING', 'LIMIT', 'BETWEEN', 'IN', 'IS', 'JOIN', 'UNION', ...S.AGG].includes(n.toUpperCase());
-  function schemaFehler(name, l) { for (const [n, was] of [[name, 'Der Tabellenname'], ...l.map((s, i) => [s.n, `Der Name der Spalte ${i + 1}`])]) { if (!NAME.test(n)) return `${was} braucht einen Buchstaben am Anfang und darf nur Buchstaben, Ziffern und _ enthalten.`; if (belegt(n)) return `${was} ist ein Befehl von SQL (${n}). Wähle ein anderes Wort.`; } const k = l.map(s => s.n.toLowerCase()), d = k.find((x, i) => k.indexOf(x) !== i); return d ? `Die Spalte ${d} gibt es doppelt.` : ''; }
-  // Eingabe → Wert oder {f: Meldung}
-  function wert(t, s) {
-    const x = String(t).trim(); if (!x) return { f: `In ${s.n} fehlt ein Wert.` }; if (s.typ === 'INT') return /^[+-]?\d{1,12}$/.test(x) ? { v: +x } : { f: `${s.n} hat den Datentyp INT. ${x} ist keine ganze Zahl.` }; if (s.typ === 'DOUBLE') return /^[+-]?\d{1,12}([.,]\d+)?$/.test(x) ? { v: +x.replace(',', '.') } : { f: `${s.n} hat den Datentyp DOUBLE. ${x} ist keine Zahl.` };
-    if (s.typ === 'DATE') { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(x), d = m && new Date(Date.UTC(+m[1], m[2] - 1, +m[3])); return d && d.getUTCMonth() === m[2] - 1 && d.getUTCDate() === +m[3] ? { v: x } : { f: `${s.n} ist ein Datum in der Form 2026-05-31. ${x} gibt es so nicht.` }; } if (s.typ === 'BOOLEAN') return { v: +x }; return x.length <= 30 ? { v: x } : { f: `${s.n} darf höchstens 30 Zeichen haben.` };
-  }
+  const { schemaFehler, leseWert: wert } = S;
   $('spneu').onclick = () => { sp.push({ n: '', typ: 'VARCHAR(30)' }); spalten(); $('sp').querySelector(`[data-n="${sp.length - 1}"]`).focus(); };
   $('anlegen').onclick = () => {
     const n = $('tname').value.trim(), e = schemaFehler(n, sp); if (e) { $('ameld').innerHTML = `<p class="meldung nok">${esc(e)}</p>`; return; } if (E && E.zeilen.length && !confirm('Die bisherige Tabelle mit ihren Datensätzen wird ersetzt. Fortfahren?')) return;
     E = { name: n, spalten: sp.map(s => ({ n: s.n, typ: s.typ, ...(s.pk ? { pk: true } : {}) })), zeilen: [] }; $('ameld').innerHTML = `<p class="meldung ok"><b>Tabelle angelegt.</b> ${S.schema(E)}</p>`; $('daten').hidden = false;
-    $('create').innerHTML = S.html(`CREATE TABLE ${n} (\n${E.spalten.map(s => `  ${s.n} ${s.typ}${s.pk ? ' PRIMARY KEY' : ''}`).join(',\n')}\n)`, { klein: true });
+    $('create').innerHTML = S.create(E);
     $('neu').innerHTML = E.spalten.map((s, i) => `<div class="field"><label for="w${i}">${esc(s.n)}</label>${s.typ === 'BOOLEAN' ? `<select id="w${i}"><option value="1">wahr (1)</option><option value="0">falsch (0)</option></select>` : `<input id="w${i}" type="${s.typ === 'DATE' ? 'date' : 'text'}" autocomplete="off" ${['INT', 'DOUBLE'].includes(s.typ) ? 'inputmode="decimal"' : ''}>`}</div>`).join('') + '<button class="btn" type="submit">Datensatz einfügen</button>';
     if (!ed) { ed = C.editor($('code'), { sprache: S.sprache, umfeld: () => ({ db: { t: E } }) }); } ed.setze(`SELECT *\nFROM ${n}`); $('erg').innerHTML = ''; $('dmeld').innerHTML = ''; male(); $('w0').focus();
   };

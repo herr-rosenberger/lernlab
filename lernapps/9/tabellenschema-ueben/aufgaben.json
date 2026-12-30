@@ -1,0 +1,288 @@
+{
+ "runde": 8,
+ "arbeitsblattMax": 13,
+ "generator": {
+  "skript": "generator.js",
+  "module": [
+   "sql.js"
+  ],
+  "anteil": 0.65
+ },
+ "aufgaben": [
+  {
+   "id": "s1",
+   "typ": "auswahl",
+   "frage": "Was legt ein Tabellenschema fest?",
+   "optionen": [
+    "den Aufbau der Tabelle: Name, Spalten, Datentypen und Primärschlüssel",
+    "die Datensätze, die gerade gespeichert sind",
+    "die Reihenfolge der Zeilen",
+    "wer die Tabelle lesen darf"
+   ],
+   "richtig": 0,
+   "erklaerung": "Das Schema bleibt gleich, auch wenn Datensätze dazukommen.",
+   "optionHinweise": [
+    "",
+    "Die Datensätze gehören zum Inhalt, nicht zum Aufbau.",
+    "Die Reihenfolge bestimmt man bei der Abfrage mit ORDER BY.",
+    "Zugriffsrechte stehen nicht im Schema."
+   ]
+  },
+  {
+   "id": "s2",
+   "typ": "auswahl",
+   "frage": "Eine Klasse wird in eine Tabelle überführt. Was wird aus den Attributen?",
+   "optionen": [
+    "Spalten",
+    "Zeilen",
+    "Tabellen",
+    "Primärschlüssel"
+   ],
+   "richtig": 0,
+   "erklaerung": "Jedes Attribut wird zu einer Spalte, jedes Objekt zu einer Zeile.",
+   "optionHinweise": [
+    "",
+    "Zeilen entstehen aus Objekten.",
+    "Eine Tabelle entsteht aus der ganzen Klasse.",
+    "Nur eine der Spalten wird Primärschlüssel."
+   ]
+  },
+  {
+   "id": "s3",
+   "typ": "auswahl",
+   "frage": "Was passiert mit den Methoden einer Klasse, wenn man sie in ein Tabellenschema überführt?",
+   "optionen": [
+    "Sie kommen im Tabellenschema nicht vor.",
+    "Sie werden zu Spalten.",
+    "Sie werden zu Datentypen.",
+    "Sie werden zu Datensätzen."
+   ],
+   "richtig": 0,
+   "erklaerung": "Eine Tabelle speichert nur Werte. Methoden gehören zum Programm.",
+   "optionHinweise": [
+    "",
+    "Spalten entstehen aus Attributen.",
+    "Datentypen gibt das Datenbanksystem vor.",
+    "Datensätze entstehen aus Objekten."
+   ]
+  },
+  {
+   "id": "s4",
+   "typ": "auswahl",
+   "frage": "Warum speichert man eine Postleitzahl als Text und nicht als INT?",
+   "optionen": [
+    "Weil sonst eine 0 am Anfang verloren geht.",
+    "Weil INT nur vier Stellen erlaubt.",
+    "Weil Zahlen nicht sortiert werden können.",
+    "Weil Texte schneller gelesen werden."
+   ],
+   "richtig": 0,
+   "erklaerung": "Aus 01067 würde 1067. Außerdem rechnet man mit Postleitzahlen nicht.",
+   "optionHinweise": [
+    "",
+    "INT reicht bis über zwei Milliarden.",
+    "Zahlen lassen sich gut sortieren.",
+    "Um Geschwindigkeit geht es hier nicht."
+   ]
+  },
+  {
+   "id": "s5",
+   "typ": "auswahl",
+   "frage": "Ein Verein möchte vorname und name zusammen als Primärschlüssel verwenden. Was spricht dagegen?",
+   "optionen": [
+    "Zwei Mitglieder können genau gleich heißen.",
+    "Texte dürfen nie Primärschlüssel sein.",
+    "Ein Primärschlüssel darf nie aus zwei Spalten bestehen.",
+    "Namen sind zu lang."
+   ],
+   "richtig": 0,
+   "erklaerung": "Ein Primärschlüssel muss auch für alle künftigen Datensätze eindeutig sein.",
+   "optionHinweise": [
+    "",
+    "Eine Rahmennummer ist ein Text und ein guter Schlüssel.",
+    "Das ist erlaubt, wenn die Kombination sicher eindeutig ist.",
+    "Die Länge ist nicht das Problem."
+   ]
+  },
+  {
+   "id": "s6",
+   "typ": "auswahl",
+   "frage": "In einer Tabelle steht neben dem Geburtstag auch das Alter. Warum ist die Spalte alter ungünstig?",
+   "optionen": [
+    "Das Alter ändert sich jedes Jahr und lässt sich berechnen.",
+    "Das Alter ist kein Zahlenwert.",
+    "Zwei Spalten dürfen nicht zur selben Person gehören.",
+    "Das Alter muss Primärschlüssel sein."
+   ],
+   "richtig": 0,
+   "erklaerung": "Man speichert den Geburtstag. Daraus folgt das Alter an jedem Tag.",
+   "optionHinweise": [
+    "",
+    "Das Alter ist eine ganze Zahl.",
+    "Alle Spalten einer Zeile gehören zur selben Person.",
+    "Viele Personen sind gleich alt."
+   ]
+  },
+  {
+   "id": "s7",
+   "typ": "auswahl",
+   "frage": "Welche Angabe passt am besten zum Datentyp BOOLEAN?",
+   "optionen": [
+    "ob ein Buch verliehen ist",
+    "wie oft ein Buch verliehen wurde",
+    "wann ein Buch verliehen wurde",
+    "an wen ein Buch verliehen wurde"
+   ],
+   "richtig": 0,
+   "erklaerung": "BOOLEAN kennt nur wahr und falsch.",
+   "optionHinweise": [
+    "",
+    "Eine Anzahl ist eine ganze Zahl.",
+    "Dafür gibt es DATE.",
+    "Ein Name ist ein Text."
+   ]
+  },
+  {
+   "id": "s8",
+   "typ": "auswahl",
+   "frage": "In einer Spalte adresse steht „Lindenweg 4, 91522 Ansbach“. Was ist an diesem Schema ungünstig?",
+   "optionen": [
+    "Mehrere Angaben stehen in einer Spalte, deshalb ist die Suche nach dem Ort unsicher.",
+    "Texte dürfen keine Ziffern enthalten.",
+    "Eine Adresse muss Primärschlüssel sein.",
+    "Der Datentyp müsste INT sein."
+   ],
+   "richtig": 0,
+   "erklaerung": "Besser sind eigene Spalten für Straße, Hausnummer, Postleitzahl und Ort.",
+   "optionHinweise": [
+    "",
+    "VARCHAR erlaubt alle Zeichen.",
+    "Mehrere Personen können dieselbe Adresse haben.",
+    "INT würde die Adresse ablehnen."
+   ]
+  },
+  {
+   "id": "s9",
+   "typ": "auswahl",
+   "frage": "Welche Aussage zum Primärschlüssel ist richtig?",
+   "optionen": [
+    "Jeder Wert darf nur einmal vorkommen.",
+    "Er muss immer INT sein.",
+    "Er darf leer bleiben, wenn der Wert fehlt.",
+    "Er wird automatisch absteigend sortiert."
+   ],
+   "richtig": 0,
+   "erklaerung": "Nur so lässt sich jeder Datensatz eindeutig ansprechen.",
+   "optionHinweise": [
+    "",
+    "Auch Texte sind möglich, zum Beispiel eine ISBN.",
+    "Ohne Wert wäre der Datensatz nicht ansprechbar.",
+    "Mit der Sortierung hat er nichts zu tun."
+   ]
+  },
+  {
+   "id": "s10",
+   "typ": "auswahl",
+   "frage": "Eine Bücherei will zusätzlich speichern, wie viele Seiten ein Buch hat. Was muss geändert werden?",
+   "optionen": [
+    "Das Schema bekommt eine neue Spalte.",
+    "Jedes Buch bekommt eine neue Zeile.",
+    "Der Primärschlüssel wird ersetzt.",
+    "Es ändert sich nichts."
+   ],
+   "richtig": 0,
+   "erklaerung": "Eine neue Eigenschaft bedeutet eine neue Spalte und damit ein geändertes Schema.",
+   "optionHinweise": [
+    "",
+    "Eine Zeile steht für ein ganzes Buch.",
+    "Der Primärschlüssel kennzeichnet die Bücher weiterhin.",
+    "Die Seitenzahl braucht einen Platz in der Tabelle."
+   ]
+  },
+  {
+   "id": "s11",
+   "typ": "text",
+   "frage": "Wie heißt die Spalte, die jeden Datensatz eindeutig kennzeichnet? Nenne den Fachbegriff.",
+   "richtig": [
+    "Primärschlüssel",
+    "der Primärschlüssel",
+    "Primaerschluessel",
+    "Primärschlüsselspalte"
+   ],
+   "hinweis": "Im Schema ist sie unterstrichen.",
+   "erklaerung": "Der Primärschlüssel ist für jeden Datensatz verschieden."
+  },
+  {
+   "id": "s12",
+   "typ": "schema",
+   "frage": "Eine Musikschule speichert ihre Instrumente zum Verleihen. Jedes Instrument hat eine Inventarnummer wie G-017. Stelle das Tabellenschema zusammen.",
+   "name": "instrument",
+   "spalten": [
+    {
+     "n": "inventarnummer",
+     "typ": "VARCHAR(30)",
+     "pk": true,
+     "grund": "Die Inventarnummer enthält Buchstaben."
+    },
+    {
+     "n": "art",
+     "typ": "VARCHAR(30)",
+     "grund": "Geige oder Trompete sind Texte."
+    },
+    {
+     "n": "monatsmiete",
+     "typ": "DOUBLE",
+     "grund": "12,50 Euro ist eine Kommazahl."
+    },
+    {
+     "n": "gekauftAm",
+     "typ": "DATE",
+     "grund": "Für Kalendertage gibt es einen eigenen Datentyp."
+    },
+    {
+     "n": "jahresmiete",
+     "weg": true,
+     "grund": "Sie lässt sich aus der Monatsmiete berechnen."
+    }
+   ],
+   "hinweis": "Prüfe bei jeder Angabe: Gehört sie zu einem einzelnen Objekt? Lässt sie sich berechnen? Will man damit rechnen?",
+   "erklaerung": "Die Inventarnummer ist schon eindeutig, eine zusätzliche Nummer ist nicht nötig."
+  },
+  {
+   "id": "s13",
+   "typ": "schema",
+   "frage": "Ein Kino speichert seine Filme. Mehrere Filme können denselben Titel haben. Stelle das Tabellenschema zusammen.",
+   "name": "film",
+   "spalten": [
+    {
+     "n": "nr",
+     "typ": "INT",
+     "pk": true,
+     "grund": "Eine fortlaufende Nummer ist eine ganze Zahl."
+    },
+    {
+     "n": "titel",
+     "typ": "VARCHAR(30)",
+     "grund": "Ein Titel ist ein Text."
+    },
+    {
+     "n": "minuten",
+     "typ": "INT",
+     "grund": "Die Dauer wird in ganzen Minuten angegeben."
+    },
+    {
+     "n": "in3D",
+     "typ": "BOOLEAN",
+     "grund": "Es gibt nur zwei Möglichkeiten."
+    },
+    {
+     "n": "anzahlFilme",
+     "weg": true,
+     "grund": "Das ist eine Angabe über die ganze Tabelle. COUNT(*) liefert sie."
+    }
+   ],
+   "hinweis": "Prüfe bei jeder Angabe: Gehört sie zu einem einzelnen Objekt? Lässt sie sich berechnen? Will man damit rechnen?",
+   "erklaerung": "Der Titel ist nicht eindeutig, deshalb braucht die Tabelle eine eigene Nummer."
+  }
+ ]
+}

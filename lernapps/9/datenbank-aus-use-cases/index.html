@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Datenbank aus Use-Cases – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Datenbank aus Use-Cases</h1>
+    <p>Lies, wofür jemand Daten braucht, und entwickle daraus eine Datenbank: von den Klassen über das Tabellenschema bis zur Abfrage. Lehrplanbezug: Datenmodellierung und relationale Datenbanken.</p>
+  </div>
+  <details class="merk"><summary>So wird aus einem Text eine Datenbank</summary><div class="regeln">
+    <div class="regel"><p><strong>Use-Case (Anwendungsfall)</strong></p><p>Er beschreibt Schritt für Schritt, wie jemand ein System benutzt. Wer es benutzt, heißt Akteur.</p></div>
+    <div class="regel"><p><strong>Klasse → Tabelle</strong></p><p>Oft ein Nomen. Über viele Dinge dieser Art werden mehrere Angaben gespeichert.</p></div>
+    <div class="regel"><p><strong>Attribut → Spalte</strong></p><p>Eine einzelne Angabe wie ein Name, eine Anzahl oder „abgeholt oder nicht“. Sie bekommt einen Datentyp.</p></div>
+    <div class="regel"><p><strong>Primärschlüssel</strong></p><p>Er kennzeichnet jeden Datensatz eindeutig. Gibt es kein passendes Attribut, ergänzt man die Spalte nr.</p></div>
+    <div class="regel"><p><strong>Nicht speichern</strong></p><p>Handlungen, Unwichtiges und alles, was sich berechnen lässt. Akteure nur dann, wenn man etwas über sie wissen muss.</p></div>
+  </div></details>
+  <section class="panel" aria-label="Use-Cases">
+    <div class="ma-et" id="faelle" role="group" aria-label="Use-Case wählen"></div>
+    <div id="kopf"></div><div class="seg" id="schritte" role="group" aria-label="Schritt wählen"></div>
+    <div id="inhalt"></div><div id="meld" aria-live="polite"></div>
+  </section>
+  <section class="panel" aria-label="Hinweise" style="margin-bottom:3rem"><details><summary>Für Lehrkräfte</summary><p>Die App führt durch Inf9 2: Datenbestände analysieren, objektorientiert modellieren, in Tabellenschemata überführen und mit SQL abfragen. Use-Cases und Use-Case-Diagramme nennt der Lehrplan nicht, sie dienen hier als Ausgangspunkt. Die Abfragen brauchen nur SELECT, FROM, WHERE, AND und OR.</p><p>Fall 1 bis 3 haben eine Tabelle, Fall 4 und 5 zwei, Fall 6 drei Tabellen. Der Lehrplan verlangt in Klasse 9 nur eine Tabelle. Beziehungen und Fremdschlüssel kommen nicht vor, der letzte Auftrag bereitet darauf vor.</p><p>Bei der Modellierung gibt es oft mehrere sinnvolle Lösungen. Die App prüft gegen eine davon und begründet sie. Der freie Use-Case eignet sich für den Vergleich in der Gruppe. Nichts wird gespeichert oder übertragen.</p></details></section>
+  <script src="../../../js/sql.js"></script>
+  <script src="../../../js/codefeld.js"></script>
+  <script src="faelle.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>
