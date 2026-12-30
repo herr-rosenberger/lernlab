@@ -1,0 +1,15 @@
+{
+ "titel": "Anomalien-Labor",
+ "fach": "Informatik",
+ "lehrplanBezug": "Redundanzen und Anomalien erkennen, Folgen für die Konsistenz beurteilen",
+ "lehrplanThema": "Inf10 1 Datenmodellierung und relationale Datenbanksysteme",
+ "kurzbeschreibung": "Dieselben Daten in einer großen Liste und in verknüpften Tabellen: ändern, einfügen, löschen und Widersprüche entdecken.",
+ "tags": [
+  "Datenbank",
+  "Redundanz",
+  "Konsistenz",
+  "Anomalie",
+  "Fremdschlüssel"
+ ],
+ "dauerMin": 45
+}

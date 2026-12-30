@@ -31,6 +31,19 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 | Lern-App | [Monster-Arena](https://herr-rosenberger.github.io/lernlab/lernapps/9/monster-arena/) | Klassen, Attribute und Methoden implementieren, Algorithmen mit Kontrollstrukturen, Vererbung und Überschreiben in einem zusammenhängenden Projekt |
 | Lern-App | [Programmieren üben](https://herr-rosenberger.github.io/lernlab/lernapps/9/programmieren-ueben/) | Algorithmen analysieren, interpretieren und modifizieren, Klassen und Methoden implementieren, Vererbung und Überschreiben |
 
+### Klasse 10
+
+#### Inf10 1 Datenmodellierung und relationale Datenbanksysteme
+
+| Art | App | Inhalt |
+|---|---|---|
+| Simulation | [Anomalien-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/10/anomalien-labor/) | Redundanzen und Anomalien erkennen, Folgen für die Konsistenz beurteilen |
+| Simulation | [Verbund-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/10/verbund-labor/) | Fremdschlüssel und Beziehungen deuten, Abfragen über verknüpfte Tabellen verstehen |
+| Lern-App | [Datenbank entwerfen](https://herr-rosenberger.github.io/lernlab/lernapps/10/datenbank-entwerfen/) | Datenmodelle mit mehreren Klassen darstellen und in ein Datenbankschema überführen |
+| Lern-App | [Verknüpfte Tabellen üben](https://herr-rosenberger.github.io/lernlab/lernapps/10/datenbanken-ueben/) | SQL-Abfragen über verknüpfte Tabellen, Beziehungen im relationalen Modell, Redundanz und Anomalien |
+| Lern-App | [Datenspuren](https://herr-rosenberger.github.io/lernlab/lernapps/10/datenspuren/) | Chancen und Risiken der Analyse verknüpfter Datenbestände bewerten |
+| Lern-App | [Projekt Pokémon-Liga](https://herr-rosenberger.github.io/lernlab/lernapps/10/pokemon-liga/) | Geeignete SQL-Abfragen über verknüpfte Tabellen konzipieren |
+
 ## Mathematik
 
 ### Klasse 5

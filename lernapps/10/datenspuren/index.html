@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Datenspuren – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Datenspuren</h1>
+    <p>Verknüpfe scheinbar anonyme Daten und finde heraus, was sie verraten. Wäge Chancen und Risiken ab. Lehrplanbezug: automatisierte Analyse verknüpfter Datenbestände.</p>
+  </div>
+  <div class="app-layout einspaltig">
+    <section class="panel stage" aria-label="Untersuchung">
+      <div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="verknuepfen">1 Daten verknüpfen</button><button type="button" data-tab="merkmale">2 Wie viele Merkmale genügen?</button><button type="button" data-tab="abwaegen">3 Chancen und Risiken</button></div>
+      <div class="pad">
+      <div data-bereich="verknuepfen"><p>Eine Umfrage unter jungen Pokémon-Trainern fragt nach Schlaf und Gesundheit. Namen werden nicht erfasst. Zur gleichen Zeit steht im Internet die Teilnehmerliste eines Turniers.</p><div class="vl-vier" id="tabellen"></div><div class="al-zwei"><div><div class="seg" id="nummern" role="group" aria-label="Auftrag wählen"></div><div id="text"></div><label class="visually-hidden" for="code">Deine Abfrage</label><textarea id="code" rows="6"></textarea><div class="aktionen"><button class="btn" type="button" id="pruefen">Prüfen</button><button class="btn ghost kl" type="button" id="tipp">Tipp</button><button class="btn ghost kl" type="button" id="loesen">Musterabfrage</button></div><div id="meld" aria-live="polite"></div></div><div id="erg"></div></div></div>
+      <div data-bereich="merkmale" hidden><p>In einer erfundenen Region leben 200 Jugendliche. Jemand veröffentlicht Daten über sie, ohne Namen. Welche Merkmale dürfen darin vorkommen?</p><fieldset class="frage"><legend>Veröffentlichte Merkmale</legend><div id="merk"></div><label class="ds-c"><input type="checkbox" id="grob"> Angaben vergröbern, zum Beispiel Landkreis statt Ort</label></fieldset><div id="balken" aria-live="polite"></div><p id="urteil"></p><h3>Und du?</h3><p>Suche eine erfundene Person: Wie viele passen auf diese Angaben? Deine Auswahl bleibt in deinem Browser.</p><div class="sq-form" id="ich"></div><p class="meldung" id="ichm" aria-live="polite"></p></div>
+      <div data-bereich="abwaegen" hidden><h2>Chance oder Risiko?</h2><p>In jedem Beispiel werden Daten aus mehreren Quellen automatisch verknüpft.</p><div id="aussagen"></div><h2>Daten schützen</h2><div id="schutz"></div><h2>Dein Urteil</h2><p>Deine Schule möchte Noten, Fehlzeiten und die Nutzung des WLANs automatisch verknüpfen, um früh zu erkennen, wer Hilfe braucht. Schreibe eine Stellungnahme.</p><label for="urt" class="visually-hidden">Deine Stellungnahme</label><textarea id="urt" rows="8" class="ds-t" placeholder="Eine Chance sehe ich darin, dass …"></textarea><fieldset class="frage"><legend>Hast du an alles gedacht?</legend><label class="ds-c"><input type="checkbox"> mindestens eine Chance</label><label class="ds-c"><input type="checkbox"> mindestens ein Risiko</label><label class="ds-c"><input type="checkbox"> wer betroffen ist und wer entscheidet</label><label class="ds-c"><input type="checkbox"> eine Schutzmaßnahme</label><label class="ds-c"><input type="checkbox"> ein begründetes Fazit</label></fieldset><p class="muted">Der Text wird nicht gespeichert und nicht übertragen. Kopiere ihn, wenn du ihn behalten möchtest.</p></div>
+      </div>
+    </section>
+  </div>
+  <section class="panel" style="margin-bottom:3rem"><details><summary>Für Lehrkräfte</summary><p>Die App gehört zur Kompetenz „bewerten Chancen und Risiken der automatisierten Analyse verknüpfter Datenbestände“. Auftrag 1 verwendet AVG und GROUP BY und geht damit über den Lehrplan hinaus, die Musterabfrage ist nach einem Versuch einsehbar.</p><p>Die Tabellen haben bewusst keinen Fremdschlüssel. Verknüpft wird über Jahrgang und Ort. Eine einzelne passende Zeile ist kein Beweis: Vielleicht hat die Person an der Umfrage gar nicht teilgenommen. Diese Unsicherheit eignet sich gut für die Diskussion.</p><p>Bei „Chance oder Risiko?“ gibt es keine falsche Antwort, die App nennt nur Gegenargumente. Alle Personen sind erfunden, auch die 200 Jugendlichen im zweiten Bereich. Ihre Merkmale sind gleichmäßig zufällig verteilt. Im echten Leben sind manche Kombinationen deutlich häufiger als andere.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/sql.js"></script>
+  <script src="../../../js/codefeld.js"></script>
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

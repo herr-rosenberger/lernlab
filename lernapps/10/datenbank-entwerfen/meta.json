@@ -1,0 +1,16 @@
+{
+ "titel": "Datenbank entwerfen",
+ "fach": "Informatik",
+ "lehrplanBezug": "Datenmodelle mit mehreren Klassen darstellen und in ein Datenbankschema überführen",
+ "lehrplanThema": "Inf10 1 Datenmodellierung und relationale Datenbanksysteme",
+ "kurzbeschreibung": "Vom Klassendiagramm zum Datenbankschema: Kardinalitäten bestimmen, Fremdschlüssel und Beziehungstabellen festlegen.",
+ "tags": [
+  "Datenbank",
+  "Klassendiagramm",
+  "Kardinalität",
+  "Fremdschlüssel",
+  "Datenbankschema",
+  "Modellierung"
+ ],
+ "dauerMin": 60
+}

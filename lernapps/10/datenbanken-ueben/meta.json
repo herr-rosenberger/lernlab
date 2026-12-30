@@ -1,0 +1,16 @@
+{
+ "titel": "Verknüpfte Tabellen üben",
+ "fach": "Informatik",
+ "lehrplanBezug": "SQL-Abfragen über verknüpfte Tabellen, Beziehungen im relationalen Modell, Redundanz und Anomalien",
+ "lehrplanThema": "Inf10 1 Datenmodellierung und relationale Datenbanksysteme",
+ "kurzbeschreibung": "Immer neue Aufgaben zu Fremdschlüsseln, Abfragen über mehrere Tabellen, Beziehungen und Anomalien.",
+ "tags": [
+  "Datenbank",
+  "SQL",
+  "Fremdschlüssel",
+  "Join",
+  "Anomalie",
+  "Kardinalität"
+ ],
+ "dauerMin": 30
+}

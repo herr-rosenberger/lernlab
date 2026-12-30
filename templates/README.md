@@ -61,7 +61,15 @@ Standardmodell: `js/teilchen.js` enthält Teilchendaten, den Hadronen-Baukasten 
 
 **Projekt „Monster-Arena“ (`lernapps/9/monster-arena`):** `etappen.js` enthält Aufträge, Vorlagen, Prüfpunkte, Musterlösungen und typische Fehler (`falsch`), `app.js` die Oberfläche, `figuren.js` die Bilder (Sprites aus `../pokedex/sprites/`, für selbst erstellte Pokémon eigene Zeichnungen) und `daten.js` 30 Pokémon. Die Werte wurden einmalig von der PokéAPI abgerufen. Der Lizenztext in `daten-lizenz.txt` muss dabeibleiben. Die Sprites sind urheberrechtlich geschützt (Copyright The Pokémon Company) und fallen nicht unter CC BY-SA. Der Hinweis unter „Quellen und Rechte“ muss stehen bleiben. `scripts/check.mjs` prüft alle Etappen und rechnet zufällige Kämpfe nach.
 
-**Anschluss in Klasse 10 (geplant):** Klassen- und Methodennamen sowie das Format der Projektdatei (`{app, version, dateien, eigene}`) sollen gleich bleiben. Vorgesehen sind Team als Feld (dafür braucht `js/java.js` Felder), Klassendiagramm, Polymorphismus und eine Datenbank. `nr` und `vorstufe` in `daten.js` sind als Primär- und Fremdschlüssel gedacht.
+**Anschluss in Klasse 10:** Die Datenbank gibt es bereits, siehe „Pokémon-Liga“. Für den objektorientierten Teil (Inf10 2) sollen Klassen- und Methodennamen sowie das Format der Projektdatei (`{app, version, dateien, eigene}`) gleich bleiben. Vorgesehen sind Team als Feld (dafür braucht `js/java.js` Felder), Klassendiagramm und Polymorphismus.
+
+**Pokémon-Liga (Inf10 1):** `js/liga-daten.js` ergänzt die Tabelle `pokemon` aus Klasse 9 um `ort`, `trainer`, `fang` und `entwicklung`. `nr` ist überall der Primärschlüssel, Fremdschlüssel tragen `fk: 'tabelle'`. Aufträge und Detektivfälle stehen in `lernapps/10/pokemon-liga/auftraege.js`.
+
+**SQL über mehrere Tabellen:** `js/sql.js` erlaubt `FROM a, b` und `JOIN … ON`, sobald eine Tabelle der Datenbank `fk` oder `mehr: true` hat. Ohne diese Angaben gilt der Umfang der 9. Klasse. In Lern-Apps nennt `tabelle` eine Gruppe aus `LernLab.sqlDaten.GR` (`liga`, `buecherei`, `kino`), dann erscheinen alle Tabellen der Gruppe.
+
+**Klassendiagramme:** `LernLab.klassendiagramm({klassen, bez})` aus `js/klassendiagramm.js` zeichnet Klassen mit Beziehungen und Kardinalitäten. Beziehungen verbinden nur waagrecht oder senkrecht benachbarte Klassen.
+
+**Datenbank entwerfen** (`lernapps/10/datenbank-entwerfen/`): Ein neuer Fall kommt in `faelle.js` dazu. Aus Klassen und Kardinalitäten entstehen Fremdschlüssel, Beziehungstabellen und Beispieldaten.
 
 **Aufgaben zum Tabellenschema:** Typ `schema` braucht `name`, `erklaerung` und `spalten: [{n, typ, pk?, grund}]`. Angaben, die nicht in die Tabelle gehören, tragen `weg: true` statt `typ`. Genau eine Spalte ist Primärschlüssel. Bei jedem Typ zeigen `klasse: {n, attr}` eine Klassenkarte und `daten: {name, spalten, zeilen?}` ein Schema mit Tabelle. Mit `optionenSchema: true` sind die Antworten Schemata, `_nr_` wird unterstrichen. Beispiel: `lernapps/9/tabellenschema-ueben`.
 

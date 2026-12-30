@@ -1,0 +1,234 @@
+{
+ "runde": 8,
+ "arbeitsblattMax": 12,
+ "generator": {
+  "skript": "generator.js",
+  "module": [
+   "sql.js",
+   "sql-daten.js"
+  ],
+  "anteil": 0.75
+ },
+ "aufgaben": [
+  {
+   "id": "b1",
+   "typ": "auswahl",
+   "frage": "Was ist ein Fremdschlüssel?",
+   "optionen": [
+    "eine Spalte, deren Werte auf den Primärschlüssel einer anderen Tabelle verweisen",
+    "eine Spalte, in der jeder Wert nur einmal vorkommt",
+    "ein Passwort für fremde Benutzer",
+    "der Name einer anderen Tabelle"
+   ],
+   "richtig": 0,
+   "erklaerung": "Über Fremdschlüssel findet die Datenbank zusammengehörende Zeilen.",
+   "optionHinweise": [
+    "",
+    "Das gilt für den Primärschlüssel.",
+    "Mit Zugriffsrechten hat er nichts zu tun.",
+    "Er enthält Werte, keine Tabellennamen."
+   ],
+   "modell": {
+    "begriff": true
+   }
+  },
+  {
+   "id": "b2",
+   "typ": "auswahl",
+   "frage": "Was beschreibt eine Kardinalität?",
+   "optionen": [
+    "wie viele Objekte einer Klasse zu einem Objekt der anderen gehören",
+    "wie viele Attribute eine Klasse hat",
+    "wie viele Zeilen eine Tabelle enthält",
+    "wie wichtig eine Klasse ist"
+   ],
+   "richtig": 0,
+   "erklaerung": "Üblich sind die Angaben 1, n und m.",
+   "optionHinweise": [
+    "",
+    "Attribute zählt man damit nicht.",
+    "Die Anzahl der Zeilen ändert sich laufend.",
+    "Um Wichtigkeit geht es nicht."
+   ],
+   "modell": {
+    "begriff": true
+   }
+  },
+  {
+   "id": "b3",
+   "typ": "auswahl",
+   "frage": "Was gehört zu einem Datenbankschema?",
+   "optionen": [
+    "alle Tabellenschemata mit Primär- und Fremdschlüsseln",
+    "alle gespeicherten Datensätze",
+    "alle Abfragen der Benutzer",
+    "nur die Namen der Tabellen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Das Datenbankschema ist der Bauplan der ganzen Datenbank.",
+   "optionHinweise": [
+    "",
+    "Die Datensätze sind der Inhalt, nicht der Bauplan.",
+    "Abfragen gehören nicht zum Schema.",
+    "Es fehlen Spalten, Datentypen und Schlüssel."
+   ],
+   "modell": {
+    "begriff": true
+   }
+  },
+  {
+   "id": "b4",
+   "typ": "auswahl",
+   "frage": "Was bedeutet Redundanz?",
+   "optionen": [
+    "Dieselbe Information ist mehrfach gespeichert.",
+    "Eine Information fehlt.",
+    "Zwei Tabellen sind verknüpft.",
+    "Eine Spalte enthält nur Zahlen."
+   ],
+   "richtig": 0,
+   "erklaerung": "Redundanz kostet Platz und kann zu Widersprüchen führen.",
+   "optionHinweise": [
+    "",
+    "Fehlende Angaben sind etwas anderes.",
+    "Verknüpfte Tabellen helfen, Redundanz zu vermeiden.",
+    "Der Datentyp spielt keine Rolle."
+   ],
+   "modell": {
+    "begriff": true
+   }
+  },
+  {
+   "id": "b5",
+   "typ": "auswahl",
+   "frage": "Wann ist ein Datenbestand konsistent?",
+   "optionen": [
+    "wenn sich die gespeicherten Daten nicht widersprechen",
+    "wenn jede Tabelle gleich viele Spalten hat",
+    "wenn alle Daten doppelt gespeichert sind",
+    "wenn niemand etwas ändern darf"
+   ],
+   "richtig": 0,
+   "erklaerung": "Inkonsistent wäre zum Beispiel ein Kunde mit zwei verschiedenen Geburtstagen.",
+   "optionHinweise": [
+    "",
+    "Die Zahl der Spalten ist egal.",
+    "Doppelte Speicherung gefährdet die Konsistenz.",
+    "Änderungen sind erlaubt, sie dürfen nur keine Widersprüche erzeugen."
+   ],
+   "modell": {
+    "begriff": true
+   }
+  },
+  {
+   "id": "b6",
+   "typ": "auswahl",
+   "frage": "Darf ein Fremdschlüssel denselben Wert mehrmals enthalten?",
+   "optionen": [
+    "Ja, zum Beispiel wohnen mehrere Trainer im selben Ort.",
+    "Nein, jeder Schlüssel ist eindeutig.",
+    "Nur, wenn die Tabelle keinen Primärschlüssel hat.",
+    "Nur bei Texten."
+   ],
+   "richtig": 0,
+   "erklaerung": "Gerade so entsteht eine Beziehung 1 zu n.",
+   "optionHinweise": [
+    "",
+    "Eindeutig sein muss nur der Primärschlüssel.",
+    "Jede Tabelle braucht einen Primärschlüssel.",
+    "Der Datentyp spielt keine Rolle."
+   ],
+   "modell": {
+    "begriff": true
+   }
+  },
+  {
+   "id": "b7",
+   "typ": "auswahl",
+   "frage": "Was entsteht, wenn man nach FROM zwei Tabellen nennt und keine Bedingung angibt?",
+   "optionen": [
+    "das Kreuzprodukt: jede Zeile mit jeder kombiniert",
+    "eine leere Ergebnistabelle",
+    "nur die erste Tabelle",
+    "automatisch die passenden Paare"
+   ],
+   "richtig": 0,
+   "erklaerung": "Erst die Bedingung Fremdschlüssel = Primärschlüssel behält die passenden Paare.",
+   "optionHinweise": [
+    "",
+    "Es entstehen im Gegenteil sehr viele Zeilen.",
+    "Beide Tabellen werden verwendet.",
+    "Die Datenbank errät die Verknüpfung nicht."
+   ],
+   "modell": {
+    "begriff": true
+   }
+  },
+  {
+   "id": "b8",
+   "typ": "auswahl",
+   "frage": "Warum schreibt man trainer.name statt nur name?",
+   "optionen": [
+    "Die Spalte name gibt es in mehreren Tabellen.",
+    "Texte brauchen immer den Tabellennamen.",
+    "Damit das Ergebnis sortiert wird.",
+    "Weil name ein Fremdschlüssel ist."
+   ],
+   "richtig": 0,
+   "erklaerung": "Ohne Tabellenname wäre nicht klar, welche Spalte gemeint ist.",
+   "optionHinweise": [
+    "",
+    "Der Datentyp spielt keine Rolle.",
+    "Sortiert wird mit ORDER BY.",
+    "Ein Name ist kein Schlüssel."
+   ],
+   "modell": {
+    "begriff": true
+   }
+  },
+  {
+   "id": "b9",
+   "typ": "auswahl",
+   "frage": "Eine Bestellung verweist auf Kunde 17. Jemand möchte Kunde 17 löschen. Was macht eine Datenbank, die Fremdschlüssel prüft?",
+   "optionen": [
+    "Sie lehnt das Löschen ab.",
+    "Sie löscht den Kunden, die Bestellung verweist dann ins Leere.",
+    "Sie gibt einem anderen Kunden die Nummer 17.",
+    "Sie ändert den Datentyp der Bestellung."
+   ],
+   "richtig": 0,
+   "erklaerung": "So bleibt der Datenbestand konsistent. Manche Systeme kann man auch so einstellen, dass sie die Bestellung mitlöschen.",
+   "optionHinweise": [
+    "",
+    "Genau das soll die Prüfung verhindern.",
+    "Primärschlüssel werden nicht heimlich vergeben.",
+    "Der Datentyp bleibt, wie er ist."
+   ],
+   "modell": {
+    "begriff": true
+   }
+  },
+  {
+   "id": "b10",
+   "typ": "auswahl",
+   "frage": "Zwei Datenbestände ohne Namen enthalten beide Geburtsdatum und Postleitzahl. Was ist daran riskant?",
+   "optionen": [
+    "Man kann Personen durch Verknüpfen wiedererkennen.",
+    "Die Tabellen werden zu groß.",
+    "Ohne Namen kann man nichts verknüpfen.",
+    "Nichts, denn ohne Namen sind Daten immer anonym."
+   ],
+   "richtig": 0,
+   "erklaerung": "Oft trifft eine Kombination aus wenigen Merkmalen nur auf eine einzige Person zu.",
+   "optionHinweise": [
+    "",
+    "Um Speicherplatz geht es nicht.",
+    "Auch andere gemeinsame Spalten lassen sich vergleichen.",
+    "Eine seltene Kombination von Merkmalen kann genügen."
+   ],
+   "modell": {
+    "begriff": true
+   }
+  }
+ ]
+}

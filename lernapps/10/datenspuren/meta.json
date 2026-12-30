@@ -1,0 +1,16 @@
+{
+ "titel": "Datenspuren",
+ "fach": "Informatik",
+ "lehrplanBezug": "Chancen und Risiken der Analyse verknüpfter Datenbestände bewerten",
+ "lehrplanThema": "Inf10 1 Datenmodellierung und relationale Datenbanksysteme",
+ "kurzbeschreibung": "Anonyme Daten mit SQL verknüpfen, Personen wiedererkennen und Chancen, Risiken und Schutzmaßnahmen abwägen.",
+ "tags": [
+  "Datenschutz",
+  "Datenbank",
+  "SQL",
+  "Anonymität",
+  "Datensparsamkeit",
+  "Gesellschaft"
+ ],
+ "dauerMin": 60
+}

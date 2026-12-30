@@ -18,5 +18,18 @@
       [5, 'Mondrennen', 'Action', '2026-10-03', 2, 10.5, 90], [6, 'Tiefsee', 'Doku', '2026-10-04', 3, 7, 52], [7, 'Mondrennen', 'Action', '2026-10-04', 1, 10.5, 140], [8, 'Im Tal der Echos', 'Drama', '2026-10-04', 2, 9, 60],
       [9, 'Die Kuchenbande', 'Komödie', '2026-10-05', 3, 6.5, 75], [10, 'Mondrennen', 'Action', '2026-10-05', 1, 9.5, 85], [11, 'Die Kuchenbande', 'Komödie', '2026-10-06', 3, 6.5, 40], [12, 'Roboter wider Willen', 'Komödie', '2026-10-06', 2, 7.5, 66]])
   };
-  const D = { TAB, tabelle: T, db: n => ({ [n]: TAB[n] }) }, G = typeof window !== 'undefined' ? window : globalThis; (G.LernLab = G.LernLab || {}).sqlDaten = D; if (typeof module !== 'undefined') module.exports = D;
+  // Verknüpfte Tabellen für Klasse 10. GR: Name → {text, db}. In der Lern-App heißt das Feld ebenfalls tabelle, dann erscheinen alle Tabellen der Gruppe.
+  const V = 'VARCHAR(20)', M = (name, spalten, zeilen) => ({ name, spalten: spalten.map(([n, typ, fk]) => ({ n, typ, ...(n === 'nr' ? { pk: true } : {}), ...(fk ? { fk } : {}) })), zeilen }), gr = (text, ...l) => ({ text, db: Object.fromEntries(l.map(t => [t.name, t])) });
+  const GR = {
+    liga: gr('Pokémon-Liga', M('ort', [['nr', 'INT'], ['name', V], ['landschaft', V]], [[1, 'Ahornfurt', 'Wald'], [2, 'Kieselbach', 'Fluss'], [3, 'Sandhafen', 'Küste'], [4, 'Moosgrund', 'Wald']]),
+      M('trainer', [['nr', 'INT'], ['name', V], ['jahrgang', 'INT'], ['ortNr', 'INT', 'ort']], [[1, 'Mia', 2010, 1], [2, 'Emre', 2009, 3], [3, 'Lena', 2010, 2], [4, 'Jonas', 2011, 3], [5, 'Tarek', 2011, 1], [6, 'Clara', 2008, 4]]),
+      M('fang', [['nr', 'INT'], ['trainerNr', 'INT', 'trainer'], ['pokemon', V], ['level', 'INT']], [[1, 1, 'Pikachu', 24], [2, 2, 'Glurak', 41], [3, 6, 'Bisaflor', 44], [4, 1, 'Evoli', 21], [5, 3, 'Schiggy', 14], [6, 2, 'Pikachu', 30], [7, 5, 'Bisasam', 12], [8, 4, 'Pikachu', 11]])),
+    buecherei: gr('Schulbücherei', M('leser', [['nr', 'INT'], ['name', V], ['klasse', V]], [[1, 'Jana Kern', '10a'], [2, 'Paul Lang', '10c'], [3, 'Mia Vogt', '9b'], [4, 'Ali Demir', '10a']]),
+      M('buch', [['nr', 'INT'], ['titel', V], ['genre', V], ['seiten', 'INT']], [[1, 'Der stille Hafen', 'Krimi', 312], [2, 'Sternenstaub', 'Fantasy', 448], [3, 'Wale im Nebel', 'Sachbuch', 176], [4, 'Das Turmzimmer', 'Krimi', 254], [5, 'Drachenpost', 'Fantasy', 390]]),
+      M('ausleihe', [['nr', 'INT'], ['leserNr', 'INT', 'leser'], ['buchNr', 'INT', 'buch'], ['tage', 'INT']], [[1, 1, 2, 14], [2, 3, 1, 21], [3, 1, 4, 7], [4, 2, 2, 28], [5, 4, 3, 14], [6, 2, 1, 10], [7, 1, 3, 21]])),
+    kino: gr('Kino', M('film', [['nr', 'INT'], ['titel', V], ['genre', V], ['minuten', 'INT']], [[1, 'Tiefsee', 'Doku', 88], [2, 'Mondrennen', 'Action', 124], [3, 'Die Kuchenbande', 'Komödie', 97], [4, 'Im Tal der Echos', 'Drama', 131]]),
+      M('saal', [['nr', 'INT'], ['name', V], ['plaetze', 'INT']], [[1, 'Atlantis', 180], [2, 'Bernstein', 90], [3, 'Capitol', 60]]),
+      M('vorstellung', [['nr', 'INT'], ['filmNr', 'INT', 'film'], ['saalNr', 'INT', 'saal'], ['besucher', 'INT']], [[1, 2, 1, 140], [2, 1, 3, 30], [3, 3, 2, 75], [4, 2, 2, 90], [5, 4, 3, 45], [6, 1, 1, 52], [7, 3, 1, 118]]))
+  };
+  const D = { TAB, GR, tabelle: T, tabellen: n => GR[n] ? Object.values(GR[n].db) : TAB[n] ? [TAB[n]] : [], db: n => GR[n] ? GR[n].db : { [n]: TAB[n] } }, G = typeof window !== 'undefined' ? window : globalThis; (G.LernLab = G.LernLab || {}).sqlDaten = D; if (typeof module !== 'undefined') module.exports = D;
 })();

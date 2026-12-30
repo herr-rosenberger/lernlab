@@ -1,0 +1,16 @@
+{
+ "titel": "Verbund-Labor",
+ "fach": "Informatik",
+ "lehrplanBezug": "Fremdschlüssel und Beziehungen deuten, Abfragen über verknüpfte Tabellen verstehen",
+ "lehrplanThema": "Inf10 1 Datenmodellierung und relationale Datenbanksysteme",
+ "kurzbeschreibung": "Zusehen, wie eine SQL-Abfrage mehrere Tabellen verknüpft: Fremdschlüsseln folgen, Kreuzprodukt und passende Zeilen untersuchen.",
+ "tags": [
+  "Datenbank",
+  "SQL",
+  "Fremdschlüssel",
+  "Join",
+  "Kreuzprodukt",
+  "Beziehung"
+ ],
+ "dauerMin": 45
+}

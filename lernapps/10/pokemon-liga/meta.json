@@ -1,0 +1,16 @@
+{
+ "titel": "Projekt Pokémon-Liga",
+ "fach": "Informatik",
+ "lehrplanBezug": "Geeignete SQL-Abfragen über verknüpfte Tabellen konzipieren",
+ "lehrplanThema": "Inf10 1 Datenmodellierung und relationale Datenbanksysteme",
+ "kurzbeschreibung": "Datenbank-Projekt zur Pokémon-Liga: Trainer, Orte und Fänge mit SQL verknüpfen, Detektivfälle lösen, Team aufstellen.",
+ "tags": [
+  "Datenbank",
+  "SQL",
+  "Fremdschlüssel",
+  "Join",
+  "Projekt",
+  "Pokémon"
+ ],
+ "dauerMin": 120
+}

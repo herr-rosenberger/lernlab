@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verbund-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Verbund-Labor</h1>
+    <p>Folge Fremdschlüsseln von Tabelle zu Tabelle und sieh zu, wie eine Abfrage mehrere Tabellen verknüpft. Lehrplanbezug: Abfragen über verknüpfte Tabellen.</p>
+  </div>
+  <details class="merk"><summary>Das Wichtigste zu verknüpften Tabellen</summary><div class="regeln">
+    <div class="regel"><p><strong>Fremdschlüssel</strong></p><p>Eine Spalte, deren Werte auf den Primärschlüssel einer anderen Tabelle verweisen. Im Schema ist sie hier gestrichelt unterstrichen: <code class="sq-s">trainer(<u>nr</u>: INT, …, <span class="fk">ortNr</span>: INT)</code></p></div>
+    <div class="regel"><p><strong>Kreuzprodukt</strong></p><p>Nennt man nach FROM zwei Tabellen, wird jede Zeile mit jeder kombiniert.</p></div>
+    <div class="regel"><p><strong>Verknüpfung (Verbund, Join)</strong></p><p>Die Bedingung <code>trainer.ortNr = ort.nr</code> behält nur die Kombinationen, die zusammengehören.</p></div>
+    <div class="regel"><p><strong>Gleiche Spaltennamen</strong></p><p>Kommt ein Name in mehreren Tabellen vor, steht der Tabellenname mit einem Punkt davor: <code>trainer.name</code>, <code>ort.name</code></p></div>
+  </div></details>
+  <div class="app-layout einspaltig">
+    <section class="panel stage" aria-label="Labor">
+      <div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="folgen">1 Fremdschlüsseln folgen</button><button type="button" data-tab="ablauf">2 Schritt für Schritt</button><button type="button" data-tab="zeilen">3 Welche Zeilen passen?</button></div>
+      <div class="pad">
+      <div data-bereich="folgen"><p>Das ist ein kleiner Ausschnitt aus der Datenbank der Pokémon-Liga. Tippe auf eine Zeile und verfolge, womit sie verbunden ist.</p><div id="diagramm"></div><p id="schemata"></p><div id="spur" aria-live="polite"></div><div class="vl-vier" id="vier"></div></div>
+      <div data-bereich="ablauf" hidden><div class="field"><label for="bsp">Beispiel</label><select id="bsp"></select></div><div id="zeigtab"></div>
+        <label for="code"><b>Deine Abfrage</b></label><textarea id="code" rows="6"></textarea>
+        <div class="aktionen"><button class="btn" type="button" id="los">Von Anfang an zeigen</button><button class="btn ghost" type="button" id="ende">Nur das Ergebnis</button></div><div id="meld" aria-live="polite"></div>
+        <div id="ablauf" hidden><h2>So arbeitet die Datenbank</h2><ol class="sq-schr" id="stufen"></ol><p id="satz" aria-live="polite"></p><div class="aktionen"><button class="btn ghost kl" type="button" id="rueck">Schritt zurück</button><button class="btn kl" type="button" id="vor">Nächster Schritt</button></div><div id="bild"></div></div></div>
+      <div data-bereich="zeilen" hidden><p>Du bist die Datenbank: Vergleiche in jeder Zeile Fremdschlüssel und Primärschlüssel und kreuze an, was zusammengehört.</p><div id="zsql"></div><div id="ztabelle" class="sq-klick"></div><div class="aktionen"><button class="btn" type="button" id="zok">Prüfen</button><button class="btn ghost" type="button" id="zneu">Andere Tabellen</button></div><p id="zstand" class="muted"></p><div id="zmeld" aria-live="polite"></div></div>
+      </div>
+    </section>
+  </div>
+  <section class="panel" aria-label="Forschungsaufträge" style="margin-bottom:3rem"><div data-bereich="folgen ablauf"><h2>Forschungsaufträge</h2></div><div data-bereich="folgen" id="a1"></div><div data-bereich="ablauf" id="a2" hidden></div>
+    <details><summary>Für Lehrkräfte</summary><p>Der Lehrplan verlangt Abfragen über verknüpfte Tabellen. Verknüpft wird hier mit <code>WHERE</code>, die Schreibweise mit <code>JOIN … ON</code> funktioniert ebenso. <code>GROUP BY</code> geht über den Lehrplan hinaus.</p><p>Die Zwischenschritte zeigen, was das Ergebnis festlegt. Echte Datenbanksysteme bilden das Kreuzprodukt nicht vollständig, sondern suchen passende Zeilen gezielt.</p><p>Für Fremdschlüssel gibt es keine einheitliche Kennzeichnung. Diese Website unterstreicht sie gestrichelt. Orte und Trainer sind erfunden, nichts verlässt den Browser.</p></details>
+    <details><summary>Quellen und Rechte</summary><p>Namen und Typen der Pokémon: <a href="https://pokeapi.co" rel="noopener">PokéAPI</a>, BSD-3-Clause-Lizenz (<a href="../../../lernapps/9/pokedex/daten-lizenz.txt">Wortlaut</a>). Pokémon und die Namen der Figuren sind Marken von Nintendo. Dies ist ein inoffizielles Unterrichtsprojekt.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/sql.js"></script>
+  <script src="../../../js/codefeld.js"></script>
+  <script src="../../../js/klassendiagramm.js"></script>
+  <script src="../../../lernapps/9/pokedex/daten.js"></script>
+  <script src="../../../js/liga-daten.js"></script>
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>
