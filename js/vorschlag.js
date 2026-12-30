@@ -18,8 +18,8 @@
   }
   const lage = (q, pos) => maske(q).art[pos];
   const bilanz = (q, auf, zu) => { let n = 0; for (const c of maske(q).o) n += c === auf ? 1 : c === zu ? -1 : 0; return n; };
-  const woerter = s => [...s.matchAll(new RegExp(`[A-Za-zÄÖÜäöüß_][${ID}]*|\\d+(?:\\.\\d+)?|"[^"\\n]*"?|'[^'\\n]*'?|\\S`, 'g'))].map(m => ({ v: m[0], i: m.index }));
-  const istWort = t => !!t && /^[A-Za-zÄÖÜäöüß_]/.test(t.v), istTyp = t => istWort(t) && (PRIM.includes(t.v) || /^[A-ZÄÖÜ]/.test(t.v));
+  const woerter = s => [...s.matchAll(new RegExp(`[A-Za-zÄÖÜäöüß_][${ID}]*(?:\\[\\])?|\\d+(?:\\.\\d+)?|"[^"\\n]*"?|'[^'\\n]*'?|\\S`, 'g'))].map(m => ({ v: m[0], i: m.index }));
+  const istWort = t => !!t && /^[A-Za-zÄÖÜäöüß_]/.test(t.v), istTyp = t => istWort(t) && (PRIM.includes(t.v.replace('[]', '')) || /^[A-ZÄÖÜ]/.test(t.v));
 
   // Klassen sammeln und an der Stelle pos festhalten, welche Klasse, Methode und Variablen gelten
   function sammle(T, pos) {
@@ -49,12 +49,13 @@
     const T = woerter(o), { K, hier } = sammle(T, a), V = T.filter(t => t.i < a), l = V[V.length - 1], hol = (x, n) => x && Object.prototype.hasOwnProperty.call(x, n) ? x[n] : undefined;
     for (const [n, k] of Object.entries(u.nativ || {})) if (!hol(K, n)) K[n] = { n, attr: {}, kon: [], ober: null, meth: Object.fromEntries(Object.entries(k.methoden).map(([m, [t, ps]]) => [m, { typ: t, ps: ps.map(([ty, na]) => ({ typ: ty, n: na })), s: 'public' }])) };
     for (const [n, k] of Object.entries(u.global || {})) if (!hier.klasse && !hier.v[n]) hier.v[n] = { typ: k, art: 'vorgegeben' };
-    const klasse = n => hol(K, n) || hol(EINGEBAUT, n), kette = n => { const r = []; for (let k = n; k && klasse(k) && !r.includes(k); k = klasse(k).ober) r.push(k); return r; };
+    const FELD = { attr: { length: { typ: 'int', s: 'public' } }, meth: {} }, klasse = n => String(n).endsWith('[]') ? FELD : hol(K, n) || hol(EINGEBAUT, n), kette = n => { const r = []; for (let k = n; k && klasse(k) && !r.includes(k); k = klasse(k).ober) r.push(k); return r; };
     const sieht = (von, s) => von === hier.klasse || s !== 'private';
     const glied = (typ, art_, n) => { for (const k of kette(typ)) { const x = hol(klasse(k)[art_] || {}, n); if (x) return x; } };
     // Typ des Ausdrucks, der mit dem Wort V[i] endet → {typ, von: Index des ersten Worts}
     function typ(i) {
       const t = V[i]; if (!t) return null; if (t.v[0] === '"') return 'String';
+      if (t.v === ']') { let n = 0, k = i; for (; k >= 0; k--) { if (V[k].v === ']') n++; else if (V[k].v === '[' && !--n) break; } const e = typ(k - 1); return e && e.endsWith('[]') ? e.slice(0, -2) : null; }
       if (t.v === ')') { let n = 0, k = i; for (; k >= 0; k--) { if (V[k].v === ')') n++; else if (V[k].v === '(' && !--n) break; } const m = V[k - 1]; if (!istWort(m) || ['if', 'while', 'return', 'for'].includes(m.v)) return null; if (V[k - 2] && V[k - 2].v === 'new') return m.v;
         const e = V[k - 2] && V[k - 2].v === '.' ? typ(k - 3) : hier.klasse, x = e && glied(e, 'meth', m.v); return x ? x.typ : null; }
       if (!istWort(t)) return null; if (V[i - 1] && V[i - 1].v === '.') { const e = typ(i - 2), x = e && glied(e, 'attr', t.v); return x ? x.typ : null; }

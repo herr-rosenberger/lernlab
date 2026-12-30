@@ -1,0 +1,16 @@
+{
+ "titel": "Objekt-Labor",
+ "fach": "Informatik",
+ "lehrplanBezug": "Objektbeziehungen und Kommunikationsverhalten analysieren, Datenkapselung und Polymorphismus verstehen",
+ "lehrplanThema": "Inf10 2 Objektorientierte Modellierung und Programmierung",
+ "kurzbeschreibung": "Referenzen als Pfeile, Sequenzdiagramme, Datenkapselung am Konto und Polymorphismus im Sportverein.",
+ "tags": [
+  "Java",
+  "Referenz",
+  "Sequenzdiagramm",
+  "Datenkapselung",
+  "Polymorphismus",
+  "Objekt"
+ ],
+ "dauerMin": 60
+}

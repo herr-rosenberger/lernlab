@@ -44,6 +44,16 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 | Lern-App | [Datenspuren](https://herr-rosenberger.github.io/lernlab/lernapps/10/datenspuren/) | Chancen und Risiken der Analyse verknüpfter Datenbestände bewerten |
 | Lern-App | [Projekt Pokémon-Liga](https://herr-rosenberger.github.io/lernlab/lernapps/10/pokemon-liga/) | Geeignete SQL-Abfragen über verknüpfte Tabellen konzipieren |
 
+#### Inf10 2 Objektorientierte Modellierung und Programmierung
+
+| Art | App | Inhalt |
+|---|---|---|
+| Simulation | [Feld-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/10/feld-labor/) | Eindimensional indizierte Datenstruktur zur Speicherung gleichartiger Daten anwenden |
+| Simulation | [Objekt-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/10/objekt-labor/) | Objektbeziehungen und Kommunikationsverhalten analysieren, Datenkapselung und Polymorphismus verstehen |
+| Lern-App | [Projekt Arena-Liga](https://herr-rosenberger.github.io/lernlab/lernapps/10/arena-liga/) | Struktur zur Verwaltung gleichartiger Objekte, Referenzen, Datenkapselung und Polymorphismus implementieren |
+| Lern-App | [Felder und Objekte üben](https://herr-rosenberger.github.io/lernlab/lernapps/10/felder-und-objekte-ueben/) | Felder, Referenzen, Datenkapselung und Polymorphismus anwenden, Struktur zur Verwaltung von Objekten implementieren |
+| Lern-App | [Objekte verbinden](https://herr-rosenberger.github.io/lernlab/lernapps/10/objekte-verbinden/) | Beziehungen des Klassendiagramms durch Referenzen implementieren, Kommunikation durch Methodenaufrufe |
+
 ## Mathematik
 
 ### Klasse 5

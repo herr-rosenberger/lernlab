@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Objekt-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Objekt-Labor</h1>
+    <p>Verfolge Referenzen zwischen Objekten, lies Sequenzdiagramme und finde heraus, warum Datenkapselung und Polymorphismus nützlich sind. Lehrplanbezug: Objektbeziehungen und Kommunikation.</p>
+  </div>
+  <details class="merk"><summary>Das Wichtigste zu Objektbeziehungen</summary><div class="regeln"><div class="regel"><p><strong>Referenz</strong></p><p>Eine Variable mit einem Klassentyp enthält kein Objekt, sondern einen Verweis darauf. <code>null</code> bedeutet: kein Objekt.</p></div><div class="regel"><p><strong>Kommunikation</strong></p><p>Kennt ein Objekt ein anderes, kann es dessen Methoden aufrufen: <code>s.gibRad()</code></p></div><div class="regel"><p><strong>Datenkapselung</strong></p><p>Attribute sind <code>private</code>. Andere Klassen greifen nur über Methoden darauf zu.</p></div><div class="regel"><p><strong>Polymorphismus</strong></p><p>Derselbe Aufruf führt je nach Klasse des Objekts verschiedene Fassungen einer Methode aus.</p></div></div></details>
+  <div class="app-layout einspaltig">
+    <section class="panel stage" aria-label="Labor">
+      <div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="referenzen">1 Referenzen</button><button type="button" data-tab="nachrichten">2 Nachrichten</button><button type="button" data-tab="kapselung">3 Datenkapselung</button><button type="button" data-tab="polymorphismus">4 Polymorphismus</button></div>
+      <div class="pad">
+      <div data-bereich="referenzen"><p>Punkte mit Pfeil sind Referenzen. Geh Schritt für Schritt durch das Hauptprogramm.</p><div id="o1"></div></div>
+      <div data-bereich="nachrichten" hidden><div id="o2"></div></div>
+      <div data-bereich="kapselung" hidden><p>Ein Konto soll nie ins Minus geraten. Probiere aus, ob das gelingt.</p><div id="o3"></div></div>
+      <div data-bereich="polymorphismus" hidden><div id="o4"></div></div>
+      </div>
+    </section>
+  </div>
+  <section class="panel" style="margin-bottom:1.25rem"><h2>Forschungsaufträge</h2><div id="auf"></div></section>
+  <section class="panel" style="margin-bottom:3rem"><details><summary>Für Lehrkräfte</summary><p>Die Beispiele Fahrradverleih und Sportverein stammen aus dem Lehrplan. Diagramme und Ausgaben entstehen aus dem ausgeführten Quelltext.</p><p>Im Bereich „Referenzen“ sieht man nur die Zustände zwischen den Anweisungen des Hauptprogramms. Was in den Methoden geschieht, zeigt der Bereich „Nachrichten“. Gestrichelte Pfeile bedeuten dort: Die Methode ist fertig, mit oder ohne Rückgabewert.</p><p>Beim Polymorphismus wird bewusst auch eine Klasse angeboten, die nichts überschreibt (<code>Helfer</code>). Dann läuft die geerbte Fassung.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/java.js"></script>
+  <script src="../../../js/codefeld.js"></script>
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

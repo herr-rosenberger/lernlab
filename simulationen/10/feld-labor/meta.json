@@ -1,0 +1,16 @@
+{
+ "titel": "Feld-Labor",
+ "fach": "Informatik",
+ "lehrplanBezug": "Eindimensional indizierte Datenstruktur zur Speicherung gleichartiger Daten anwenden",
+ "lehrplanThema": "Inf10 2 Objektorientierte Modellierung und Programmierung",
+ "kurzbeschreibung": "Felder untersuchen: Index und Länge, Durchlaufen mit Zählschleife, Einfügen und Entfernen Schritt für Schritt.",
+ "tags": [
+  "Java",
+  "Feld",
+  "Array",
+  "Index",
+  "Schleife",
+  "Algorithmus"
+ ],
+ "dauerMin": 45
+}

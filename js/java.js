@@ -1,7 +1,7 @@
-// Vereinfachtes Java im Browser (Informatik 9): Lesen, Prüfen (Typen, Sichtbarkeit, return) und Ausführen, auch Schritt für Schritt. Läuft im Browser und in Node.
+// Vereinfachtes Java im Browser (Informatik 9 und 10): Lesen, Prüfen (Typen, Sichtbarkeit, return) und Ausführen, auch Schritt für Schritt. Läuft im Browser und in Node.
 // Umfang: Klassen mit Attributen, Konstruktoren, Methoden, Vererbung (extends, super, Überschreiben), Sichtbarkeit; int, double, boolean, char, String;
-//   Zuweisungen, if/else, while, do-while, for, return; System.out.println/print; String: equals, length, charAt; Math: abs, max, min, sqrt, pow, random.
-// Abweichungen von Java: Anweisungen außerhalb der Klassen bilden das Hauptprogramm. Keine Felder, kein static, kein import. Zeichenketten vergleicht man nur mit equals (== ist hier ein Fehler).
+//   eindimensionale Felder (int[] a = new int[5]; Pokemon[] team = {p, q}; a[i], a.length); Zuweisungen, if/else, while, do-while, for, return; System.out.println/print; String: equals, length, charAt; Math: abs, max, min, sqrt, pow, random.
+// Abweichungen von Java: Anweisungen außerhalb der Klassen bilden das Hauptprogramm. Kein static, kein import, keine mehrdimensionalen Felder. Zeichenketten vergleicht man nur mit equals (== ist hier ein Fehler).
 // Nutzung: const p = J.uebersetze(quelle)   wirft JavaFehler {message, zeile}
 //   Zufall festlegen (für Tests): fuehreAus(p, {zufall: () => 0.5}).
 //   J.fuehreAus(p) → {ausgabe, objekte}   ·   J.schritte(p) → {bilder:[{zeile, stapel, objekte, ausgabe, rueck}], fehler}   ·   J.sitzung(p).fuehre('auto1.tanken(5);')
@@ -43,7 +43,10 @@
       if (v === '}') stopp('Eine geschweifte Klammer } fehlt.', zl()); if (v === '{') stopp(`Hier fehlt eine geschweifte Klammer {${wo ? ' ' + wo : ''}.`, vor()); if (v === ')') stopp(ist('=') ? 'Zum Vergleichen brauchst du ==. Ein einzelnes = ist eine Zuweisung.' : `Hier fehlt eine Klammer ) vor ${zeig()}.`, vor()); stopp(`Erwartet wird „${v}“${wo ? ' ' + wo : ''}, gefunden wurde ${zeig()}.`, zl()); };
     const name = wofuer => { if (art('id')) return T[p++].v; stopp(art('kw') ? `„${T[p].v}“ ist ein reserviertes Wort und kein erlaubter Name für ${wofuer}.` : `Hier fehlt ein Name für ${wofuer}. Gefunden wurde ${zeig()}.`, zl()); };
     const istTyp = (k = 0) => art('id', k) || (art('kw', k) && PRIM.includes(T[p + k].v));
-    const typ = (v = false) => { if (v && ist('void')) { p++; return 'void'; } if (!istTyp()) stopp(ist('void') ? 'void ist nur als Rückgabetyp einer Methode erlaubt.' : `Hier wird ein Datentyp erwartet, gefunden wurde ${zeig()}.`, zl()); const t = T[p++].v; if (ist('[')) stopp('Felder (Arrays) gehören nicht zu dieser vereinfachten Fassung.', zl()); return t; };
+    const typ = (v = false) => { if (v && ist('void')) { p++; return 'void'; } if (!istTyp()) stopp(ist('void') ? 'void ist nur als Rückgabetyp einer Methode erlaubt.' : `Hier wird ein Datentyp erwartet, gefunden wurde ${zeig()}.`, zl()); let t = T[p++].v; if (ist('[')) { if (!ist(']', 1)) stopp(`Die Länge gehört nicht zum Datentyp. So legst du ein Feld an: ${t}[] name = new ${t}[5];`, zl()); p += 2; t += '[]'; if (ist('[')) stopp('Mehrdimensionale Felder gibt es in dieser vereinfachten Fassung nicht.', zl()); } return t; };
+    const klammerHinten = (t, n) => { if (ist('[')) stopp(`Die eckigen Klammern stehen hinter dem Datentyp: ${t.replace('[]', '')}[] ${n}`, zl()); };
+    const feldwerte = t => { const z = zl(); if (!t.endsWith('[]')) stopp('Werte in { } gibt es nur bei Feldern, zum Beispiel int[] zahlen = {3, 5, 8};', z); p++; const l = []; if (!ist('}')) do l.push(ausdruck()); while (ist(',') && ++p); if (!ist('}')) stopp(`Nach den Werten des Feldes fehlt eine geschweifte Klammer } vor ${zeig()}.`, zl()); p++; return { k: 'feldw', et: t.slice(0, -2), l, z }; };
+    const startwert = t => ist('{') ? feldwerte(t) : ausdruck();
     const VERBOTEN = { static: 'static brauchst du hier nicht. Das Hauptprogramm schreibst du ohne main direkt unter die Klassen.', import: 'import brauchst du hier nicht.', package: 'package brauchst du hier nicht.', break: 'break gibt es in dieser vereinfachten Fassung nicht. Formuliere die Bedingung der Schleife passend.', continue: 'continue gibt es in dieser vereinfachten Fassung nicht.', switch: 'switch gibt es in dieser vereinfachten Fassung nicht. Nutze if und else.', abstract: 'Abstrakte Klassen gibt es in dieser vereinfachten Fassung nicht.', interface: 'Interfaces gibt es in dieser vereinfachten Fassung nicht.', implements: 'Interfaces gibt es in dieser vereinfachten Fassung nicht.' };
     const verboten = () => { if (art('kw') && VERBOTEN[T[p].v]) stopp(VERBOTEN[T[p].v], zl()); };
 
@@ -55,12 +58,13 @@
       if (ist('null')) { p++; return { k: 'lit', typ: 'null', v: null, z }; }
       if (ist('this')) { p++; return { k: 'this', z }; }
       if (ist('super')) { p++; if (!ist('.')) stopp('super(…) darf nur als erste Anweisung im Konstruktor stehen.', z); p++; const n = name('die Methode'); if (!ist('(')) stopp('Mit super. rufst du hier nur Methoden der Oberklasse auf, zum Beispiel super.gibText().', z); return { k: 'ruf', o: null, sup: true, n, args: liste(), z }; }
-      if (ist('new')) { p++; const n = name('die Klasse'); if (!ist('(')) stopp(`Nach new ${n} fehlen runde Klammern: new ${n}()`, z); return { k: 'neu', n, args: liste(), z }; }
+      if (ist('new')) { p++; if (istTyp() && ist('[', 1)) { const et = T[p].v; p += 2; if (ist(']')) { p++; if (!ist('{')) stopp(`Beim Erzeugen gehört die Länge in die Klammern: new ${et}[5]`, z); return feldwerte(et + '[]'); } const n = ausdruck(); will(']'); if (ist('[')) stopp('Mehrdimensionale Felder gibt es in dieser vereinfachten Fassung nicht.', zl()); return { k: 'neuf', et, n, z }; } const n = name('die Klasse'); if (!ist('(')) stopp(`Nach new ${n} fehlen runde Klammern: new ${n}()`, z); return { k: 'neu', n, args: liste(), z }; }
       if (ist('(')) { if (art('kw', 1) && PRIM.includes(T[p + 1].v) && ist(')', 2)) { p++; const ty = typ(); p++; return { k: 'cast', typ: ty, a: vorzeichen(), z }; } p++; const e = ausdruck(); will(')'); return { k: 'kl', a: e, z }; }
       if (art('id')) { p++; return ist('(') ? { k: 'ruf', o: null, n: t.v, args: liste(), z } : { k: 'var', n: t.v, z }; }
+      if (ist('{')) stopp('Werte in { } sind nur direkt bei der Deklaration eines Feldes erlaubt.', z);
       verboten(); stopp(art('ende') ? 'Das Programm endet mitten in einer Anweisung.' : ist(')') || ist(';') ? `Vor „${t.v}“ fehlt ein Wert oder Ausdruck.` : `Mit ${zeig()} kann hier kein Wert beginnen.`, ist(';') || ist(')') ? z : zl());
     }
-    function nachgestellt() { let e = primaer(); while (ist('.')) { const z = zl(); p++; const n = name('das Attribut oder die Methode'); e = ist('(') ? { k: 'ruf', o: e, n, args: liste(), z } : { k: 'feld', o: e, n, z }; } if (ist('[')) stopp('Felder (Arrays) gehören nicht zu dieser vereinfachten Fassung.', zl()); return e; }
+    function nachgestellt() { let e = primaer(); while (ist('.') || ist('[') && e.k !== 'neuf') { const z = zl(); if (ist('[')) { p++; if (ist(']')) stopp('Zwischen den eckigen Klammern fehlt der Index.', z); const i = ausdruck(); if (!ist(']')) stopp(`Nach dem Index fehlt eine eckige Klammer ] vor ${zeig()}.`, zl()); p++; e = { k: 'idx', o: e, i, z }; continue; } p++; const n = name('das Attribut oder die Methode'); e = ist('(') ? { k: 'ruf', o: e, n, args: liste(), z } : { k: 'feld', o: e, n, z }; } return e; }
     function vorzeichen() { const z = zl(); if (ist('-') || ist('!') || ist('+')) { const op = T[p++].v; return { k: 'un', op, a: vorzeichen(), z }; } if (ist('++') || ist('--')) stopp(`${T[p].v} steht hier nur als eigene Anweisung hinter der Variablen: i${T[p].v};`, z); return nachgestellt(); }
     const STUFEN = [['||'], ['&&'], ['==', '!='], ['<', '>', '<=', '>='], ['+', '-'], ['*', '/', '%']];
     const stufe = s => { if (s === STUFEN.length) return vorzeichen(); let a = stufe(s + 1); while (T[p].t === 'op' && STUFEN[s].includes(T[p].v)) { const z = zl(), op = T[p++].v; a = { k: 'bin', op, a, b: stufe(s + 1), z }; } return a; };
@@ -68,14 +72,14 @@
 
     function einfach() {   // Zuweisung, ++, -- oder Methodenaufruf, ohne Strichpunkt
       const z = zl(), e = nachgestellt();
-      if (T[p].t === 'op' && ['=', '+=', '-=', '*=', '/=', '%='].includes(T[p].v)) { if (!['var', 'feld'].includes(e.k)) stopp('Links vom = muss eine Variable oder ein Attribut stehen.', z); const op = T[p++].v; return { k: 'zuw', ziel: e, op, wert: ausdruck(), z }; }
-      if (ist('++') || ist('--')) { if (!['var', 'feld'].includes(e.k)) stopp('++ und -- gehören hinter eine Variable.', z); return { k: 'zuw', ziel: e, op: T[p++].v, wert: null, z }; }
+      if (T[p].t === 'op' && ['=', '+=', '-=', '*=', '/=', '%='].includes(T[p].v)) { if (!['var', 'feld', 'idx'].includes(e.k)) stopp('Links vom = muss eine Variable, ein Attribut oder ein Element eines Feldes stehen.', z); const op = T[p++].v; return { k: 'zuw', ziel: e, op, wert: ausdruck(), z }; }
+      if (ist('++') || ist('--')) { if (!['var', 'feld', 'idx'].includes(e.k)) stopp('++ und -- gehören hinter eine Variable.', z); return { k: 'zuw', ziel: e, op: T[p++].v, wert: null, z }; }
       if (e.k === 'ruf' || e.k === 'neu') return { k: 'aus', e, z };
       if (e.k === 'feld' && /^(print(ln)?)$/.test(e.n)) stopp(`Nach ${e.n} fehlen runde Klammern.`, z);
       if (e.k === 'var' && art('id')) stopp(`„${e.n}“ ist hier kein bekannter Beginn einer Anweisung.`, z); if (e.k === 'var' || e.k === 'feld') { if (ist(';')) stopp(`Das ist keine vollständige Anweisung. Beim Methodenaufruf gehören Klammern dazu: ${e.n}()`, z); if (T[p].t === 'op' && STUFEN.some(l => l.includes(T[p].v))) stopp('Diese Rechnung allein ist keine Anweisung. Speichere das Ergebnis mit = in einer Variablen.', z); will(';'); } stopp('Das ist keine vollständige Anweisung.', z);
     }
-    const deklaration = () => { const z = zl(), t = typ(), vs = []; do { if (art('id') && T[p + 1].v !== ';' && vs.length && !['=', ','].includes(T[p + 1].v)) stopp('Nach dem Komma wird eine weitere Variable erwartet. Trenne Anweisungen und die Teile der for-Schleife mit Strichpunkten.', zl()); const n = name('die Variable'); let w = null; if (ist('=')) { p++; w = ausdruck(); } vs.push({ n, w }); } while (ist(',') && ++p); return { k: 'dekl', typ: t, vs, z }; };
-    const deklOderEinfach = () => istTyp() && art('id', 1) ? deklaration() : (art('kw') && PRIM.includes(T[p].v) ? deklaration() : einfach());
+    const deklaration = () => { const z = zl(), t = typ(), vs = []; do { if (art('id') && T[p + 1].v !== ';' && vs.length && !['=', ','].includes(T[p + 1].v)) stopp('Nach dem Komma wird eine weitere Variable erwartet. Trenne Anweisungen und die Teile der for-Schleife mit Strichpunkten.', zl()); const n = name('die Variable'); klammerHinten(t, n); let w = null; if (ist('=')) { p++; w = startwert(t); } vs.push({ n, w }); } while (ist(',') && ++p); return { k: 'dekl', typ: t, vs, z }; };
+    const deklOderEinfach = () => istTyp() && (art('id', 1) || ist('[', 1) && ist(']', 2)) ? deklaration() : (art('kw') && PRIM.includes(T[p].v) ? deklaration() : einfach());
     const bed = wo => { if (!ist('(')) stopp(`Nach ${wo} steht die Bedingung in runden Klammern.`, zl()); p++; const e = ausdruck(); will(')'); if (ist(';') && wo !== 'while am Ende von do') stopp(`Nach der Bedingung von ${wo} steht kein Strichpunkt. Sonst gehört der folgende Block nicht dazu.`, zl()); return e; };
     function anweisung() {
       const z = zl(); verboten();
@@ -100,14 +104,14 @@
       while (!ist('}')) { if (art('ende')) stopp(`Zur Klasse ${n} fehlt die schließende Klammer }.`, z);
         const s = sicht(), zm = zl(); if (ist('class')) stopp('Eine Klasse darf nicht in einer anderen stehen. Fehlt davor eine Klammer }?', zm);
         if (ist('{') || ist('if') || ist('while') || ist('for') || ist('return')) stopp('Anweisungen gehören in eine Methode, nicht direkt in die Klasse.', zm);
-        const par = () => { will('('); const l = []; if (!ist(')')) do { if (art('id') && (ist(',', 1) || ist(')', 1))) stopp(`Beim Parameter ${T[p].v} fehlt der Datentyp oder der Name.`, zl()); const t = typ(); l.push({ typ: t, n: name('den Parameter') }); } while (ist(',') && ++p); will(')'); return l; };
+        const par = () => { will('('); const l = []; if (!ist(')')) do { if (art('id') && (ist(',', 1) || ist(')', 1))) stopp(`Beim Parameter ${T[p].v} fehlt der Datentyp oder der Name.`, zl()); const t = typ(); const pn = name('den Parameter'); klammerHinten(t, pn); l.push({ typ: t, n: pn }); } while (ist(',') && ++p); will(')'); return l; };
         const rumpf = was => { if (ist(';')) stopp(`Nach dem Kopf ${was} steht kein Strichpunkt, sondern der Rumpf in { }.`, zl()); if (!ist('{')) stopp(`Nach dem Kopf ${was} fehlt der Rumpf in { }.`, vor()); return block(); };
         if (art('id') && ist('(', 1)) { const nm = T[p++].v, ps = par(); if (nm !== n) stopp(`Bei der Methode ${nm} fehlt der Rückgabetyp (zum Beispiel void). Ein Konstruktor müsste genauso heißen wie die Klasse: ${n}.`, zm); K.kon.push({ n, ps, s, r: rumpf('des Konstruktors'), z: zm, konstruktor: true }); continue; }
         if (art('id') && (ist('=', 1) || ist('.', 1) || ist('++', 1))) stopp('Anweisungen gehören in eine Methode, nicht direkt in die Klasse.', zm);
         const t = typ(true), nm = name('das Attribut oder die Methode');
         if (ist('(')) { if (nm === n) stopp('Ein Konstruktor hat keinen Rückgabetyp.', zm); const ps = par(); K.meth.push({ n: nm, typ: t, ps, s, r: rumpf(`der Methode ${nm}`), z: zm }); continue; }
         if (t === 'void') stopp(`Nach dem Namen der Methode ${nm} fehlen die runden Klammern.`, zm);
-        let w = null, a = nm; for (;;) { if (ist('=')) { p++; w = ausdruck(); } K.attr.push({ n: a, typ: t, w, s, z: zm }); if (!ist(',')) break; p++; a = name('das Attribut'); w = null; } will(';'); }
+        let w = null, a = nm; for (;;) { klammerHinten(t, a); if (ist('=')) { p++; w = startwert(t); } K.attr.push({ n: a, typ: t, w, s, z: zm }); if (!ist(',')) break; p++; a = name('das Attribut'); w = null; } will(';'); }
       K.ze = zl(); K.von = von; K.bis = T[p].i + 1; p++; return K;
     }
     const klassen = [], haupt = [];
@@ -127,7 +131,7 @@
     const K = P.klassen, num = t => t === 'int' || t === 'double', istKl = t => t in K;
     const unter = (a, b) => { for (let k = a; k; k = K[k].ober) if (k === b) return true; return false; };
     const passt = (ziel, q) => ziel === q || (ziel === 'double' && q === 'int') || (q === 'null' && !PRIM.includes(ziel)) || (istKl(ziel) && istKl(q) && unter(q, ziel));
-    const typOk = (t, z) => { if (PRIM.includes(t) || t === 'String' || istKl(t) || t === 'void') return; const h = { string: 'String', Int: 'int', integer: 'int', Integer: 'int', Double: 'double', bool: 'boolean', Boolean: 'boolean', Char: 'char', float: 'double', long: 'int' }[t] || Object.keys(K).find(k => k.toLowerCase() === t.toLowerCase()); stopp(`Den Datentyp oder die Klasse ${t} gibt es nicht.${h ? ` Meinst du ${h}?` : ''}`, z); };
+    const typOk = (t, z) => { if (t.endsWith('[]')) t = t.slice(0, -2); if (PRIM.includes(t) || t === 'String' || istKl(t) || t === 'void') return; const h = { string: 'String', Int: 'int', integer: 'int', Integer: 'int', Double: 'double', bool: 'boolean', Boolean: 'boolean', Char: 'char', float: 'double', long: 'int' }[t] || Object.keys(K).find(k => k.toLowerCase() === t.toLowerCase()); stopp(`Den Datentyp oder die Klasse ${t} gibt es nicht.${h ? ` Meinst du ${h}?` : ''}`, z); };
     const attr = (k, n) => { for (; k; k = K[k].ober) { const a = K[k].attr.find(x => x.n === n); if (a) return { a, k }; } return null; };
     const meth = (k, n, z) => { for (; k; k = K[k].ober) { const m = K[k].meth.find(x => x.n === n && x.ps.length === z); if (m) return { m, k }; } return null; };
     const alleM = k => { const l = []; for (; k; k = K[k].ober) l.push(...K[k].meth); return l; };
@@ -139,12 +143,13 @@
     const sichtOk = (C, s, k, was, z, hilfe) => { if (s === 'private' && C.klasse !== k) stopp(`${was} ist in der Klasse ${k} als private vereinbart. Von hier aus ist kein Zugriff möglich.${hilfe}`, z); };
     function args(C, e, ps, was) { if (e.args.length !== ps.length) stopp(`${was} erwartet ${anz(ps.length)}, übergeben ${e.args.length === 1 ? 'wird einer' : `werden ${e.args.length || 'keine'}`}.`, e.z); e.args.forEach((a, i) => { const t = ex(C, a); if (!passt(ps[i].typ, t)) falschTyp(ps[i].typ, t, e.z, `Der Parameter ${ps[i].n} ${was.replace(/^Die /, 'der ').replace(/^Der (Konstruktor)/, 'des $1s')}`); }); }
     function ruf(C, e) {
-      if (e.o && e.o.k === 'feld' && e.o.n === 'out' && e.o.o.k === 'var') { if (e.o.o.n !== 'System') stopp(`Die Ausgabe heißt System.out.${e.n}(…) mit großem S.`, e.z); if (!['println', 'print'].includes(e.n)) stopp(`Die Ausgabe heißt System.out.println(…), nicht ${e.n}.`, e.z); if (e.args.length > 1) stopp(`${e.n} gibt nur einen Wert aus. Verbinde mehrere Teile mit +.`, e.z); if (!e.args.length && e.n === 'print') stopp('print braucht einen Wert.', e.z); e.art = 'aus'; e.args.forEach(a => { if (ex(C, a) === 'void') stopp('Diese Methode gibt keinen Wert zurück (void). Man kann sie nicht ausgeben.', e.z); }); return 'void'; }
+      if (e.o && e.o.k === 'feld' && e.o.n === 'out' && e.o.o.k === 'var') { if (e.o.o.n !== 'System') stopp(`Die Ausgabe heißt System.out.${e.n}(…) mit großem S.`, e.z); if (!['println', 'print'].includes(e.n)) stopp(`Die Ausgabe heißt System.out.println(…), nicht ${e.n}.`, e.z); if (e.args.length > 1) stopp(`${e.n} gibt nur einen Wert aus. Verbinde mehrere Teile mit +.`, e.z); if (!e.args.length && e.n === 'print') stopp('print braucht einen Wert.', e.z); e.art = 'aus'; e.args.forEach(a => { if (ex(C, a) === 'void') stopp('Diese Methode gibt keinen Wert zurück (void). Man kann sie nicht ausgeben.', e.z); if (a.typ.endsWith('[]')) stopp('Ein Feld gibst du Element für Element aus, zum Beispiel mit einer Zählschleife.', e.z); }); return 'void'; }
       if (e.o && e.o.k === 'var' && e.o.n === 'Math' && !finde(C, 'Math')) { if (!Object.hasOwn(MATHE, e.n)) stopp(`Math.${e.n} gibt es in dieser vereinfachten Fassung nicht. Möglich sind ${Object.keys(MATHE).join(', ')}.`, e.z); if (e.args.length !== MATHE[e.n]) stopp(`Math.${e.n} erwartet ${anz(MATHE[e.n])}.`, e.z); const ts = e.args.map(a => ex(C, a)); if (!ts.every(num)) stopp(`Math.${e.n} rechnet nur mit Zahlen.`, e.z); e.art = 'math'; return ['sqrt', 'pow', 'random'].includes(e.n) || ts.includes('double') ? 'double' : 'int'; }
       let k, was = `Die Methode ${e.n}`;
       if (e.sup) { if (!C.klasse) stopp('super gibt es nur innerhalb einer Klasse.', e.z); k = K[C.klasse].ober; if (!k) stopp(`Die Klasse ${C.klasse} hat keine Oberklasse, deshalb geht super nicht.`, e.z); e.art = 'super'; e.ab = k; }
       else if (!e.o) { if (!C.klasse) { const wo = Object.keys(K).filter(x => K[x].meth.some(m => m.n === e.n)); stopp(wo.length ? `Im Hauptprogramm brauchst du ein Objekt: objektname.${e.n}(…)` : Object.hasOwn(K, e.n) ? `Zum Erzeugen eines Objekts brauchst du new: new ${e.n}(…)` : `Die Methode ${e.n} gibt es nicht.`, e.z); } k = C.klasse; e.art = 'selbst'; }
       else { const t = ex(C, e.o);
+        if (t.endsWith('[]')) stopp(e.n === 'length' ? 'Bei einem Feld ist length ein Attribut und steht ohne Klammern: feld.length' : `Ein Feld hat keine Methode ${e.n}. Rufe sie an einem Element auf, zum Beispiel feld[0].${e.n}(…)`, e.z);
         if (t === 'String') { const S = { equals: ['String', 'boolean'], length: [null, 'int'], charAt: ['int', 'char'] }[e.n]; if (!S) stopp(`Die Methode ${e.n} gibt es für Zeichenketten hier nicht. Möglich sind equals, length und charAt.`, e.z); const n = S[0] ? 1 : 0; if (e.args.length !== n) stopp(`${e.n} erwartet ${anz(n)}.`, e.z); if (n) { const a = ex(C, e.args[0]); if (a !== S[0]) falschTyp(S[0], a, e.z, `Der Parameter von ${e.n}`); } e.art = 'string'; return S[1]; }
         if (!istKl(t)) stopp(t === 'void' ? 'Die Methode davor gibt nichts zurück (void).' : `Ein Wert vom Datentyp ${zeige(t)} hat keine Methoden.`, e.z); k = t; e.art = 'objekt'; }
       const f = meth(k, e.n, e.args.length);
@@ -160,7 +165,10 @@
         case 'var': { const v = finde(C, e.n); if (v) { e.art = 'lokal'; return v; } if (C.klasse) { const f = attr(C.klasse, e.n); if (f) { sichtOk(C, f.a.s, f.k, `Das Attribut ${e.n}`, e.z, ' Nutze eine Methode der Oberklasse oder vereinbare es dort als protected.'); e.art = 'attr'; return f.a.typ; } }
           const alle = [...C.sc.flatMap(s => Object.keys(s)), ...(C.klasse ? P.alleAttribute(C.klasse).map(a => a.n) : [])], ae = alle.find(n => n.toLowerCase() === e.n.toLowerCase()); if (Object.hasOwn(K, e.n)) stopp(`${e.n} ist eine Klasse. Methoden rufst du an einem Objekt auf.`, e.z);
           stopp(`Die Variable ${e.n} gibt es hier nicht.${ae ? ` Meinst du ${ae}? Groß- und Kleinschreibung zählt.` : C.klasse && K[C.klasse].meth.some(m => m.n === e.n) ? ' Beim Methodenaufruf fehlen die Klammern ().' : ' Wurde sie deklariert, und gilt sie an dieser Stelle?'}`, e.z); }
-        case 'feld': { const t = ex(C, e.o); if (!istKl(t)) stopp(t === 'String' && e.n === 'length' ? 'length ist eine Methode: length()' : `Ein Wert vom Datentyp ${zeige(t)} hat keine Attribute.`, e.z); const f = attr(t, e.n); if (!f) stopp(`Das Attribut ${e.n} gibt es in der Klasse ${t} nicht.${alleM(t).some(m => m.n === e.n) ? ' Beim Methodenaufruf fehlen die Klammern ().' : ''}`, e.z); sichtOk(C, f.a.s, f.k, `Das Attribut ${e.n}`, e.z, ' Rufe stattdessen eine Methode des Objekts auf.'); return f.a.typ; }
+        case 'idx': { const t = ex(C, e.o); if (!t.endsWith('[]')) stopp(t === 'String' ? 'Einzelne Zeichen einer Zeichenkette liefert charAt(…). Eckige Klammern gehören zu Feldern.' : `Eckige Klammern gibt es nur bei Feldern. Der Wert davor hat den Datentyp ${zeige(t)}.`, e.z); const i = ex(C, e.i); if (i !== 'int') stopp(`Der Index muss eine ganze Zahl (int) sein, hier ist er vom Datentyp ${zeige(i)}.`, e.z); return t.slice(0, -2); }
+        case 'neuf': { typOk(e.et, e.z); if (e.et === 'void') stopp('Ein Feld mit void gibt es nicht.', e.z); const i = ex(C, e.n); if (i !== 'int') stopp(`Die Länge eines Feldes ist eine ganze Zahl (int), hier steht ${zeige(i)}.`, e.z); return e.et + '[]'; }
+        case 'feldw': typOk(e.et, e.z); e.l.forEach(x => { const t = ex(C, x); if (!passt(e.et, t)) falschTyp(e.et, t, x.z || e.z, 'Jedes Element des Feldes'); }); return e.et + '[]';
+        case 'feld': { const t = ex(C, e.o); if (t.endsWith('[]')) { if (e.n !== 'length') stopp(`Ein Feld hat kein Attribut ${e.n}. Meinst du ein Element, zum Beispiel feld[0].${e.n}?`, e.z); e.art = 'laenge'; return 'int'; } if (!istKl(t)) stopp(t === 'String' && e.n === 'length' ? 'length ist eine Methode: length()' : `Ein Wert vom Datentyp ${zeige(t)} hat keine Attribute.`, e.z); const f = attr(t, e.n); if (!f) stopp(`Das Attribut ${e.n} gibt es in der Klasse ${t} nicht.${alleM(t).some(m => m.n === e.n) ? ' Beim Methodenaufruf fehlen die Klammern ().' : ''}`, e.z); sichtOk(C, f.a.s, f.k, `Das Attribut ${e.n}`, e.z, ' Rufe stattdessen eine Methode des Objekts auf.'); return f.a.typ; }
         case 'ruf': return ruf(C, e);
         case 'neu': { typOk(e.n, e.z); if (!istKl(e.n)) stopp(`${e.n} ist keine Klasse. Mit new erzeugst du Objekte.`, e.z); const k = K[e.n], c = k.kon.find(x => x.ps.length === e.args.length); if (k.nativ) stopp(`Von der Klasse ${e.n} gibt es hier schon ein Objekt.`, e.z); if (!c) { if (k.kon.length) stopp(`Der Konstruktor von ${e.n} erwartet ${anz(k.kon[0].ps.length)}, übergeben ${e.args.length === 1 ? 'wird einer' : `werden ${e.args.length || 'keine'}`}.`, e.z); if (e.args.length) stopp(`Die Klasse ${e.n} hat keinen Konstruktor mit Parametern.`, e.z); return e.n; } sichtOk(C, c.s, e.n, `Der Konstruktor von ${e.n}`, e.z, ''); args(C, e, c.ps, `Der Konstruktor von ${e.n}`); return e.n; }
         case 'cast': { const t = ex(C, e.a); if (!(num(t) && num(e.typ))) stopp(`Umwandeln mit (${e.typ}) geht hier nur bei Zahlen.`, e.z); return e.typ; }
@@ -169,7 +177,7 @@
           if (op === '&&' || op === '||') { if (a !== 'boolean' || b !== 'boolean') stopp(`Links und rechts von ${op} muss jeweils eine vollständige Bedingung stehen.`, e.z); return 'boolean'; }
           if (op === '==' || op === '!=') { if (a === 'String' && b === 'String') stopp('Zeichenketten vergleichst du mit equals: a.equals(b)', e.z); if (!(a === b || num(a) && num(b) || passt(a, b) || passt(b, a))) stopp(`Die Datentypen ${zeige(a)} und ${zeige(b)} kann man nicht vergleichen.`, e.z); return 'boolean'; }
           if (['<', '>', '<=', '>='].includes(op)) { if (!(num(a) && num(b)) && !(a === 'char' && b === 'char')) stopp(a === 'boolean' ? `Vergleiche kann man nicht aneinanderhängen. Verbinde zwei Bedingungen mit &&.` : `Mit ${op} vergleicht man Zahlen, nicht ${zeige(num(a) ? b : a)}.`, e.z); return 'boolean'; }
-          if (op === '+' && (a === 'String' || b === 'String')) return 'String';
+          if (op === '+' && (a === 'String' || b === 'String')) { if (a.endsWith('[]') || b.endsWith('[]')) stopp('Ein ganzes Feld kann man nicht an einen Text hängen. Nimm einzelne Elemente.', e.z); return 'String'; }
           if (!num(a) || !num(b)) stopp(`Mit ${op} kann man ${zeige(a)} und ${zeige(b)} nicht verrechnen.`, e.z); return a === 'double' || b === 'double' ? 'double' : 'int'; }
       }
     }
@@ -181,8 +189,8 @@
       switch (s.k) {
         case 'block': return inBlock(C, () => folge(C, s.l));
         case 'dekl': typOk(s.typ, s.z); return s.vs.forEach(v => { if (v.w) { const t = ex(C, v.w); if (!passt(s.typ, t)) falschTyp(s.typ, t, s.z, `Die Variable ${v.n}`); } neuV(C, v.n, s.typ, s.z); });
-        case 'zuw': { if (s.ziel.k === 'var' && !finde(C, s.ziel.n) && !(C.klasse && attr(C.klasse, s.ziel.n))) { try { ex(C, s.ziel); } catch (f) { if (/Meinst du/.test(f.message)) throw f; stopp(`Die Variable ${s.ziel.n} ist nicht deklariert. Bei der Deklaration steht der Datentyp davor.`, s.z); } } const t = ex(C, s.ziel); if (!s.wert) { if (!num(t)) stopp(`${s.op} geht nur bei Zahlen.`, s.z); return; } const w = ex(C, s.wert);
-          if (s.op === '=') { if (!passt(t, w)) falschTyp(t, w, s.z, s.ziel.k === 'var' && s.ziel.art === 'lokal' ? `Die Variable ${s.ziel.n}` : `Das Attribut ${s.ziel.n}`); return; } if (s.op === '+=' && t === 'String' && w !== 'void') return; if (!num(t) || !num(w)) stopp(`${s.op} rechnet nur mit Zahlen.`, s.z); return; }
+        case 'zuw': { if (s.ziel.k === 'var' && !finde(C, s.ziel.n) && !(C.klasse && attr(C.klasse, s.ziel.n))) { try { ex(C, s.ziel); } catch (f) { if (/Meinst du/.test(f.message)) throw f; stopp(`Die Variable ${s.ziel.n} ist nicht deklariert. Bei der Deklaration steht der Datentyp davor.`, s.z); } } const t = ex(C, s.ziel); if (s.ziel.art === 'laenge') stopp('Die Länge eines Feldes ist fest und lässt sich nicht ändern.', s.z); if (!s.wert) { if (!num(t)) stopp(`${s.op} geht nur bei Zahlen.`, s.z); return; } const w = ex(C, s.wert);
+          if (s.op === '=') { if (!passt(t, w)) falschTyp(t, w, s.z, s.ziel.k === 'var' && s.ziel.art === 'lokal' ? `Die Variable ${s.ziel.n}` : s.ziel.k === 'idx' ? 'Das Element des Feldes' : `Das Attribut ${s.ziel.n}`); return; } if (s.op === '+=' && t === 'String' && w !== 'void') return; if (!num(t) || !num(w)) stopp(`${s.op} rechnet nur mit Zahlen.`, s.z); return; }
         case 'aus': ex(C, s.e); return;
         case 'if': bedingung(C, s.b, s.z); [s.d, s.s].forEach(x => { if (x) { if (x.k === 'dekl') stopp('Eine Deklaration braucht hier einen Block in { }.', x.z); an(C, x); } }); return;
         case 'while': case 'do': bedingung(C, s.b, s.zb || s.z); return inBlock(C, () => an(C, s.r));
@@ -234,6 +242,9 @@
   function maschine(P, opt = {}) {
     const K = P.klassen, X = P.pruefer, M = { ausgabe: '', objekte: [], stapel: [], rueck: null, n: 0 }, MAX = opt.max || 200000;
     const objekt = k => { const o = { klasse: k, id: M.objekte.length + 1, attr: {} }; for (const a of P.alleAttribute(k)) o.attr[a.n] = a.typ in START ? START[a.typ] : null; M.objekte.push(o); return o; };
+    // Ein Feld ist wie in Java ein Objekt: attr enthält die Elemente, et ist ihr Datentyp
+    const feld = (et, l) => { const o = { klasse: et + '[]', id: M.objekte.length + 1, feld: true, et, attr: l }; M.objekte.push(o); return o; };
+    const stelle = (o, i, z) => { obj(o, z, 'Der Zugriff auf ein Element'); const n = o.attr.length; if (i < 0 || i >= n) stopp(n ? `Den Index ${i} gibt es nicht. Das Feld hat die Länge ${n}, erlaubt sind 0 bis ${n - 1}.` : `Den Index ${i} gibt es nicht. Das Feld hat die Länge 0.`, z); return i; };
     const rahmen = (n, self, k) => ({ n, self, k, sc: [{}], z: 0 }); M.haupt = rahmen('Hauptprogramm', null, null); for (const [n, k] of Object.entries(P.global)) M.haupt.sc[0][n] = { typ: k, wert: objekt(k), art: 'vorgegeben' };
     const top = () => M.stapel[M.stapel.length - 1], finde = n => { const f = top(); for (let i = f.sc.length - 1; i >= 0; i--) if (Object.hasOwn(f.sc[i], n)) return f.sc[i][n]; return null; };
     const passe = (v, t) => t === 'int' ? v | 0 : v;
@@ -257,7 +268,10 @@
       switch (e.k) {
         case 'lit': return e.v; case 'kl': return yield* ex(e.a); case 'this': return top().self;
         case 'var': { if (e.art === 'attr') return top().self.attr[e.n]; const v = finde(e.n); if (v.wert === undefined) stopp(`Die Variable ${e.n} hat noch keinen Wert.`, e.z); return v.wert; }
-        case 'feld': { const o = obj(yield* ex(e.o), e.z, `Der Zugriff auf ${e.n}`); return o.attr[e.n]; }
+        case 'feld': { const o = obj(yield* ex(e.o), e.z, `Der Zugriff auf ${e.n}`); return e.art === 'laenge' ? o.attr.length : o.attr[e.n]; }
+        case 'idx': { const o = yield* ex(e.o), i = yield* ex(e.i); return o === null ? stelle(o, i, e.z) : o.attr[stelle(o, i, e.z)]; }
+        case 'neuf': { const n = yield* ex(e.n); if (n < 0) stopp(`Ein Feld kann nicht die Länge ${n} haben.`, e.z); if (n > 5000) stopp('Felder dürfen hier höchstens 5000 Elemente haben.', e.z); M.plaetze = (M.plaetze || 0) + n; if (M.plaetze > 500000) stopp('Das Programm erzeugt sehr viele Felder. Vermutlich endet eine Schleife nie.', e.z); return feld(e.et, Array(n).fill(e.et in START ? START[e.et] : null)); }
+        case 'feldw': return feld(e.et, yield* args(e.l));
         case 'cast': { const v = yield* ex(e.a); return e.typ === 'int' ? Math.max(-2147483648, Math.min(2147483647, Math.trunc(v))) | 0 : v; }
         case 'un': { const v = yield* ex(e.a); return e.op === '!' ? !v : e.op === '-' ? (e.typ === 'int' ? -v | 0 : -v) : v; }
         case 'neu': { const w = yield* args(e.args), o = objekt(e.n); yield* konstruiere(o, e.n, w); return o; }
@@ -276,9 +290,9 @@
         case '+': return passe(a + b, t); case '-': return passe(a - b, t); case '*': return t === 'int' ? Math.imul(a, b) : a * b; }
       if (t === 'int' && b === 0) stopp('Division durch 0 ist nicht möglich.', z); return op === '/' ? passe(a / b, t) : t === 'int' ? (a % b) | 0 : a % b; };
     function* setze(s) {
-      const z = s.ziel, halter = z.k === 'feld' ? obj(yield* ex(z.o), z.z, `Der Zugriff auf ${z.n}`).attr : z.art === 'attr' ? top().self.attr : null, box = halter ? null : finde(z.n), alt = halter ? halter[z.n] : box.wert; let v;
+      const z = s.ziel, F0 = z.k === 'idx' ? yield* ex(z.o) : null, key = z.k === 'idx' ? stelle(F0, yield* ex(z.i), z.z) : z.n, halter = F0 ? F0.attr : z.k === 'feld' ? obj(yield* ex(z.o), z.z, `Der Zugriff auf ${z.n}`).attr : z.art === 'attr' ? top().self.attr : null, box = halter ? null : finde(z.n), alt = halter ? halter[key] : box.wert; let v;
       if (s.op === '=') v = yield* ex(s.wert); else { if (alt === undefined) stopp(`Die Variable ${z.n} hat noch keinen Wert.`, s.z); const op = s.op[0]; if (!s.wert) v = passe(alt + (op === '+' ? 1 : -1), z.typ); else { const b = yield* ex(s.wert); if (z.typ === 'String') v = (yield* alsText(alt, 'String')) + (yield* alsText(b, s.wert.typ)); else { const t = z.typ === 'double' || s.wert.typ === 'double' ? 'double' : 'int'; v = rechne(op, alt, b, t, s.z); if (z.typ === 'int') v = Math.trunc(v) | 0; } } }
-      if (halter) halter[z.n] = v; else box.wert = v;
+      if (halter) halter[key] = v; else box.wert = v;
     }
     function* folge(l) { for (const s of l) { const r = yield* an(s); if (r) return r; } return null; }
     function* imBlock(f) { const F = top(), t = F.sc.length; F.sc.push({}); const r = yield* f(); F.sc.length = t; return r; }
@@ -297,10 +311,10 @@
         case 'superk': { const w = yield* args(s.args), F = top(); yield* konstruiere(F.self, K[F.k].ober, w); yield* attribute(F.self, F.k); return null; }
       }
     }
-    const anzeige = (v, t) => v === undefined ? '?' : v === null ? 'null' : typeof v === 'object' ? 'Objekt ' + v.id : t === 'String' ? `"${v}"` : t === 'char' ? (v === '\0' ? "' '" : `'${v}'`) : text(v, t);
+    const anzeige = (v, t) => v === undefined ? '?' : v === null ? 'null' : typeof v === 'object' ? (v.feld ? 'Feld ' : 'Objekt ') + v.id : t === 'String' ? `"${v}"` : t === 'char' ? (v === '\0' ? "' '" : `'${v}'`) : text(v, t);
     M.bild = () => ({ ...(opt.zusatz ? { zusatz: opt.zusatz() } : {}), zeile: M.stapel.length ? top().z : 0, ausgabe: M.ausgabe, rueck: M.rueck,
       stapel: (M.stapel.length ? M.stapel : [M.haupt]).map(f => ({ n: f.n, z: f.z, self: f.self ? f.self.id : null, vars: f.sc.flatMap(s => Object.entries(s).map(([n, v]) => ({ n, typ: v.typ, art: v.art, text: anzeige(v.wert, v.typ), obj: v.wert && typeof v.wert === 'object' ? v.wert.id : null }))) })),
-      objekte: M.objekte.map(o => ({ id: o.id, klasse: o.klasse, attr: P.alleAttribute(o.klasse).map(a => ({ n: a.n, typ: a.typ, von: a.von, text: anzeige(o.attr[a.n], a.typ), obj: o.attr[a.n] && typeof o.attr[a.n] === 'object' ? o.attr[a.n].id : null })) })) });
+      objekte: M.objekte.map(o => o.feld ? { id: o.id, klasse: o.klasse, feld: true, attr: o.attr.map((v, i) => ({ n: `[${i}]`, typ: o.et, von: o.klasse, text: anzeige(v, o.et), obj: v && typeof v === 'object' ? v.id : null })) } : ({ id: o.id, klasse: o.klasse, attr: P.alleAttribute(o.klasse).map(a => ({ n: a.n, typ: a.typ, von: a.von, text: anzeige(o.attr[a.n], a.typ), obj: o.attr[a.n] && typeof o.attr[a.n] === 'object' ? o.attr[a.n].id : null })) })) });
     M.lauf = function* (l) { M.stapel = [M.haupt]; M.rueck = null; yield* folge(l); M.stapel = [M.haupt]; };
     return M;
   }
@@ -329,7 +343,7 @@
 
   // ---------- Text und Struktogramm aus dem gelesenen Programm ----------
   const lit = e => e.typ === 'String' ? JSON.stringify(e.v) : e.typ === 'char' ? `'${e.v}'` : e.typ === 'double' ? doubleText(e.v) : String(e.v);
-  const aus = e => ({ lit: () => lit(e), kl: () => `(${aus(e.a)})`, this: () => 'this', var: () => e.n, feld: () => `${aus(e.o)}.${e.n}`, ruf: () => `${e.sup ? 'super.' : e.o ? aus(e.o) + '.' : ''}${e.n}(${e.args.map(aus).join(', ')})`, neu: () => `new ${e.n}(${e.args.map(aus).join(', ')})`, cast: () => `(${e.typ}) ${aus(e.a)}`, un: () => e.op + aus(e.a), bin: () => `${aus(e.a)} ${e.op} ${aus(e.b)}` })[e.k]();
+  const aus = e => ({ lit: () => lit(e), kl: () => `(${aus(e.a)})`, this: () => 'this', var: () => e.n, feld: () => `${aus(e.o)}.${e.n}`, idx: () => `${aus(e.o)}[${aus(e.i)}]`, neuf: () => `new ${e.et}[${aus(e.n)}]`, feldw: () => `{${e.l.map(aus).join(', ')}}`, ruf: () => `${e.sup ? 'super.' : e.o ? aus(e.o) + '.' : ''}${e.n}(${e.args.map(aus).join(', ')})`, neu: () => `new ${e.n}(${e.args.map(aus).join(', ')})`, cast: () => `(${e.typ}) ${aus(e.a)}`, un: () => e.op + aus(e.a), bin: () => `${aus(e.a)} ${e.op} ${aus(e.b)}` })[e.k]();
   const anText = s => s.k === 'dekl' ? `${s.typ} ${s.vs.map(v => v.n + (v.w ? ' = ' + aus(v.w) : '')).join(', ')}` : s.k === 'zuw' ? aus(s.ziel) + (s.wert ? ` ${s.op} ${aus(s.wert)}` : s.op) : s.k === 'aus' ? aus(s.e) : s.k === 'return' ? 'return' + (s.w ? ' ' + aus(s.w) : '') : s.k === 'superk' ? `super(${s.args.map(aus).join(', ')})` : '';
   const forText = s => `${s.a ? anText(s.a) : ''}; ${s.b ? aus(s.b) : ''}; ${s.c ? anText(s.c) : ''}`;
 

@@ -1,0 +1,17 @@
+{
+ "titel": "Felder und Objekte üben",
+ "fach": "Informatik",
+ "lehrplanBezug": "Felder, Referenzen, Datenkapselung und Polymorphismus anwenden, Struktur zur Verwaltung von Objekten implementieren",
+ "lehrplanThema": "Inf10 2 Objektorientierte Modellierung und Programmierung",
+ "kurzbeschreibung": "Aufgaben zu Feldern, Referenzen, Beziehungen und Polymorphismus. Eigene Methoden werden automatisch getestet.",
+ "tags": [
+  "Java",
+  "Feld",
+  "Array",
+  "Index",
+  "Referenz",
+  "Polymorphismus",
+  "Fehlersuche"
+ ],
+ "dauerMin": 45
+}

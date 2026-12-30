@@ -1,0 +1,91 @@
+{
+ "runde": 8,
+ "generator": {
+  "skript": "generator.js",
+  "anteil": 0.8
+ },
+ "aufgaben": [
+  {
+   "id": "z1",
+   "typ": "zahl",
+   "frage": "Welchen Wert hat x am Ende?",
+   "code": "int[] a = {3, 8, 5};\na[0] = a[1];\na[1] = a[0];\nint x = a[1];",
+   "richtig": 8,
+   "toleranz": 0.001,
+   "erklaerung": "Nach der zweiten Zeile ist der alte Wert 3 verloren. Zum Tauschen braucht man eine Hilfsvariable.",
+   "modell": {
+    "java": "int[] a = {3, 8, 5};\na[0] = a[1];\na[1] = a[0];\nint x = a[1];",
+    "zeig": "x"
+   },
+   "hinweis": "Schreibe nach jeder Zeile das ganze Feld auf.",
+   "diagnosen": [
+    {
+     "wert": 3,
+     "text": "a[0] wurde schon überschrieben. So kann man zwei Werte nicht tauschen."
+    }
+   ]
+  },
+  {
+   "id": "z2",
+   "typ": "zahl",
+   "frage": "Welchen Wert hat x am Ende?",
+   "code": "int[] a = new int[4];\nfor (int i = 0; i < a.length; i++) {\n  a[i] = i * i;\n}\nint x = a[3];",
+   "richtig": 9,
+   "toleranz": 0.001,
+   "erklaerung": "An der Stelle 3 steht 3 · 3 = 9.",
+   "modell": {
+    "java": "int[] a = new int[4];\nfor (int i = 0; i < a.length; i++) {\n  a[i] = i * i;\n}\nint x = a[3];",
+    "zeig": "x"
+   },
+   "hinweis": "i ist zugleich Index und Zahl, mit der gerechnet wird.",
+   "diagnosen": [
+    {
+     "wert": 16,
+     "text": "a[3] ist das Element mit i = 3."
+    },
+    {
+     "wert": 4,
+     "text": "Das ist a[2]."
+    }
+   ]
+  },
+  {
+   "id": "w1",
+   "typ": "auswahl",
+   "frage": "Was steht nach <code>Pokemon[] team = new Pokemon[4];</code> auf den Plätzen des Feldes?",
+   "optionen": [
+    "null",
+    "vier neue Objekte der Klasse Pokemon",
+    "0",
+    "ein leerer Text"
+   ],
+   "richtig": 0,
+   "erklaerung": "Das Feld hat vier Plätze für Referenzen. Bis man Objekte zuweist, enthalten sie null.",
+   "optionHinweise": [
+    "",
+    "Objekte entstehen erst mit new Pokemon(…).",
+    "0 steht in einem neuen Feld vom Typ int[].",
+    "Das Feld enthält Referenzen, keine Texte."
+   ]
+  },
+  {
+   "id": "w2",
+   "typ": "auswahl",
+   "frage": "Warum gibt eine Klasse für die Verwaltung von Objekten ihr Feld besser nicht mit einer Methode nach außen?",
+   "optionen": [
+    "Andere Klassen könnten Elemente ändern, ohne dass der Zähler stimmt.",
+    "Ein Feld kann man nicht mit return zurückgeben.",
+    "Das Feld würde dabei kopiert und zu viel Speicher brauchen.",
+    "Felder dürfen nur in der main-Methode vorkommen."
+   ],
+   "richtig": 0,
+   "erklaerung": "Wer die Referenz auf das Feld hat, kann seinen Inhalt ändern. Das widerspricht der Datenkapselung.",
+   "optionHinweise": [
+    "",
+    "Das geht: Der Rückgabetyp ist dann zum Beispiel Pokemon[].",
+    "Übergeben wird nur eine Referenz.",
+    "Felder können auch Attribute sein."
+   ]
+  }
+ ]
+}

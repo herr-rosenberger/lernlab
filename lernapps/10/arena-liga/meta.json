@@ -1,0 +1,17 @@
+{
+ "titel": "Projekt Arena-Liga",
+ "fach": "Informatik",
+ "lehrplanBezug": "Struktur zur Verwaltung gleichartiger Objekte, Referenzen, Datenkapselung und Polymorphismus implementieren",
+ "lehrplanThema": "Inf10 2 Objektorientierte Modellierung und Programmierung",
+ "kurzbeschreibung": "Programmierprojekt zur Monster-Arena: Teams als Feld, polymorphe Attacken, Trainer und Turnier, danach selbst spielen.",
+ "tags": [
+  "Java",
+  "Feld",
+  "Array",
+  "Referenz",
+  "Polymorphismus",
+  "Projekt",
+  "Pokémon"
+ ],
+ "dauerMin": 240
+}

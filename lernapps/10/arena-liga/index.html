@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projekt Arena-Liga – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Projekt Arena-Liga</h1>
+    <p>Die Monster-Arena wächst: Programmiere Teams mit Feldern, vielseitige Attacken, Trainer und ein ganzes Turnier. Danach spielst du gegen Trainer aus der Pokémon-Liga. Lehrplanbezug: Felder, Beziehungen durch Referenzen, Datenkapselung, Polymorphismus.</p>
+  </div>
+  <section class="panel" aria-label="Projekt">
+    <div class="ma-kopf"><div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="bauen">1 Programmieren</button><button type="button" data-tab="arena">2 Arena</button><button type="button" data-tab="turnier">3 Turnier</button></div>
+      <div class="ma-datei"><button class="btn ghost kl" type="button" id="sichern">Projekt speichern</button><button class="btn ghost kl" type="button" id="laden">Projekt laden</button><input class="visually-hidden" id="lade" type="file" accept=".json,application/json" tabindex="-1" aria-label="Projektdatei wählen"></div></div>
+    <p class="muted" id="hinweis" aria-live="polite">Hast du noch deine Datei monster-arena.json aus der 9. Klasse? Dann lade sie und spiele mit deinen eigenen Klassen weiter. Sonst sind Pokemon und Typen schon fertig. Speichere dein Projekt vor dem Schließen als Datei.</p>
+    <div data-bereich="bauen">
+      <div class="ma-et" id="etappen" role="group" aria-label="Etappe wählen"></div>
+      <details><summary><b>Klassendiagramm des Projekts</b></summary><div id="diagramm"></div><p class="muted">Der Pfeil mit dem Dreieck zeigt von der Unterklasse zur Oberklasse. FeuerPokemon, WasserPokemon und PflanzenPokemon sind Unterklassen von Pokemon und hier weggelassen.</p></details>
+      <div class="al-zwei"><div>
+        <h2 id="titel" tabindex="-1"></h2><div id="auftrag"></div>
+        <div class="seg" id="dateien" role="group" aria-label="Datei wählen"></div>
+        <p class="muted" id="fest" hidden>Diese Datei ist fertig und lässt sich hier nur ansehen.</p>
+        <label class="visually-hidden" for="code">Quelltext</label><textarea id="code" rows="20"></textarea>
+        <div class="aktionen"><button class="btn" type="button" id="testen">Testen</button><button class="btn ghost kl" type="button" id="tipp">Tipp</button><button class="btn ghost kl" type="button" id="loesen">Musterlösung einsetzen</button><button class="btn ghost kl" type="button" id="zurueck" hidden>Rückgängig</button></div>
+        <div id="meld" aria-live="polite"></div>
+      </div><div>
+        <h2>Probelauf</h2><div id="probe"></div>
+      </div></div>
+    </div>
+    <div data-bereich="arena" hidden><div id="arena"></div></div>
+    <div data-bereich="turnier" hidden><div id="turnier"></div></div>
+  </section>
+  <section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Ideen zum Weiterbauen</summary><ul><li>eigene Attacken als Unterklassen von <code>Attacke</code>, zum Beispiel eine, die mit jedem Einsatz stärker wird</li><li>ein längeres Feld <code>attacken</code> im Konstruktor von <code>Trainer</code>: In der Arena erscheint für jede Attacke ein Knopf</li><li>eine Methode <code>gibStaerkstes()</code> in <code>Team</code></li><li>ein Turnier mit Hin- und Rückrunde</li></ul></details>
+    <details><summary>Für Lehrkräfte</summary><p>Das Projekt führt die <a href="../../9/monster-arena/">Monster-Arena</a> aus der 9. Klasse fort. Projektdateien von dort lassen sich laden, wenn die Etappen 1 bis 4 fertig sind. Wer keine Datei hat, startet mit der Musterlösung. Die Gegner stammen aus der Tabelle <code>fang</code> der <a href="../pokemon-liga/">Pokémon-Liga</a>. Jeder tritt mit bis zu vier verschiedenen Pokémon an, die mit dem höchsten Level zuerst.</p><p>Etappe 1 bis 3 bauen die Struktur zur Verwaltung gleichartiger Objekte auf (Einfügen, Durchlaufen, Suchen, Entfernen). Etappe 4 behandelt Polymorphismus, Etappe 5 Referenzen und Datenkapselung, Etappe 6 geschachtelte Schleifen und zwei zusammengehörige Felder. Etappe 6 ist die anspruchsvollste.</p><p>Die Sprache ist vereinfachtes Java. Felder sind eindimensional, <code>break</code>, die verkürzte Schleife <code>for (… : …)</code> und <code>ArrayList</code> gibt es nicht. Die Prüfung verlangt nur das beschriebene Verhalten, eigene Attribute und Methoden sind erlaubt.</p></details>
+    <details><summary>Quellen und Rechte</summary><p>Namen, Werte und Entwicklungen: <a href="https://pokeapi.co" rel="noopener">PokéAPI</a>, Copyright © 2013–2023 Paul Hallett und PokéAPI contributors, BSD-3-Clause-Lizenz (<a href="../../9/pokedex/daten-lizenz.txt">Wortlaut</a>). Es wird nichts von der PokéAPI geladen. Orte, Trainer und Fänge sind erfunden.</p><p>Pokémon und die Namen der Figuren sind Marken von Nintendo. Dies ist ein inoffizielles Unterrichtsprojekt ohne Verbindung zu Nintendo oder The Pokémon Company. Bilder: Sprites aus der Sammlung <a href="https://github.com/PokeAPI/sprites" rel="noopener">PokeAPI/sprites</a>, Copyright The Pokémon Company. Sie stehen nicht unter der Lizenz CC BY-SA dieser Website und dürfen nicht unter ihr weitergegeben werden.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/java.js"></script>
+  <script src="../../../js/vorschlag.js"></script>
+  <script src="../../../js/codefeld.js"></script>
+  <script src="../../../js/klassendiagramm.js"></script>
+  <script src="../../9/pokedex/daten.js"></script>
+  <script src="../../../js/liga-daten.js"></script>
+  <script src="../../9/monster-arena/figuren.js"></script>
+  <script src="../../9/monster-arena/etappen.js"></script>
+  <script src="etappen.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

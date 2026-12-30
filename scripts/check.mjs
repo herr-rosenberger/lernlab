@@ -163,6 +163,46 @@ const pruefeSql = (w, t) => {
   if (V.bilanz('{ "}" // }\n', '{', '}') !== 1) err(w, 'Klammern in Texten oder Kommentaren werden mitgezählt');
 }
 
+// Informatik 10, Objektorientierung: Felder in js/java.js, Vorschläge, Labore und die Fälle aus „Objekte verbinden“
+{
+  const lauf = q => java.fuehreAus(java.uebersetze(q)), kl = 'class A { int x; public A(int x) { this.x = x; } public int m() { return x; } }\nclass B extends A { public B(int x) { super(x); } public int m() { return super.m() + 100; } }\n';
+  for (const [q, soll] of [['int[] a = new int[3]; a[1] = 5; a[2] = a[1] * 2; System.out.println(a[0] + a[1] + a[2]);', '15'], ['int[] a = {4, 7}; int[] b = a; b[0]++; System.out.println(a[0] + " " + a.length);', '5 2'], ['String[] s = {"x", "yz"}; System.out.println(s[1].length());', '2'], ['double[] d = new double[2]; boolean[] b = new boolean[1]; System.out.println(d[1] + " " + b[0]);', '0.0 false'], [kl + 'A[] f = {new A(1), new B(2)}; int s = 0; for (int i = 0; i < f.length; i++) { s = s + f[i].m(); } System.out.println(s);', '103'], [kl + 'A[] f = new A[2]; System.out.println(f[1] == null);', 'true']]) { let ist; try { ist = lauf(q).ausgabe.trim(); } catch (e) { ist = e.message; } if (ist !== soll) err('js/java.js', `${q}: ${ist} statt ${soll}`); }
+  for (const [q, m] of [['int[] a = {1, 2}; a[2] = 3;', /Index 2 .*Länge 2/], ['int[] a = {1, 2}; int n = a.length();', /length/], ['int[] a = new int[2]; a[0] = "x";', /./], ['int[] a = {1}; a = 5;', /./], [kl + 'A[] f = new A[2]; int y = f[0].m();', /null/], [kl + 'B[] f = {new A(1)};', /./]]) { let t = ''; try { lauf(q); } catch (e) { t = e instanceof java.JavaFehler ? e.message : ''; } if (!m.test(t)) err('js/java.js', `${q}: Meldung fehlt oder passt nicht (${t})`); }
+  const V = require_('../js/vorschlag.js'), namen = q => V.liste(q, q.length, {}).liste.map(e => e.ein); if (!namen('int[] zahlen = new int[3];\nint n = zahlen.').includes('length')) err('js/vorschlag.js', 'length fehlt bei Feldern'); if (!namen(kl + 'A[] f = new A[3];\nf[0].').includes('m')) err('js/vorschlag.js', 'Methoden eines Feldelements fehlen');
+
+  const wf = 'simulationen/10/feld-labor', F = require_('../simulationen/10/feld-labor/daten.js'), zuf = () => 1 + Math.floor(Math.random() * 30);
+  for (const [L, start] of [[F.DURCH, F.START], [F.VERWALTEN, F.VOLL]]) for (const b of L) for (let n = 0; n < 20; n++) { const w = n ? start.map((_, i) => i < 5 ? zuf() : 0) : start; try { const r = lauf(F.code(b, w)).bild, v = x => +r.stapel[0].vars.find(y => y.n === x).text, ist = b.erg ? v(b.erg) : r.objekte[0].attr.map(x => +x.text); if (JSON.stringify(ist) !== JSON.stringify(b.soll(w)) || b.anzahl && v('anzahl') !== b.anzahl) err(wf, `${b.t} mit ${w}: ${ist} statt ${b.soll(w)}`); } catch (e) { err(wf, `${b.t}: ${e.message}`); } }
+
+  const wo = 'simulationen/10/objekt-labor', O = require_('../simulationen/10/objekt-labor/daten.js');
+  try {
+    for (const r of O.REF) { const a = lauf(O.POK + r.haupt).ausgabe.trim(); if (a !== r.aus || r.frage[1].length !== 3) err(wo, `${r.t}: ${a} statt ${r.aus}`); }
+    for (const x of O.NACH) { const q = x.klassen + x.haupt + '\n' + x.start, l = O.nachrichten(java.schritte(java.uebersetze(q)).bilder, q.split('\n').length), st = [0]; if (l.filter(m => m.art === 'ruf').length !== x.rufe) err(wo, `${x.t}: Zahl der Aufrufe stimmt nicht`); for (const m of l) { if (m.von !== st[st.length - 1]) err(wo, `${x.t}: Reihenfolge der Nachrichten stimmt nicht`); if (m.art === 'ruf') st.push(m.an); else { st.pop(); if (m.an !== st[st.length - 1]) err(wo, `${x.t}: Rückkehr zum falschen Objekt`); } } if (st.length !== 1) err(wo, `${x.t}: Ein Aufruf endet nicht`); }
+    for (const [i, s] of ['public', 'private'].entries()) for (const a of O.KAPSEL.aufrufe) { let ok = true; try { java.sitzung(java.uebersetze(O.KAPSEL.klasse(s) + O.KAPSEL.start)).fuehre(a[0]); } catch { ok = false; } if (ok !== a[1 + i]) err(wo, `Datenkapselung ${s}: ${a[0]}`); }
+    const A = O.VEREIN.arten, P = java.uebersetze(O.VEREIN.klassen); for (const k of Object.keys(A)) { if (+lauf(O.VEREIN.klassen + O.verein([k])).bild.stapel[0].vars.find(v => v.n === 'summe').text !== A[k][1]) err(wo, `Beitrag von ${k} stimmt nicht`); let c = P.klassen[k]; while (!c.meth.some(m => m.n === 'beitrag')) c = P.klassen[c.ober]; if (c.n !== A[k][0]) err(wo, `${k}: ausgeführt wird die Methode aus ${c.n}`); }
+  } catch (e) { err(wo, 'Prüfung abgebrochen: ' + e.message); }
+
+  const wv = 'lernapps/10/objekte-verbinden', W = require_('../lernapps/10/objekte-verbinden/faelle.js');
+  for (const f of W.FAELLE) try {
+    java.uebersetze(W.quelle(f, f.auf.length, '')); if (f.bez.some(b => b.o.length < 3 || b.o.slice(1).some(o => !o[1])) || f.plus.o.length !== 3) err(wv, `${f.titel}: Antworten oder Hinweise fehlen`);
+    // Die richtigen Attribute stehen auch wirklich im Quelltext
+    for (const b of f.bez) if (/^private/.test(b.o[0][0]) && !f.quelle.includes(b.o[0][0])) err(wv, `${f.titel}: Attribut fehlt im Quelltext: ${b.o[0][0]}`);
+    f.auf.forEach((a, k) => { const A = W.aufgabe(f, k), e = java.teste(a.loesung, A); java.uebersetze(W.zeig(f, k)); if (!e.ok) err(wv, `${f.titel} ${k + 1}: Lösung fällt durch: ${e.text || e.ist}`); for (const x of [a.vorlage, ...a.falsch]) if (java.teste(x, A).ok) err(wv, `${f.titel} ${k + 1}: Falsche Lösung wird anerkannt: ${x}`); });
+  } catch (e) { err(wv, `${f.titel}: ${e.message}`); }
+
+  // Arena-Liga: Etappen wie bei der Monster-Arena, dazu ein Turnier mit eigener Nachrechnung der Punktesumme
+  const w = 'lernapps/10/arena-liga', A = require_('../lernapps/10/arena-liga/etappen.js'), A9 = require_('../lernapps/9/monster-arena/etappen.js');
+  try {
+    let d = { ...A.VORLAGE };
+    A.ETAPPEN.forEach((e, i) => {
+      if (A.pruefe(i, d).ok) err(w, `Etappe ${i + 1} ist ohne Lösung schon bestanden`); d = A.loese(i, d); for (let k = 0; k <= i; k++) if (!A.pruefe(k, d).ok) err(w, `Etappe ${k + 1} fällt nach der Lösung von ${i + 1} durch`);
+      for (const [f, a, b] of e.falsch) { const m = { ...d, ...e.loesung }; if (!m[f].includes(a)) err(w, `Etappe ${i + 1}: Fehlerbeispiel passt nicht: ${a}`); m[f] = m[f].replace(a, () => b); if (A.pruefe(i, m).ok) err(w, `Etappe ${i + 1}: Fehler wird nicht erkannt: ${b}`); }
+    });
+    for (let i = 0; i < A.ETAPPEN.length; i++) if (!A.pruefe(i, A.loese(i, A.VORLAGE)).ok) err(w, `Einstieg bei Etappe ${i + 1} klappt nicht`);
+    if (A.basisAus(A9.VORLAGE).offen !== 1 || A.basisAus(A9.loese(3, A9.VORLAGE)).offen) err(w, 'Übernahme aus der Monster-Arena klappt nicht');
+    const q = A.baue(d).P.quelle; for (let n = 0; n < 15; n++) { const code = [0, 1, 2, 3].map(t => `Trainer t${t} = new Trainer("T${t}");\n${[0, 1, 2, 3].map(() => `t${t}.fange(new Pokemon("P", ${30 + zuf()}, ${30 + zuf()}));`).join('\n')}`).join('\n'), a = lauf(`${q}\n${code}\nTrainer[] alle = {t0, t1, t2, t3};\nTurnier t = new Turnier(alle);\nt.spieleAlle();\nfor (int i = 0; i < 4; i++) { System.out.println(t.gibPunkte(i)); }`).ausgabe.trim().split('\n').map(Number); if (a.reduce((x, y) => x + y, 0) !== 18 || a.some(x => x % 3 || x > 9)) err(w, `Turnier: Punkte ${a}`); }
+  } catch (e) { err(w, 'Prüfung abgebrochen: ' + e.message); }
+}
+
 // Monster-Arena (lernapps/9/monster-arena): Musterlösungen bestehen, Vorlagen und typische Fehler fallen durch, Kämpfe stimmen mit einer eigenen Nachrechnung überein
 {
   const w = 'lernapps/9/monster-arena', A = require_('../lernapps/9/monster-arena/etappen.js'), POK = require_('../lernapps/9/monster-arena/daten.js');
