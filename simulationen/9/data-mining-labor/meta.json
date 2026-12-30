@@ -1,0 +1,16 @@
+{
+ "titel": "Data-Mining-Labor",
+ "fach": "Informatik",
+ "lehrplanBezug": "Chancen und Risiken der automatisierten Analyse von großen Datenbeständen (Data-Mining) bewerten, auch bei der Fahndung",
+ "lehrplanThema": "Inf9 4 Datenschutz",
+ "kurzbeschreibung": "Muster in Einkäufen finden, Kunden einschätzen, falsche Treffer bei der Fahndung untersuchen und Chancen gegen Risiken abwägen.",
+ "tags": [
+  "Data-Mining",
+  "Datenschutz",
+  "Vorhersage",
+  "Rasterfahndung",
+  "Gesichtserkennung",
+  "Gesellschaft"
+ ],
+ "dauerMin": 60
+}

@@ -1,0 +1,16 @@
+{
+ "titel": "Projekt Pokémon-App prüfen",
+ "fach": "Informatik",
+ "lehrplanBezug": "Schutz personenbezogener Daten, Grundsätze der Datenschutzgesetze und Abwägen bei datenbankgestützten Diensten in einem Projekt",
+ "lehrplanThema": "Inf9 4 Datenschutz",
+ "kurzbeschreibung": "In sechs Etappen eine erfundene Fang-App prüfen: Spalten streichen, Standorte auswerten, Rechte vergeben, Einwilligung verbessern, Datenpanne lösen.",
+ "tags": [
+  "Projekt",
+  "Datenschutz",
+  "Pokémon",
+  "SQL",
+  "Einwilligung",
+  "Zugriffsrechte"
+ ],
+ "dauerMin": 120
+}

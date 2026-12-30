@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Datenschutz-Fälle – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Datenschutz-Fälle</h1>
+    <p>Darf man das? Beurteile zwölf Fälle, finde das passende Recht und wäge bei der Fahndung ab. Lehrplanbezug: Datenschutzgesetze, Grundsätze und Rechte von Betroffenen.</p>
+  </div>
+  <div class="app-layout einspaltig">
+    <section class="panel stage" aria-label="Untersuchung">
+      <div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="grundlagen">1 Grundlagen</button><button type="button" data-tab="faelle">2 Zwölf Fälle</button><button type="button" data-tab="rechte">3 Deine Rechte</button><button type="button" data-tab="abwaegen">4 Abwägen</button></div>
+      <div class="pad">
+      <div data-bereich="grundlagen"><h2>Welche Daten sind geschützt?</h2><p><b>Personenbezogen</b> sind alle Angaben, die zu einem bestimmten Menschen gehören, auch wenn man ihn erst über Umwege findet. Einige davon sind <b>besonders geschützt</b>, zum Beispiel Angaben zu Gesundheit, Religion oder politischer Meinung.</p><div id="angaben"></div><h2>Wie funktioniert das Gesetz?</h2><p>In der ganzen Europäischen Union gilt die <b>Datenschutz-Grundverordnung</b>, kurz DSGVO.</p><div id="grund"></div><h2>Sechs mögliche Erlaubnisse</h2><p>Mindestens eine davon muss vorliegen.</p><dl class="ds-dl" id="erlaubnis"></dl><h2>Grundsätze</h2><p>Sie gelten immer, auch wenn es eine Erlaubnis gibt.</p><dl class="ds-dl" id="prinzip"></dl></div>
+      <div data-bereich="faelle" hidden><div class="seg frei" id="nummern" role="group" aria-label="Fall wählen"></div><div id="fall"></div></div>
+      <div data-bereich="rechte" hidden><h2>Was du verlangen kannst</h2><dl class="ds-dl" id="rechte"></dl><h2>Welches Recht hilft?</h2><div id="situation"></div><h2>Eine Auskunft verlangen</h2><p>Tim möchte wissen, was die erfundene Spielefirma Pixelwerk über ihn gespeichert hat. Wähle für jeden Teil des Briefs den besten Satz.</p><div class="al-zwei"><div id="bau"></div><div><p class="ds-brief" id="blatt"></p><div id="briefm" aria-live="polite"></div></div></div></div>
+      <div data-bereich="abwaegen" hidden><p>Datenschutz ist wichtig, die Aufklärung von Straftaten auch. Gib jedem Argument ein Gewicht und vergleiche mit anderen.</p><div class="seg frei" id="faelle" role="group" aria-label="Beispiel wählen"></div><p id="fallt" class="meldung"></p><div id="waage"></div><h2>Dein Urteil</h2><div id="urteil"></div><p class="muted">Deine Eingaben bleiben in diesem Browserfenster. Sie werden nicht gespeichert und nicht übertragen. Kopiere den Text, wenn du ihn behalten möchtest.</p></div>
+      </div>
+    </section>
+  </div>
+  <section class="panel" style="margin-bottom:3rem"><details><summary>Für Lehrkräfte</summary><p>Grundlage sind Artikel 2, 4 bis 9, 12, 15 bis 21, 33, 34 und 77 der DSGVO. Die Darstellung ist für die 9. Klasse vereinfacht und ersetzt keine Rechtsberatung. Bitte lies die Fälle vor dem Einsatz durch.</p><p>Für Schulen gelten zusätzlich das Bayerische Datenschutzgesetz und das BayEUG. Für die Polizei gilt bei der Strafverfolgung nicht die DSGVO, sondern eine eigene EU-Richtlinie mit den Gesetzen von Bund und Ländern. Deshalb stehen die Beispiele zur Fahndung beim Abwägen und nicht bei den Fällen.</p><p>Eine Aufsichtsbehörde für Unternehmen in Bayern ist das Landesamt für Datenschutzaufsicht. Für Behörden und Schulen ist der Bayerische Landesbeauftragte für den Datenschutz zuständig.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/auftrag.js"></script>
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

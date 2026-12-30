@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projekt Pokémon-App prüfen – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Projekt Pokémon-App prüfen</h1>
+    <p>Prüfe in sechs Etappen, ob eine Fang-App gut mit Daten umgeht, und verbessere sie. Lehrplanbezug: Schutz personenbezogener Daten, Grundsätze, Umgang mit datenbankgestützten Diensten.</p>
+  </div>
+  <section class="panel" aria-label="Projekt" style="margin-bottom:1.25rem"><div class="pad">
+    <p>Die erfundene Firma hinter der Fang-App <b>Fangfieber</b> bittet dich um eine Datenschutzprüfung. Mit dem Spiel geht man nach draußen und fängt Pokémon in der Umgebung.</p>
+    <div class="aktionen"><button class="btn ghost kl" type="button" id="sichern">Projekt speichern</button><button class="btn ghost kl" type="button" id="laden">Projekt laden</button><input class="visually-hidden" id="lade" type="file" accept=".json,application/json" tabindex="-1" aria-label="Projektdatei wählen"><span id="stand" class="muted"></span></div>
+    <div id="meldung" aria-live="polite"></div>
+    <div class="ma-et ff-et" id="etappen" role="group" aria-label="Etappe wählen"></div>
+    <div id="fazit" aria-live="polite"></div>
+    <div data-etappe="0"><h2>Etappe 1: Was wird gespeichert?</h2><p>Fangfieber speichert zu jedem Spieler neun Angaben. Entscheide bei jeder Spalte, ob sie für das Spiel wirklich nötig ist.</p><p id="bilanz" class="muted" aria-live="polite"></p><div id="spalten"></div></div>
+    <div data-etappe="1" hidden><h2>Etappe 2: Was verraten die Standorte?</h2><p>Die Firma sagt: „Die Daten sind harmlos, es steht ja nur der Spielname dabei.“ Prüfe das. Die Tabelle zeigt einen Ausschnitt für drei Tage.</p><div id="tabelle"></div><div id="sql"></div></div>
+    <div data-etappe="2" hidden><h2>Etappe 3: Wer darf was?</h2><p>Die Tabelle enthält jetzt nur noch nötige Spalten. Trotzdem darf noch jeder alles. Vergib passende Rechte.</p><div id="rechte"></div></div>
+    <div data-etappe="3" hidden><h2>Etappe 4: Klar und fair fragen</h2><p>Die Einwilligung der Firma hat sechs Fehler. Wähle jeweils die beste Verbesserung und beobachte die Vorschau.</p><div class="al-zwei"><div id="einw"></div><div id="vorschau"></div></div></div>
+    <div data-etappe="4" hidden><h2>Etappe 5: Eine Datenpanne</h2><p>Trotz aller Vorsicht ist etwas schiefgegangen. Jetzt zählt jede Stunde.</p><div id="panne"></div></div>
+    <div data-etappe="5" hidden><h2>Etappe 6: Dein Gutachten</h2><p>Schreibe für die Geschäftsführung ein Gutachten. Die Etappe gilt als geschafft, wenn du mindestens drei bis vier Sätze geschrieben und die Liste abgehakt hast. Ob deine Begründung überzeugt, prüft am besten ein anderes Team.</p><div id="gut"></div></div>
+    <div class="aktionen"><button class="btn ghost" type="button" id="weiter">Nächste Etappe</button></div>
+  </div></section>
+  <section class="panel" style="margin-bottom:3rem"><details><summary>Für Lehrkräfte</summary><p>Das Projekt verbindet alle Themen des Lernbereichs. Es passt an das Ende, nach dem Rechte-Labor und den Datenschutz-Fällen. Die Etappen lassen sich auch auf Gruppen verteilen.</p><p>Etappe 2 verwendet SQL aus Lernbereich 2. Bei Etappe 1 sind einzelne Entscheidungen diskutierbar. Die App nennt jeweils die Begründung, die zu Datenminimierung und Zweckbindung passt.</p><p>Im Browser wird nichts gespeichert. Der Stand steckt in der Datei fangfieber.json, die die Schüler herunterladen und später wieder öffnen. Darin steht auch das Gutachten. Die App und ihre Firma sind erfunden. Pokémon ist eine Marke von Nintendo, das Projekt steht in keiner Verbindung dazu.</p></details></section>
+  <script src="../../../js/sql.js"></script>
+  <script src="../../../js/codefeld.js"></script>
+  <script src="../../../js/auftrag.js"></script>
+  <script src="../../../js/rechte.js"></script>
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

@@ -42,6 +42,16 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 | Lern-App | [Monster-Arena](https://herr-rosenberger.github.io/lernlab/lernapps/9/monster-arena/) | Klassen, Attribute und Methoden implementieren, Algorithmen mit Kontrollstrukturen, Vererbung und Überschreiben in einem zusammenhängenden Projekt |
 | Lern-App | [Programmieren üben](https://herr-rosenberger.github.io/lernlab/lernapps/9/programmieren-ueben/) | Algorithmen analysieren, interpretieren und modifizieren, Klassen und Methoden implementieren, Vererbung und Überschreiben |
 
+#### Inf9 4 Datenschutz
+
+| Art | App | Inhalt |
+|---|---|---|
+| Simulation | [Data-Mining-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/9/data-mining-labor/) | Chancen und Risiken der automatisierten Analyse von großen Datenbeständen (Data-Mining) bewerten, auch bei der Fahndung |
+| Simulation | [Rechte-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/9/rechte-labor/) | Schutz personenbezogener Daten bei Datenbanken mit mehreren Benutzern, Datenmissbrauch |
+| Lern-App | [Datenschutz-Fälle](https://herr-rosenberger.github.io/lernlab/lernapps/9/datenschutz-faelle/) | Datenschutzgesetze: Zweck, Grundsätze, Rechte von Betroffenen; Regelungen im Spannungsfeld der Interessen bewerten |
+| Lern-App | [Mein digitales Ich](https://herr-rosenberger.github.io/lernlab/lernapps/9/digitales-ich/) | Das Internet verantwortungsvoll nutzen, Dienste kriteriengeleitet abwägen, Medienwirkung reflektieren, Identitätsdiebstahl |
+| Lern-App | [Projekt Pokémon-App prüfen](https://herr-rosenberger.github.io/lernlab/lernapps/9/pokemon-app-pruefen/) | Schutz personenbezogener Daten, Grundsätze der Datenschutzgesetze und Abwägen bei datenbankgestützten Diensten in einem Projekt |
+
 ### Klasse 10
 
 #### Inf10 1 Datenmodellierung und relationale Datenbanksysteme

@@ -69,6 +69,10 @@ Standardmodell: `js/teilchen.js` enthält Teilchendaten, den Hadronen-Baukasten 
 
 **Pokémon-Liga (Inf10 1):** `js/liga-daten.js` ergänzt die Tabelle `pokemon` aus Klasse 9 um `ort`, `trainer`, `fang` und `entwicklung`. `nr` ist überall der Primärschlüssel, Fremdschlüssel tragen `fk: 'tabelle'`. Aufträge und Detektivfälle stehen in `lernapps/10/pokemon-liga/auftraege.js`.
 
+**Aufträge mit Rückmeldung:** `js/auftrag.js` (`LernLab.auftrag`) enthält Auswahlfragen (`wahl`), SQL-Aufträge (`sql`), das Gewichten von Argumenten (`waage`) und ein Textfeld mit Checkliste (`text`). Bei Auswahlfragen steht die richtige Antwort in den Daten immer an erster Stelle, die Anzeige dreht die Reihenfolge. Es wird nichts gespeichert.
+
+**Zugriffsrechte:** `js/rechte.js` (`LernLab.rechte`) vergleicht vergebene Rechte (Zeilen und Spalten je Rolle) mit dem Bedarf der Aufgaben und berechnet, was ein gestohlenes Konto preisgibt. Der Rechenkern läuft auch in Node. Verwendet im Rechte-Labor und im Projekt „Pokémon-App prüfen“.
+
 **SQL über mehrere Tabellen:** `js/sql.js` erlaubt `FROM a, b` und `JOIN … ON`, sobald eine Tabelle der Datenbank `fk` oder `mehr: true` hat. Ohne diese Angaben gilt der Umfang der 9. Klasse. In Lern-Apps nennt `tabelle` eine Gruppe aus `LernLab.sqlDaten.GR` (`liga`, `buecherei`, `kino`), dann erscheinen alle Tabellen der Gruppe.
 
 **Tabellenformeln:** `js/tabelle.js` rechnet mit Formeln in deutscher Schreibweise (`=WENN(B2>100;B2*0,9;B2)`). `rechne({A1: 'Inhalt'})` berechnet ein Blatt, `kopiere(formel, spalten, zeilen)` verschiebt Bezüge, `testeBlatt(blatt, {ziele, var})` vergleicht mit Musterformeln, auch bei veränderten Eingaben. Neue Funktionen kommen in `FN`. `LernLab.blatt(element, {…})` aus `js/tabellenblatt.js` zeigt ein bedienbares Tabellenblatt.

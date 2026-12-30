@@ -1,0 +1,16 @@
+{
+ "titel": "Datenschutz-Fälle",
+ "fach": "Informatik",
+ "lehrplanBezug": "Datenschutzgesetze: Zweck, Grundsätze, Rechte von Betroffenen; Regelungen im Spannungsfeld der Interessen bewerten",
+ "lehrplanThema": "Inf9 4 Datenschutz",
+ "kurzbeschreibung": "Zwölf Fälle nach der DSGVO beurteilen, das passende Recht finden, eine Auskunft verlangen und bei der Fahndung abwägen.",
+ "tags": [
+  "Datenschutz",
+  "DSGVO",
+  "Einwilligung",
+  "Auskunft",
+  "Fahndung",
+  "Persönlichkeitsrecht"
+ ],
+ "dauerMin": 90
+}

@@ -1,0 +1,16 @@
+{
+ "titel": "Rechte-Labor",
+ "fach": "Informatik",
+ "lehrplanBezug": "Schutz personenbezogener Daten bei Datenbanken mit mehreren Benutzern, Datenmissbrauch",
+ "lehrplanThema": "Inf9 4 Datenschutz",
+ "kurzbeschreibung": "Zugriffsrechte in einer Schuldatenbank vergeben, den Schaden eines gestohlenen Passworts vergleichen und ein Protokoll mit SQL auswerten.",
+ "tags": [
+  "Datenschutz",
+  "Zugriffsrechte",
+  "Datenbank",
+  "Passwort",
+  "SQL",
+  "Identitätsdiebstahl"
+ ],
+ "dauerMin": 60
+}

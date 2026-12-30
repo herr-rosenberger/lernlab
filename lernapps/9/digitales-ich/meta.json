@@ -1,0 +1,16 @@
+{
+ "titel": "Mein digitales Ich",
+ "fach": "Informatik",
+ "lehrplanBezug": "Das Internet verantwortungsvoll nutzen, Dienste kriteriengeleitet abwägen, Medienwirkung reflektieren, Identitätsdiebstahl",
+ "lehrplanThema": "Inf9 4 Datenschutz",
+ "kurzbeschreibung": "Profil einstellen und die Folgen sehen, Betrugsnachrichten erkennen, Messenger vergleichen und die Wirkung eines Feeds erproben.",
+ "tags": [
+  "Datenschutz",
+  "soziale Netzwerke",
+  "Messenger",
+  "Phishing",
+  "Identitätsdiebstahl",
+  "Medienwirkung"
+ ],
+ "dauerMin": 90
+}

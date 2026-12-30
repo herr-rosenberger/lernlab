@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mein digitales Ich – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Mein digitales Ich</h1>
+    <p>Was verrät ein Profil, woran erkennt man Betrug, und welcher Messenger passt zu dir? Lehrplanbezug: verantwortungsvolle Nutzung des Internets, Medienwirkung.</p>
+  </div>
+  <div class="app-layout einspaltig">
+    <section class="panel stage" aria-label="Untersuchung">
+      <div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="profil">1 Profil</button><button type="button" data-tab="betrug">2 Betrug erkennen</button><button type="button" data-tab="messenger">3 Messenger</button><button type="button" data-tab="feed">4 Feed</button></div>
+      <div class="pad">
+      <div data-bereich="profil"><p>Alex Winter ist 14 und neu im erfundenen Netzwerk Plauderix. Alle Einstellungen stehen noch so, wie Plauderix sie vorgibt. Ändere sie und vergleiche, wer was erfährt.</p><div class="al-zwei"><div><fieldset class="frage re-f"><legend>Einstellungen</legend><div id="einst"></div></fieldset></div><div><div class="seg frei" id="sicht" role="group" aria-label="Sicht wählen"></div><div id="wissen" aria-live="polite"></div></div></div><h2>Aufträge</h2><div class="seg frei" id="mnr" role="group" aria-label="Auftrag wählen"></div><p id="mtext"></p><div class="aktionen"><button class="btn" type="button" id="mok">Einstellungen prüfen</button></div><div id="mm" aria-live="polite"></div><h2>Nachgedacht</h2><div id="f1"></div></div>
+      <div data-bereich="betrug" hidden><p>Betrüger wollen an Geld, Passwörter oder Ausweisdaten. Mit gestohlenen Daten geben sie sich dann als eine andere Person aus. Das heißt <b>Identitätsdiebstahl</b>. Welche dieser Nachrichten an Mia und ihre Familie sind echt?</p><div class="seg frei" id="nnr" role="group" aria-label="Nachricht wählen"></div><div id="nachricht"></div><h2>Und wenn es passiert ist?</h2><div id="hilfe"></div></div>
+      <div data-bereich="messenger" hidden><p>Vergleiche drei erfundene Messenger. Stelle ein, wie wichtig dir jede Eigenschaft ist. In der Tabelle steht: Gewicht · Punkte des Messengers = Ergebnis. Die Punkte gehen von 0 (schlecht) bis 3 (gut).</p><fieldset class="frage re-f"><legend>Was ist dir wichtig?</legend><div id="krit"></div></fieldset><div id="mtab"></div><h2>Nachgedacht</h2><div id="f3"></div></div>
+      <div data-bereich="feed" hidden><p>Ein Netzwerk merkt sich, was du antippst, und zeigt dir mehr davon. Tippe einige Runden lang auf den Beitrag, der dich am meisten interessiert, und beobachte die Balken.</p><div class="aktionen"><label class="ds-c"><input type="checkbox" id="empf" checked> Empfehlungen einschalten</label><button class="btn ghost kl" type="button" id="auto">10 Runden: immer „Tiere“ antippen</button><button class="btn ghost kl" type="button" id="nichts">Nichts davon</button><button class="btn ghost kl" type="button" id="fneu">Neu starten</button><span id="runden" class="muted"></span></div><div class="al-zwei"><div id="posts"></div><div id="statistik" aria-live="polite"></div></div><h2>Nachgedacht</h2><div id="f4"></div><h2>Deine Regeln</h2><div id="regeln"></div><p class="muted">Deine Eingaben bleiben in diesem Browserfenster. Sie werden nicht gespeichert und nicht übertragen. Kopiere den Text, wenn du ihn behalten möchtest.</p></div>
+      </div>
+    </section>
+  </div>
+  <section class="panel" style="margin-bottom:3rem"><details><summary>Für Lehrkräfte</summary><p>Alle Dienste, Nachrichten und Personen sind erfunden. Internetadressen enden auf .example, diese Endung ist für Beispiele reserviert und führt nirgendwohin. Die App fragt nirgends nach echten Zugangsdaten.</p><p>Der Feed ist stark vereinfacht: Jedes Antippen erhöht das Gewicht eines Themas. Echte Netzwerke werten viel mehr aus, etwa die Verweildauer. Wie stark Filterblasen wirken, ist in der Forschung umstritten.</p><p>Nach dem Digital Services Act der EU dürfen Plattformen Minderjährigen keine Werbung zeigen, die auf einem Profil aus ihren Daten beruht. Die Einstellung zur Werbung zeigt also, was ohne diese Regel möglich wäre. Das eignet sich gut für ein Gespräch.</p><p>Beim Vergleich der Messenger könnt ihr die Tabelle anschließend für echte Dienste ausfüllen. Recherchiert dafür die aktuellen Datenschutzhinweise.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/auftrag.js"></script>
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

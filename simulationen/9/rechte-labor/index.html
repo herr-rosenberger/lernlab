@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rechte-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Rechte-Labor</h1>
+    <p>Viele arbeiten mit derselben Datenbank. Lege fest, wer was sehen und ändern darf, und untersuche, was ein gestohlenes Passwort anrichtet. Lehrplanbezug: Schutz personenbezogener Daten bei mehreren Benutzern.</p>
+  </div>
+  <div class="app-layout einspaltig">
+    <section class="panel stage" aria-label="Untersuchung">
+      <div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="rechte">1 Rechte vergeben</button><button type="button" data-tab="passwort">2 Passwort gestohlen</button><button type="button" data-tab="protokoll">3 Wer war es?</button></div>
+      <div class="pad">
+      <div data-bereich="rechte"><p>In dieser erfundenen Schuldatenbank darf noch jeder alles. Gib jeder Rolle so viele Rechte, wie sie für ihre Aufgaben braucht, aber nicht mehr. Rechts siehst du, was die Rolle nach dem Einloggen sieht.</p><div id="stand" aria-live="polite"></div><div id="rechte"></div></div>
+      <div data-bereich="passwort" hidden><p>Jemand hat das Passwort eines Kontos ausgespäht und meldet sich damit an. Wähle das Konto und vergleiche.</p><div class="seg frei" id="opfer" role="group" aria-label="Konto wählen"></div><div id="vergleich"></div><p id="folge" aria-live="polite"></p><h2>Was kann daraus folgen?</h2><div id="dieb"></div></div>
+      <div data-bereich="protokoll" hidden><p>Tims Mathenote war eine 5. Plötzlich steht eine 2 in der Datenbank. Die Datenbank führt ein Protokoll: Jeder Zugriff wird mit Konto, Tag und Stunde festgehalten. Finde mit SQL heraus, was geschehen ist.</p><div id="protokoll"></div><h2>Protokoll auswerten</h2><div id="sql"></div><h2>Was folgt daraus?</h2><div id="fragen"></div></div>
+      </div>
+    </section>
+  </div>
+  <section class="panel" style="margin-bottom:3rem"><details><summary>Für Lehrkräfte</summary><p>Der Lehrplan nennt den Schutz personenbezogener Daten „insbesondere im Kontext der Mehrbenutzerproblematik bei Datenbanken“. Das Labor zeigt dazu Rechte nach Rollen, persönliche Konten und Protokolle. Die Einschränkung auf Spalten und Zeilen entspricht den Sichten und Zugriffsrechten in echten Datenbanksystemen.</p><p>Ob ein Recht nötig ist, ergibt sich hier nur aus der angegebenen Aufgabe. An deiner Schule können die Aufgaben anders verteilt sein, das ist ein guter Anlass für ein Gespräch.</p><p>Der dritte Bereich verwendet SQL aus Lernbereich 2 (WHERE, AND, DISTINCT, GROUP BY). Musterabfragen lassen sich nach einem Versuch einsehen. Alle Personen sind erfunden.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/sql.js"></script>
+  <script src="../../../js/codefeld.js"></script>
+  <script src="../../../js/auftrag.js"></script>
+  <script src="../../../js/rechte.js"></script>
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

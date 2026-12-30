@@ -1,0 +1,37 @@
+// Datenschutz-Fälle: Grundlagen, Fälle beurteilen, Rechte nutzen, abwägen. Es wird nichts gespeichert.
+(() => {
+  const { $, reiter } = LernLab.labor, D = LernLab.dsFaelle, A = LernLab.auftrag;
+  // ---------- 1 Grundlagen ----------
+  const ang = {}, ART = [['n', 'nicht personenbezogen'], ['j', 'personenbezogen'], ['b', 'besonders geschützt']];
+  function angaben(f) { $('angaben').innerHTML = D.ANGABEN.map((a, i) => { const u = ang[i]; return `<fieldset class="frage" data-i="${i}"><legend>${a.t}</legend><div class="re-z">${ART.map(([k, t]) => `<button type="button" class="btn kl${u === k ? '' : ' ghost'}" data-u="${k}" aria-pressed="${u === k}">${t}</button>`).join('')}</div><div aria-live="polite">${u ? `<p class="meldung ${u === a.r ? 'ok' : 'nok'}">${u === a.r ? '<b>Richtig.</b> ' + a.w : a.r === 'b' && u === 'j' ? 'Personenbezogen stimmt. Diese Angabe gehört aber zu einer noch strenger geschützten Gruppe.' : a.r === 'n' ? 'Kann man damit einen bestimmten Menschen erkennen?' : a.r === 'j' && u === 'b' ? 'Die Angabe gehört zu einer Person. Sie zählt aber nicht zu den besonders geschützten Daten.' : 'Überlege, ob man die Person damit herausfinden könnte, auch über Umwege.'}</p>` : ''}</div></fieldset>`; }).join(''); if (f) $('angaben').querySelector(`[data-i="${f[0]}"] [data-u="${f[1]}"]`).focus({ preventScroll: true }); }
+  $('angaben').onclick = e => { const b = e.target.closest('[data-u]'); if (!b) return; const i = b.closest('[data-i]').dataset.i; ang[i] = b.dataset.u; angaben([i, b.dataset.u]); };
+  A.wahl($('grund'), D.GRUND); const dl = (id, l) => { $(id).innerHTML = l.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(''); }; dl('erlaubnis', D.ERLAUBNIS); dl('prinzip', D.PRINZIP);
+  // ---------- 2 Fälle ----------
+  let nr = 0; const st = D.FAELLE.map(() => ({})), gut = i => st[i].u === D.FAELLE[i].r && st[i].g === 0;
+  function fall(fokus) {
+    const f = D.FAELLE[nr], s = st[nr], n = D.FAELLE.filter((_, i) => gut(i)).length, x = f.o.length, folge = [...Array(x).keys()].map(k => (k + nr * 2 + 1) % x);
+    $('nummern').innerHTML = D.FAELLE.map((g, i) => `<button type="button" data-n="${i}" aria-pressed="${i === nr}" aria-label="Fall ${i + 1}: ${g.titel}${gut(i) ? ', gelöst' : ''}">${i + 1}${gut(i) ? ' ✓' : ''}</button>`).join('');
+    $('fall').innerHTML = `<h2>Fall ${nr + 1}: ${f.titel}</h2><p>${f.t}</p><fieldset class="frage"><legend>Ist das erlaubt?</legend><div class="re-z">${[['j', 'erlaubt'], ['n', 'nicht erlaubt']].map(([k, t]) => `<button type="button" class="btn${s.u === k ? '' : ' ghost'}" data-u="${k}" aria-pressed="${s.u === k}">${t}</button>`).join('')}</div>${s.u && s.u !== f.r ? `<p class="meldung nok">${f.r === 'j' ? 'Suche nach einer Erlaubnis. Eine davon passt.' : 'Gehe die sechs Erlaubnisse und die Grundsätze durch. Etwas wird hier verletzt.'}</p>` : ''}</fieldset>${s.u === f.r ? `<fieldset class="frage"><legend>${f.r === 'j' ? 'Warum ist es erlaubt?' : 'Was spricht dagegen?'}</legend><div class="antworten">${folge.map(k => `<button type="button" class="antwort${s.g === k ? k ? ' nok' : ' ok' : ''}" data-g="${k}" aria-pressed="${s.g === k}">${f.o[k]}</button>`).join('')}</div>${s.g === undefined ? '' : `<p class="meldung ${s.g ? 'nok' : 'ok'}">${s.g ? f.w[s.g] : '<b>Richtig.</b> ' + f.m}</p>`}</fieldset>` : ''}${gut(nr) ? n === D.FAELLE.length ? '<p class="meldung ok"><b>Alle zwölf Fälle gelöst.</b> Weiter geht es mit den Rechten der Betroffenen.</p>' : '<button class="btn" type="button" data-w>Nächster Fall</button>' : ''}`;
+    if (fokus) { const q = $('fall').querySelector(fokus); if (q) q.focus({ preventScroll: true }); }
+  }
+  $('nummern').onclick = e => { const b = e.target.closest('[data-n]'); if (b) { nr = +b.dataset.n; fall(); $('nummern').querySelector('[aria-pressed=true]').focus(); } };
+  $('fall').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.u) { st[nr].u = b.dataset.u; fall(`[data-u="${b.dataset.u}"]`); } else if (b.dataset.g) { st[nr].g = +b.dataset.g; fall(`[data-g="${b.dataset.g}"]`); } else { for (let k = 1; k < D.FAELLE.length; k++) if (!gut((nr + k) % D.FAELLE.length)) { nr = (nr + k) % D.FAELLE.length; break; } fall('[data-u]'); $('nummern').scrollIntoView({ block: 'center' }); } };
+  // ---------- 3 Rechte ----------
+  $('rechte').innerHTML = D.RECHTE.map(([n, t, a]) => `<dt>${n} <span class="muted">Art. ${a} DSGVO</span></dt><dd>„${t}“</dd>`).join(''); const sit = {};
+  function situation(f) { $('situation').innerHTML = D.SITUATIONEN.map((a, i) => { const u = sit[i]; return `<fieldset class="frage" data-i="${i}"><legend>Situation ${i + 1}</legend><p>${a.t}</p><label class="visually-hidden" for="si${i}">Welches Recht hilft?</label><select id="si${i}"><option value="">Welches Recht hilft?</option>${D.RECHTE.map(r => `<option${u === r[0] ? ' selected' : ''}>${r[0]}</option>`).join('')}</select><div aria-live="polite">${u ? `<p class="meldung ${u === a.r ? 'ok' : 'nok'}">${u === a.r ? '<b>Richtig.</b> ' + a.w : 'Lies oben nach, was dieses Recht bewirkt. Erreicht die Person damit ihr Ziel?'}</p>` : ''}</div></fieldset>`; }).join(''); if (f !== undefined) $('si' + f).focus({ preventScroll: true }); }
+  $('situation').onchange = e => { const i = e.target.id.slice(2); sit[i] = e.target.value; situation(i); };
+  const br = {};
+  function brief(f) {
+    $('bau').innerHTML = D.BRIEF.map((b, i) => `<fieldset class="frage" data-i="${i}"><legend>${b.titel}</legend><div class="antworten">${b.o.map((_, k) => (k + i + 1) % b.o.length).map(k => `<button type="button" class="antwort${br[i] === k ? k ? ' nok' : ' ok' : ''}" data-u="${k}" aria-pressed="${br[i] === k}">${b.o[k]}</button>`).join('')}</div>${br[i] ? `<p class="meldung nok" role="status">${b.w[br[i]]}</p>` : ''}</fieldset>`).join('');
+    const t = i => br[i] === undefined ? '…' : D.BRIEF[i].o[br[i]], fertig = D.BRIEF.every((_, i) => br[i] === 0);
+    $('blatt').textContent = `An: Spielefirma Pixelwerk\nBetreff: ${t(0)}\n\nSehr geehrte Damen und Herren,\n\n${t(1)}\n\n${t(2)}\n\n${t(3)}\n\nMit freundlichen Grüßen\nTim Kraus`;
+    $('briefm').innerHTML = fertig ? '<p class="meldung ok"><b>Dieser Brief ist klar und höflich.</b> Er verrät nicht mehr über Tim als nötig. Mit eigenen Angaben könntest du ihn an einen echten Dienst schicken.</p>' : ''; if (f) $('bau').querySelector(`[data-i="${f[0]}"] [data-u="${f[1]}"]`).focus({ preventScroll: true });
+  }
+  $('bau').onclick = e => { const b = e.target.closest('[data-u]'); if (!b) return; const i = +b.closest('[data-i]').dataset.i; br[i] = +b.dataset.u; brief([i, br[i]]); };
+  // ---------- 4 Abwägen ----------
+  let w = 0; const ws = D.WAAGE.map(() => ({}));
+  function waage() { const f = D.WAAGE[w]; $('faelle').innerHTML = D.WAAGE.map((x, i) => `<button type="button" data-f="${i}" aria-pressed="${i === w}">${x.titel}</button>`).join(''); $('fallt').textContent = f.t; A.waage($('waage'), f, ws[w]); }
+  $('faelle').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { w = +b.dataset.f; waage(); $('faelle').querySelector('[aria-pressed=true]').focus(); } };
+  A.text($('urteil'), { id: 'urt', name: 'Dein Urteil zu einem der drei Beispiele', start: 'Ich halte die Maßnahme für …', liste: ['welches Ziel die Maßnahme hat', 'in wessen Rechte sie eingreift', 'ob es ein milderes Mittel gibt', 'das stärkste Argument der Gegenseite', 'eine Bedingung, zum Beispiel eine Löschfrist oder ein Gericht'] });
+  angaben(); fall(); situation(); brief(); waage(); LernLab.df = { D }; reiter('reiter', () => {});
+})();
