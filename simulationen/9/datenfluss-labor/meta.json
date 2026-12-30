@@ -1,0 +1,15 @@
+{
+ "titel": "Datenfluss-Labor",
+ "fach": "Informatik",
+ "lehrplanBezug": "Funktionen als Daten verarbeitende Prozesse, Datenflüsse mit Datenflussdiagrammen modellieren, Verkettung",
+ "lehrplanThema": "Inf9 1 Funktionen und Datenflüsse, Tabellenkalkulationsprogramm",
+ "kurzbeschreibung": "Blackbox erforschen, Funktionen verketten, Verteiler und bedingte Funktion Schritt für Schritt beobachten.",
+ "tags": [
+  "Datenflussdiagramm",
+  "Funktion",
+  "Verkettung",
+  "Verteiler",
+  "WENN"
+ ],
+ "dauerMin": 45
+}

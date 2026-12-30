@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projekt Kampfrechner – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Projekt Kampfrechner</h1>
+    <p>Wie berechnet die Monster-Arena den Schaden? Modelliere die Regeln als Datenflussdiagramme, setze sie in ein Tabellenblatt um und finde heraus, welches Pokémon am schnellsten gewinnt. Lehrplanbezug: Datenflüsse modellieren, Funktionen verketten, in Formeln umsetzen, Ergebnisse bewerten.</p>
+  </div>
+  <section class="panel" aria-label="Projekt">
+    <div class="ma-kopf"><div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="kampf">1 Kampfrechner</button><button type="button" data-tab="vergleich">2 Vergleich</button><button type="button" data-tab="fahrt">3 Klassenfahrt</button></div>
+      <div class="ma-datei"><button class="btn ghost kl" type="button" id="sichern">Projekt speichern</button><button class="btn ghost kl" type="button" id="laden">Projekt laden</button><input class="visually-hidden" id="lade" type="file" accept=".json,application/json" tabindex="-1" aria-label="Projektdatei wählen"></div></div>
+    <p class="muted" id="hinweis" aria-live="polite">Speichere dein Projekt vor dem Schließen als Datei. Sonst geht deine Arbeit verloren.</p>
+    <div data-bereich="kampf"><div id="kampf"></div></div>
+    <div data-bereich="vergleich" hidden><h2>Welches Pokémon gewinnt am schnellsten?</h2><div class="field"><label for="v-g">Gegner</label><select id="v-g"></select></div><div id="v-aus" aria-live="polite"></div></div>
+    <div data-bereich="fahrt" hidden><div id="fahrt"></div></div>
+  </section>
+  <section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Ideen zum Weiterbauen</summary><ul><li>Kopiere das Blatt in Excel oder Calc und sortiere es nach der Zahl der Runden.</li><li>Erfinde eine neue Regel, zum Beispiel einen Bonus für Pflanzen-Pokémon gegen Wasser-Pokémon. Zeichne zuerst das Diagramm.</li><li>Berechne auch, wie lange der Angreifer selbst durchhält.</li><li>Ersetze die Klassenfahrt durch eine echte Planung mit eigenen Preisen.</li></ul></details>
+    <details><summary>Für Lehrkräfte</summary><p>Das Projekt hat zwei unabhängige Teile. Der Kampfrechner (acht Etappen) greift die Regeln der <a href="../monster-arena/">Monster-Arena</a> auf, setzt sie aber nicht voraus. Die Klassenfahrt (vier Etappen) ist die kaufmännische Variante. Alle Preise sind erfunden.</p><p>Die Schadensregeln stimmen mit denen der Monster-Arena überein. Die Heilung der Pflanzen-Pokémon, der Glücksangriff und die Spezialangriffe fehlen. Darüber lässt sich gut sprechen: Jedes Modell lässt etwas weg.</p><p>Wer eine Etappe überspringt, bekommt die Formeln der früheren Etappen eingetragen und einen Hinweis dazu. Geprüft wird mit veränderten Eingaben, daher zählen alle gleichwertigen Formeln.</p><p>„Für Excel oder Calc kopieren“ überträgt das Blatt mit allen Formeln. Das Tabellenprogramm muss auf Deutsch eingestellt sein.</p></details>
+    <details><summary>Quellen und Rechte</summary><p>Namen und Werte: <a href="https://pokeapi.co" rel="noopener">PokéAPI</a>, Copyright © 2013–2023 Paul Hallett und PokéAPI contributors, BSD-3-Clause-Lizenz (<a href="../monster-arena/daten-lizenz.txt">Wortlaut</a>). Die Daten liegen auf dieser Website, es wird nichts von der PokéAPI geladen.</p><p>Pokémon und die Namen der Figuren sind Marken von Nintendo. Dies ist ein inoffizielles Unterrichtsprojekt ohne Verbindung zu Nintendo oder The Pokémon Company. Bilder: Sprites aus der Sammlung <a href="https://github.com/PokeAPI/sprites" rel="noopener">PokeAPI/sprites</a>, Copyright The Pokémon Company. Sie stehen nicht unter der Lizenz CC BY-SA dieser Website und dürfen nicht unter ihr weitergegeben werden.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/tabelle.js"></script>
+  <script src="../../../js/datenfluss.js"></script>
+  <script src="../../../js/datenfluss-editor.js"></script>
+  <script src="../../../js/tabellenblatt.js"></script>
+  <script src="../monster-arena/daten.js"></script>
+  <script src="etappen.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

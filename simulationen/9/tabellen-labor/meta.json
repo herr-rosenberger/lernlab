@@ -1,0 +1,16 @@
+{
+ "titel": "Tabellen-Labor",
+ "fach": "Informatik",
+ "lehrplanBezug": "Zellbezüge relativ und absolut, sinnvolle Adressierung, Formeln mit geeigneten Eingaben überprüfen",
+ "lehrplanThema": "Inf9 1 Funktionen und Datenflüsse, Tabellenkalkulationsprogramm",
+ "kurzbeschreibung": "Formeln kopieren, absolute und gemischte Bezüge anwenden, Abhängigkeiten als Datenfluss sehen, Fehler beheben.",
+ "tags": [
+  "Tabellenkalkulation",
+  "Zellbezug",
+  "relativ",
+  "absolut",
+  "Formel",
+  "Fehlersuche"
+ ],
+ "dauerMin": 60
+}

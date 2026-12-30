@@ -71,6 +71,12 @@ Standardmodell: `js/teilchen.js` enthält Teilchendaten, den Hadronen-Baukasten 
 
 **SQL über mehrere Tabellen:** `js/sql.js` erlaubt `FROM a, b` und `JOIN … ON`, sobald eine Tabelle der Datenbank `fk` oder `mehr: true` hat. Ohne diese Angaben gilt der Umfang der 9. Klasse. In Lern-Apps nennt `tabelle` eine Gruppe aus `LernLab.sqlDaten.GR` (`liga`, `buecherei`, `kino`), dann erscheinen alle Tabellen der Gruppe.
 
+**Tabellenformeln:** `js/tabelle.js` rechnet mit Formeln in deutscher Schreibweise (`=WENN(B2>100;B2*0,9;B2)`). `rechne({A1: 'Inhalt'})` berechnet ein Blatt, `kopiere(formel, spalten, zeilen)` verschiebt Bezüge, `testeBlatt(blatt, {ziele, var})` vergleicht mit Musterformeln, auch bei veränderten Eingaben. Neue Funktionen kommen in `FN`. `LernLab.blatt(element, {…})` aus `js/tabellenblatt.js` zeigt ein bedienbares Tabellenblatt.
+
+**Datenflussdiagramme:** `js/datenfluss.js` (braucht `js/tabelle.js`) wandelt Formeln in Diagramme um und zurück: `ausFormel('=a+b*2', [{n: 'a', v: 3}, …], 'ergebnis')`, `svg(D, {werte: werte(D)})`. Verteiler entstehen von selbst, wenn ein Name mehrfach vorkommt. `LernLab.dfEditor(element, {ein, aus, palette})` aus `js/datenfluss-editor.js` ist das Eingabefeld zum Bauen. `teste(D, {ein, loesung, tests, diag})` prüft mit Testwerten.
+
+**Aufgaben mit Formeln:** Typ `formel` braucht `blatt`, `ziel`, `loesung`, `var` (veränderte Eingaben) und `falsch`. `diag` ordnet typischen Fehlern einen Hinweis zu. Bei jedem Typ zeigen `dfd`, `blatt` und `formel` ein Diagramm, eine Tabelle oder eine Formel. Dollarzeichen gehören nur in diese Felder und in Antworten mit `optionenCode: true`, im Text würden sie als Mathe-Formel gelesen. Beispiel: `lernapps/9/datenfluesse-ueben`.
+
 **Klassendiagramme:** `LernLab.klassendiagramm({klassen, bez})` aus `js/klassendiagramm.js` zeichnet Klassen mit Beziehungen und Kardinalitäten. Beziehungen verbinden nur waagrecht oder senkrecht benachbarte Klassen. Vererbung: `{a: Unterklasse, b: Oberklasse, erbt: true}`, die Oberklasse steht weiter oben.
 
 **Datenbank entwerfen** (`lernapps/10/datenbank-entwerfen/`): Ein neuer Fall kommt in `faelle.js` dazu. Aus Klassen und Kardinalitäten entstehen Fremdschlüssel, Beziehungstabellen und Beispieldaten.

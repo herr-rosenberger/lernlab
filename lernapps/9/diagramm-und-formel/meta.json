@@ -1,0 +1,15 @@
+{
+ "titel": "Diagramm und Formel",
+ "fach": "Informatik",
+ "lehrplanBezug": "Datenflussdiagramme und Funktionen in Formeln eines Tabellenkalkulationssystems umsetzen und überprüfen",
+ "lehrplanThema": "Inf9 1 Funktionen und Datenflüsse, Tabellenkalkulationsprogramm",
+ "kurzbeschreibung": "Formel und Diagramm nebeneinander erkunden, Diagramme in Formeln übersetzen und Formeln in Diagramme.",
+ "tags": [
+  "Datenflussdiagramm",
+  "Formel",
+  "Zellbezug",
+  "Verkettung",
+  "WENN"
+ ],
+ "dauerMin": 60
+}

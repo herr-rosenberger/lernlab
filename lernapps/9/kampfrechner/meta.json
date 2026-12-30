@@ -1,0 +1,16 @@
+{
+ "titel": "Projekt Kampfrechner",
+ "fach": "Informatik",
+ "lehrplanBezug": "Datenflüsse modellieren, Funktionen verketten und in Formeln umsetzen, praxisnahe Aufgaben lösen und Ergebnisse bewerten",
+ "lehrplanThema": "Inf9 1 Funktionen und Datenflüsse, Tabellenkalkulationsprogramm",
+ "kurzbeschreibung": "Projekt in Etappen: Kampfregeln als Datenflussdiagramm, dann als Tabellenblatt für viele Pokémon. Dazu die Planung einer Klassenfahrt.",
+ "tags": [
+  "Datenflussdiagramm",
+  "Tabellenkalkulation",
+  "Verkettung",
+  "absoluter Bezug",
+  "Projekt",
+  "Pokémon"
+ ],
+ "dauerMin": 180
+}

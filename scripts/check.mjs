@@ -80,6 +80,24 @@ const pruefeJava = (w, t) => {
 // SQL: Abfragen laufen mit js/sql.js. modell: {sql, zeig: 'zelle' | 'zeilen' | 'spalten'} (Antwort ist der einzige Wert bzw. die Anzahl), {sql, fehler: true} (muss abgelehnt werden),
 // {wie: Abfrage, name?} bei Auswahl aus Abfragen (nur die richtige Option liefert dasselbe) oder {begriff: true} (Fachwissen, keine Abfrage). Typ "sql": Beispiellösung besteht, "falsch" fällt durch.
 const sql = require_('../js/sql.js'), sqlDaten = require_('../js/sql-daten.js');
+// Tabellenkalkulation und Datenfluss (js/tabelle.js, js/datenfluss.js). Typ „formel“: Beispiellösung besteht, „falsch“ fällt durch, Hinweise passen. modell: siehe lernapps/9/datenfluesse-ueben/generator.js
+const tabelle = require_('../js/tabelle.js'), datenfluss = require_('../js/datenfluss.js');
+const pruefeFormel = (w, t) => {
+  const T = tabelle, X = datenfluss, m = (t.modell || {}).tab || {}, namen = (ein, l) => ({ name: n => (ein.find(e => e.n === n) || {}).v, ...l }), gleich = (f, a) => T.teste(T.lies(f), a).ok;
+  try {
+    if ((t.dfd || t.blatt || t.formel || t.typ === 'formel') && [t.frage, t.erklaerung, t.hinweis, ...(t.optionenCode ? [] : t.optionen || []), ...(t.optionHinweise || []), ...(t.diagnosen || []).map(x => x.text), ...(t.diag || []).map(x => x[1])].some(x => /\$/.test(x || ''))) err(w, 'Dollarzeichen im Text: ' + t.frage);
+    if (t.dfd) { const d = X.ausFormel(t.dfd.f, t.dfd.ein, t.dfd.aus); if (X.maengel(d).length) err(w, 'Diagramm unvollständig: ' + t.dfd.f); if (/undefined|NaN/.test(X.svg(d, { werte: X.werte(d) }))) err(w, 'Diagramm fehlerhaft: ' + t.dfd.f); }
+    if (t.typ === 'formel') { if (!t.genau && (!t.blatt || !t.var || !t.var.length) || !t.ziel) return err(w, 'Formelaufgabe unvollständig'); const e = T.pruefeAufgabe(t, t.loesung); if (!e.ok) err(w, `Beispiellösung fällt durch: ${t.loesung} (${e.text})`); if (!Array.isArray(t.falsch) || !t.falsch.length) err(w, 'falsch fehlt: ' + t.frage); for (const f of t.falsch || []) if (T.pruefeAufgabe(t, f).ok) err(w, `Falsche Formel wird anerkannt: ${f} (${t.loesung})`); for (const [f, h] of t.diag || []) { const r = T.pruefeAufgabe(t, f); if (r.ok || r.text !== h) err(w, `Hinweis passt nicht zu ${f}: ${r.text}`); } }
+    if (m.formel) { const v = X.werte(X.ausFormel(m.formel, m.ein)).get(X.ausgabe(X.ausFormel(m.formel, m.ein)).id); if (Math.abs(v - t.richtig) > 1e-6) err(w, `Diagramm liefert ${v} statt ${t.richtig}`); }
+    if (m.umkehr) { const v = T.werte(T.lies(m.umkehr), namen([{ n: 'x', v: t.richtig }])); if (Math.abs(v - m.ausgabe) > 1e-9) err(w, `Umkehrung passt nicht: ${v} statt ${m.ausgabe}`); }
+    if (m.wahl) t.optionen.forEach((o, i) => { if (gleich(o, { ein: m.wahl.ein, loesung: m.wahl.f, tests: m.wahl.tests }) !== (i === t.richtig)) err(w, `Antwort ${o} passt nicht zur Lösung ${m.wahl.f}`); });
+    if (m.fehler && gleich(t.dfd.f, { ein: m.fehler.ein, loesung: m.fehler.soll, tests: m.fehler.tests })) err(w, `Diagramm enthält keinen Fehler: ${t.dfd.f}`);
+    if (m.verteiler && X.ausFormel(m.verteiler).k.filter(k => k.art === 'vert').length !== t.richtig) err(w, 'Zahl der Verteiler falsch: ' + m.verteiler);
+    if (m.zuletzt) { const d = X.ausFormel(m.zuletzt); if (X.knotenVon(d, X.ein(d, X.ausgabe(d).id)[0].von).f !== t.optionen[t.richtig]) err(w, 'letzte Funktion falsch: ' + m.zuletzt); }
+    if (m.zelle) { const v = T.rechne(m.blatt)[m.zelle].v; if (Math.abs(v - t.richtig) > 1e-6) err(w, `Blatt liefert ${v} statt ${t.richtig}`); if (m.kopie && T.kopiere(m.kopie[0], 0, m.kopie[1]) !== m.blatt[m.zelle]) err(w, 'Kopie falsch'); }
+    if (m.kopierwahl) t.optionen.forEach((o, i) => { const k = m.kopierwahl, r = T.testeBlatt({ ...k.blatt, ...T.ziele(k.bereich, o) }, { ziele: T.ziele(k.bereich, k.f), var: k.var }).ok; if (r !== (i === t.richtig)) err(w, `Antwort ${o} wird falsch bewertet`); });
+  } catch (e) { err(w, 'Formelprüfung bricht ab: ' + e.message); }
+};
 const pruefeSql = (w, t) => {
   if (t.typ !== 'sql' && !t.tabelle && !t.sql) return; const m = t.modell, T = sqlDaten.TAB[t.tabelle] || sqlDaten.GR[t.tabelle], db = T && sqlDaten.db(t.tabelle); if (!T && !(m && m.begriff)) return err(w, 'tabelle fehlt oder ist unbekannt');
   try {
@@ -163,6 +181,25 @@ const pruefeSql = (w, t) => {
   if (V.bilanz('{ "}" // }\n', '{', '}') !== 1) err(w, 'Klammern in Texten oder Kommentaren werden mitgezählt');
 }
 
+// Informatik 9, Funktionen und Datenflüsse: Rechenkern, Diagramme und die Inhalte aus Laboren, Werkstatt und Kampfrechner
+{
+  const T = tabelle, X = datenfluss, w = 'Informatik 9 Datenfluss', w9 = 'lernapps/9/', s9 = 'simulationen/9/', wert = (f, Z = { A1: '10', A2: '20', A3: 'x', B1: '19%', B2: '2,5' }) => T.zeig(T.rechne({ ...Z, Z9: f }).Z9.v);
+  for (const [f, s] of [['=A1+A2*2', '50'], ['=-2^2', '4'], ['=2^3^2', '64'], ['=10-4-3', '3'], ['=A1*B1', '1,9'], ['=SUMME(A1:A3)', '30'], ['=MITTELWERT(A1:A3)', '15'], ['=A3+1', '#WERT!'], ['=A1/A4', '#DIV/0!'], ['=SUME(A1)', '#NAME?'], ['=Z9+1', 'Err:522'], ['=RUNDEN(1,005;2)', '1,01'], ['=ABRUNDEN(0,29*100;0)', '29'], ['=AUFRUNDEN(2,1;0)', '3'], ['=WENN(A1>=10;"ja";1/0)', 'ja'], ['=ZÄHLENWENN(A1:A2;">10")', '1'], ['=SUMMEWENN(A1:A2;">10";B1:B2)', '2,5'], ['="a"&A1', 'a10'], ['=0,1+0,2=0,3', 'WAHR']]) if (wert(f) !== s) err(w, `${f} liefert ${wert(f)} statt ${s}`);
+  if (T.kopiere('=B2*$E$1+B$1-$A2', 1, 2) !== '=C4*$E$1+C$1-$A4' || T.kopiere('=A1', -1, 0) !== '=#BEZUG!') err(w, 'Kopieren von Bezügen falsch');
+  for (const f of ['=WENN(A1>3,5,6)', '=0.9*A1', '=SUMME(A1', '=A1+', '=2A1', '=A1)', '=WENN(1)', '="ab', '=', '=SUMME(;1)']) { let ok = false; try { T.lies(f); } catch (e) { ok = e instanceof T.FormelFehler && !!e.message; } if (!ok) err(w, `${f} müsste einen verständlichen Fehler melden`); }
+  // Zufallsformeln: Text → Baum → Diagramm → Baum → Text, gleicher Wert, nur ein Ausgang außer beim Verteiler, keine Überlappung
+  const ri = k => Math.floor(Math.random() * k), N = ['a', 'b', 'c'], bau = t => { const k = t <= 0 ? ri(2) : 2 + ri(3); return k === 0 ? { k: 'zahl', v: 1 + ri(9) } : k === 1 ? { k: 'name', n: N[ri(3)] } : k === 2 ? { k: 'bin', op: '+-*'[ri(3)], a: bau(t - 1), b: bau(t - 1) } : k === 3 ? { k: 'ruf', n: ['MAX', 'MIN'][ri(2)], args: [bau(t - 1), bau(t - 1)] } : { k: 'ruf', n: 'WENN', args: [{ k: 'bin', op: ['<', '>='][ri(2)], a: bau(t - 1), b: bau(t - 1) }, bau(t - 1), bau(t - 1)] }; };
+  for (let i = 0; i < 400; i++) { const v = { a: ri(20) - 5, b: ri(9), c: ri(30) }, t = '=' + T.text(bau(1 + ri(3))), D = X.ausFormel(t, N.map(n => ({ n, v: v[n] }))), soll = T.werte(T.lies(t), { name: n => v[n] }); if (X.werte(D).get(X.ausgabe(D).id) !== soll || '=' + T.text(X.zuBaum(D)) !== t) err(w, 'Diagramm weicht ab: ' + t); if (D.k.some(n => n.art !== 'vert' && X.aus(D, n.id).length > 1)) err(w, 'Verteiler fehlt: ' + t); if (!X.ausDatei(JSON.parse(JSON.stringify(D)), N.map(n => ({ n })), 'Ergebnis')) err(w, 'Gespeichertes Diagramm wird abgelehnt: ' + t); for (let x = 0; x < D.k.length; x++) for (let y = x + 1; y < D.k.length; y++) { const p = D.k[x], q = D.k[y], m = X.mass(p), o = X.mass(q); if (Math.abs(p.x - q.x) < (m.b + o.b) / 2 && Math.abs(p.y - q.y) < (m.h + o.h) / 2) err(w, 'Bausteine überlappen: ' + t); } }
+  const boese = X.ausFormel('=a+b', [{ n: 'a', v: 1 }, { n: 'b', v: 2 }]); boese.k[0].id = '"><img>'; if (X.ausDatei(boese, [{ n: 'a' }, { n: 'b' }], 'Ergebnis')) err(w, 'Manipulierte Projektdatei wird angenommen');
+  const dfd = (o, a) => { const D = X.ausFormel(a.loesung, a.ein, a.aus), r = X.teste(D, a); if (!r.ok) err(o, `${a.titel}: Lösung fällt durch: ${r.text}`); for (const n of D.k) if (n.f && !a.palette.includes(n.f)) err(o, `${a.titel}: Funktion ${n.f} fehlt in der Auswahl`); for (const [f, t] of a.diag) { const q = X.teste(X.ausFormel(f, a.ein, a.aus), a); if (q.ok || q.text !== t) err(o, `${a.titel}: Hinweis passt nicht zu ${f}`); } };
+  for (const a of require_('../' + w9 + 'datenfluss-werkstatt/aufgaben.js').AUFGABEN) { dfd(w9 + 'datenfluss-werkstatt', a); if (!a.tipps.length || a.plus.o.length !== 3 || a.plus.w.length !== 3) err(w9 + 'datenfluss-werkstatt', a.titel + ': Tipps oder Nachfrage unvollständig'); }
+  { const o = s9 + 'datenfluss-labor', L = require_('../' + o + '/daten.js'), probe = m => m.ein.length > 1 ? [[1, 1], [2, 7], [7, 2], [0, 5]] : typeof m.ein[0].v === 'string' ? [['Schmetterling'], ['Ei']] : [[0], [1], [2], [4], [10], [11], [23]]; for (const m of L.MASCHINEN) for (const f of m.falsch) if (T.teste(T.lies(f), { ein: m.ein, loesung: m.regel, tests: probe(m) }).ok) err(o, `${m.t}: ${f} wird anerkannt`); for (const b of [...L.VERTEILER, ...L.BEDINGT]) { const D = X.ausFormel(b.f, b.ein, b.aus); if (typeof X.werte(D).get(X.ausgabe(D).id) !== 'number') err(o, b.t + ' liefert keine Zahl'); } for (const b of L.VERTEILER) if (!X.ausFormel(b.f, b.ein).k.some(n => n.art === 'vert')) err(o, b.t + ' hat keinen Verteiler'); }
+  { const o = w9 + 'diagramm-und-formel', L = require_('../' + o + '/daten.js'), Na = f => T.zuNamen(T.lies(f)); for (const a of L.D2F) { const A = { ein: a.zellen.map(([, v, n]) => ({ n, v: typeof v === 'string' ? T.wertVon(v) : v })), loesung: a.f, tests: a.tests, diag: a.diag }; for (const [f, t] of a.diag) { const q = T.teste(T.lies(f), A); if (q.ok || q.text !== t) err(o, `${a.t}: Hinweis passt nicht zu ${f}`); } } for (const a of L.F2D) dfd(o, { titel: a.t, ein: Object.keys(a.blatt).filter(x => x[0] === 'B').map(x => ({ n: x, v: T.wertVon(a.blatt[x]) })), aus: 'ergebnis', loesung: Na(a.f), tests: a.tests, palette: a.palette, diag: a.diag }); }
+  { const o = s9 + 'tabellen-labor', L = require_('../' + o + '/daten.js'); for (const b of L.BLAETTER) if (!T.testeBlatt({ ...b.inhalt, ...b.ziele }, b).ok || T.testeBlatt({ ...b.inhalt, ...b.falsch }, b).ok) err(o, b.t + ' wird falsch bewertet'); for (const b of L.FEHLER) { const z = Object.keys(b.ziele).pop(), v = T.rechne(b.inhalt)[z].v; if (!T.testeBlatt({ ...b.inhalt, ...b.loesung }, b).ok || T.testeBlatt(b.inhalt, b).ok) err(o, b.t + ' wird falsch bewertet'); if (b.code ? T.zeig(v) !== b.code : typeof v !== 'number') err(o, `${b.t}: Anzeige ${T.zeig(v)} statt ${b.code}`); } }
+  { const o = w9 + 'kampfrechner', K = require_('../' + o + '/etappen.js'), P = require_('../lernapps/9/monster-arena/daten.js'), Z = { kampf: { ...K.BLAETTER.kampf.inhalt }, fahrt: { ...K.BLAETTER.fahrt.inhalt } }; for (const e of K.ETAPPEN) { if (e.art === 'dfd') { dfd(o, e); continue; } Object.assign(Z[e.teil], e.ziele); if (!T.testeBlatt(Z[e.teil], e).ok) err(o, e.titel + ': Lösung fällt durch'); for (const f of e.falsch) if (T.testeBlatt({ ...Z[e.teil], ...f }, e).ok) err(o, `${e.titel}: Fehler wird anerkannt: ${Object.values(f)[0]}`); }
+    const k = Z.kampf, neu = K.ETAPPEN.filter(e => e.teil === 'kampf' && e.art === 'blatt').flatMap(e => Object.entries(e.ziele)), f = { E: neu.find(x => x[0] === 'E6')[1], F: neu.find(x => x[0] === 'F6')[1], G: neu.find(x => x[0] === 'G6')[1] };
+    for (const g of P) for (const x of K.vergleiche(k, g, f)) { let kp = g.kp, n = 0; const nimm = s => { kp = Math.max(0, kp - (g.typ === 'Wasser' ? s - Math.floor(s / 4) : s)); }; while (kp > 0 && n < 999) { nimm(Math.floor(x.p.angriff / 5)); if (x.p.typ === 'Feuer') nimm(3); n++; } if (n !== x.runden) err(o, `${x.p.name} gegen ${g.name}: ${x.runden} statt ${n} Runden`); } }
+}
 // Informatik 10, Objektorientierung: Felder in js/java.js, Vorschläge, Labore und die Fälle aus „Objekte verbinden“
 {
   const lauf = q => java.fuehreAus(java.uebersetze(q)), kl = 'class A { int x; public A(int x) { this.x = x; } public int m() { return x; } }\nclass B extends A { public B(int x) { super(x); } public int m() { return super.m() + 100; } }\n';
@@ -257,14 +294,14 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
       } catch (e) { err(w, 'Term nicht lesbar: ' + e.message); }
     }
     else if (t.typ === 'schema') pruefeSchema(w, t);
-    else if (t.typ === 'java' || t.typ === 'sql') { /* pruefeJava und pruefeSql, siehe unten */ }
+    else if (t.typ === 'java' || t.typ === 'sql' || t.typ === 'formel') { /* pruefeJava, pruefeSql und pruefeFormel, siehe unten */ }
     else if (t.typ === 'funktion') pruefeFunktion(w, t);
     else if (t.typ === 'text') { if (!Array.isArray(t.richtig) || !t.richtig.length) err(w, '"richtig" muss eine Liste sein'); }
     else if (t.typ === 'vektor') { if (!Array.isArray(t.richtig) || t.richtig.length !== 3 || !t.richtig.every(Number.isFinite)) err(w, '"richtig" muss drei Zahlen enthalten'); if (!t.loesungTeX) err(w, 'loesungTeX fehlt'); }
     else if (t.typ === 'gerade') { const r = t.richtig; if (!r || ![r.p, r.u].every(v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite))) err(w, '"richtig" braucht p und u mit je drei Zahlen'); else if (r.u.every(c => c === 0)) err(w, 'Richtungsvektor ist der Nullvektor'); if (!t.loesungTeX) err(w, 'loesungTeX fehlt'); }
     else if (t.typ === 'ebene') { const r = t.richtig; if (!r || !Array.isArray(r.n) || r.n.length !== 3 || !r.n.every(Number.isFinite) || !Number.isFinite(r.d) || r.n.every(c => c === 0)) err(w, '"richtig" braucht n (drei Zahlen, nicht alle 0) und d'); if (!t.loesungTeX) err(w, 'loesungTeX fehlt'); }
     else err(w, `Unbekannter typ "${t.typ}"`);
-    pruefeJava(w, t); pruefeSql(w, t);
+    pruefeJava(w, t); pruefeSql(w, t); pruefeFormel(w, t);
     if (t.bild) { if (!t.bildAlt) err(w, 'bildAlt (Alternativtext) fehlt'); if (!existsSync(join(dirname(f), t.bild))) err(w, `Bild fehlt: ${t.bild}`); }
   }
 }
@@ -376,7 +413,7 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
       let t0; try { t0 = g.erzeuge(); } catch (e) { err(f, `Generator "${g.id}" wirft einen Fehler: ${e.message}`); break; }
       if (t0 && t0.typ === 'kette') { if (!t0.kontext || !t0.frage || !Array.isArray(t0.teile) || t0.teile.length < 2 || t0.teile.length > 5 || t0.teile.some(p => p.typ === 'kette')) err(`${f} [${g.id}]`, 'Aufgabenkette: kontext, frage und 2 bis 5 Teilaufgaben nötig'); if (/undefined|NaN|null|Infinity/.test(t0.kontext || '')) err(`${f} [${g.id}]`, 'Kontext enthält undefined/NaN'); for (const m of (t0.kontext || '').matchAll(/\$([^$]+)\$/g)) { try { katex.renderToString(m[1], { throwOnError: true }); } catch (e) { err(`${f} [${g.id}]`, 'Formelfehler im Kontext: ' + m[1].slice(0, 60)); } } }
       for (const t of !t0 ? [null] : t0.typ === 'kette' ? (t0.teile || []).map((p, k) => ({ ...p, kontext: t0.kontext, teil: 'abcdef'[k] })) : [t0]) {
-      if (!t) { leer++; continue; } n++; fragen.add((t.kontext || '') + t.frage + '|' + (t.code || t.struktogramm || t.sql || '') + '|' + (t.bild || '') + '|' + (t.optionen || []).join('|') + (t.typ === 'schema' ? t.spalten.map(s => s.n).sort().join() : ''));
+      if (!t) { leer++; continue; } n++; fragen.add((t.kontext || '') + t.frage + '|' + (t.code || t.struktogramm || t.sql || '') + (t.dfd || t.blatt || t.formel ? JSON.stringify([t.dfd, t.blatt, t.formel]) : '') + '|' + (t.bild || '') + '|' + (t.optionen || []).join('|') + (t.typ === 'schema' ? t.spalten.map(s => s.n).sort().join() : ''));
       const w = `${f} [${g.id}]`, texte = [t.frage, t.erklaerung, t.hinweis || '', ...(t.optionen || []), ...(t.optionHinweise || []), ...(t.diagnosen || []).map(x => x.text)];
       if (!t.frage || !t.erklaerung) err(w, 'frage oder erklaerung fehlt');
       for (const x of texte) { if (/undefined|NaN|null|Infinity/.test(x)) { err(w, 'Text enthält undefined/NaN: ' + x.slice(0, 80)); break; }
@@ -388,7 +425,7 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
         if (soll === null || !(Math.abs(soll * einh - t.richtig) <= Math.max(1e-6, Math.abs(t.richtig) * 5e-4))) err(w, `Gegenprobe mit dem Netzwerk-Löser weicht ab: ${soll} statt ${t.richtig} (${m.art} ${m.id || ''})`);
       }
       if (t.loesungTeX) { try { katex.renderToString(t.loesungTeX, { throwOnError: true }); } catch (e) { err(w, 'Formelfehler in loesungTeX: ' + t.loesungTeX.slice(0, 60)); } }
-      pruefeZahlModell(w, t); pruefeJava(w, t); pruefeSql(w, t);
+      pruefeZahlModell(w, t); pruefeJava(w, t); pruefeSql(w, t); pruefeFormel(w, t);
       if (t.typ === 'zahl' && t.modell && t.modell.f && t.modell.ziel !== undefined) {   // Gesucht ist die obere Grenze: Das Integral bis zur Lösung muss den Zielwert ergeben
         const v = analysis.integral(term.parse(t.modell.f), t.modell.von, t.richtig); if (!(Math.abs(v - t.modell.ziel) <= 1e-6 * (1 + Math.abs(v)))) err(w, `Obere Grenze passt nicht: Integral ${v} statt ${t.modell.ziel}`);
       } else if (t.typ === 'zahl' && t.modell && t.modell.f && t.modell.uneigentlich) {   // Gegenprobe für uneigentliche Integrale: x = a + s/(1-s) (bis unendlich) oder x = a + s² (Polstelle bei a)
@@ -524,7 +561,7 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
         if (!Number.isInteger(t.richtig) || t.richtig < 0 || t.richtig >= (t.optionen || []).length) err(w, 'richtig ist kein gültiger Index');
         if (t.optionHinweise && t.optionHinweise.length !== t.optionen.length) err(w, 'optionHinweise passt nicht zu optionen');
       } else if (t.typ === 'text') { if (!Array.isArray(t.richtig) || !t.richtig.length || !t.modell) err(w, 'Textaufgabe braucht richtig (Liste) und modell');
-      } else if (t.typ === 'schema') pruefeSchema(w, t); else if (t.typ !== 'java' && t.typ !== 'sql') err(w, 'Typ nicht erlaubt: ' + t.typ);
+      } else if (t.typ === 'schema') pruefeSchema(w, t); else if (t.typ !== 'java' && t.typ !== 'sql' && t.typ !== 'formel') err(w, 'Typ nicht erlaubt: ' + t.typ);
       if (t.daten) pruefeDaten(w, t);
       }
     }

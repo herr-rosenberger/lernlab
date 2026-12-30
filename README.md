@@ -8,6 +8,17 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 
 ### Klasse 9
 
+#### Inf9 1 Funktionen und Datenflüsse, Tabellenkalkulationsprogramm
+
+| Art | App | Inhalt |
+|---|---|---|
+| Simulation | [Datenfluss-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/9/datenfluss-labor/) | Funktionen als Daten verarbeitende Prozesse, Datenflüsse mit Datenflussdiagrammen modellieren, Verkettung |
+| Simulation | [Tabellen-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/9/tabellen-labor/) | Zellbezüge relativ und absolut, sinnvolle Adressierung, Formeln mit geeigneten Eingaben überprüfen |
+| Lern-App | [Datenflüsse und Formeln üben](https://herr-rosenberger.github.io/lernlab/lernapps/9/datenfluesse-ueben/) | Datenflussdiagramme auswerten und in Formeln umsetzen, relative und absolute Zellbezüge, vordefinierte Funktionen |
+| Lern-App | [Datenfluss-Werkstatt](https://herr-rosenberger.github.io/lernlab/lernapps/9/datenfluss-werkstatt/) | Datenflüsse mithilfe von Datenflussdiagrammen modellieren, neue Funktionen durch Verkettung entwickeln |
+| Lern-App | [Diagramm und Formel](https://herr-rosenberger.github.io/lernlab/lernapps/9/diagramm-und-formel/) | Datenflussdiagramme und Funktionen in Formeln eines Tabellenkalkulationssystems umsetzen und überprüfen |
+| Lern-App | [Projekt Kampfrechner](https://herr-rosenberger.github.io/lernlab/lernapps/9/kampfrechner/) | Datenflüsse modellieren, Funktionen verketten und in Formeln umsetzen, praxisnahe Aufgaben lösen und Ergebnisse bewerten |
+
 #### Inf9 2 Datenmodellierung und relationale Datenbanksysteme
 
 | Art | App | Inhalt |

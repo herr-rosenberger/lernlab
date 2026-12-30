@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Datenfluss-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Datenfluss-Labor</h1>
+    <p>Schicke Werte durch Funktionen, verkette sie und beobachte, wie Daten durch ein Diagramm fließen. Lehrplanbezug: Funktionen, Datenflussdiagramme, Verkettung.</p>
+  </div>
+<details class="merk"><summary>Das Wichtigste zu Datenflussdiagrammen</summary><div class="regeln"><div class="regel"><p><strong>Funktion</strong></p><p>Eine Funktion verarbeitet eine oder mehrere Eingaben zu genau einer Ausgabe. Im Diagramm ist sie ein Oval.</p></div><div class="regel"><p><strong>Datenfluss</strong></p><p>Pfeile zeigen, wohin ein Wert fließt. Ein- und Ausgaben sind Rechtecke.</p></div><div class="regel"><p><strong>Verteiler</strong></p><p>Wird ein Wert mehrfach gebraucht, gibt ihn ein Verteiler (Punkt) an mehrere Stellen weiter.</p></div><div class="regel"><p><strong>Verkettung</strong></p><p>Die Ausgabe einer Funktion ist die Eingabe der nächsten. In der Formel stehen die Funktionen dann ineinander.</p></div></div></details>
+  <div class="app-layout einspaltig"><section class="panel stage" aria-label="Labor"><div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="blackbox">1 Blackbox</button><button type="button" data-tab="verketten">2 Verketten</button><button type="button" data-tab="verteiler">3 Verteiler</button><button type="button" data-tab="bedingt">4 Bedingte Funktion</button></div><div class="pad">
+<div data-bereich="blackbox"><p>Die Maschine verarbeitet deine Eingabe nach einer festen Regel. Finde sie heraus.</p><div id="d1"></div></div>
+<div data-bereich="verketten" hidden><p>Zwei Funktionen hintereinander: Spielt die Reihenfolge eine Rolle?</p><div id="d2"></div></div>
+<div data-bereich="verteiler" hidden><div id="d3"></div></div>
+<div data-bereich="bedingt" hidden><p>Die Funktion WENN hat drei Eingänge. Die Bedingung entscheidet, welcher der beiden anderen Werte weiterfließt.</p><div id="d4"></div></div>
+  </div></section></div>
+  <section class="panel" style="margin-bottom:0"><h2>Forschungsaufträge</h2><div id="auf"></div></section><section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Für Lehrkräfte</summary><p>Darstellung: Funktionen sind Ovale, Ein- und Ausgaben Rechtecke, Verteiler ausgefüllte Punkte. Feste Werte haben einen gestrichelten Rand. Falls das Schulbuch anders zeichnet, lohnt sich ein kurzer Vergleich.</p><p>Bei der Blackbox zählt jede Regel, die bei allen Testwerten dasselbe liefert. Zu Maschine 5 passt neben WENN auch <code>=MAX(x-10;0)</code>.</p><p>Im Bereich „Bedingte Funktion“ werden beide Zweige berechnet. Das entspricht dem Datenflussdiagramm. Ein Tabellenkalkulationsprogramm berechnet nur den gewählten Zweig.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/tabelle.js"></script>
+  <script src="../../../js/datenfluss.js"></script>
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

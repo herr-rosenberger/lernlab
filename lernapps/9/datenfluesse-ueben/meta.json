@@ -1,0 +1,16 @@
+{
+ "titel": "Datenflüsse und Formeln üben",
+ "fach": "Informatik",
+ "lehrplanBezug": "Datenflussdiagramme auswerten und in Formeln umsetzen, relative und absolute Zellbezüge, vordefinierte Funktionen",
+ "lehrplanThema": "Inf9 1 Funktionen und Datenflüsse, Tabellenkalkulationsprogramm",
+ "kurzbeschreibung": "Zwölf Aufgabenarten mit neuen Zahlen in jeder Runde: Diagramme lesen, Fehler finden, Formeln schreiben, Bezüge verfolgen.",
+ "tags": [
+  "Datenflussdiagramm",
+  "Formel",
+  "Zellbezug",
+  "Verteiler",
+  "WENN",
+  "Tabellenkalkulation"
+ ],
+ "dauerMin": 45
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tabellen-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Tabellen-Labor</h1>
+    <p>Kopiere Formeln, setze Dollarzeichen an die richtige Stelle, verfolge Abhängigkeiten und repariere fehlerhafte Tabellen. Lehrplanbezug: Zellbezüge, sinnvolle Adressierung, Formeln überprüfen.</p>
+  </div>
+<details class="merk"><summary>Das Wichtigste zu Tabellenblättern</summary><div class="regeln"><div class="regel"><p><strong>Formel</strong></p><p>Eine Formel beginnt mit =. Trenne Parameter mit einem Strichpunkt und schreibe Kommazahlen mit Komma.</p></div><div class="regel"><p><strong>Relativer Bezug</strong></p><p><code>B2</code> verschiebt sich beim Kopieren mit.</p></div><div class="regel"><p><strong>Absoluter Bezug</strong></p><p><code>$B$2</code> bleibt beim Kopieren fest. Mit F4 oder dem Knopf „$ setzen“ geht es schnell.</p></div><div class="regel"><p><strong>Gemischter Bezug</strong></p><p>Bei <code>$B2</code> bleibt die Spalte fest, bei <code>B$2</code> die Zeile.</p></div><div class="regel"><p><strong>Bereich</strong></p><p><code>B2:B6</code> steht für alle Zellen von B2 bis B6.</p></div></div></details>
+  <div class="app-layout einspaltig"><section class="panel stage" aria-label="Labor"><div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="kopieren">1 Kopieren</button><button type="button" data-tab="fest">2 Fest mit $</button><button type="button" data-tab="abhaengig">3 Abhängigkeiten</button><button type="button" data-tab="fehler">4 Fehler finden</button></div><div class="pad">
+<div data-bereich="kopieren"><p>Tippe in der Tabelle auf ein Ziel und beobachte, was mit den Bezügen passiert.</p><div id="t1"></div><h3>Sage es voraus</h3><form id="t1q"><p id="t1f"></p><div class="aktionen"><label class="visually-hidden" for="t1x">Kopierte Formel</label><input class="al-ein" id="t1x" type="text" placeholder="=" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn kl" type="submit">Prüfen</button><button class="btn ghost kl" type="button" id="t1n">Neue Aufgabe</button></div><div id="t1m" aria-live="polite"></div></form></div>
+<div data-bereich="fest" hidden><div class="ma-kn" id="t2l" role="group" aria-label="Aufgabe wählen"></div><p id="t2t"></p><p class="muted">Formel kopieren: Ziehe am kleinen Quadrat der ausgewählten Zelle. Oder kopiere sie, markiere das Ziel und füge ein.</p><div id="t2b"></div><div class="aktionen"><button class="btn" type="button" id="t2p">Prüfen</button><button class="btn ghost kl" type="button" id="t2x">Lösung zeigen</button></div><div id="t2m" aria-live="polite"></div></div>
+<div data-bereich="abhaengig" hidden><p>Tippe auf eine Zelle. Grün sind die Zellen, von denen sie abhängt, orange die Zellen, die sich mit ihr ändern.</p><div class="al-zwei"><div id="t3b"></div><div id="t3d"></div></div></div>
+<div data-bereich="fehler" hidden><div class="ma-kn" id="t4l" role="group" aria-label="Fehler wählen"></div><p id="t4t"></p><div id="t4b"></div><div class="aktionen"><button class="btn" type="button" id="t4p">Prüfen</button></div><div id="t4m" aria-live="polite"></div></div>
+  </div></section></div>
+  <section class="panel" style="margin-bottom:0"><h2>Forschungsaufträge</h2><div id="auf"></div></section><section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Für Lehrkräfte</summary><p>Das Tabellenblatt verhält sich wie Excel oder LibreOffice Calc in deutscher Einstellung. „Für Excel oder Calc kopieren“ legt die ganze Tabelle samt Formeln in die Zwischenablage. Eingefügt wird sie dort in Zelle A1.</p><p>Geprüft wird immer mit veränderten Eingaben. Wer Ergebnisse eintippt oder feste Zahlen in die Formel schreibt, bekommt einen passenden Hinweis.</p><p>Gemischte Bezüge (Einmaleins) gehen über die Fachbegriffe des Lehrplans etwas hinaus und eignen sich zur Differenzierung.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/tabelle.js"></script>
+  <script src="../../../js/datenfluss.js"></script>
+  <script src="../../../js/tabellenblatt.js"></script>
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

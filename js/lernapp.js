@@ -11,6 +11,8 @@
 // · "java" {vorlage, rahmen?, tests:[{code, soll, text?}], muss?:[[Muster, Hinweis]], loesung}: Java-Quelltext schreiben, geprüft mit Testaufrufen (braucht js/java.js und js/codefeld.js). Bei Fehlern darf man es noch einmal versuchen.
 // · "sql" {tabelle, loesung, vorlage?, muss?:[[Muster, Hinweis]], nicht?:[…], namen?}: SQL-Abfrage schreiben, geprüft wird die Ergebnistabelle, auch mit veränderten Daten (braucht js/sql.js, js/sql-daten.js, js/vorschlag.js und js/codefeld.js).
 // SQL, bei jedem Typ: tabelle (Name einer Tabelle oder einer Gruppe verknüpfter Tabellen aus js/sql-daten.js, wird angezeigt), sql (Abfrage anzeigen), ergebnis (Abfrage, deren Ergebnistabelle angezeigt wird).
+// · "formel" {blatt, ziel, loesung, var?:[{Zelle: Inhalt}], diag?:[[Formel, Hinweis]], falsch:[…], genau?}: Formel für die Zelle ziel schreiben, geprüft mit veränderten Eingaben (braucht js/tabelle.js). genau: Die Formel selbst zählt, zum Beispiel nach dem Kopieren.
+// Tabellenkalkulation, bei jedem Typ: dfd {f, ein:[{n, v}], aus, ohne?} (Datenflussdiagramm, braucht js/datenfluss.js), blatt {A1: Inhalt} mit blattFormeln:true (Formeln statt Werte), formel {zelle?, f}. Dollarzeichen nur in diesen Feldern und in Antworten mit optionenCode, sonst werden sie als Mathe-Formel gelesen.
 // · "schema" {name, spalten:[{n, typ, pk?, weg?: true, grund}]}: Tabellenschema zusammenstellen (braucht js/sql.js). weg: Angabe gehört nicht in die Tabelle, grund: Begründung bei einem Fehler.
 // Informatik, bei jedem Typ: klasse {n, attr:[{n, typ}]} (Klassenkarte), daten {name, spalten, zeilen?} (Tabellenschema, mit zeilen auch die Tabelle), optionenSchema:true (Antworten als Schema, _nr_ wird unterstrichen), code (Quelltext unter der Frage), struktogramm (Quelltext, als Struktogramm gezeigt), optionenCode:true (Antworten als Code). Bei "text" mit genau:true zählt Groß- und Kleinschreibung.
 // Optional je Aufgabe: hinweis, erklaerung, bild + bildAlt (Alternativtext Pflicht), optional bildText (Werte der Grafik als Text, aufklappbar für Screenreader). Formeln: $…$ (KaTeX). Arbeitsblatt: ?arbeitsblatt bzw. ?arbeitsblatt&loesung.
@@ -29,8 +31,9 @@
   const mathe = el => (window.LernLab && LernLab.mathe) ? LernLab.mathe(el) : null;
   const bild = t => t.bild ? `<figure class="fig"><img src="${esc(t.bild)}" alt="${esc(t.bildAlt || '')}">${t.bildText ? `<details class="bildtext"><summary>Grafik als Text beschreiben</summary><p>${esc(t.bildText)}</p></details>` : ''}</figure>` : '';
   const CO = () => window.LernLab && LernLab.code;
-  const quell = t => (t.code ? CO().html(t.code) : '') + (t.struktogramm ? CO().struktogramm(LernLab.java.lies(t.struktogramm).haupt) : '') + sqlTeil(t) + (t.klasse ? `<div class="karten">${CO().klassenkarte({ meth: [], ...t.klasse })}</div>` : '') + (t.daten ? `${t.daten.ohneSchema ? '' : `<p>${SQ().schema(t.daten)}</p>`}${t.daten.zeilen ? SQ().tabelle(t.daten.spalten, t.daten.zeilen, { titel: 'Tabelle ' + t.daten.name }) : ''}` : '');
-  const SQ = () => LernLab.sql, db = t => LernLab.sqlDaten.db(t.tabelle), selbst = t => ['java', 'sql', 'schema'].includes(t.typ), schemaVon = t => ({ name: t.name, spalten: t.spalten.filter(s => !s.weg) }), beispiel = t => t.typ === 'schema' ? `<p>${SQ().schema(schemaVon(t))}</p>` : t.typ === 'sql' ? SQ().html(t.loesung) : CO().html(t.loesung);
+  const TB = () => LernLab.tabelle, formelTeil = t => (t.dfd ? (X => { const d = X.ausFormel(t.dfd.f, t.dfd.ein, t.dfd.aus); return X.svg(d, t.dfd.ohne ? {} : { werte: new Map(d.k.filter(n => n.art === 'ein').map(n => [n.id, n.v])) }); })(LernLab.datenfluss) : '') + (t.blatt ? TB().html(t.blatt, { formeln: t.blattFormeln, an: t.ziel ? [t.ziel] : [] }) : '') + (t.formel ? `<p>${t.formel.zelle ? `In ${esc(t.formel.zelle)}: ` : ''}<code class="oc">${esc(t.formel.f)}</code></p>` : '');
+  const quell = t => formelTeil(t) + (t.code ? CO().html(t.code) : '') + (t.struktogramm ? CO().struktogramm(LernLab.java.lies(t.struktogramm).haupt) : '') + sqlTeil(t) + (t.klasse ? `<div class="karten">${CO().klassenkarte({ meth: [], ...t.klasse })}</div>` : '') + (t.daten ? `${t.daten.ohneSchema ? '' : `<p>${SQ().schema(t.daten)}</p>`}${t.daten.zeilen ? SQ().tabelle(t.daten.spalten, t.daten.zeilen, { titel: 'Tabelle ' + t.daten.name }) : ''}` : '');
+  const SQ = () => LernLab.sql, db = t => LernLab.sqlDaten.db(t.tabelle), selbst = t => ['java', 'sql', 'schema', 'formel'].includes(t.typ), schemaVon = t => ({ name: t.name, spalten: t.spalten.filter(s => !s.weg) }), beispiel = t => t.typ === 'formel' ? `<p><code class="oc">${esc(t.loesung)}</code></p>` : t.typ === 'schema' ? `<p>${SQ().schema(schemaVon(t))}</p>` : t.typ === 'sql' ? SQ().html(t.loesung) : CO().html(t.loesung);
   const ergebnisTab = (e, titel) => SQ().ergebnis(e, titel);
   const sqlTeil = t => (t.tabelle ? (l => l.length > 1 ? `<div class="vl-vier">${l.map(T => SQ().tabelle(T.spalten, T.zeilen, { titel: 'Tabelle ' + T.name })).join('')}</div>` : l.map(T => SQ().tabelle(T.spalten, T.zeilen, { titel: 'Tabelle ' + T.name })).join(''))(LernLab.sqlDaten.tabellen(t.tabelle)) : '') + (t.sql ? SQ().html(t.sql) : '') + (t.ergebnis ? ergebnisTab(SQ().fuehreAus(t.ergebnis, db(t)), 'Ergebnistabelle') : '');
   const opt = (t, o) => t.optionenSchema ? `<code class="oc">${esc(o).replace(/_(\w+)_/g, '<u>$1</u>')}</code>` : t.optionenCode ? `<code class="oc">${esc(o)}</code>` : esc(o);
@@ -76,13 +79,14 @@
     : t.typ === 'vektor' ? '(' + t.richtig.map(x => String(x).replace('.', ',')).join(' | ') + ')' : t.richtig[0];
 
   // Erzeugte Aufgaben: Familien, in denen zuletzt Fehler passiert sind, kommen zuerst; doppelte Fragetexte werden vermieden.
+  const schluessel = t => t.frage + (t.code || t.sql || '') + (t.dfd || t.blatt || t.formel ? JSON.stringify([t.dfd, t.blatt, t.formel]) : '');
   function erzeugeAufgaben(n) {
     const reihe = shuffle(gen).sort((a, b) => schwachGen.has(b.id) - schwachGen.has(a.id)), out = [], gesehen = new Set();
     for (let i = 0, versuche = 0; out.length < n && versuche < n * 12; versuche++) {
       const f = reihe[i++ % reihe.length]; let t = null;
       try { t = f.erzeuge(); } catch (e) { t = null; }
-      if (!t || !t.frage || gesehen.has(t.frage + (t.code || t.sql || ''))) continue;
-      gesehen.add(t.frage + (t.code || t.sql || '')); t.id = 'gen:' + f.id + ':' + (++genZaehler); t.familie = f.id; t.erzeugt = true; out.push(t);
+      if (!t || !t.frage || gesehen.has(schluessel(t))) continue;
+      gesehen.add(schluessel(t)); t.id = 'gen:' + f.id + ':' + (++genZaehler); t.familie = f.id; t.erzeugt = true; out.push(t);
     }
     return out;
   }
@@ -118,7 +122,7 @@
     } else if (t.typ === 'sql') {
       eingabe = `<label class="visually-hidden" for="a">Deine SQL-Abfrage</label><textarea id="a" name="a" rows="5">${esc(t.vorlage || '')}</textarea>`;
     } else {
-      eingabe = `<label class="visually-hidden" for="a">Deine Antwort</label><div class="row">${t.typ === 'term' ? '<span>F(x) =</span>' : t.typ === 'funktion' ? `<span>${esc(t.links || 'f(x)')} =</span>` : ''}<input id="a" name="a" type="text" class="${t.typ === 'funktion' ? 'term' : t.typ}" ${t.typ === 'zahl' && !t.exakt ? 'inputmode="decimal"' : ''} spellcheck="false" autocapitalize="off" autocomplete="off">${t.einheit ? `<span>${esc(t.einheit)}</span>` : ''}</div>${hilfe(t)}`;
+      eingabe = `<label class="visually-hidden" for="a">Deine Antwort</label><div class="row">${t.typ === 'formel' && t.ziel ? `<span>${esc(t.ziel)}:</span>` : t.typ === 'term' ? '<span>F(x) =</span>' : t.typ === 'funktion' ? `<span>${esc(t.links || 'f(x)')} =</span>` : ''}<input id="a" name="a" type="text" class="${t.typ === 'funktion' || t.typ === 'formel' ? 'term' : t.typ}" ${t.typ === 'zahl' && !t.exakt ? 'inputmode="decimal"' : ''} spellcheck="false" autocapitalize="off" autocomplete="off">${t.einheit ? `<span>${esc(t.einheit)}</span>` : ''}</div>${hilfe(t)}`;
     }
     root.innerHTML = `<p class="muted">Aufgabe ${run.i + 1} von ${n}${t.teil ? ' · Teilaufgabe ' + t.teil + ')' : ''}</p>${t.kontext ? `<div class="kontext">${esc(t.kontext)}</div>` : ''}<h2 id="f-titel" tabindex="-1">${t.teil ? esc(t.teil) + ') ' : ''}${esc(t.frage)}</h2>${quell(t)}${bild(t)}
       <form id="f" novalidate>${eingabe}<div class="row"><button class="btn" id="ok" type="submit">Prüfen</button>
@@ -139,6 +143,7 @@
     const fb = document.getElementById('fb');
     if (t.typ === 'java') return pruefeJava(t, el.value, fb);
     if (t.typ === 'sql') return pruefeSql(t, el.value, fb);
+    if (t.typ === 'formel') { const e = TB().pruefeAufgabe(t, el.value); if (e.ok) return abschluss(t, fb, true, t.genau ? '' : 'Deine Formel liefert auch bei anderen Eingaben das richtige Ergebnis.'); if (el.value.trim()) t.patzer = true; fb.innerHTML = `<div class="feedback nok"><strong>Noch nicht ganz.</strong> ${esc(e.text)}</div>${ZEIGEN}`; document.getElementById('zeig').onclick = () => abschluss(t, fb, false, ''); return; }
     if (t.typ === 'vektor') {
       if (v.some(x => String(x).trim() === '')) { fb.innerHTML = '<p class="feedback nok">Fülle alle drei Koordinaten aus.</p>'; return; }
       if (v.some(x => isNaN(num(x)))) { fb.innerHTML = '<p class="feedback nok">Eine Koordinate ist keine Zahl. Schreibe zum Beispiel 3, -1,5 oder 3/5.</p>'; return; }
@@ -169,7 +174,7 @@
     else if (!ok && t.typ === 'gerade') { const t1 = diagGerade(t, vz); if (t1) diag = `<p class="muted"><strong>Möglicher Fehler:</strong> ${esc(t1)}</p>`; }
     else if (!ok && t.typ === 'ebene') { const t1 = diagEbene(t, vz); if (t1) diag = `<p class="muted"><strong>Möglicher Fehler:</strong> ${esc(t1)}</p>`; }
     else if (!ok && t.typ === 'auswahl' && t.optionHinweise && t.optionHinweise[+v]) diag = `<p class="muted"><strong>Zu deiner Antwort:</strong> ${esc(t.optionHinweise[+v])}</p>`;
-    fb.innerHTML = `<p class="feedback ${ok ? 'ok' : 'nok'}"><strong>${ok ? 'Richtig.' : 'Nicht ganz.'}</strong>${ok ? '' : ' Richtig ist: ' + (t.optionenSchema ? opt(t, loesung(t)) : esc(loesung(t))) + '.'}</p>${diag}${t.erklaerung ? `<p class="muted">${esc(t.erklaerung)}</p>` : ''}`;
+    fb.innerHTML = `<p class="feedback ${ok ? 'ok' : 'nok'}"><strong>${ok ? 'Richtig.' : 'Nicht ganz.'}</strong>${ok ? '' : ' Richtig ist: ' + (t.optionenSchema || t.optionenCode ? opt(t, loesung(t)) : esc(loesung(t))) + '.'}</p>${diag}${t.erklaerung ? `<p class="muted">${esc(t.erklaerung)}</p>` : ''}`;
     const b = document.getElementById('ok'); b.textContent = run.i + 1 < run.liste.length ? 'Weiter' : 'Ergebnis'; b.focus();
     run.beantwortet = true; mathe(fb);
   }
@@ -235,7 +240,7 @@
   function ergebnis() {
     const n = run.liste.length;
     root.innerHTML = `<h2 id="f-titel" tabindex="-1">Runde geschafft</h2><p class="readout">${run.punkte} von ${n} richtig</p>
-      ${run.falsch.length ? '<h3>Das üben wir weiter</h3><ul>' + run.falsch.map(t => `<li>${esc(t.frage)} ${selbst(t) ? `<details><summary>Beispiellösung</summary>${beispiel(t)}</details>` : `${quell(t)}<span class="muted">Lösung: ${t.optionenSchema ? opt(t, loesung(t)) : esc(loesung(t))}</span>`}</li>`).join('') + '</ul>' : '<p>Alles richtig. Stark!</p>'}
+      ${run.falsch.length ? '<h3>Das üben wir weiter</h3><ul>' + run.falsch.map(t => `<li>${esc(t.frage)} ${selbst(t) ? `<details><summary>Beispiellösung</summary>${beispiel(t)}</details>` : `${quell(t)}<span class="muted">Lösung: ${t.optionenSchema || t.optionenCode ? opt(t, loesung(t)) : esc(loesung(t))}</span>`}</li>`).join('') + '</ul>' : '<p>Alles richtig. Stark!</p>'}
       <button class="btn" id="neu" type="button">Neue Runde</button>`;
     document.getElementById('f-titel').focus(); document.getElementById('neu').onclick = neueRunde; mathe(root);
   }
@@ -246,7 +251,7 @@
     document.querySelector('.app-layout').classList.add('einspaltig');
     root.innerHTML = `<div class="row noprint"><button class="btn" type="button" onclick="print()">Drucken</button></div>
       <h2>${mitLoesung ? 'Lösungen' : 'Arbeitsblatt'}</h2><p>Name: ______________________ Datum: ____________</p>
-      <ol class="ab">${tasks.map(t => `<li>${esc(t.frage)}${quell(t)}${bild(t)}${t.typ === 'schema' ? `<p>Angaben: ${t.spalten.map(s => `<code>${esc(s.n)}</code>`).join(', ')}</p><span class="ab-line" style="min-width:100%"></span><br><span class="ab-line" style="min-width:100%"></span>` : t.typ === 'sql' ? '<br><span class="ab-line" style="min-width:100%"></span>'.repeat(3) : t.typ === 'java' ? CO().html(t.vorlage) + '<br><span class="ab-line" style="min-width:100%"></span>'.repeat(4) : t.typ === 'auswahl' ? '<ul class="ab-opt">' + t.optionen.map(o => `<li>${opt(t, o)}</li>`).join('') + '</ul>' : t.typ === 'gerade' ? '<br>g: x = (&nbsp;' + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;|&nbsp;'.repeat(2) + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;) + λ · (&nbsp;' + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;|&nbsp;'.repeat(2) + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;)' : t.typ === 'ebene' ? '<br>E: <span class="ab-line" style="min-width:12rem"></span>' : t.typ === 'vektor' ? '<br>(&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;|&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;|&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;)' : '<br>' + (t.typ === 'term' ? 'F(x) = ' : t.typ === 'funktion' ? esc(t.links || 'f(x)') + ' = ' : '') + '<span class="ab-line"></span> ' + esc(t.einheit || '')}${mitLoesung ? `<div class="ab-lsg">Lösung: ${t.typ === 'schema' ? beispiel(t) : t.typ === 'java' ? CO().html(t.loesung) : t.optionenSchema ? opt(t, loesung(t)) : esc(loesung(t))}</div>` : ''}</li>`).join('')}</ol>`;
+      <ol class="ab">${tasks.map(t => `<li>${esc(t.frage)}${quell(t)}${bild(t)}${t.typ === 'formel' ? `<br>${esc(t.ziel || '')}: <span class="ab-line" style="min-width:18rem"></span>` : t.typ === 'schema' ? `<p>Angaben: ${t.spalten.map(s => `<code>${esc(s.n)}</code>`).join(', ')}</p><span class="ab-line" style="min-width:100%"></span><br><span class="ab-line" style="min-width:100%"></span>` : t.typ === 'sql' ? '<br><span class="ab-line" style="min-width:100%"></span>'.repeat(3) : t.typ === 'java' ? CO().html(t.vorlage) + '<br><span class="ab-line" style="min-width:100%"></span>'.repeat(4) : t.typ === 'auswahl' ? '<ul class="ab-opt">' + t.optionen.map(o => `<li>${opt(t, o)}</li>`).join('') + '</ul>' : t.typ === 'gerade' ? '<br>g: x = (&nbsp;' + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;|&nbsp;'.repeat(2) + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;) + λ · (&nbsp;' + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;|&nbsp;'.repeat(2) + '<span class="ab-line" style="min-width:2.5rem"></span>&nbsp;)' : t.typ === 'ebene' ? '<br>E: <span class="ab-line" style="min-width:12rem"></span>' : t.typ === 'vektor' ? '<br>(&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;|&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;|&nbsp;<span class="ab-line" style="min-width:3.5rem"></span>&nbsp;)' : '<br>' + (t.typ === 'term' ? 'F(x) = ' : t.typ === 'funktion' ? esc(t.links || 'f(x)') + ' = ' : '') + '<span class="ab-line"></span> ' + esc(t.einheit || '')}${mitLoesung ? `<div class="ab-lsg">Lösung: ${t.typ === 'schema' ? beispiel(t) : t.typ === 'java' ? CO().html(t.loesung) : t.optionenSchema || t.optionenCode ? opt(t, loesung(t)) : esc(loesung(t))}</div>` : ''}</li>`).join('')}</ol>`;
     mathe(root);
   }
 

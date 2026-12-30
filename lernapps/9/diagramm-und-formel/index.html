@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagramm und Formel – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Diagramm und Formel</h1>
+    <p>Übersetze Datenflussdiagramme in Formeln für das Tabellenblatt und Formeln zurück in Diagramme. Lehrplanbezug: Datenflussdiagramme in Formeln umsetzen.</p>
+  </div>
+<details class="merk"><summary>Vom Diagramm zur Formel</summary><div class="regeln"><div class="regel"><p><strong>Außen steht, was zuletzt kommt</strong></p><p>Die Funktion direkt vor der Ausgabe steht in der Formel ganz außen.</p></div><div class="regel"><p><strong>Rechenzeichen</strong></p><p>+, −, * und / sind Funktionen mit zwei Eingängen: <code>=B1+B2</code></p></div><div class="regel"><p><strong>Klammern</strong></p><p>Fließt das Ergebnis von + in *, braucht die Formel Klammern: <code>=(B1+B2)*B3</code></p></div><div class="regel"><p><strong>Verteiler</strong></p><p>Ein Wert aus einem Verteiler kommt in der Formel mehrmals vor.</p></div></div></details>
+  <section class="panel" aria-label="Diagramm und Formel"><div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="erkunden">1 Erkunden</button><button type="button" data-tab="formel">2 Diagramm → Formel</button><button type="button" data-tab="diagramm">3 Formel → Diagramm</button></div>
+    <div data-bereich="erkunden"><div class="ma-kn" id="e-bsp" role="group" aria-label="Beispiele"></div><form class="aktionen" id="e-form"><label for="e-f">Formel:</label><input class="al-ein" id="e-f" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn kl" type="submit">Diagramm zeichnen</button></form><div id="e-m" aria-live="polite"></div><div id="e-aus"></div></div>
+    <div data-bereich="formel" hidden><div class="ma-et" id="f-l" role="group" aria-label="Aufgabe wählen"></div><p id="f-t"></p><div class="al-zwei"><div id="f-d"></div><div><div id="f-b"></div><div class="aktionen"><button class="btn" type="button" id="f-p">Prüfen</button><button class="btn ghost kl" type="button" id="f-x">Lösung zeigen</button></div><div id="f-m" aria-live="polite"></div></div></div></div>
+    <div data-bereich="diagramm" hidden><div class="ma-et" id="g-l" role="group" aria-label="Aufgabe wählen"></div><p id="g-t"></p><div id="g-b"></div><div id="g-e"></div><div class="aktionen"><button class="btn" type="button" id="g-p">Prüfen</button><button class="btn ghost kl" type="button" id="g-x">Lösung zeigen</button></div><div id="g-m" aria-live="polite"></div></div>
+  </section><section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Für Lehrkräfte</summary><p>Im Bereich „Erkunden“ lassen sich eigene Formeln eingeben, mit Namen oder mit Zellen. Klickt man auf einen Teil der Formel, leuchtet der zugehörige Teil des Diagramms auf und umgekehrt.</p><p>In „Diagramm → Formel“ prüft die App mit mehreren Eingaben. Gleichwertige Formeln zählen. Wer statt der Bezüge feste Zahlen eintippt, fällt durch.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/tabelle.js"></script>
+  <script src="../../../js/datenfluss.js"></script>
+  <script src="../../../js/datenfluss-editor.js"></script>
+  <script src="../../../js/tabellenblatt.js"></script>
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

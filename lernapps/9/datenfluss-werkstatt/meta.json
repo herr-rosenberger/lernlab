@@ -1,0 +1,16 @@
+{
+ "titel": "Datenfluss-Werkstatt",
+ "fach": "Informatik",
+ "lehrplanBezug": "Datenflüsse mithilfe von Datenflussdiagrammen modellieren, neue Funktionen durch Verkettung entwickeln",
+ "lehrplanThema": "Inf9 1 Funktionen und Datenflüsse, Tabellenkalkulationsprogramm",
+ "kurzbeschreibung": "Neun Aufgaben von der Taxifahrt bis zur Pizzabestellung: Diagramme bauen, testen und verbessern. Dazu freies Bauen.",
+ "tags": [
+  "Datenflussdiagramm",
+  "Funktion",
+  "Verkettung",
+  "Verteiler",
+  "WENN",
+  "Modellieren"
+ ],
+ "dauerMin": 90
+}

@@ -1,0 +1,524 @@
+{
+ "runde": 8,
+ "arbeitsblattMax": 12,
+ "generator": {
+  "skript": "generator.js",
+  "module": [
+   "tabelle.js",
+   "datenfluss.js"
+  ],
+  "anteil": 0.8
+ },
+ "aufgaben": [
+  {
+   "id": "b1",
+   "typ": "auswahl",
+   "frage": "Was ist im Datenflussdiagramm die Aufgabe eines Verteilers?",
+   "optionen": [
+    "Er gibt einen Wert an mehrere Stellen weiter.",
+    "Er teilt einen Wert durch die Anzahl der Pfeile.",
+    "Er wählt aus, welcher Wert weiterfließt.",
+    "Er verbindet zwei Diagramme."
+   ],
+   "richtig": 0,
+   "erklaerung": "Jeder Pfeil hinter dem Verteiler trägt denselben Wert.",
+   "optionHinweise": [
+    "",
+    "Der Wert bleibt unverändert.",
+    "Dafür ist die bedingte Funktion WENN da.",
+    "Verbunden werden Funktionen durch Datenflüsse."
+   ]
+  },
+  {
+   "id": "b2",
+   "typ": "auswahl",
+   "frage": "Wie viele Ausgaben hat eine Funktion?",
+   "optionen": [
+    "genau eine",
+    "so viele wie Eingaben",
+    "beliebig viele",
+    "keine oder eine"
+   ],
+   "richtig": 0,
+   "erklaerung": "Mehrere Eingaben sind möglich, aber es gibt genau eine Ausgabe.",
+   "optionHinweise": [
+    "",
+    "Eine Summe hat zum Beispiel mehrere Eingaben, aber ein Ergebnis.",
+    "Wird der Wert mehrfach gebraucht, hilft ein Verteiler.",
+    "Eine Funktion liefert immer einen Wert."
+   ]
+  },
+  {
+   "id": "b3",
+   "typ": "auswahl",
+   "frage": "Was bedeutet es, zwei Funktionen zu verketten?",
+   "optionen": [
+    "Die Ausgabe der einen ist eine Eingabe der anderen.",
+    "Beide Funktionen haben dieselben Eingaben.",
+    "Beide Funktionen stehen in benachbarten Zellen.",
+    "Die Reihenfolge der Funktionen ist egal."
+   ],
+   "richtig": 0,
+   "erklaerung": "In der Formel steht eine Funktion dann innerhalb der anderen.",
+   "optionHinweise": [
+    "",
+    "Das geht mit einem Verteiler, ist aber keine Verkettung.",
+    "Wo die Formeln stehen, spielt keine Rolle.",
+    "Meist ändert die Reihenfolge das Ergebnis."
+   ]
+  },
+  {
+   "id": "b4",
+   "typ": "auswahl",
+   "frage": "Was sind die Parameter einer Funktion in einer Formel?",
+   "optionen": [
+    "die Werte in den Klammern, getrennt durch Strichpunkte",
+    "die Zellen, in die das Ergebnis geschrieben wird",
+    "die Namen der Spalten",
+    "die Dollarzeichen vor Spalte und Zeile"
+   ],
+   "richtig": 0,
+   "erklaerung": "Im Diagramm entsprechen sie den Eingängen der Funktion.",
+   "optionHinweise": [
+    "",
+    "Das Ergebnis erscheint in der Zelle mit der Formel.",
+    "Spaltennamen gehören zu den Adressen der Zellen.",
+    "Sie legen Bezüge beim Kopieren fest."
+   ]
+  },
+  {
+   "id": "b5",
+   "typ": "auswahl",
+   "frage": "Eine Formel liefert mit den Startwerten das richtige Ergebnis. Was solltest du trotzdem tun?",
+   "optionen": [
+    "sie mit weiteren Eingaben testen, vor allem an Grenzen",
+    "das Ergebnis als Zahl eintippen, damit es sich nicht ändert",
+    "nichts, ein Test genügt",
+    "alle Bezüge absolut machen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Gute Testwerte sind Grenzfälle und Beispiele, die man im Kopf rechnen kann.",
+   "optionHinweise": [
+    "",
+    "Dann passt sich das Blatt nicht mehr an.",
+    "Ein falsches Blatt kann zufällig einmal stimmen.",
+    "Das hilft nur beim Kopieren, und auch dort nicht immer."
+   ]
+  },
+  {
+   "id": "f-ausgabe",
+   "typ": "zahl",
+   "frage": "Welche Ausgabe liefert dieses Datenflussdiagramm?",
+   "toleranz": 0.001,
+   "richtig": 19,
+   "dfd": {
+    "f": "=WENN(x>=y;x;y+z)",
+    "ein": [
+     {
+      "n": "x",
+      "v": 3
+     },
+     {
+      "n": "y",
+      "v": 12
+     },
+     {
+      "n": "z",
+      "v": 7
+     }
+    ],
+    "aus": "ergebnis"
+   },
+   "hinweis": "Folge den Pfeilen von oben nach unten und notiere an jeder Funktion das Zwischenergebnis.",
+   "erklaerung": ">= liefert FALSCH, dann + liefert 19, dann WENN liefert 19.",
+   "modell": {
+    "tab": {
+     "formel": "=WENN(x>=y;x;y+z)",
+     "ein": [
+      {
+       "n": "x",
+       "v": 3
+      },
+      {
+       "n": "y",
+       "v": 12
+      },
+      {
+       "n": "z",
+       "v": 7
+      }
+     ]
+    }
+   },
+   "diagnosen": [
+    {
+     "wert": 3,
+     "text": "Achte auf die Eingänge „dann“ und „sonst“."
+    }
+   ]
+  },
+  {
+   "id": "f-formelwahl",
+   "typ": "auswahl",
+   "frage": "Welche Formel gehört zu diesem Datenflussdiagramm?",
+   "dfd": {
+    "f": "=(x-y)*z",
+    "ein": [
+     {
+      "n": "x",
+      "v": 8
+     },
+     {
+      "n": "y",
+      "v": 6
+     },
+     {
+      "n": "z",
+      "v": 7
+     }
+    ],
+    "aus": "ergebnis",
+    "ohne": true
+   },
+   "optionenCode": true,
+   "hinweis": "Die Funktion direkt vor der Ausgabe wird zuletzt ausgeführt und steht in der Formel außen.",
+   "erklaerung": "Zuletzt wird * ausgeführt. Lies von dort nach oben.",
+   "modell": {
+    "tab": {
+     "wahl": {
+      "ein": [
+       {
+        "n": "x",
+        "v": 8
+       },
+       {
+        "n": "y",
+        "v": 6
+       },
+       {
+        "n": "z",
+        "v": 7
+       }
+      ],
+      "f": "=(x-y)*z",
+      "tests": [
+       [
+        2,
+        7,
+        3
+       ],
+       [
+        9,
+        4,
+        5
+       ],
+       [
+        5,
+        5,
+        2
+       ],
+       [
+        1,
+        3,
+        8
+       ],
+       [
+        12,
+        1,
+        6
+       ]
+      ]
+     }
+    }
+   },
+   "optionen": [
+    "=x-y*z",
+    "=(x-y)*z",
+    "=x*z-y",
+    "=(y-x)*z"
+   ],
+   "richtig": 1,
+   "optionHinweise": [
+    "Zuerst wird subtrahiert. In der Formel braucht die Differenz Klammern.",
+    "",
+    "Verfolge die Pfeile: y fließt in −, z fließt in *.",
+    "Die Eingänge von − sind vertauscht."
+   ]
+  },
+  {
+   "id": "f-fehler",
+   "typ": "auswahl",
+   "frage": "Ein Tarif kostet 8 € und enthält 100 Minuten. Jede weitere Minute kostet 0,2 €. Welchen Fehler enthält das Diagramm?",
+   "dfd": {
+    "f": "=MAX(minuten-100;0)*0,2",
+    "ein": [
+     {
+      "n": "minuten",
+      "v": 170
+     }
+    ],
+    "aus": "ergebnis"
+   },
+   "hinweis": "Rechne das Diagramm mit einem Beispiel durch, dessen Ergebnis du kennst.",
+   "erklaerung": "Richtig wäre: ergebnis =8+MAX(minuten-100;0)*0,2",
+   "modell": {
+    "tab": {
+     "fehler": {
+      "soll": "=8+MAX(minuten-100;0)*0,2",
+      "ein": [
+       {
+        "n": "minuten",
+        "v": 170
+       }
+      ],
+      "tests": [
+       [
+        0
+       ],
+       [
+        100
+       ],
+       [
+        150
+       ],
+       [
+        200
+       ],
+       [
+        300
+       ],
+       [
+        450
+       ]
+      ]
+     }
+    }
+   },
+   "optionen": [
+    "Wer wenig telefoniert, bekommt etwas abgezogen.",
+    "Der Grundpreis fehlt.",
+    "Das Diagramm enthält keinen Fehler.",
+    "Auch die enthaltenen Minuten kosten extra."
+   ],
+   "richtig": 1,
+   "optionHinweise": [
+    "Verfolge die Pfeile genau. Dieser Fehler liegt hier nicht vor.",
+    "",
+    "Prüfe noch einmal mit einem Beispiel.",
+    "Verfolge die Pfeile genau. Dieser Fehler liegt hier nicht vor."
+   ]
+  },
+  {
+   "id": "f-umsetzen",
+   "typ": "formel",
+   "frage": "Setze das Datenflussdiagramm als Formel in der Zelle B5 um.",
+   "dfd": {
+    "f": "=MAX(x;y)*z",
+    "ein": [
+     {
+      "n": "x",
+      "v": 7
+     },
+     {
+      "n": "y",
+      "v": 2
+     },
+     {
+      "n": "z",
+      "v": 4
+     }
+    ],
+    "aus": "ergebnis",
+    "ohne": true
+   },
+   "blatt": {
+    "A1": "x",
+    "B1": "7",
+    "A2": "y",
+    "B2": "2",
+    "A3": "z",
+    "B3": "4",
+    "A5": "ergebnis"
+   },
+   "ziel": "B5",
+   "loesung": "=MAX(B1;B2)*B3",
+   "var": [
+    {
+     "B1": "2",
+     "B2": "7",
+     "B3": "3"
+    },
+    {
+     "B1": "9",
+     "B2": "4",
+     "B3": "5"
+    },
+    {
+     "B1": "5",
+     "B2": "5",
+     "B3": "2"
+    },
+    {
+     "B1": "1",
+     "B2": "3",
+     "B3": "8"
+    },
+    {
+     "B1": "12",
+     "B2": "1",
+     "B3": "6"
+    }
+   ],
+   "diag": [
+    [
+     "=MIN(B1;B2)*B3",
+     "MAX wählt den größeren Wert."
+    ],
+    [
+     "=MAX(B1;B2*B3)",
+     "Multipliziert wird erst nach MAX."
+    ],
+    [
+     "=MAX(B1*B3;B2)",
+     "Multipliziert wird erst nach MAX."
+    ]
+   ],
+   "falsch": [
+    "=MIN(B1;B2)*B3",
+    "=MAX(B1;B2*B3)",
+    "=MAX(B1*B3;B2)"
+   ],
+   "hinweis": "Beginne bei der Funktion direkt vor der Ausgabe. Sie steht ganz außen.",
+   "erklaerung": "Zuletzt wird * ausgeführt."
+  },
+  {
+   "id": "f-kopie",
+   "typ": "formel",
+   "frage": "Die Formel aus D5 wird nach D7 kopiert. Wie lautet sie dort?",
+   "genau": true,
+   "formel": {
+    "zelle": "D5",
+    "f": "=B4-$A1"
+   },
+   "ziel": "D7",
+   "loesung": "=B6-$A3",
+   "falsch": [
+    "=B4-$A1"
+   ],
+   "diag": [
+    [
+     "=B4-$A1",
+     "So stünde sie dort nur, wenn alle Bezüge absolut wären."
+    ]
+   ],
+   "hinweis": "Um wie viele Zeilen und Spalten verschiebt sich die Formel?",
+   "erklaerung": "Verschoben wird um 2 Zeilen nach unten. Mit Dollarzeichen festgelegte Teile bleiben gleich."
+  },
+  {
+   "id": "f-kopierwahl",
+   "typ": "auswahl",
+   "frage": "In B4 soll eine Formel stehen, die man bis B7 nach unten kopieren kann. Welche passt? Gesucht ist: Preis in Dollar.",
+   "blatt": {
+    "A1": "Kurs",
+    "B1": "1,2",
+    "A3": "Preis in Euro",
+    "B3": "Preis in Dollar",
+    "A4": "50",
+    "A5": "95",
+    "A6": "10",
+    "A7": "25"
+   },
+   "optionenCode": true,
+   "hinweis": "Welche Zelle sollen alle vier Formeln gemeinsam verwenden?",
+   "erklaerung": "Kurs steht nur einmal im Blatt, in B1. Dieser Bezug muss fest bleiben, der andere soll sich verschieben.",
+   "modell": {
+    "tab": {
+     "kopierwahl": {
+      "blatt": {
+       "A1": "Kurs",
+       "B1": "1,2",
+       "A3": "Preis in Euro",
+       "B3": "Preis in Dollar",
+       "A4": "50",
+       "A5": "95",
+       "A6": "10",
+       "A7": "25"
+      },
+      "bereich": "B4:B7",
+      "f": "=A4*$B$1",
+      "var": [
+       {
+        "B1": "3"
+       },
+       {
+        "A6": "11"
+       }
+      ]
+     }
+    }
+   },
+   "optionen": [
+    "=$A$4*$B$1",
+    "=A4*B1",
+    "=$A$4*B1",
+    "=A4*$B$1"
+   ],
+   "richtig": 3,
+   "optionHinweise": [
+    "So rechnen alle Zeilen mit demselben Wert aus A4.",
+    "Beim Kopieren verschiebt sich auch B1. Dort steht dann nichts mehr.",
+    "Fest bleiben muss genau der andere Bezug.",
+    ""
+   ]
+  },
+  {
+   "id": "f-schreiben",
+   "typ": "formel",
+   "frage": "Ab dem Betrag in B2 ist der Versand frei. Berechne den Rechnungsbetrag. Schreibe die Formel für die Zelle B5.",
+   "blatt": {
+    "A1": "Warenwert",
+    "B1": "38",
+    "A2": "Versand frei ab",
+    "B2": "50",
+    "A3": "Versandkosten",
+    "B3": "3,9",
+    "A5": "Ergebnis"
+   },
+   "ziel": "B5",
+   "loesung": "=B1+WENN(B1>=B2;0;B3)",
+   "var": [
+    {
+     "B1": "35",
+     "B2": "35"
+    },
+    {
+     "B1": "5"
+    },
+    {
+     "B1": "90"
+    }
+   ],
+   "diag": [
+    [
+     "=B1+WENN(B1>B2;0;B3)",
+     "Prüfe den Fall, dass der Warenwert genau die Grenze erreicht."
+    ],
+    [
+     "=B1+B3",
+     "Die bedingte Funktion fehlt noch."
+    ],
+    [
+     "=WENN(B1>=B2;0;B3)",
+     "Das sind nur die Versandkosten."
+    ]
+   ],
+   "falsch": [
+    "=B1+WENN(B1>B2;0;B3)",
+    "=B1+B3",
+    "=WENN(B1>=B2;0;B3)"
+   ],
+   "hinweis": "Beginne mit = und verwende die Zellen aus Spalte B, keine Zahlen.",
+   "erklaerung": "Eine Formel mit Zellbezügen passt sich an, wenn sich eine Eingabe ändert."
+  }
+ ]
+}
