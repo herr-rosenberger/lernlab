@@ -1,6 +1,6 @@
 // Musterprojekte zu den Szenarien der Projektwerkstatt. Sie dienen der Qualitätsprüfung (scripts/check.mjs) und als Lösung für Lehrkräfte. Die Seite lädt diese Datei nicht.
 // In Node: require('./muster.js').projekt('arena') → vollständiger Projektstand
-const { S, neu } = require('./szenarien.js'), P = require('./projekt.js');
+const { S, neu } = require('./szenarien.js'), P = require('./projekt.js'), PG = require('../../../js/prog.js'), A9 = require('../../9/monster-arena/etappen.js');
 const aus = (...l) => l.map(x => `System.out.println(${x});`).join('\n');
 
 const POKEMON = q => q.replace('  protected int angriff;\n', '  protected int angriff;\n  protected int level;\n  protected int erfahrung;\n').replace('    this.angriff = angriff;\n', '    this.angriff = angriff;\n    level = 1;\n    erfahrung = 0;\n').replace(/\n}$/, `
@@ -458,8 +458,8 @@ INSERT INTO buchung VALUES (:vorstellung, :platz, :kunde);` }),
 };
 
 function projekt(id) {
-  const s = neu(id, P), m = M[id], q = Object.fromEntries(s.dateien.map(d => [d.n, d.q])); s.klassen = []; s.bez = [];
-  for (const [n, x] of Object.entries(m.dateien(q))) { const d = s.dateien.find(y => y.n === n); if (d) d.q = x; else s.dateien.push({ id: P.neueId(), n, q: x, wer: -1 }); }
-  s.tests = m.tests.map(([t, code, soll]) => ({ id: P.neueId(), t, code, soll, anf: '' })); P.modellAus(s); return s;
+  const s = neu(id, P), m = M[id], q = PG.py && id === 'arena' ? A9.JAVA : Object.fromEntries(s.dateien.map(d => [d.n, d.q])), D = m.dateien(q), umfeld = Object.values(D).join('\n'), py = x => s.art === 'java' ? PG.q(x, { umfeld }) : x; s.klassen = []; s.bez = [];
+  for (const [n, x] of Object.entries(D).map(([n, x]) => [n, py(x)])) { const d = s.dateien.find(y => y.n === n); if (d) d.q = x; else s.dateien.push({ id: P.neueId(), n, q: x, wer: -1 }); }
+  s.tests = m.tests.map(([t, code, soll]) => ({ id: P.neueId(), t, code: py(code), soll: PG.py && s.art === 'java' ? soll.replace(/^(true|false|null)$/gm, x => PG.text(x)) : soll, anf: '' })); P.modellAus(s); return s;
 }
 module.exports = { projekt, ids: Object.keys(M), S, P };

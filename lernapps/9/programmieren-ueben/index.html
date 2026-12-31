@@ -24,20 +24,32 @@
     <div class="qr" data-qr></div>
     <a class="back" href="../../../">Zur Übersicht</a>
     <h1>Programmieren üben</h1>
-    <p>Lies Java-Programme, sage Ergebnisse voraus, finde Fehler und schreibe eigene Methoden und Klassen. Lehrplanbezug: objektorientierte Programmierung.</p>
+    <p>Lies Programme, sage Ergebnisse voraus, finde Fehler und schreibe eigene Methoden und Klassen. Lehrplanbezug: objektorientierte Programmierung.</p>
   </div>
-  <details class="merk"><summary>Das Wichtigste zu Java</summary><div class="regeln">
+  <details class="merk" data-spr="java"><summary>Das Wichtigste zu Java</summary><div class="regeln">
     <div class="regel"><p><strong>Klasse mit Attribut, Konstruktor und Methoden</strong></p><pre class="quelltext" tabindex="0"><code><span class="z">public class Konto {</span><span class="z">  private int stand;</span><span class="z"> </span><span class="z">  public Konto(int start) {</span><span class="z">    stand = start;</span><span class="z">  }</span><span class="z"> </span><span class="z">  public void einzahlen(int betrag) {</span><span class="z">    stand = stand + betrag;</span><span class="z">  }</span><span class="z"> </span><span class="z">  public int gibStand() {</span><span class="z">    return stand;</span><span class="z">  }</span><span class="z">}</span></code></pre></div>
     <div class="regel"><p><strong>Objekt erzeugen und Methoden aufrufen</strong></p><pre class="quelltext" tabindex="0"><code><span class="z">Konto k = new Konto(100);</span><span class="z">k.einzahlen(50);</span><span class="z">int x = k.gibStand();</span></code></pre></div>
     <div class="regel"><p><strong>Kontrollstrukturen</strong></p><pre class="quelltext" tabindex="0"><code><span class="z">if (x &gt; 100) { … } else { … }</span><span class="z">for (int i = 0; i &lt; 5; i++) { … }</span><span class="z">while (x &gt; 0) { … }</span></code></pre></div>
     <div class="regel"><p><strong>Unterklasse</strong></p><pre class="quelltext" tabindex="0"><code><span class="z">public class Sparkonto extends Konto {</span><span class="z">  public Sparkonto(int start) {</span><span class="z">    super(start);</span><span class="z">  }</span><span class="z">}</span></code></pre></div>
     <div class="regel"><p><strong>Rechnen mit int:</strong> <code>7 / 2</code> ergibt 3, <code>7 % 2</code> ergibt den Rest 1.</p></div>
   </div></details>
+  <details class="merk" data-spr="python"><summary>Das Wichtigste zu Python</summary><div class="regeln">
+    <div class="regel"><p><strong>Klasse mit Attribut, Konstruktor und Methoden</strong></p><pre class="quelltext" tabindex="0"><code><span class="z">class Konto:</span><span class="z">    def __init__(self, start):</span><span class="z">        self.__stand = start</span><span class="z"> </span><span class="z">    def einzahlen(self, betrag):</span><span class="z">        self.__stand = self.__stand + betrag</span><span class="z"> </span><span class="z">    def gibStand(self):</span><span class="z">        return self.__stand</span></code></pre></div>
+    <div class="regel"><p><strong>self</strong> ist das Objekt, für das die Methode läuft. Es steht im Methodenkopf an erster Stelle, beim Aufruf übergibst du es nicht. Zwei Unterstriche vor dem Namen machen ein Attribut privat. Ein Unterstrich heißt: nur für die Klasse und ihre Unterklassen gedacht.</p></div>
+    <div class="regel"><p><strong>Objekt erzeugen und Methoden aufrufen</strong></p><pre class="quelltext" tabindex="0"><code><span class="z">k = Konto(100)</span><span class="z">k.einzahlen(50)</span><span class="z">x = k.gibStand()</span></code></pre></div>
+    <div class="regel"><p><strong>Kontrollstrukturen: Eingerückte Zeilen gehören zusammen</strong></p><pre class="quelltext" tabindex="0"><code><span class="z">if x &gt; 100:</span><span class="z">    …</span><span class="z">else:</span><span class="z">    …</span><span class="z">for i in range(5):</span><span class="z">    …</span><span class="z">while x &gt; 0:</span><span class="z">    …</span></code></pre></div>
+    <div class="regel"><p><strong>Unterklasse</strong></p><pre class="quelltext" tabindex="0"><code><span class="z">class Sparkonto(Konto):</span><span class="z">    def __init__(self, start):</span><span class="z">        super().__init__(start)</span></code></pre></div>
+    <div class="regel"><p><strong>Rechnen:</strong> <code>7 // 2</code> ergibt 3, <code>7 % 2</code> ergibt den Rest 1, <code>7 / 2</code> ergibt 3.5. <code>range(5)</code> liefert 0, 1, 2, 3 und 4.</p></div>
+  </div></details>
   <div class="app-layout einspaltig">
     <section class="panel" id="quiz" aria-live="polite"><noscript>Diese Lern-App braucht JavaScript.</noscript></section>
     <script src="../../../js/math.js"></script>
     <script src="../../../js/java.js"></script>
+    <script src="../../../js/python.js"></script>
+    <script src="../../../js/nach-python.js"></script>
+    <script src="../../../js/prog.js"></script>
     <script src="../../../js/vorschlag.js"></script>
+    <script src="../../../js/vorschlag-python.js"></script>
     <script src="../../../js/codefeld.js"></script>
     <script src="../../../js/lernapp.js"></script>
   </div>

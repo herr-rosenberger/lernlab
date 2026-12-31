@@ -6,6 +6,7 @@
  "kurzbeschreibung": "Programmierprojekt zur Monster-Arena: Teams als Feld, polymorphe Attacken, Trainer und Turnier, danach selbst spielen.",
  "tags": [
   "Java",
+  "Python",
   "Feld",
   "Array",
   "Referenz",

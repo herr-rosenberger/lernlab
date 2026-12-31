@@ -24,19 +24,24 @@
     <div class="qr" data-qr></div>
     <a class="back" href="../../../">Zur Übersicht</a>
     <h1>Objekte verbinden</h1>
-    <p>Übersetze Klassendiagramme in Java: Wähle passende Attribute und schreibe Methoden, mit denen die Objekte zusammenarbeiten. Lehrplanbezug: Beziehungen durch Referenzen und Methodenaufrufe implementieren.</p>
+    <p>Übersetze Klassendiagramme in <span data-spr="java">Java</span><span data-spr="python">Python</span>: Wähle passende Attribute und schreibe Methoden, mit denen die Objekte zusammenarbeiten. Lehrplanbezug: Beziehungen durch Referenzen und Methodenaufrufe implementieren.</p>
   </div>
-  <details class="merk"><summary>Vom Klassendiagramm zum Java-Code</summary><div class="regeln"><div class="regel"><p><strong>Kardinalität 1</strong></p><p>Eine Variable mit dem Klassentyp: <code>private Fahrrad rad;</code></p></div><div class="regel"><p><strong>Kardinalität n</strong></p><p>Ein Feld und meist ein Zähler: <code>private Fahrrad[] raeder;</code></p></div><div class="regel"><p><strong>Nachricht schicken</strong></p><p>Über die Referenz ruft man Methoden des Partners auf: <code>rad.istFrei()</code></p></div><div class="regel"><p><strong>Vererbung</strong></p><p>Der Pfeil mit dem Dreieck zeigt zur Oberklasse: <code>class Handballer extends Mitglied</code></p></div></div></details>
+  <details class="merk" data-spr="java"><summary>Vom Klassendiagramm zum Java-Code</summary><div class="regeln"><div class="regel"><p><strong>Kardinalität 1</strong></p><p>Eine Variable mit dem Klassentyp: <code>private Fahrrad rad;</code></p></div><div class="regel"><p><strong>Kardinalität n</strong></p><p>Ein Feld und meist ein Zähler: <code>private Fahrrad[] raeder;</code></p></div><div class="regel"><p><strong>Nachricht schicken</strong></p><p>Über die Referenz ruft man Methoden des Partners auf: <code>rad.istFrei()</code></p></div><div class="regel"><p><strong>Vererbung</strong></p><p>Der Pfeil mit dem Dreieck zeigt zur Oberklasse: <code>class Handballer extends Mitglied</code></p></div></div></details>
+  <details class="merk" data-spr="python"><summary>Vom Klassendiagramm zum Python-Code</summary><div class="regeln"><div class="regel"><p><strong>Kardinalität 1</strong></p><p>Ein Attribut, das auf ein Objekt verweist: <code>self.__rad = rad</code>. Gibt es noch kein Objekt, steht dort <code>None</code>.</p></div><div class="regel"><p><strong>Kardinalität n</strong></p><p>Ein Feld und meist ein Zähler. In Python ist das eine Liste mit fester Länge: <code>self.__raeder = [None] * 20</code></p></div><div class="regel"><p><strong>Nachricht schicken</strong></p><p>Über die Referenz ruft man Methoden des Partners auf: <code>self.__rad.istFrei()</code></p></div><div class="regel"><p><strong>Vererbung</strong></p><p>Der Pfeil mit dem Dreieck zeigt zur Oberklasse: <code>class Handballer(Mitglied):</code></p></div></div></details>
   <section class="panel" aria-label="Fall bearbeiten" style="margin-bottom:1.25rem">
     <div class="ma-et" id="faelle" role="group" aria-label="Fall wählen"></div>
     <h2 id="titel" tabindex="-1"></h2><p id="text"></p><div id="diagramm"></div>
     <div class="seg" id="schritte" role="group" aria-label="Schritt wählen"></div>
     <div id="inhalt" style="margin-top:1rem"></div><div id="meld" aria-live="polite"></div>
   </section>
-  <section class="panel" style="margin-bottom:3rem"><details><summary>Für Lehrkräfte</summary><p>Fahrradverleih und Sportverein sind die Beispiele aus dem Lehrplan. Die Fälle werden schwieriger: Fall 1 übt Einfügen und Durchlaufen, Fall 2 Suchen und <code>null</code>, Fall 3 Polymorphismus und Entfernen, Fall 4 eine n-zu-m-Beziehung, bei der beide Seiten eine Referenz speichern.</p><p>Der nächste Schritt öffnet sich erst nach bestandenem Test. „Lösung zeigen“ zeigt den Quelltext an, trägt ihn aber nicht ein.</p></details></section>
+  <section class="panel" style="margin-bottom:3rem"><details><summary>Für Lehrkräfte</summary><p>Fahrradverleih und Sportverein sind die Beispiele aus dem Lehrplan. Die Fälle werden schwieriger: Fall 1 übt Einfügen und Durchlaufen, Fall 2 Suchen und <span data-spr="java"><code>null</code></span><span data-spr="python"><code>None</code></span>, Fall 3 Polymorphismus und Entfernen, Fall 4 eine n-zu-m-Beziehung, bei der beide Seiten eine Referenz speichern.</p><p>Der nächste Schritt öffnet sich erst nach bestandenem Test. „Lösung zeigen“ zeigt den Quelltext an, trägt ihn aber nicht ein.</p></details></section>
   <script src="../../../js/labor.js"></script>
   <script src="../../../js/java.js"></script>
+  <script src="../../../js/python.js"></script>
+  <script src="../../../js/nach-python.js"></script>
+  <script src="../../../js/prog.js"></script>
   <script src="../../../js/vorschlag.js"></script>
+  <script src="../../../js/vorschlag-python.js"></script>
   <script src="../../../js/codefeld.js"></script>
   <script src="../../../js/klassendiagramm.js"></script>
   <script src="faelle.js"></script>

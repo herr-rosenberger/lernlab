@@ -3,9 +3,10 @@
  "fach": "Informatik",
  "lehrplanBezug": "Beziehungen des Klassendiagramms durch Referenzen implementieren, Kommunikation durch Methodenaufrufe",
  "lehrplanThema": "Inf10 2 Objektorientierte Modellierung und Programmierung",
- "kurzbeschreibung": "Vier Fälle vom Klassendiagramm zum Java-Code: Paketdienst, Fahrradverleih, Sportverein und Playlist.",
+ "kurzbeschreibung": "Vier Fälle vom Klassendiagramm zum Code in Java oder Python: Paketdienst, Fahrradverleih, Sportverein und Playlist.",
  "tags": [
   "Java",
+  "Python",
   "Klassendiagramm",
   "Referenz",
   "Kardinalität",

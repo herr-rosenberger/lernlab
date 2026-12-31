@@ -52,7 +52,7 @@
   {
    "id": "w1",
    "typ": "auswahl",
-   "frage": "Was steht nach <code>Pokemon[] team = new Pokemon[4];</code> auf den Plätzen des Feldes?",
+   "frage": "Was steht nach der letzten Zeile auf den Plätzen des Feldes?",
    "optionen": [
     "null",
     "vier neue Objekte der Klasse Pokemon",
@@ -66,7 +66,19 @@
     "Objekte entstehen erst mit new Pokemon(…).",
     "0 steht in einem neuen Feld vom Typ int[].",
     "Das Feld enthält Referenzen, keine Texte."
-   ]
+   ],
+   "code": "public class Pokemon {\n}\n\nPokemon[] team = new Pokemon[4];",
+   "modell": {
+    "java": "public class Pokemon {\n}\n\nPokemon[] team = new Pokemon[4];"
+   },
+   "python": {
+    "optionHinweise": [
+     "",
+     "Objekte entstehen erst mit Pokemon(…).",
+     "0 stünde dort nach team = [0] * 4.",
+     "Das Feld enthält Referenzen, keine Texte."
+    ]
+   }
   },
   {
    "id": "w2",
@@ -85,7 +97,21 @@
     "Das geht: Der Rückgabetyp ist dann zum Beispiel Pokemon[].",
     "Übergeben wird nur eine Referenz.",
     "Felder können auch Attribute sein."
-   ]
+   ],
+   "python": {
+    "optionen": [
+     "Andere Klassen könnten Elemente ändern, ohne dass der Zähler stimmt.",
+     "Ein Feld kann man nicht mit return zurückgeben.",
+     "Das Feld würde dabei kopiert und zu viel Speicher brauchen.",
+     "Felder dürfen nur im Hauptprogramm vorkommen."
+    ],
+    "optionHinweise": [
+     "",
+     "Das geht genauso wie bei anderen Werten.",
+     "Übergeben wird nur eine Referenz.",
+     "Felder können auch Attribute sein."
+    ]
+   }
   }
  ]
 }

@@ -4,7 +4,9 @@
   const root=document.documentElement;
   try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch(e){}
   // Standard: Adresse ohne Parameter. Seiten können mit LernLab.teilenUrl = () => … ihre Adresse samt Parametern teilen (z. B. das Raster im Baukasten).
-  const seitenLink=()=>(window.LernLab&&typeof LernLab.teilenUrl==='function')?LernLab.teilenUrl():location.href.split(/[?#]/)[0].replace(/index\.html$/,'');
+  // Programmier-Seiten gibt es in Java und Python (js/prog.js). Früh setzen, damit gleich die richtigen Texte erscheinen.
+  const PY=/[?&]sprache=python(&|#|$)/.test(location.href); if(PY)document.documentElement.dataset.prog='python';
+  const seitenLink=()=>(window.LernLab&&typeof LernLab.teilenUrl==='function')?LernLab.teilenUrl():location.href.split(/[?#]/)[0].replace(/index\.html$/,'')+(PY?'?sprache=python':'');
   const laden=(datei,schonDa)=>new Promise((ok,fehler)=>{if(schonDa())return ok();const s=document.createElement('script');s.src=new URL(datei,SRC);s.onload=ok;s.onerror=fehler;document.head.append(s)});
 
   // Großer Link mit QR-Code, z. B. zum Zeigen per Beamer

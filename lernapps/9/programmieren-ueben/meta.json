@@ -3,9 +3,10 @@
  "fach": "Informatik",
  "lehrplanBezug": "Algorithmen analysieren, interpretieren und modifizieren, Klassen und Methoden implementieren, Vererbung und Überschreiben",
  "lehrplanThema": "Inf9 3 Objektorientierte Modellierung und Programmierung",
- "kurzbeschreibung": "Quelltext lesen, Fehler finden und eigene Methoden und Klassen in Java schreiben. Die Lösungen werden automatisch getestet.",
+ "kurzbeschreibung": "Quelltext lesen, Fehler finden und eigene Methoden und Klassen in Java oder Python schreiben. Die Lösungen werden automatisch getestet.",
  "tags": [
   "Java",
+  "Python",
   "Programmieren",
   "Methode",
   "Klasse",

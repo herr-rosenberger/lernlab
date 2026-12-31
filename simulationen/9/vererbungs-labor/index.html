@@ -34,7 +34,7 @@
     <aside class="panel" aria-label="Einstellungen">
       <div data-bereich="baum"><h2>Beispiel</h2><div class="field"><label for="bsp">Klassen</label><select id="bsp"></select></div><p class="muted">Wähle eine Klasse im Diagramm.</p></div>
       <div data-bereich="aufruf" hidden><h2>Unterklassen ändern</h2>
-        <label class="check"><input type="checkbox" id="uH" checked><span>Hund überschreibt gibLaut()</span></label><label class="check"><input type="checkbox" id="uK"><span>Katze überschreibt gibLaut()</span></label><label class="check"><input type="checkbox" id="sup"><span>Hund ruft zusätzlich super.gibLaut() auf</span></label>
+        <label class="check"><input type="checkbox" id="uH" checked><span>Hund überschreibt gibLaut()</span></label><label class="check"><input type="checkbox" id="uK"><span>Katze überschreibt gibLaut()</span></label><label class="check"><input type="checkbox" id="sup"><span>Hund ruft zusätzlich <span data-spr="java">super.gibLaut()</span><span data-spr="python">super().gibLaut()</span> auf</span></label>
         <h2 style="margin-top:1rem">Aufruf</h2><div class="field"><label for="kl">Objekt der Klasse</label><select id="kl"><option value="Hund">Hund</option><option value="Katze">Katze</option><option value="Tier">Tier</option></select></div><div class="field"><label for="me">Methode</label><select id="me"><option value="gibLaut">gibLaut()</option><option value="gibName">gibName()</option><option value="stelleVor">stelleVor()</option><option value="holeStock">holeStock()</option></select></div><button class="btn" type="button" id="vor">Nächster Schritt</button> <button class="btn ghost" type="button" id="alle">Alle Schritte</button></div>
       <div data-bereich="gen" hidden><h2>Aufgabe</h2><p class="muted">Gemeinsame Merkmale gehören in die Oberklasse. Was nur eine Klasse hat, bleibt in der Unterklasse.</p><button class="btn" type="button" id="pruef">Prüfen</button> <button class="btn ghost" type="button" id="neu">Neue Aufgabe</button><p id="stand" class="muted"></p></div>
       <details><summary>Merke</summary><p>Die Unterklasse <b>erbt</b> alle Attribute und Methoden der Oberklasse und kann eigene ergänzen.</p><p><b>Generalisierung:</b> Gemeinsamkeiten in eine Oberklasse ziehen. <b>Spezialisierung:</b> eine Unterklasse mit zusätzlichen Merkmalen bilden.</p><p><b>Überschreiben:</b> Die Unterklasse vereinbart eine geerbte Methode neu. Für ihre Objekte gilt dann die neue Fassung.</p></details>
@@ -45,6 +45,9 @@
     <script src="../../../js/math.js"></script>
     <script src="../../../js/labor.js"></script>
     <script src="../../../js/java.js"></script>
+    <script src="../../../js/python.js"></script>
+    <script src="../../../js/nach-python.js"></script>
+    <script src="../../../js/prog.js"></script>
     <script src="../../../js/codefeld.js"></script>
     <script src="app.js"></script>
 </main>

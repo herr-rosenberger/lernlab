@@ -1,8 +1,10 @@
-// Darstellung für Informatik: Quelltext mit Zeilennummern, Eingabefeld für Code, Struktogramm, Pseudocode, Klassen- und Objektkarten. Braucht js/java.js, das Eingabefeld außerdem js/vorschlag.js.
-// LernLab.code.html(quelle, {an: Zeile, nok: Zeile}) · .editor(textarea, {umfeld, sprache: LernLab.sql.sprache für SQL, sonst Java}) → {wert(), setze(q), marke(zeile, 'nok'|'an')} · .struktogramm(anweisungen, {an}) · .klassenkarte(k) · .objektkarte(o)
+// Darstellung für Informatik: Quelltext mit Zeilennummern, Eingabefeld für Code, Struktogramm, Pseudocode, Klassen- und Objektkarten. Braucht js/java.js (bei Seiten mit Sprachwahl auch js/prog.js), das Eingabefeld außerdem js/vorschlag.js und js/vorschlag-python.js.
+// LernLab.code.html(quelle, {an: Zeile, nok: Zeile}) · .editor(textarea, {umfeld, sprache: LernLab.sql.sprache für SQL, sonst die gewählte Programmiersprache}) → {wert(), setze(q), marke(zeile, 'nok'|'an')} · .struktogramm(anweisungen, {an}) · .klassenkarte(k) · .objektkarte(o)
 (() => {
-  const J = LernLab.java, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const farbig = z => { let o = '', i = 0; const R = /(\/\/.*|\/\*.*?\*\/)|("(?:[^"\\]|\\.)*"?|'(?:[^'\\]|\\.)*'?)|(\d+(?:\.\d+)?)|([A-Za-zÄÖÜäöüß_][\wÄÖÜäöüß]*)/g;
+  const py = !!(LernLab.prog && LernLab.prog.py), J = py ? LernLab.python : LernLab.java, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const farbigPy = z => { let o = '', i = 0; const R = /(#.*)|([fF]?(?:"(?:[^"\\]|\\.)*"?|'(?:[^'\\]|\\.)*'?))|(\d+(?:\.\d+)?)|([A-Za-zÄÖÜäöüß_][\wÄÖÜäöüß]*)/g;
+    for (const m of z.matchAll(R)) { o += esc(z.slice(i, m.index)); i = m.index + m[0].length; const k = m[1] ? 'k' : m[2] ? 's' : m[3] ? 'n' : J.WORT.has(m[4]) || m[4] === 'self' || m[4] === 'super' ? 'w' : J.PRIM.includes(m[4]) || /^[A-ZÄÖÜ]/.test(m[4]) ? 't' : ''; o += k ? `<span class="c-${k}">${esc(m[0])}</span>` : esc(m[0]); } return o + esc(z.slice(i)); };
+  const farbig = z => { if (py) return farbigPy(z); let o = '', i = 0; const R = /(\/\/.*|\/\*.*?\*\/)|("(?:[^"\\]|\\.)*"?|'(?:[^'\\]|\\.)*'?)|(\d+(?:\.\d+)?)|([A-Za-zÄÖÜäöüß_][\wÄÖÜäöüß]*)/g;
     for (const m of z.matchAll(R)) { o += esc(z.slice(i, m.index)); i = m.index + m[0].length; const k = m[1] ? 'k' : m[2] ? 's' : m[3] ? 'n' : J.PRIM.includes(m[4]) || /^[A-ZÄÖÜ]/.test(m[4]) || m[4] === 'void' ? 't' : J.WORT.has(m[4]) ? 'w' : ''; o += k ? `<span class="c-${k}">${esc(m[0])}</span>` : esc(m[0]); } return o + esc(z.slice(i)); };
   const html = (q, o = {}) => `<pre class="quelltext" tabindex="0" role="region" aria-label="Quelltext"><code>${String(q).replace(/\n+$/, '').split('\n').map((z, i) => `<span class="z${o.an === i + 1 ? ' an' : ''}${o.nok === i + 1 ? ' nok' : ''}"${o.an === i + 1 ? ' aria-current="step"' : ''}>${farbig(z) || ' '}</span>`).join('')}</code></pre>`;
 
@@ -10,10 +12,10 @@
   // Damit die Tastatur nicht gefangen ist: Nach Esc verlässt Tab das Feld wie gewohnt. o.umfeld: () => {davor, danach, nativ, global}
   let nummer = 0;
   function editor(ta, o = {}) {
-    const box = document.createElement('div'), nr = document.createElement('div'), S = o.sprache || LernLab.vorschlag, id = 'cf' + (++nummer); box.className = 'cf'; nr.className = 'cf-nr'; nr.setAttribute('aria-hidden', 'true'); ta.before(box); box.append(nr, ta); ta.wrap = 'off';
+    const box = document.createElement('div'), nr = document.createElement('div'), S = o.sprache || (py ? LernLab.vorschlagPython : LernLab.vorschlag), E = S && S.einzug || 2, EIN = ' '.repeat(E), id = 'cf' + (++nummer); box.className = 'cf'; nr.className = 'cf-nr'; nr.setAttribute('aria-hidden', 'true'); ta.before(box); box.append(nr, ta); ta.wrap = 'off';
     const hilfe = document.createElement('p'); hilfe.className = 'cf-hilfe'; hilfe.id = id + 'h'; hilfe.innerHTML = '<kbd>Tab</kbd> rückt ein, <kbd>Umschalt</kbd>+<kbd>Tab</kbd> rückt aus. <kbd>Strg</kbd>+<kbd>Leertaste</kbd> zeigt Vorschläge. Mit <kbd>Esc</kbd> und dann <kbd>Tab</kbd> verlässt du das Feld.'; box.after(hilfe);
     for (const [k, v] of [['spellcheck', 'false'], ['autocapitalize', 'off'], ['autocomplete', 'off'], ['autocorrect', 'off'], ['aria-describedby', hilfe.id], ['aria-autocomplete', 'list']]) ta.setAttribute(k, v); let mz = 0, mk = '';
-    const zeichne = () => { const n = ta.value.split('\n').length; nr.innerHTML = Array.from({ length: n }, (_, i) => i + 1 === mz ? `<span class="${mk}">${i + 1}</span>` : i + 1).join('\n') + '\n '; nr.style.height = ta.offsetHeight + 'px'; nr.scrollTop = ta.scrollTop; };
+    const zeichne = () => { const n = ta.value.split('\n').length; ta.style.tabSize = E; nr.innerHTML = Array.from({ length: n }, (_, i) => i + 1 === mz ? `<span class="${mk}">${i + 1}</span>` : i + 1).join('\n') + '\n '; nr.style.height = ta.offsetHeight + 'px'; nr.scrollTop = ta.scrollTop; };
     // Über insertText bleibt Strg+Z erhalten. setRangeText ist nur der Ersatz, falls der Browser das nicht kann.
     let intern = false, frei = false;
     const fuege = (t, a, b, m = a + t.length, n = m) => { intern = true; const alt = ta.value, soll = alt.slice(0, a) + t + alt.slice(b); ta.focus(); ta.setSelectionRange(a, b); if (soll !== alt) { try { document.execCommand(t ? 'insertText' : 'delete', false, t); } catch { /* Ersatz folgt */ } if (ta.value !== soll) { ta.value = alt; ta.setRangeText(t, a, b, 'end'); ta.dispatchEvent(new Event('input', { bubbles: true })); } } ta.setSelectionRange(m, n); intern = false; };
@@ -38,8 +40,8 @@
 
     // ---------- Einrücken ----------
     function ruecke(raus) {
-      const a = ta.selectionStart, b = ta.selectionEnd, v = ta.value, z0 = v.lastIndexOf('\n', a - 1) + 1; if (a === b && !raus) return fuege(' '.repeat(2 - (a - z0) % 2), a, b);
-      const letzte = b > a && v[b - 1] === '\n' ? b - 1 : b, e = v.indexOf('\n', letzte) < 0 ? v.length : v.indexOf('\n', letzte), alt = v.slice(z0, e).split('\n'), neu = alt.map(z => raus ? z.replace(/^( {1,2}|\t)/, '') : z.trim() ? '  ' + z : z), t = neu.join('\n'), d = neu[0].length - alt[0].length;
+      const a = ta.selectionStart, b = ta.selectionEnd, v = ta.value, z0 = v.lastIndexOf('\n', a - 1) + 1; if (a === b && !raus) return fuege(' '.repeat(E - (a - z0) % E), a, b);
+      const letzte = b > a && v[b - 1] === '\n' ? b - 1 : b, e = v.indexOf('\n', letzte) < 0 ? v.length : v.indexOf('\n', letzte), alt = v.slice(z0, e).split('\n'), neu = alt.map(z => raus ? z.replace(new RegExp(`^( {1,${E}}|\\t)`), '') : z.trim() ? EIN + z : z), t = neu.join('\n'), d = neu[0].length - alt[0].length;
       if (t !== v.slice(z0, e)) fuege(t, z0, e, Math.max(z0, a + d), Math.max(z0, b + t.length - (e - z0)));
     }
     ta.addEventListener('keydown', e => {
@@ -49,8 +51,8 @@
       if (e.key === 'Escape') { frei = true; return; }
       if (e.key === 'Tab' && ohne) { if (frei) { frei = false; return; } e.preventDefault(); zu(); return ruecke(e.shiftKey); }
       if (e.key !== 'Shift') frei = false; if (/^(Arrow(Left|Right)|Home|End|Page)/.test(e.key)) zu();
-      if (e.key === 'Enter' && ohne) { e.preventDefault(); zu(); const ein = /^ */.exec(z)[0], auf = /\{\s*$/.test(z); if (auf && v[b] === '}') fuege(`\n${ein}  \n${ein}`, a, b, a + ein.length + 3); else fuege('\n' + ein + (auf ? '  ' : ''), a, b); }
-      else if (e.key === 'Backspace' && ohne && a === b && a) { if (['()', '[]', '{}', '""', "''"].includes(v.slice(a - 1, a + 1)) && (!S || !/["']/.test(v[a]) || S.lage(v, a) !== 'code')) { e.preventDefault(); fuege('', a - 1, a + 1, a - 1); schlage(); } else if (z && !z.trim() && !z.includes('\t') && z.length % 2 === 0) { e.preventDefault(); fuege('', a - 2, a, a - 2); } } });
+      if (e.key === 'Enter' && ohne) { e.preventDefault(); zu(); if (S && S.naechste) return fuege('\n' + ' '.repeat(S.naechste(z)), a, b); const ein = /^ */.exec(z)[0], auf = /\{\s*$/.test(z); if (auf && v[b] === '}') fuege(`\n${ein}  \n${ein}`, a, b, a + ein.length + 3); else fuege('\n' + ein + (auf ? '  ' : ''), a, b); }
+      else if (e.key === 'Backspace' && ohne && a === b && a) { if (['()', '[]', '{}', '""', "''"].includes(v.slice(a - 1, a + 1)) && (!S || !/["']/.test(v[a]) || S.lage(v, a) !== 'code')) { e.preventDefault(); fuege('', a - 1, a + 1, a - 1); schlage(); } else if (z && !z.trim() && !z.includes('\t') && z.length % E === 0) { e.preventDefault(); fuege('', a - E, a, a - E); } } });
 
     // ---------- Klammern ---------- (beforeinput statt keydown, damit es auch mit Bildschirmtastaturen klappt)
     const PAAR = { '(': ')', '[': ']', '{': '}', '"': '"', "'": "'" };
@@ -82,16 +84,18 @@
     return `<div class="st" role="group" aria-label="Struktogramm">${liste(l)}</div>`;
   }
   // „wiederhole für i von 0 bis 4“, wenn die Zählschleife die übliche Form mit festen Grenzen hat
-  const zaehl = s => { const v = s.a && s.a.k === 'dekl' && s.a.vs.length === 1 && s.a.vs[0], b = s.b; if (v && v.w && b && b.k === 'bin' && ['<', '<='].includes(b.op) && b.a.k === 'var' && b.a.n === v.n && s.c && s.c.k === 'zuw' && s.c.op === '++' && s.c.ziel.n === v.n) return `wiederhole für ${v.n} von ${J.aus(v.w)} bis ${b.op === '<=' ? J.aus(b.b) : b.b.k === 'lit' ? b.b.v - 1 : J.aus(b.b) + ' - 1'}`; return `wiederhole für ${J.forText(s)}`; };
+  const zaehl = s => { if (py) return J.zaehl(s); const v = s.a && s.a.k === 'dekl' && s.a.vs.length === 1 && s.a.vs[0], b = s.b; if (v && v.w && b && b.k === 'bin' && ['<', '<='].includes(b.op) && b.a.k === 'var' && b.a.n === v.n && s.c && s.c.k === 'zuw' && s.c.op === '++' && s.c.ziel.n === v.n) return `wiederhole für ${v.n} von ${J.aus(v.w)} bis ${b.op === '<=' ? J.aus(b.b) : b.b.k === 'lit' ? b.b.v - 1 : J.aus(b.b) + ' - 1'}`; return `wiederhole für ${J.forText(s)}`; };
   function pseudocode(l, e = '') {
     const als = s => !s ? [] : s.k === 'block' ? s.l : [s]; return l.map(s => s.k === 'block' ? pseudocode(s.l, e) : s.k === 'if' ? `${e}wenn ${J.aus(s.b)}\n${e}dann\n${pseudocode(als(s.d), e + '  ')}${s.s ? `${e}sonst\n${pseudocode(als(s.s), e + '  ')}` : ''}${e}endewenn\n`
       : s.k === 'while' || s.k === 'for' ? `${e}${s.k === 'for' ? zaehl(s) : 'wiederhole solange ' + J.aus(s.b)}\n${pseudocode(als(s.r), e + '  ')}${e}endewiederhole\n` : s.k === 'do' ? `${e}wiederhole\n${pseudocode(als(s.r), e + '  ')}${e}solange ${J.aus(s.b)}\n` : `${e}${J.anText(s)}\n`).join('');
   }
 
   // k: {n, attr: [{n, typ, erbe?}], meth: [{n, typ, ps, erbe?, ueber?}]}
-  const methText = m => `${m.typ === 'void' ? '' : m.typ + ' '}${m.n}(${(m.ps || []).map(p => `${p.typ} ${p.n}`).join(', ')})`;
-  const klassenkarte = (k, o = {}) => `<div class="kk ${o.klasse || ''}"><h4>${esc(k.n)}</h4><ul>${k.attr.map(a => `<li class="${a.erbe ? 'erbe' : ''}"><code>${esc(a.typ)} ${esc(a.n)}</code>${a.erbe ? ` <small>von ${esc(a.erbe)}</small>` : ''}</li>`).join('')}</ul><ul>${k.meth.map(m => `<li class="${m.erbe ? 'erbe' : ''}"><code>${esc(methText(m))}</code>${m.erbe ? ` <small>von ${esc(m.erbe)}</small>` : m.ueber ? ' <small>überschrieben</small>' : ''}</li>`).join('')}</ul></div>`;
+  const methText = m => py ? `${m.n}(${(m.ps || []).map(p => p.n + (p.typ ? ': ' + J.typname(p.typ) : '')).join(', ')})${m.typ && m.typ !== 'void' ? ': ' + J.typname(m.typ) : ''}` : `${m.typ === 'void' ? '' : m.typ + ' '}${m.n}(${(m.ps || []).map(p => `${p.typ} ${p.n}`).join(', ')})`;
+  const attrText = a => py ? a.n + (a.typ ? ': ' + J.typname(a.typ) : '') : `${a.typ} ${a.n}`;
+  const klassenkarte = (k, o = {}) => `<div class="kk ${o.klasse || ''}"><h4>${esc(k.n)}</h4><ul>${k.attr.map(a => `<li class="${a.erbe ? 'erbe' : ''}"><code>${esc(attrText(a))}</code>${a.erbe ? ` <small>von ${esc(a.erbe)}</small>` : ''}</li>`).join('')}</ul><ul>${k.meth.map(m => `<li class="${m.erbe ? 'erbe' : ''}"><code>${esc(methText(m))}</code>${m.erbe ? ` <small>von ${esc(m.erbe)}</small>` : m.ueber ? ' <small>überschrieben</small>' : ''}</li>`).join('')}</ul></div>`;
   // o: {name?, klasse, attr: [{n, text, neu?}]}
   const objektkarte = (o, p = {}) => `<div class="kk ok-karte ${p.klasse || ''}"><h4>${esc(o.name || 'Objekt ' + o.id)}: ${esc(o.klasse)}</h4><ul>${o.attr.map(a => `<li class="${a.neu ? 'neu' : ''}"><code>${esc(a.n)} = ${esc(a.text)}</code>${a.von && a.von !== o.klasse && p.herkunft ? ` <small>von ${esc(a.von)}</small>` : ''}</li>`).join('')}</ul></div>`;
-  LernLab.code = { html, editor, struktogramm, pseudocode, klassenkarte, objektkarte, methText, esc };
+  if (py) document.querySelectorAll('[data-java] pre.quelltext').forEach(p => { p.outerHTML = html(LernLab.prog.q([...p.querySelectorAll('.z')].map(z => z.textContent.trimEnd()).join('\n'), { ohneImport: true })); });
+  LernLab.code = { html, editor, struktogramm, pseudocode, klassenkarte, objektkarte, methText, attrText, esc };
 })();

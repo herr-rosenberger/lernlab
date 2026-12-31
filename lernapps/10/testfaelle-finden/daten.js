@@ -1,7 +1,7 @@
 // Testfälle finden: Methoden mit Beschreibung, richtiger Fassung und fehlerhaften Fassungen. Läuft im Browser und in Node.
 // PROGRAMME: {id, titel, text (HTML), n: Methodenname, erg: Ergebnistyp, ps: [{n, typ}], richtig, fehler: [{q, z: fehlerhafte Zeile, t: Erklärung}], max: erlaubte Testfälle, beste: [[Eingaben]] (kleinste Zahl von Testfällen, die alles entlarvt), tipp}
 (() => {
-  const G = typeof window !== 'undefined' ? window : globalThis, J = (G.LernLab && G.LernLab.java) || require('../../../js/java.js');
+  const G = typeof window !== 'undefined' ? window : globalThis, PG = (G.LernLab && G.LernLab.prog) || require('../../../js/prog.js'), { J, py } = PG;
   const preis = (a = 'alter < 6', b = 'alter < 18', c = 'alter >= 65') => `public int preis(int alter) {
   if (${a}) {
     return 0;
@@ -83,9 +83,22 @@
     { titel: 'Bestes Team', text: 'Die Methode soll den Index mit den meisten Punkten liefern. Dieser Testfall schlägt fehl:', test: `int[] punkte = {3, 9, 6};\n${aus('new Tabelle().bester(punkte)')}`, soll: '1', ist: '9', start: 'public class Tabelle {\n  public int bester(int[] punkte) {\n    int max = 0;\n    for (int i = 0; i < punkte.length; i++) {\n      if (punkte[i] > max) {\n        max = punkte[i];\n      }\n    }\n    return max;\n  }\n}', loesung: ['if (punkte[i] > max) {\n        max = punkte[i];', 'if (punkte[i] > punkte[max]) {\n        max = i;'], tests: [{ code: `int[] p = {3, 9, 6};\n${aus('new Tabelle().bester(p)')}`, soll: '1' }, { code: `int[] p = {3, 9, 12};\n${aus('new Tabelle().bester(p)')}`, soll: '2' }, { code: `int[] p = {7, 1};\n${aus('new Tabelle().bester(p)')}`, soll: '0' }, { code: `int[] p = {-7, -1, -4};\n${aus('new Tabelle().bester(p)')}`, soll: '1', text: 'Auch mit negativen Punkten muss es funktionieren.' }], tipp: 'Merke dir die Stelle, nicht den Wert. Verglichen werden trotzdem die Punkte.' }
   ];
 
+  // ---------- Python: Fassungen, Texte und Testfälle übertragen. Die markierte Zeile wandert als Kommentar mit ----------
+  if (py) {
+    const K = 'public class Programm {\n//ANTWORT\n}', N = G.LernLab.nachPython, m = q => N.stueck(K, q), T = { 'Teilt man zwei ganze Zahlen, ist auch das Ergebnis eine ganze Zahl. Und was passiert ohne Punkte?': 'Der Operator // teilt ganzzahlig, die Nachkommastellen fallen weg. Welcher Operator behält sie? Und was passiert ohne Punkte?' };
+    for (const p of PROGRAMME) {
+      for (const f of p.fehler) { const l = f.q.split('\n'); l[f.z - 1] += ' //STELLE_'; const e = m(l.join('\n')).split('\n').findIndex(z => z.includes('#STELLE_') || z.includes('# STELLE_')); f.q = m(f.q); f.z = e < 0 ? 0 : e + 1; f.t = PG.text(f.t); }
+      p.richtig = m(p.richtig); p.text = PG.html(p.text); p.tipp = PG.text(p.tipp);
+    }
+    for (const b of BEHEBEN) {
+      const ganz = b.start.replace(b.loesung[0], () => b.loesung[1]), a = PG.aufgabe({ typ: 'java', vorlage: b.start, loesung: ganz, falsch: [], tests: b.tests }), umfeld = b.start; b.test = PG.q(b.test, { umfeld }); b.start = a.vorlage; b.loesung = [a.vorlage, a.loesung]; b.tests = a.tests;
+      const lauf = q => J.fuehreAus(J.uebersetze(q + '\n' + b.test)).ausgabe.trim(); b.soll = lauf(a.loesung); b.ist = lauf(a.vorlage); b.tipp = T[b.tipp] || PG.text(b.tipp); b.text = PG.text(b.text);
+    }
+  }
+
   const liter = (p, v) => p.typ === 'int[]' ? `int[] ${p.n} = {${v.join(', ')}};` : `${p.typ} ${p.n} = ${v};`;
   // Methode q mit Eingaben ausführen → Ergebnis als Text, bei einem Laufzeitfehler „Fehler: …“
-  function rufe(p, q, ein) { try { return J.fuehreAus(J.uebersetze(`public class Programm {\n${q}\n}\n${p.ps.map((x, i) => liter(x, ein[i])).join('\n')}\nSystem.out.println(new Programm().${p.n}(${p.ps.map(x => x.n).join(', ')}));`), { max: 20000 }).ausgabe.trim(); } catch (e) { if (!(e instanceof J.JavaFehler)) throw e; return 'Fehler: ' + e.message; } }
+  function rufe(p, q, ein) { try { if (py) return J.fuehreAus(J.uebersetze(`class Programm:\n${q.split('\n').map(z => z ? '    ' + z : z).join('\n')}\n${p.ps.map((x, i) => `${x.n} = ${x.typ === 'int[]' ? `[${ein[i].join(', ')}]` : ein[i]}`).join('\n')}\nprint(Programm().${p.n}(${p.ps.map(x => x.n).join(', ')}))`), { max: 20000 }).ausgabe.trim(); return J.fuehreAus(J.uebersetze(`public class Programm {\n${q}\n}\n${p.ps.map((x, i) => liter(x, ein[i])).join('\n')}\nSystem.out.println(new Programm().${p.n}(${p.ps.map(x => x.n).join(', ')}));`), { max: 20000 }).ausgabe.trim(); } catch (e) { if (!(e instanceof J.JavaFehler)) throw e; return 'Fehler: ' + e.message; } }
   // Eingabe lesen → {v} oder {f: Meldung}
   function lies(typ, t) { t = String(t).trim(); if (typ === 'int') return /^-?\d{1,6}$/.test(t) ? { v: +t } : { f: 'Gib eine ganze Zahl ein.' }; const l = t.replace(/^[{[]|[}\]]$/g, '').split(/[,;\s]+/).filter(Boolean); return l.length && l.length <= 12 && l.every(x => /^-?\d{1,6}$/.test(x)) ? { v: l.map(Number) } : { f: 'Gib ganze Zahlen mit Komma getrennt ein, zum Beispiel 3, 8, 5.' }; }
   // Welche fehlerhaften Fassungen entlarvt dieser Testfall? → Liste der Nummern

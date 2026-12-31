@@ -26,12 +26,17 @@
     <h1>Felder und Objekte üben</h1>
     <p>Sage Ergebnisse voraus, verfolge Referenzen, finde Fehler und schreibe Methoden mit Feldern. Lehrplanbezug: objektorientierte Modellierung und Programmierung.</p>
   </div>
-  <details class="merk"><summary>Das Wichtigste zu Feldern und Objekten</summary><div class="regeln"><div class="regel"><p><strong>Feld</strong></p><p><code>int[] a = {4, 7, 9};</code> Der erste Index ist 0, der letzte <code>a.length - 1</code>.</p></div><div class="regel"><p><strong>Durchlaufen</strong></p><p><code>for (int i = 0; i &lt; a.length; i++) { … a[i] … }</code></p></div><div class="regel"><p><strong>Referenz</strong></p><p><code>q = p;</code> kopiert nur den Verweis. Danach verweisen beide auf dasselbe Objekt.</p></div><div class="regel"><p><strong>Polymorphismus</strong></p><p>Welche Fassung einer Methode läuft, entscheidet die Klasse des Objekts, nicht der Typ der Variablen.</p></div></div></details>
+  <details class="merk" data-spr="java"><summary>Das Wichtigste zu Feldern und Objekten</summary><div class="regeln"><div class="regel"><p><strong>Feld</strong></p><p><code>int[] a = {4, 7, 9};</code> Der erste Index ist 0, der letzte <code>a.length - 1</code>.</p></div><div class="regel"><p><strong>Durchlaufen</strong></p><p><code>for (int i = 0; i &lt; a.length; i++) { … a[i] … }</code></p></div><div class="regel"><p><strong>Referenz</strong></p><p><code>q = p;</code> kopiert nur den Verweis. Danach verweisen beide auf dasselbe Objekt.</p></div><div class="regel"><p><strong>Polymorphismus</strong></p><p>Welche Fassung einer Methode läuft, entscheidet die Klasse des Objekts, nicht der Typ der Variablen.</p></div></div></details>
+  <details class="merk" data-spr="python"><summary>Das Wichtigste zu Feldern und Objekten</summary><div class="regeln"><div class="regel"><p><strong>Feld</strong></p><p><code>a = [4, 7, 9]</code> Ein Feld ist in Python eine Liste. Der erste Index ist 0, der letzte <code>len(a) - 1</code>. <code>[0] * 5</code> erzeugt fünf Plätze mit dem Wert 0, <code>[None] * 5</code> fünf leere Plätze.</p></div><div class="regel"><p><strong>Durchlaufen</strong></p><p><code>for i in range(len(a)):</code> und eingerückt darunter die Anweisungen mit <code>a[i]</code></p></div><div class="regel"><p><strong>Referenz</strong></p><p><code>q = p</code> kopiert nur den Verweis. Danach verweisen beide auf dasselbe Objekt.</p></div><div class="regel"><p><strong>Polymorphismus</strong></p><p>Welche Fassung einer Methode läuft, entscheidet die Klasse des Objekts.</p></div></div></details>
   <div class="app-layout einspaltig">
     <section class="panel" id="quiz" aria-live="polite"><noscript>Diese Lern-App braucht JavaScript.</noscript></section>
   <script src="../../../js/math.js"></script>
   <script src="../../../js/java.js"></script>
+  <script src="../../../js/python.js"></script>
+  <script src="../../../js/nach-python.js"></script>
+  <script src="../../../js/prog.js"></script>
   <script src="../../../js/vorschlag.js"></script>
+  <script src="../../../js/vorschlag-python.js"></script>
   <script src="../../../js/codefeld.js"></script>
   <script src="../../../js/lernapp.js"></script>
   </div>

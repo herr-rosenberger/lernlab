@@ -57,7 +57,10 @@
     "Es ist umgekehrt: Werte haben die Objekte.",
     "Man kann viele Objekte erzeugen.",
     "Auch die Methoden stehen in der Klasse."
-   ]
+   ],
+   "python": {
+    "erklaerung": "Aus einer Klasse kann man beliebig viele Objekte erzeugen, zum Beispiel mit Konto(5)."
+   }
   },
   {
    "id": "w2",
@@ -76,7 +79,22 @@
     "Steht void davor, ist es eine normale Methode.",
     "Er läuft beim Erzeugen.",
     "Die Zahl der Parameter ist frei."
-   ]
+   ],
+   "python": {
+    "optionen": [
+     "Er heißt __init__ und legt die Attribute an.",
+     "Man muss ihn für jedes Objekt selbst mit __init__ aufrufen.",
+     "Er wird beim Löschen eines Objekts ausgeführt.",
+     "Jede Klasse hat genau einen Parameter im Konstruktor."
+    ],
+    "optionHinweise": [
+     "",
+     "Beim Erzeugen eines Objekts läuft er von selbst.",
+     "Er läuft beim Erzeugen.",
+     "Die Zahl der Parameter ist frei."
+    ],
+    "erklaerung": "Der Konstruktor läuft beim Erzeugen eines Objekts und setzt meist die Anfangswerte."
+   }
   },
   {
    "id": "w3",
@@ -96,7 +114,21 @@
     "Das ist die Vereinbarung eines Attributs.",
     "Das ist eine Wertzuweisung."
    ],
-   "optionenCode": true
+   "optionenCode": true,
+   "python": {
+    "optionen": [
+     "lampe1.setzeHelligkeit(8)",
+     "def setzeHelligkeit(self, stufe):",
+     "class Lampe:",
+     "self.__helligkeit = stufe"
+    ],
+    "optionHinweise": [
+     "",
+     "Das ist der Methodenkopf der Definition.",
+     "Hier beginnt eine Klasse.",
+     "Das ist eine Wertzuweisung."
+    ]
+   }
   },
   {
    "id": "w4",
@@ -115,7 +147,15 @@
     "Das ist eine Wertzuweisung.",
     "In Java gibt es nur eine direkte Oberklasse.",
     "Mehrfache Aufrufe ändern die Methode nicht."
-   ]
+   ],
+   "python": {
+    "optionHinweise": [
+     "",
+     "Das ist eine Wertzuweisung.",
+     "Mit der Zahl der Oberklassen hat Überschreiben nichts zu tun.",
+     "Mehrfache Aufrufe ändern die Methode nicht."
+    ]
+   }
   },
   {
    "id": "j1",
@@ -188,7 +228,10 @@
    "falsch": [
     "public class Lied {\n  private String titel;\n  private int dauer;\n\n  public Lied(String titel, int dauer) {\n    titel = titel;\n    dauer = dauer;\n  }\n\n  public String gibTitel() {\n    return titel;\n  }\n\n  public int gibDauer() {\n    return dauer;\n  }\n}"
    ],
-   "erklaerung": "this.titel ist das Attribut, titel ohne this der gleichnamige Parameter."
+   "erklaerung": "this.titel ist das Attribut, titel ohne this der gleichnamige Parameter.",
+   "python": {
+    "erklaerung": "self.__titel ist das Attribut, titel ohne self der gleichnamige Parameter."
+   }
   }
  ],
  "generator": {

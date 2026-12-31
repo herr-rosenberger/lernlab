@@ -8,7 +8,7 @@
 // · "gerade" {richtig:{p:[x,y,z], u:[x,y,z]}, diagnosen?:[{richtung:[…]|stuetz:[…]|gerade:{p,u}, text}]}: Stütz- und Richtungsvektor eintippen. Jede Darstellung derselben Geraden zählt (braucht js/vektor.js nicht, rechnet mit Gleitkommazahlen).
 // · "ebene" {richtig:{n:[x,y,z], d}, spann?:[[…],[…]], spannNamen?:[TeX,TeX], punkte?:[{name,p}], diagnosen?:[{normale:[…]|ebene:{n,d}, text}]}: Koordinatengleichung wie 2x1 - x2 + 3x3 = 4 eintippen (braucht js/vektor.js). Jede gleichwertige Gleichung zählt.
 //   Beide Typen brauchen loesungTeX. Bei „ebene“ erkennt die App typische Fehler selbst: richtiger Normalenvektor mit falschem d, Normalenvektor nicht senkrecht zu den Spannvektoren, Punkte der Ebene erfüllen die Gleichung nicht.
-// · "java" {vorlage, rahmen?, tests:[{code, soll, text?}], muss?:[[Muster, Hinweis]], loesung}: Java-Quelltext schreiben, geprüft mit Testaufrufen (braucht js/java.js und js/codefeld.js). Bei Fehlern darf man es noch einmal versuchen.
+// · "java" (in der gewählten Programmiersprache, siehe js/prog.js) {vorlage, rahmen?, tests:[{code, soll, text?}], muss?:[[Muster, Hinweis]], loesung}: Java-Quelltext schreiben, geprüft mit Testaufrufen (braucht js/java.js und js/codefeld.js). Bei Fehlern darf man es noch einmal versuchen.
 // · "sql" {tabelle, loesung, vorlage?, muss?:[[Muster, Hinweis]], nicht?:[…], namen?}: SQL-Abfrage schreiben, geprüft wird die Ergebnistabelle, auch mit veränderten Daten (braucht js/sql.js, js/sql-daten.js, js/vorschlag.js und js/codefeld.js).
 // SQL, bei jedem Typ: tabelle (Name einer Tabelle oder einer Gruppe verknüpfter Tabellen aus js/sql-daten.js, wird angezeigt), sql (Abfrage anzeigen), ergebnis (Abfrage, deren Ergebnistabelle angezeigt wird).
 // · "formel" {blatt, ziel, loesung, var?:[{Zelle: Inhalt}], diag?:[[Formel, Hinweis]], falsch:[…], genau?}: Formel für die Zelle ziel schreiben, geprüft mit veränderten Eingaben (braucht js/tabelle.js). genau: Die Formel selbst zählt, zum Beispiel nach dem Kopieren.
@@ -30,9 +30,9 @@
   const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const mathe = el => (window.LernLab && LernLab.mathe) ? LernLab.mathe(el) : null;
   const bild = t => t.bild ? `<figure class="fig"><img src="${esc(t.bild)}" alt="${esc(t.bildAlt || '')}">${t.bildText ? `<details class="bildtext"><summary>Grafik als Text beschreiben</summary><p>${esc(t.bildText)}</p></details>` : ''}</figure>` : '';
-  const CO = () => window.LernLab && LernLab.code;
+  const CO = () => window.LernLab && LernLab.code, PG = () => window.LernLab && LernLab.prog, inSprache = l => PG() ? l.map(PG().aufgabe).filter(Boolean) : l;   // Aufgaben mit Quelltext in Java oder Python (js/prog.js)
   const TB = () => LernLab.tabelle, formelTeil = t => (t.dfd ? (X => { const d = X.ausFormel(t.dfd.f, t.dfd.ein, t.dfd.aus); return X.svg(d, t.dfd.ohne ? {} : { werte: new Map(d.k.filter(n => n.art === 'ein').map(n => [n.id, n.v])) }); })(LernLab.datenfluss) : '') + (t.blatt ? TB().html(t.blatt, { formeln: t.blattFormeln, an: t.ziel ? [t.ziel] : [] }) : '') + (t.formel ? `<p>${t.formel.zelle ? `In ${esc(t.formel.zelle)}: ` : ''}<code class="oc">${esc(t.formel.f)}</code></p>` : '');
-  const quell = t => formelTeil(t) + (t.code ? CO().html(t.code) : '') + (t.struktogramm ? CO().struktogramm(LernLab.java.lies(t.struktogramm).haupt) : '') + sqlTeil(t) + (t.klasse ? `<div class="karten">${CO().klassenkarte({ meth: [], ...t.klasse })}</div>` : '') + (t.daten ? `${t.daten.ohneSchema ? '' : `<p>${SQ().schema(t.daten)}</p>`}${t.daten.zeilen ? SQ().tabelle(t.daten.spalten, t.daten.zeilen, { titel: 'Tabelle ' + t.daten.name }) : ''}` : '');
+  const quell = t => formelTeil(t) + (t.code ? CO().html(t.code) : '') + (t.struktogramm ? CO().struktogramm(PG().J.lies(t.struktogramm).haupt) : '') + sqlTeil(t) + (t.klasse ? `<div class="karten">${CO().klassenkarte({ meth: [], ...t.klasse })}</div>` : '') + (t.daten ? `${t.daten.ohneSchema ? '' : `<p>${SQ().schema(t.daten)}</p>`}${t.daten.zeilen ? SQ().tabelle(t.daten.spalten, t.daten.zeilen, { titel: 'Tabelle ' + t.daten.name }) : ''}` : '');
   const SQ = () => LernLab.sql, db = t => LernLab.sqlDaten.db(t.tabelle), selbst = t => ['java', 'sql', 'schema', 'formel'].includes(t.typ), schemaVon = t => ({ name: t.name, spalten: t.spalten.filter(s => !s.weg) }), beispiel = t => t.typ === 'formel' ? `<p><code class="oc">${esc(t.loesung)}</code></p>` : t.typ === 'schema' ? `<p>${SQ().schema(schemaVon(t))}</p>` : t.typ === 'sql' ? SQ().html(t.loesung) : CO().html(t.loesung);
   const ergebnisTab = (e, titel) => SQ().ergebnis(e, titel);
   const sqlTeil = t => (t.tabelle ? (l => l.length > 1 ? `<div class="vl-vier">${l.map(T => SQ().tabelle(T.spalten, T.zeilen, { titel: 'Tabelle ' + T.name })).join('')}</div>` : l.map(T => SQ().tabelle(T.spalten, T.zeilen, { titel: 'Tabelle ' + T.name })).join(''))(LernLab.sqlDaten.tabellen(t.tabelle)) : '') + (t.sql ? SQ().html(t.sql) : '') + (t.ergebnis ? ergebnisTab(SQ().fuehreAus(t.ergebnis, db(t)), 'Ergebnistabelle') : '');
@@ -84,7 +84,7 @@
     const reihe = shuffle(gen).sort((a, b) => schwachGen.has(b.id) - schwachGen.has(a.id)), out = [], gesehen = new Set();
     for (let i = 0, versuche = 0; out.length < n && versuche < n * 12; versuche++) {
       const f = reihe[i++ % reihe.length]; let t = null;
-      try { t = f.erzeuge(); } catch (e) { t = null; }
+      try { t = f.erzeuge(); if (t && PG()) t = PG().aufgabe(t); } catch (e) { t = null; }
       if (!t || !t.frage || gesehen.has(schluessel(t))) continue;
       gesehen.add(schluessel(t)); t.id = 'gen:' + f.id + ':' + (++genZaehler); t.familie = f.id; t.erzeugt = true; out.push(t);
     }
@@ -128,7 +128,7 @@
       <form id="f" novalidate>${eingabe}<div class="row"><button class="btn" id="ok" type="submit">Prüfen</button>
       ${t.hinweis ? '<button class="btn ghost" id="hint" type="button">Hinweis</button>' : ''}</div></form>
       <p class="hint" id="hinweis" hidden>${esc(t.hinweis || '')}</p><div id="fb" aria-live="polite"></div>`;
-    if (t.typ === 'java') { const [davor, danach] = (t.rahmen || '//ANTWORT').split('//ANTWORT'); t.feld = CO().editor(document.getElementById('a'), { umfeld: () => ({ davor, danach }) }); }
+    if (t.typ === 'java') { t.feld = CO().editor(document.getElementById('a'), { umfeld: () => PG().umfeld(t.rahmen) }); }
     if (t.typ === 'sql') t.feld = CO().editor(document.getElementById('a'), { sprache: SQ().sprache, umfeld: () => ({ db: db(t) }) });
     document.getElementById('f-titel').focus(); mathe(root);
     if (t.hinweis) document.getElementById('hint').onclick = () => document.getElementById('hinweis').hidden = false;
@@ -204,7 +204,7 @@
   }
   function pruefeJava(t, v, fb) {
     if (!v.trim() || v.trim() === t.vorlage.trim()) { fb.innerHTML = '<p class="feedback nok">Ergänze zuerst den Quelltext.</p>'; return; }
-    const e = LernLab.java.teste(v, t); t.feld.marke(e.ok ? 0 : e.zeile || 0);
+    const e = PG().J.teste(v, t); t.feld.marke(e.ok ? 0 : e.zeile || 0);
     const ende = ok => abschluss(t, fb, ok, `Alle ${t.tests.length} Testaufrufe liefern das erwartete Ergebnis.`);
     if (e.ok) return ende(true); t.patzer = true;
     fb.innerHTML = `<div class="feedback nok">${e.art === 'fehler' ? `<strong>${e.zeile ? `Zeile ${e.zeile}:` : e.test ? 'Beim Testaufruf:' : 'Fehler:'}</strong> ${esc(e.text)}${e.test ? CO().html(e.test.code) : ''}` : `<strong>Ein Testaufruf liefert noch nicht das erwartete Ergebnis.</strong>${CO().html(e.test.code)}<p>Erwartet: <code>${esc(e.soll)}</code><br>Dein Ergebnis: <code>${esc(e.ist || '(keine Ausgabe)')}</code></p>${e.test.text ? `<p>${esc(e.test.text)}</p>` : ''}`}</div>${ZEIGEN}`;
@@ -255,13 +255,13 @@
     mathe(root);
   }
 
-  fetch('aufgaben.json').then(r => r.json()).then(d => { tasks = d.aufgaben; if (d.runde > 0) RUNDE = d.runde; MAXAB = d.arbeitsblattMax || 0; const merk = document.querySelector('.merk'); if (q.has('arbeitsblatt')) { if (merk) merk.remove(); return arbeitsblatt(q.has('loesung')); } if (merk) mathe(merk);
+  fetch('aufgaben.json').then(r => r.json()).then(d => { tasks = inSprache(d.aufgaben); if (d.runde > 0) RUNDE = d.runde; MAXAB = d.arbeitsblattMax || 0; const merk = document.querySelector(PG() ? `.merk[data-spr=${PG().akt}]` : '.merk'); if (q.has('arbeitsblatt')) { document.querySelectorAll('.merk').forEach(m => m.remove()); return arbeitsblatt(q.has('loesung')); } if (merk) mathe(merk);
       return (async () => {
         const geladen = new Set(); if (tasks.some(t => t.typ === 'ebene') && !(window.LernLab && LernLab.vektor)) { try { await skript(new URL('vektor.js', SRC)); geladen.add('vektor.js'); } catch (e) { /* Ebenen-Aufgaben melden den Fehler beim Prüfen */ } }
         if (d.generator) { try { if (!(window.LernLab && LernLab.gen)) await skript(new URL('generator.js', SRC)); for (const m of d.generator.module || []) if (!geladen.has(m)) await skript(new URL(m, SRC)); await skript(new URL(d.generator.skript, location.href)); gen = LernLab.generatoren || []; genAnteil = d.generator.anteil == null ? 0.5 : d.generator.anteil; } catch (e) { gen = []; } }
         start(); })();
     function start() {
-      root.insertAdjacentHTML('afterend', '<p class="muted noprint">Für den Unterricht: <a href="?arbeitsblatt">Arbeitsblatt drucken</a> oder <a href="?arbeitsblatt&amp;loesung">Arbeitsblatt mit Lösungen</a>.</p>');
+      const spr = PG() && PG().py ? '&amp;sprache=python' : ''; root.insertAdjacentHTML('afterend', `<p class="muted noprint">Für den Unterricht: <a href="?arbeitsblatt${spr}">Arbeitsblatt drucken</a> oder <a href="?arbeitsblatt&amp;loesung${spr}">Arbeitsblatt mit Lösungen</a>.</p>`);
       neueRunde(); }
     })
     .catch(() => { root.innerHTML = '<p class="feedback nok">Die Aufgaben konnten nicht geladen werden. Lade die Seite neu.</p>'; });

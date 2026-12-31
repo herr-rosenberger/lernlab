@@ -2,10 +2,13 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname, resolve, basename } from 'node:path';
 import { createRequire } from 'node:module';
+import { spawn } from 'node:child_process';
 const term = createRequire(import.meta.url)('../js/term.js');
 const analysis = createRequire(import.meta.url)('../js/analysis.js');
 const textcheck = createRequire(import.meta.url)('../js/textcheck.js');
 const require_ = createRequire(import.meta.url);
+// Python-Fassung der Programmier-Apps, läuft nebenher in einem eigenen Prozess (die Sprache wird beim Laden der Bausteine festgelegt)
+const python = new Promise(ok => { const p = spawn(process.execPath, ['scripts/check-python.mjs'], { stdio: 'inherit' }); p.on('exit', c => ok(c === 0)); p.on('error', () => ok(false)); });
 let fehler = 0;
 const err = (f, m) => { console.error(`✗ ${f}: ${m}`); fehler++; };
 const walk = (d, out = []) => { for (const e of readdirSync(d, { withFileTypes: true })) {
@@ -640,5 +643,6 @@ for (const f of dateien.filter(f => f.endsWith('.html'))) {
     if (!existsSync(resolve(dirname(f), m[1]))) err(f, `Verweis ins Leere: ${m[1]}`);
   }
 }
+if (!await python) { console.error('✗ Die Python-Fassung hat Probleme, siehe oben.'); fehler++; }
 console.log(fehler ? `\n${fehler} Problem(e) gefunden.` : '✓ Alles in Ordnung.');
 process.exit(fehler ? 1 : 0);

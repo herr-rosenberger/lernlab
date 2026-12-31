@@ -36,7 +36,7 @@
       <div data-bereich="eigen" hidden><h2>Dein Programm</h2><p class="muted">Schreibe Klassen und darunter das Hauptprogramm. „Übernehmen“ startet am Anfang.</p><button class="btn" type="button" id="nimm">Übernehmen</button><div id="emeld" aria-live="polite"></div></div>
       <div data-bereich="schritt eigen"><h2 style="margin-top:1rem">Ablauf</h2><div class="field"><label for="pos">Schritt <output id="posO"></output></label><input id="pos" type="range" min="0" max="1" step="1" value="0"></div><div class="aktionen"><button class="btn" type="button" id="vor">Weiter</button><button class="btn ghost" type="button" id="zur">Zurück</button></div></div>
       <div data-bereich="vorher" hidden><h2>Vorhersage</h2><p class="muted">Lies das Programm und sage den Wert voraus. Danach siehst du den Ablauf.</p><button class="btn" type="button" id="neu">Neue Aufgabe</button><p id="stand" class="muted"></p></div>
-      <details><summary>Merke</summary><p><b>Attribut:</b> gehört zum Objekt und bleibt erhalten, solange es das Objekt gibt.</p><p><b>Parameter:</b> bekommt beim Aufruf den Übergabewert.</p><p><b>Lokale Variable:</b> gilt nur in ihrem Block.</p><p>Parameter und lokale Variablen verschwinden, wenn die Methode endet.</p><p><b>Wertzuweisung</b> <code>x = x + 1;</code> Zuerst wird rechts gerechnet, dann links gespeichert.</p></details>
+      <details><summary>Merke</summary><p><b>Attribut:</b> gehört zum Objekt und bleibt erhalten, solange es das Objekt gibt.</p><p><b>Parameter:</b> bekommt beim Aufruf den Übergabewert.</p><p><b>Lokale Variable:</b> gilt nur in ihrem Block.</p><p>Parameter und lokale Variablen verschwinden, wenn die Methode endet.</p><p data-java><b>Wertzuweisung</b> <code>x = x + 1;</code> Zuerst wird rechts gerechnet, dann links gespeichert.</p><p data-spr="python"><b>In Python</b> steht <code>self</code> für das Objekt, auf dem die Methode läuft. <code>self.__stand</code> ist also ein Attribut. Die zwei Unterstriche machen es privat: Von außen ist es nicht erreichbar. Der Konstruktor heißt <code>__init__</code>.</p></details>
     </aside>
   </div>
   <section class="panel" data-bereich="schritt" aria-label="Forschungsaufträge" style="margin-bottom:3rem"><h2>Forschungsaufträge</h2>
@@ -44,7 +44,11 @@
     <script src="../../../js/math.js"></script>
     <script src="../../../js/labor.js"></script>
     <script src="../../../js/java.js"></script>
+    <script src="../../../js/python.js"></script>
+    <script src="../../../js/nach-python.js"></script>
+    <script src="../../../js/prog.js"></script>
     <script src="../../../js/vorschlag.js"></script>
+    <script src="../../../js/vorschlag-python.js"></script>
     <script src="../../../js/codefeld.js"></script>
     <script src="app.js"></script>
 </main>

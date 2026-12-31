@@ -1,7 +1,7 @@
 // Projektwerkstatt: Szenarien mit Pflicht- und Wunschanforderungen. Läuft im Browser und in Node.
 // LernLab.szenarien[id] = {titel, art, kurz, auftrag (HTML), anf: [{id, t, art, tests?: [{t, code, soll}], regeln?: {Name: Wert}}], fragen: [Text], dateien: [{n, q}], start, vorschlag: [Text]}
 (() => {
-  const G = typeof window !== 'undefined' ? window : globalThis, B = G.LernLab || {}, A9 = B.arena || require('../../9/monster-arena/etappen.js'), basis = A9.loese(3, A9.VORLAGE);
+  const G = typeof window !== 'undefined' ? window : globalThis, B = G.LernLab || {}, PG = B.prog || require('../../../js/prog.js'), A9 = B.arena || require('../../9/monster-arena/etappen.js'), basis = A9.loese(3, A9.VORLAGE);
   const p = (id, t, rest) => ({ id, t, art: 'pflicht', ...rest }), w = (id, t) => ({ id, t, art: 'wunsch' }), code = t => `<code>${t}</code>`;
   const aus = (...l) => l.map(x => `System.out.println(${x});`).join('\n');
   const KNOPF = `-- Diese Datei wird nicht automatisch ausgeführt.\n-- Jeder Abschnitt wird im Bereich „Code“ zu einem Knopf, :name zu einem Eingabefeld.\n`;
@@ -92,6 +92,11 @@
       dateien: [{ n: 'Tabellen', q: '-- Hier legt ihr die Tabellen an.\n' }, { n: 'Daten', q: '-- Hier fügt ihr Beispieldaten ein.\n' }, { n: 'Abfragen', q: '-- Hier stehen eure Abfragen, getrennt durch Strichpunkte.\n' }, { n: 'Knoepfe', q: KNOPF }], start: '',
       vorschlag: ['Idee festlegen', 'Klassendiagramm zeichnen'] }
   };
+  // Python: Texte und Testfälle der Programme übertragen. Aus „gehe(int richtung)“ wird „gehe(richtung)“
+  if (PG.py) for (const z of Object.values(S)) if (z.art === 'java') {
+    const t = x => PG.text(x.replace(/\b(?:int|double|boolean|String|Pokemon|Gegenstand|Ort|Vorstellung) (?=[a-zäöü]\w*[,)])/g, '')); z.kurz = z.kurz.replace(/Java/g, 'Python'); z.start = PG.q(z.start);
+    for (const a of z.anf) { a.t = t(a.t); for (const x of a.tests || []) { x.code = PG.q(x.code); x.soll = x.soll.replace(/^(true|false|null)$/gm, y => PG.text(y)); } }
+  }
   // Neues Projekt aus einem Szenario. alt: {Pokemon, Typen} aus einer Arena-Datei
   function neu(id, P, alt) { const z = S[id], s = P.leer(z.art); s.szenario = id; s.titel = z.titel; s.start = z.start; s.anf = z.anf.map(a => ({ id: a.id, t: a.t, art: a.art, plan: a.art === 'pflicht' })); s.dateien = z.dateien.map(d => ({ id: P.neueId(), n: d.n, q: alt && alt[d.n] || d.q, wer: -1 })); s.aufgaben = z.vorschlag.map(t => ({ id: P.neueId(), t, wer: -1, block: 1, st: 'offen', anf: '', datei: '' })); if (z.art === 'java' && s.dateien.length) P.modellAus(s); return s; }
   (G.LernLab = G.LernLab || {}).szenarien = S; G.LernLab.szenarioNeu = neu; if (typeof module !== 'undefined') module.exports = { S, neu };

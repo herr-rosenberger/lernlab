@@ -3,13 +3,14 @@
  "fach": "Informatik",
  "lehrplanBezug": "Objekte zu Klassen abstrahieren, Klassen und Objekte grafisch darstellen, Attribute und Methoden, Zustandsänderung",
  "lehrplanThema": "Inf9 3 Objektorientierte Modellierung und Programmierung",
- "kurzbeschreibung": "Klassen entwerfen, Objekte erzeugen und Methoden aufrufen. Klassenkarte, Objektkarte und Java-Quelltext entstehen nebeneinander.",
+ "kurzbeschreibung": "Klassen entwerfen, Objekte erzeugen und Methoden aufrufen. Klassenkarte, Objektkarte und Quelltext in Java oder Python entstehen nebeneinander.",
  "tags": [
   "Klasse",
   "Objekt",
   "Attribut",
   "Methode",
-  "Java"
+  "Java",
+  "Python"
  ],
  "dauerMin": 35
 }
