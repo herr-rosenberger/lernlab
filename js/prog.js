@@ -1,4 +1,4 @@
-// Wahl der Programmiersprache auf allen Programmier-Seiten (Informatik 9 und 10). Java ist die Voreinstellung, Python kommt über ?sprache=python in der Adresse.
+// Wahl der Programmiersprache auf allen Programmier-Seiten (Informatik 9 bis 11). Java ist die Voreinstellung, Python kommt über ?sprache=python in der Adresse.
 // Es wird nichts im Browser gespeichert: Beim Wechsel lädt die Seite neu, der geteilte Link und der QR-Code enthalten die Sprache.
 // LernLab.prog: .py (true bei Python) · .name · .J (Sprachbaustein: js/java.js oder js/python.js) · .q(java, opt) Quelltext in der gewählten Sprache · .w(java, python) wählt einen Text · .html(text, opt) überträgt <code>…</code>
 //   · .auf(liste) dasselbe für Forschungsaufträge, py: {…} ersetzt einzelne Angaben · data-java an einem Element der Seite: <code>…</code> darin wird übertragen
@@ -23,7 +23,7 @@
   // ---------- Umschalter und Links ----------
   document.documentElement.dataset.prog = P.akt; let offen = false; document.addEventListener('input', e => { if (e.target.closest('textarea, #quiz')) offen = true; });
   const ziel = s => { const u = new URL(location.href); if (s === 'python') u.searchParams.set('sprache', 'python'); else u.searchParams.delete('sprache'); return u.href; };
-  const APPS = /\/(simulationen\/(9\/(variablen-labor|algorithmen-labor|klassen-werkstatt|vererbungs-labor)|10\/(feld-labor|objekt-labor))|lernapps\/(9\/(programmieren-ueben|monster-arena)|10\/(objekte-verbinden|felder-und-objekte-ueben|arena-liga|projektwerkstatt|testfaelle-finden)))\/(index\.html)?$/;
+  const APPS = /\/(simulationen\/(9\/(variablen-labor|algorithmen-labor|klassen-werkstatt|vererbungs-labor)|10\/(feld-labor|objekt-labor))|lernapps\/(9\/(programmieren-ueben|monster-arena)|10\/(objekte-verbinden|felder-und-objekte-ueben|arena-liga|projektwerkstatt|testfaelle-finden)|11\/(routenplaner|graphen-ueben)))\/(index\.html)?$/;
   const kopf = document.querySelector('.app-head'); if (kopf) {
     const d = document.createElement('div'); d.className = 'sprachwahl'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Programmiersprache'); d.innerHTML = ['java', 'python'].map(s => `<a href="${ziel(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}" data-sprache="${s}"${s === P.akt ? ' aria-current="true"' : ''}>${s === 'java' ? 'Java' : 'Python'}</a>`).join(''); kopf.append(d);
     d.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; if (a.dataset.sprache === P.akt) return e.preventDefault(); a.href = ziel(a.dataset.sprache); if (e.ctrlKey || e.metaKey || e.shiftKey) return; const f = P.vorWechsel ? P.vorWechsel() : offen ? 'Beim Wechsel der Programmiersprache beginnt die Seite neu. Deine Eingaben gehen dabei verloren. Trotzdem wechseln?' : ''; if (f && !confirm(f)) return e.preventDefault(); P.wechselt = true; });

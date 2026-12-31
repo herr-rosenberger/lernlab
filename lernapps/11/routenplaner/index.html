@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projekt Routenplaner – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Projekt Routenplaner</h1>
+    <p>Reise durch eine Pokémon-Region: Programmiere die Breitensuche und finde heraus, welche Orte erreichbar sind, wo das nächste Pokémon-Center liegt und welcher Weg die wenigsten Etappen hat. Lehrplanbezug: Datenstruktur Graph mit Adjazenzmatrix, Breitensuche implementieren und anpassen.</p>
+  </div>
+  <section class="panel" aria-label="Projekt">
+    <div class="ma-kopf"><div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="bauen">1 Programmieren</button><button type="button" data-tab="planer">2 Routenplaner</button><button type="button" data-tab="karte">3 Meine Karte</button></div>
+      <div class="ma-datei"><button class="btn ghost kl" type="button" id="sichern">Projekt speichern</button><button class="btn ghost kl" type="button" id="laden">Projekt laden</button><input class="visually-hidden" id="lade" type="file" accept=".json,application/json" tabindex="-1" aria-label="Projektdatei wählen"></div></div>
+    <p class="muted" id="hinweis" aria-live="polite">Speichere dein Projekt vor dem Schließen als Datei. Im Browser wird nichts gespeichert.</p>
+    <div data-bereich="bauen">
+      <div class="gr-um"><div class="seg" id="umfang" role="group" aria-label="Umfang wählen"><button type="button" data-w="alles">Alles selbst programmieren</button><button type="button" data-w="suche">Nur die Breitensuche</button></div><p class="muted" id="umfangText" aria-live="polite"></p></div>
+      <div class="ma-et" id="etappen" role="group" aria-label="Etappe wählen"></div>
+      <h2 id="titel" tabindex="-1"></h2>
+      <div class="al-zwei"><div>
+        <div id="auftrag"></div>
+        <div class="seg" id="dateien" role="group" aria-label="Datei wählen"></div>
+        <label class="visually-hidden" for="code">Quelltext</label><textarea id="code" rows="20"></textarea>
+        <div class="aktionen"><button class="btn" type="button" id="testen">Testen</button><button class="btn ghost kl" type="button" id="tipp">Tipp</button><button class="btn ghost kl" type="button" id="loesen">Musterlösung einsetzen</button><button class="btn ghost kl" type="button" id="zurueck" hidden>Rückgängig</button></div>
+        <div id="meld" aria-live="polite"></div>
+      </div><div>
+        <details id="kkbox"><summary><b>Klassenkarte von Graph</b></summary><div id="kk"></div></details>
+        <h2>Probelauf</h2><div id="probe"></div>
+      </div></div>
+    </div>
+    <div data-bereich="planer" hidden><div id="planer"></div></div>
+    <div data-bereich="karte" hidden><h2>Meine Karte</h2><p>Zeichne deine eigene Region, dein Dorf oder ein Busnetz. Das Gewicht einer Straße ist die Fahrzeit in Minuten. Danach rechnet dein Programm mit dieser Karte.</p><div class="aktionen"><button class="btn ghost kl" type="button" id="kvor">Pokémon-Region als Vorlage</button><button class="btn ghost kl" type="button" id="kneu">Neue Karte</button></div><div id="zeichnen"></div><button class="btn" type="button" id="kplan">Im Routenplaner benutzen</button></div>
+  </section>
+  <section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Ideen zum Weiterbauen</summary><ul><li>eine Methode, die nur Orte ausgibt, die höchstens zwei Etappen entfernt sind</li><li>eine Methode, die prüft, ob der Graph zusammenhängend ist</li><li>Einbahnstraßen: eine Methode <code>neuerPfeil</code> in der Klasse <code>Graph</code></li><li>eine Suche nach dem Center mit der kürzesten Fahrzeit</li></ul></details>
+    <details><summary>Für Lehrkräfte</summary><p><strong>Zwei Umfänge.</strong> „Alles selbst programmieren“ beginnt mit der Klasse <code>Graph</code> (Knoten, Adjazenzmatrix, Kanten) und führt dann zur Breitensuche. Bei „Nur die Breitensuche“ ist <code>Graph</code> fertig vorgegeben. Die Schüler sehen die Klassenkarte und programmieren nur die Klasse <code>Suche</code>. Diese Fassung kannst du direkt verteilen: <a href="?weg=breitensuche" id="wegLink">Link zu „Nur die Breitensuche“</a>. Auch „Link zeigen“ oben auf der Seite enthält immer die gerade gewählte Fassung. Ein Wechsel ist jederzeit möglich, der eigene Quelltext bleibt erhalten.</p><p>Der Lehrplan verlangt, die Datenstruktur Graph und die Breitensuche zu implementieren und die Suche an neue Aufgaben anzupassen. Die beiden Zusatzaufgaben gehen darüber hinaus. Den Dijkstra-Algorithmus müssen die Schüler nur anwenden können, das üben sie im <a href="../../../simulationen/11/wege-labor/">Wege-Labor</a>.</p><p>Die Warteschlange ist ein Feld mit den Stellen <code>vorne</code> und <code>hinten</code>. Jeder Knoten wird höchstens einmal eingereiht, deshalb reicht ein Platz je Knoten. <span data-spr="java">Die Sprache ist vereinfachtes Java ohne <code>break</code> und <code>ArrayList</code>.</span><span data-spr="python">Die Sprache ist vereinfachtes Python. Die Felder sind Listen mit fester Länge.</span> Die Prüfung verlangt nur das beschriebene Verhalten, eigene Methoden sind erlaubt.</p><p>Alle Orte sind erfunden. Zum Vorbereiten eignet sich die <a href="../../../simulationen/11/graphen-werkstatt/">Graphen-Werkstatt</a>.</p></details>
+    <details><summary>Rechte</summary><p>Pokémon ist eine Marke von Nintendo. Dies ist ein inoffizielles Unterrichtsprojekt ohne Verbindung zu Nintendo oder The Pokémon Company.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/java.js"></script>
+  <script src="../../../js/python.js"></script>
+  <script src="../../../js/nach-python.js"></script>
+  <script src="../../../js/prog.js"></script>
+  <script src="../../../js/vorschlag.js"></script>
+  <script src="../../../js/vorschlag-python.js"></script>
+  <script src="../../../js/codefeld.js"></script>
+  <script src="../../../js/graph.js"></script>
+  <script src="../../../js/graph-editor.js"></script>
+  <script src="etappen.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

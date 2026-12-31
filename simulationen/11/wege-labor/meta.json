@@ -1,0 +1,17 @@
+{
+ "titel": "Wege-Labor",
+ "fach": "Informatik",
+ "lehrplanBezug": "Breitensuche erläutern, formulieren und anwenden, Dijkstra-Algorithmus analysieren und anwenden",
+ "lehrplanThema": "Inf11 1 Graphen",
+ "kurzbeschreibung": "Breitensuche und Dijkstra-Algorithmus Schritt für Schritt: zuschauen, selbst durchführen, vergleichen und beim Navi wiederfinden.",
+ "tags": [
+  "Breitensuche",
+  "Dijkstra",
+  "Warteschlange",
+  "kürzester Weg",
+  "Graph",
+  "Navi",
+  "Algorithmus"
+ ],
+ "dauerMin": 90
+}

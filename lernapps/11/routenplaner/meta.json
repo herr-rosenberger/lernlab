@@ -1,0 +1,18 @@
+{
+ "titel": "Projekt Routenplaner",
+ "fach": "Informatik",
+ "lehrplanBezug": "Datenstruktur Graph mit Adjazenzmatrix implementieren, Breitensuche implementieren und anpassen",
+ "lehrplanThema": "Inf11 1 Graphen",
+ "kurzbeschreibung": "Programmierprojekt in einer Pokémon-Region: Klasse Graph, Breitensuche und Varianten. Auch nur mit der Breitensuche möglich.",
+ "tags": [
+  "Java",
+  "Python",
+  "Graph",
+  "Adjazenzmatrix",
+  "Breitensuche",
+  "Dijkstra",
+  "Projekt",
+  "Pokémon"
+ ],
+ "dauerMin": 200
+}

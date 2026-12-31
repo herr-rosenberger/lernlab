@@ -1,0 +1,18 @@
+{
+ "titel": "Graphen üben",
+ "fach": "Informatik",
+ "lehrplanBezug": "Graphen klassifizieren und mit Adjazenzmatrix darstellen, Breitensuche und Dijkstra-Algorithmus anwenden",
+ "lehrplanThema": "Inf11 1 Graphen",
+ "kurzbeschreibung": "Aufgaben zu Graphen, Adjazenzmatrix, Breitensuche und Dijkstra-Algorithmus. Eigene Methoden werden automatisch getestet.",
+ "tags": [
+  "Graph",
+  "Adjazenzmatrix",
+  "Breitensuche",
+  "Dijkstra",
+  "Zyklus",
+  "Zusammenhang",
+  "Java",
+  "Python"
+ ],
+ "dauerMin": 60
+}

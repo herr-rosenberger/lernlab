@@ -1,0 +1,233 @@
+{
+ "runde": 8,
+ "generator": {
+  "skript": "generator.js",
+  "anteil": 0.85
+ },
+ "aufgaben": [
+  {
+   "id": "f1",
+   "typ": "auswahl",
+   "frage": "In einem gerichteten Graphen führt von jedem Knoten ein Pfad zu jedem anderen Knoten. Wie heißt diese Eigenschaft?",
+   "optionen": [
+    "stark zusammenhängend",
+    "schwach zusammenhängend",
+    "zyklenfrei",
+    "gewichtet"
+   ],
+   "richtig": 0,
+   "hinweis": "Es kommt auf die Richtung der Kanten an.",
+   "erklaerung": "Stark zusammenhängend heißt: Man kommt von überall nach überall, wenn man den Pfeilen folgt.",
+   "optionHinweise": [
+    "",
+    "Schwach zusammenhängend heißt nur: Ohne die Pfeilrichtungen hängt alles zusammen.",
+    "In so einem Graphen gibt es sogar immer einen Zyklus.",
+    "Gewichte sind Zahlen an den Kanten."
+   ]
+  },
+  {
+   "id": "f2",
+   "typ": "auswahl",
+   "frage": "Woran erkennt man an der Adjazenzmatrix, dass ein Graph ungerichtet ist?",
+   "optionen": [
+    "Sie ist symmetrisch zur Diagonalen.",
+    "Auf der Diagonalen stehen nur Nullen.",
+    "Sie enthält nur 0 und 1.",
+    "Sie hat gleich viele Zeilen und Spalten."
+   ],
+   "richtig": 0,
+   "hinweis": "Jede Kante gilt in beide Richtungen.",
+   "erklaerung": "Die Kante zwischen i und j steht in Zeile i, Spalte j und in Zeile j, Spalte i. Beide Werte sind gleich.",
+   "optionHinweise": [
+    "",
+    "Das heißt nur: Kein Knoten ist mit sich selbst verbunden.",
+    "Das heißt nur: Der Graph ist nicht gewichtet.",
+    "Das gilt für jede Adjazenzmatrix."
+   ]
+  },
+  {
+   "id": "f3",
+   "typ": "auswahl",
+   "frage": "Warum markiert die Breitensuche einen Knoten schon beim Einreihen als besucht und nicht erst beim Entnehmen?",
+   "optionen": [
+    "Sonst könnte er mehrmals in der Warteschlange stehen.",
+    "Sonst würde er nie ausgegeben.",
+    "Sonst wäre die Warteschlange sofort leer."
+   ],
+   "richtig": 0,
+   "hinweis": "Was passiert, wenn zwei Knoten denselben Nachbarn haben?",
+   "erklaerung": "Zwei Knoten können denselben Nachbarn haben. Ohne die Markierung würde er von beiden eingereiht.",
+   "optionHinweise": [
+    "",
+    "Ausgegeben würde er, sogar mehrmals.",
+    "Die Schlange würde eher länger als kürzer."
+   ]
+  },
+  {
+   "id": "g1",
+   "typ": "auswahl",
+   "graph": {
+    "knoten": "A 50 110, B 170 40, C 170 190, D 310 110, E 430 110",
+    "kanten": "A>B, B>C, C>A, B>D, C>D, D>E",
+    "gerichtet": true
+   },
+   "pruef": {
+    "was": "zusammen",
+    "ist": "schwach"
+   },
+   "frage": "Welche Aussage trifft auf diesen Graphen zu?",
+   "optionen": [
+    "Er ist stark zusammenhängend.",
+    "Er ist schwach, aber nicht stark zusammenhängend.",
+    "Er ist nicht zusammenhängend."
+   ],
+   "richtig": 1,
+   "hinweis": "Kommst du von E zu einem anderen Knoten?",
+   "erklaerung": "Von E führt keine Kante weg. Ohne die Pfeilrichtungen sind aber alle Knoten verbunden.",
+   "optionHinweise": [
+    "Von E führt kein Pfad zu A.",
+    "",
+    "Ohne die Pfeilrichtungen sind alle Knoten miteinander verbunden."
+   ]
+  },
+  {
+   "id": "g2",
+   "typ": "text",
+   "graph": {
+    "knoten": "A 50 110, B 170 40, C 170 190, D 310 110, E 430 110",
+    "kanten": "A>B, B>C, C>A, B>D, C>D, D>E",
+    "gerichtet": true
+   },
+   "pruef": {
+    "was": "bfs",
+    "s": 2
+   },
+   "frage": "In welcher Reihenfolge besucht die Breitensuche die Knoten? Start ist C. Nachbarn gehst du in alphabetischer Reihenfolge durch.",
+   "richtig": [
+    "C, A, D, B, E",
+    "C A D B E",
+    "CADBE",
+    "C,A,D,B,E",
+    "C-A-D-B-E",
+    "C - A - D - B - E",
+    "C; A; D; B; E"
+   ],
+   "hinweis": "Führe die Warteschlange auf Papier.",
+   "erklaerung": "Zuerst kommt C. Danach folgen seine Nachbarn A und D, dann B (von A aus) und E (von D aus)."
+  },
+  {
+   "id": "g3",
+   "typ": "zahl",
+   "matrix": {
+    "knoten": "A 50 115, B 180 40, C 180 190, D 330 40, E 330 190",
+    "kanten": "A-B 6, A-C 2, B-C 3, B-D 4, C-E 9, D-E 1",
+    "gewichtet": true
+   },
+   "pruef": {
+    "was": "raus",
+    "a": 1
+   },
+   "frage": "Wie viele Kanten gehen von Knoten B aus?",
+   "richtig": 3,
+   "toleranz": 0.001,
+   "hinweis": "Sieh dir die Zeile B an.",
+   "erklaerung": "In Zeile B stehen drei Werte ungleich 0.",
+   "diagnosen": [
+    {
+     "wert": 13,
+     "text": "Du sollst die Kanten zählen, nicht die Gewichte addieren."
+    },
+    {
+     "wert": 2,
+     "text": "Eine 0 bedeutet: keine Kante."
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "typ": "zahl",
+   "graph": {
+    "knoten": "A 50 115, B 180 40, C 180 190, D 330 40, E 330 190",
+    "kanten": "A-B 6, A-C 2, B-C 3, B-D 4, C-E 9, D-E 1",
+    "gewichtet": true
+   },
+   "pruef": {
+    "was": "entfernung",
+    "z": 4
+   },
+   "frage": "Bestimme mit dem Dijkstra-Algorithmus: Wie lang ist der kürzeste Weg von A nach E?",
+   "richtig": 10,
+   "toleranz": 0.001,
+   "hinweis": "Lege eine Tabelle an. Fertig wird immer der Knoten mit der kleinsten vorläufigen Entfernung.",
+   "erklaerung": "Der Weg A – C – B – D – E hat die Länge 2 + 3 + 4 + 1 = 10.",
+   "diagnosen": [
+    {
+     "wert": 11,
+     "text": "Das ist der Weg A – C – E oder A – B – D – E. Es geht kürzer."
+    }
+   ]
+  },
+  {
+   "id": "g5",
+   "typ": "text",
+   "graph": {
+    "knoten": "A 50 115, B 180 40, C 180 190, D 330 40, E 330 190",
+    "kanten": "A-B 6, A-C 2, B-C 3, B-D 4, C-E 9, D-E 1",
+    "gewichtet": true
+   },
+   "pruef": {
+    "was": "weg",
+    "z": 4
+   },
+   "frage": "Welche Knoten liegen der Reihe nach auf dem kürzesten Weg von A nach E, mit Start und Ziel?",
+   "richtig": [
+    "A, C, B, D, E",
+    "A C B D E",
+    "ACBDE",
+    "A,C,B,D,E",
+    "A-C-B-D-E",
+    "A - C - B - D - E",
+    "A; C; B; D; E"
+   ],
+   "hinweis": "Lies die Vorgänger vom Ziel aus rückwärts.",
+   "erklaerung": "Vorgänger von E ist D, von D ist B, von B ist C und von C ist A."
+  },
+  {
+   "id": "f4",
+   "typ": "auswahl",
+   "frage": "Ein Navi zeigt eine Route durch ein Wohngebiet an, weil sie eine Minute schneller ist. Welche Aussage trifft zu?",
+   "optionen": [
+    "Der Algorithmus arbeitet richtig, aber die Gewichte berücksichtigen nur die Zeit.",
+    "Der Algorithmus enthält einen Fehler.",
+    "Der Algorithmus hat selbst entschieden, dass Zeit wichtiger ist als Ruhe."
+   ],
+   "richtig": 0,
+   "hinweis": "Wer legt fest, welche Zahlen an den Kanten stehen?",
+   "erklaerung": "Was als beste Route gilt, legen Menschen über die Gewichte fest. Der Algorithmus rechnet nur damit.",
+   "optionHinweise": [
+    "",
+    "Er hat den Weg mit der kleinsten Summe gefunden. Genau das ist seine Aufgabe.",
+    "Diese Entscheidung treffen die Entwickler, wenn sie die Gewichte wählen."
+   ]
+  },
+  {
+   "id": "f5",
+   "typ": "zahl",
+   "frage": "Ein ungerichteter Graph hat 5 Knoten. Jeder ist mit jedem anderen verbunden. Wie viele Kanten hat er?",
+   "richtig": 10,
+   "toleranz": 0.001,
+   "hinweis": "Zähle keine Kante doppelt.",
+   "erklaerung": "Jeder der 5 Knoten hat 4 Nachbarn, das sind 20 Kantenenden. Jede Kante hat zwei Enden, also sind es 10 Kanten.",
+   "diagnosen": [
+    {
+     "wert": 20,
+     "text": "So zählst du jede Kante doppelt."
+    },
+    {
+     "wert": 25,
+     "text": "Kein Knoten ist mit sich selbst verbunden, und jede Kante zählt nur einmal."
+    }
+   ]
+  }
+ ]
+}

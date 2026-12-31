@@ -80,6 +80,23 @@ const pruefeJava = (w, t) => {
   } catch (e) { err(w, 'Quelltext: ' + e.message); }
 };
 
+// Graphen (Informatik 11): Aufgaben mit pruef: {was, …} werden mit eigenen, anderen Verfahren als in js/graph.js nachgerechnet (Warshall, Floyd, Mengen statt Warteschlange).
+const graphX = require_('../js/graph.js');
+const huelle = m => { const h = m.map(z => z.map(g => g > 0)), n = m.length; for (let k = 0; k < n; k++) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) h[i][j] = h[i][j] || h[i][k] && h[k][j]; return h; };
+const floyd = m => { const n = m.length, d = m.map((z, i) => z.map((g, j) => i === j ? 0 : g || Infinity)); for (let k = 0; k < n; k++) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) d[i][j] = Math.min(d[i][j], d[i][k] + d[k][j]); return d; };
+const zusammenhang = m => { const n = m.length, h = huelle(m), u = huelle(m.map((z, i) => z.map((g, j) => g || m[j][i]))), alle = M => M.every((z, i) => z.every((x, j) => i === j || x)); return n < 2 || alle(h) ? 'stark' : alle(u) ? 'schwach' : 'nicht'; };
+const hatZyklus = G => { const m = G.m, n = m.length; if (G.gerichtet) return huelle(m).some((z, i) => z[i]); const h = huelle(m), teile = new Set(m.map((_, i) => m.findIndex((_, j) => i === j || h[i][j]))).size; return m.flat().filter(Boolean).length / 2 > n - teile; };
+// Reihenfolge der Breitensuche und Inhalt der Schlange nach jedem Entnehmen
+const breite = (m, s) => { let q = [s]; const da = new Set(q), l = [], schlange = [[s]]; while (q.length) { const [k, ...r] = q, neu = m[k].flatMap((g, i) => g && !da.has(i) ? [i] : []); neu.forEach(i => da.add(i)); l.push(k); q = [...r, ...neu]; schlange.push(q); } return { l, schlange }; };
+const pruefeGraph = (w, t) => {
+  const P = t.pruef; let G = t.graph || t.matrix; if (!G) return; if (!G.k) { try { G = graphX.aus(G.knoten, G.kanten, G); } catch (e) { return err(w, 'Graph: ' + e.message); } } if (!P) return err(w, 'Aufgabe mit Graph braucht pruef'); const m = G.m, n = m.length, N = i => G.k[i].n, gr = z => z.filter(Boolean).length; if (!G.gerichtet && m.some((z, i) => z.some((g, j) => g !== m[j][i]))) err(w, 'Matrix nicht symmetrisch'); if (/NaN|undefined/.test(graphX.svg(G))) err(w, 'Zeichnung fehlerhaft');
+  if (P.was === 'zusammen' || P.was === 'zyklus') { const ist = P.was === 'zyklus' ? hatZyklus(G) : zusammenhang(m), o = t.optionen[t.richtig], rund = s => { const l = s.split(' ist ')[0].split(' – ').map(n => G.k.findIndex(k => k.n === n)); return l.length > 3 - (G.gerichtet ? 1 : 0) && l[0] === l[l.length - 1] && l.slice(1).every((x, i) => m[l[i]][x]); }; if (P.was === 'zyklus' && t.optionen.some((s, i) => s.includes(' – ') && rund(s) !== (i === t.richtig))) err(w, 'Angegebener Zyklus falsch: ' + t.optionen.join(' | ')); if (ist !== P.ist || !(P.was === 'zyklus' ? ist === o.includes(' – ') : o.startsWith({ stark: 'Er ist stark', schwach: 'Er ist schwach', nicht: 'Er ist nicht' }[ist]))) err(w, `Eigenschaft falsch: ${ist} statt ${P.ist}`); return; }
+  const d = floyd(m), fertig = d[0].map((x, i) => i).sort((a, b) => d[0][a] - d[0][b] || a - b), B = P.s === undefined ? null : breite(m, P.s), eint = () => Math.min(...fertig.slice(0, P.k).map(a => d[0][a] + (m[a][P.i] || Infinity)));
+  const soll = { kante: () => m[P.a][P.b], raus: () => gr(m[P.a]), kanten: () => gr(m.flat()) / (G.gerichtet ? 1 : 2), zeile: () => m[P.a].join(' '), nachbarn: () => m[P.a].flatMap((g, i) => g ? [N(i)] : []).join(', '), bfs: () => B.l.map(N).join(', '), schlange: () => B.schlange[P.k].map(N).join(', '), etappen: () => floyd(m.map(z => z.map(g => g ? 1 : 0)))[P.s][P.z], naechster: () => N(fertig[P.k]), eintrag: eint, zweiter: () => N(fertig[1]), entfernung: () => d[0][P.z],
+    weg: () => { const l = []; const lauf = (w, s) => { const k = w[w.length - 1]; if (k === P.z) { if (s === d[0][P.z]) l.push(w); return; } m[k].forEach((g, i) => { if (g && !w.includes(i)) lauf([...w, i], s + g); }); }; lauf([0], 0); return l.length === 1 ? l[0].map(N).join(', ') : `${l.length} kürzeste Wege`; } }[P.was]();
+  const ist = t.typ === 'auswahl' ? t.optionen[t.richtig] : t.typ === 'text' ? t.richtig[0] : t.richtig; if (ist !== soll) err(w, `Gegenprobe (${P.was}): ${soll} statt ${ist}`); if (t.optionen && new Set(t.optionen).size < t.optionen.length) err(w, 'gleiche Antworten');
+};
+
 // SQL: Abfragen laufen mit js/sql.js. modell: {sql, zeig: 'zelle' | 'zeilen' | 'spalten'} (Antwort ist der einzige Wert bzw. die Anzahl), {sql, fehler: true} (muss abgelehnt werden),
 // {wie: Abfrage, name?} bei Auswahl aus Abfragen (nur die richtige Option liefert dasselbe) oder {begriff: true} (Fachwissen, keine Abfrage). Typ "sql": Beispiellösung besteht, "falsch" fällt durch.
 const sql = require_('../js/sql.js'), sqlDaten = require_('../js/sql-daten.js');
@@ -252,6 +269,30 @@ const pruefeSql = (w, t) => {
     const k = Z.kampf, neu = K.ETAPPEN.filter(e => e.teil === 'kampf' && e.art === 'blatt').flatMap(e => Object.entries(e.ziele)), f = { E: neu.find(x => x[0] === 'E6')[1], F: neu.find(x => x[0] === 'F6')[1], G: neu.find(x => x[0] === 'G6')[1] };
     for (const g of P) for (const x of K.vergleiche(k, g, f)) { let kp = g.kp, n = 0; const nimm = s => { kp = Math.max(0, kp - (g.typ === 'Wasser' ? s - Math.floor(s / 4) : s)); }; while (kp > 0 && n < 999) { nimm(Math.floor(x.p.angriff / 5)); if (x.p.typ === 'Feuer') nimm(3); n++; } if (n !== x.runden) err(o, `${x.p.name} gegen ${g.name}: ${x.runden} statt ${n} Runden`); } }
 }
+// Informatik 11, Graphen: Felder mit zwei Indizes in js/java.js, js/graph.js, Graphen-Werkstatt, Wege-Labor und Projekt Routenplaner
+{
+  const X = graphX, lauf = q => java.fuehreAus(java.uebersetze(q)).ausgabe.trim(), w = 'js/java.js';
+  for (const [q, soll] of [['int[][] m = new int[2][3]; m[1][2] = 5; System.out.println(m.length + " " + m[0].length + " " + m[1][2] + " " + m[0][0]);', '2 3 5 0'], ['int[][] m = {{1, 2}, {3, 4}}; int s = 0; for (int i = 0; i < m.length; i++) { for (int j = 0; j < m[i].length; j++) { s = s + m[i][j]; } } System.out.println(s);', '10'], ['int[][] m = {{1, 2}, {3, 4}}; int[] z = m[1]; z[0] = 9; System.out.println(m[1][0]);', '9']]) { let r; try { r = lauf(q); } catch (e) { r = e.message; } if (r !== soll) err(w, `${q} liefert ${r} statt ${soll}`); }
+  for (const [q, m] of [['int[][] m = new int[2][2]; m[2][0] = 1;', /Index 2/], ['int[][] m = new int[2][2]; m[0][2] = 1;', /Index 2/], ['int[][] m = new int[2][2]; m[0] = 1;', /./], ['int[][][] m = new int[2][2][2];', /zwei Indizes/]]) { let e = null; try { lauf(q); } catch (x) { e = x; } if (!e || !m.test(e.message)) err(w, `${q}: Fehlermeldung passt nicht (${e && e.message})`); }
+  // js/graph.js gegen die eigenen Verfahren oben
+  const wg = 'js/graph.js'; for (let r = 0; r < 400; r++) {
+    const G = X.zufall({ n: 4 + r % 5, gerichtet: r % 2 > 0, gewichtet: true, dichte: Math.random(), zusammen: r % 3 > 0 }), n = G.k.length, s = r % n, d = floyd(G.m), B = X.breitensuche(G, s), b = B[B.length - 1], S = X.dijkstra(G, s), e = S[S.length - 1], stufen = floyd(G.m.map(z => z.map(g => g ? 1 : 0))), oo = x => x === Infinity ? null : x, Z = X.zusammen(G);
+    if (b.schlange.join() !== breite(G.m, s).l.join() || b.ent.some((x, i) => x !== oo(stufen[s][i]))) err(wg, 'Breitensuche falsch'); if (e.d.some((x, i) => x !== oo(d[s][i]))) err(wg, 'Dijkstra falsch'); if ((Z.stark ? 'stark' : Z.schwach ? 'schwach' : 'nicht') !== zusammenhang(G.m)) err(wg, 'Zusammenhang falsch'); if (!!X.zyklus(G) !== hatZyklus(G)) err(wg, 'Zyklus falsch');
+  }
+  const ww = 'simulationen/11/graphen-werkstatt', W = require_('../' + ww + '/daten.js'); for (const b of W.BEISPIELE) if (b.G.k.length > 1 && (b.zh && b.zh !== zusammenhang(b.G.m).replace('nicht', 'nein') || b.zy !== undefined && b.zy !== hatZyklus(b.G))) err(ww, `${b.t}: Eigenschaft falsch`);
+  for (const f of W.FAELLE) { if (W.vergleiche(f.G, f.G).length) err(ww, `${f.t}: Lösung wird nicht anerkannt`); const leer = { ...f.G, m: X.leer(f.G.k.length) }; if (!W.vergleiche(leer, f.G).length) err(ww, `${f.t}: leerer Graph wird anerkannt`); }
+  // Wege-Labor: Aussagen im Text und in Auftrag 5
+  { const o = 'simulationen/11/wege-labor', L = require_('../' + o + '/daten.js'), orte = r => r.weg.map(i => r.G.k[i].n).join('-'); if (orte(L.navi('zeit', 0, false)) !== 'Zuhause-Auffahrt-Abfahrt-Büro' || orte(L.navi('zeit', 2, false)) !== 'Zuhause-Siedlung-Schule-Büro' || L.navi('zeit', 2, true).summe.wohn || orte(L.navi('km', 0, false)) === orte(L.navi('wh', 0, false))) err(o, 'Navi: Routen passen nicht zum Text');
+    for (const z of ['zeit', 'km', 'wh']) for (const st of [0, 1, 2]) { const r = L.navi(z, st, false), d = floyd(r.G.m); if (r.summe[z] !== d[r.weg[0]][r.weg[r.weg.length - 1]]) err(o, 'Navi: nicht der kürzeste Weg'); } const S = X.dijkstra(L.DIJ, 0); if (!S.some(s => s.proben.some(p => p.besser && p.alt !== null)) || X.pfad(L.DIJ, 0, 3).join() === X.weg(S[S.length - 1].vor, 3).join()) err(o, 'Startgraph zeigt keine Verbesserung'); }
+  // Projekt Routenplaner in beiden Umfängen
+  const o = 'lernapps/11/routenplaner', A = require_('../' + o + '/etappen.js'); try {
+    let voll = null; for (const nurSuche of [false, true]) { let d = { ...A.VORLAGE, ...(nurSuche ? { Graph: A.FERTIG } : {}) }; A.ETAPPEN.forEach((e, i) => { if (nurSuche && i < 2) return; if (A.pruefe(i, d).ok) err(o, `Etappe ${i + 1} ist ohne Lösung schon bestanden`); d = A.loese(i, d); if (nurSuche && d.Graph !== A.FERTIG) err(o, 'Graph wird verändert'); for (let k = nurSuche ? 2 : 0; k <= i; k++) if (!A.pruefe(k, d).ok) err(o, `Etappe ${k + 1} fällt nach der Lösung von ${i + 1} durch`);
+      if (!nurSuche) { for (const [f, a, b] of e.falsch) { const m = { Graph: A.FERTIG, ...d, [f]: b }; if (a === b || A.pruefe(i, m).ok) err(o, `Etappe ${i + 1}: Fehler wird nicht erkannt: ${b.slice(0, 80)}`); if (!A.pruefe(i, { ...m, [f]: a }).ok) err(o, `Etappe ${i + 1}: Fehlerbeispiel passt nicht`); } if (!A.pruefe(i, A.loese(i, A.VORLAGE)).ok) err(o, `Einstieg bei Etappe ${i + 1} klappt nicht`); } }); voll = d; }
+    // Klassenkarte und Quelltext von Graph stimmen überein, die Klasse Suche greift nur auf Methoden der Karte zu
+    const Kg = java.uebersetze(A.FERTIG).klassen.Graph; if (A.KLASSE.meth.map(m => m.n).sort().join() !== Kg.meth.map(m => m.n).sort().join()) err(o, 'Klassenkarte und Klasse Graph passen nicht zusammen'); for (const m of voll.Suche.matchAll(/graph\.(\w+)/g)) if (!A.KLASSE.meth.some(x => x.n === m[1])) err(o, 'Suche benutzt unbekannte Methode ' + m[1]);
+    const q = A.baue(voll).P.quelle; for (let r = 0; r < 25; r++) { const G = r ? X.zufall({ n: 4 + r % 5, gewichtet: true, dichte: Math.random(), zusammen: r % 3 > 0 }) : A.KARTE, n = G.k.length, a = r % n, b = (a + 1 + r % (n - 1)) % n, l = lauf(`${q}\n${A.karteCode(G)}\nSuche s = new Suche(karte);\nSystem.out.println(s.zaehleErreichbare(${a}) + "|" + s.zaehleEtappen(${a}, ${b}) + "|" + s.kuerzesteFahrzeit(${a}, ${b}));\ns.breitensuche(${a});`).split('\n'), oo = x => x === Infinity ? -1 : x, f = breite(G.m, a).l; if (l[0] !== `${f.length}|${oo(floyd(G.m.map(z => z.map(g => g ? 1 : 0)))[a][b])}|${oo(floyd(G.m)[a][b])}` || l.slice(1).join() !== f.map(i => G.k[i].n).join()) err(o, 'Routen weichen von der eigenen Rechnung ab'); }
+  } catch (e) { err(o, 'Prüfung abgebrochen: ' + e.message); }
+}
 // Informatik 10, Objektorientierung: Felder in js/java.js, Vorschläge, Labore und die Fälle aus „Objekte verbinden“
 {
   const lauf = q => java.fuehreAus(java.uebersetze(q)), kl = 'class A { int x; public A(int x) { this.x = x; } public int m() { return x; } }\nclass B extends A { public B(int x) { super(x); } public int m() { return super.m() + 100; } }\n';
@@ -353,7 +394,7 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
     else if (t.typ === 'gerade') { const r = t.richtig; if (!r || ![r.p, r.u].every(v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite))) err(w, '"richtig" braucht p und u mit je drei Zahlen'); else if (r.u.every(c => c === 0)) err(w, 'Richtungsvektor ist der Nullvektor'); if (!t.loesungTeX) err(w, 'loesungTeX fehlt'); }
     else if (t.typ === 'ebene') { const r = t.richtig; if (!r || !Array.isArray(r.n) || r.n.length !== 3 || !r.n.every(Number.isFinite) || !Number.isFinite(r.d) || r.n.every(c => c === 0)) err(w, '"richtig" braucht n (drei Zahlen, nicht alle 0) und d'); if (!t.loesungTeX) err(w, 'loesungTeX fehlt'); }
     else err(w, `Unbekannter typ "${t.typ}"`);
-    pruefeJava(w, t); pruefeSql(w, t); pruefeFormel(w, t);
+    pruefeGraph(w, t); pruefeJava(w, t); pruefeSql(w, t); pruefeFormel(w, t);
     if (t.bild) { if (!t.bildAlt) err(w, 'bildAlt (Alternativtext) fehlt'); if (!existsSync(join(dirname(f), t.bild))) err(w, `Bild fehlt: ${t.bild}`); }
   }
 }
@@ -465,7 +506,7 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
       let t0; try { t0 = g.erzeuge(); } catch (e) { err(f, `Generator "${g.id}" wirft einen Fehler: ${e.message}`); break; }
       if (t0 && t0.typ === 'kette') { if (!t0.kontext || !t0.frage || !Array.isArray(t0.teile) || t0.teile.length < 2 || t0.teile.length > 5 || t0.teile.some(p => p.typ === 'kette')) err(`${f} [${g.id}]`, 'Aufgabenkette: kontext, frage und 2 bis 5 Teilaufgaben nötig'); if (/undefined|NaN|null|Infinity/.test(t0.kontext || '')) err(`${f} [${g.id}]`, 'Kontext enthält undefined/NaN'); for (const m of (t0.kontext || '').matchAll(/\$([^$]+)\$/g)) { try { katex.renderToString(m[1], { throwOnError: true }); } catch (e) { err(`${f} [${g.id}]`, 'Formelfehler im Kontext: ' + m[1].slice(0, 60)); } } }
       for (const t of !t0 ? [null] : t0.typ === 'kette' ? (t0.teile || []).map((p, k) => ({ ...p, kontext: t0.kontext, teil: 'abcdef'[k] })) : [t0]) {
-      if (!t) { leer++; continue; } n++; fragen.add((t.kontext || '') + t.frage + '|' + (t.code || t.struktogramm || t.sql || '') + (t.dfd || t.blatt || t.formel ? JSON.stringify([t.dfd, t.blatt, t.formel]) : '') + '|' + (t.bild || '') + '|' + (t.optionen || []).join('|') + (t.typ === 'schema' ? t.spalten.map(s => s.n).sort().join() : ''));
+      if (!t) { leer++; continue; } n++; fragen.add((t.kontext || '') + t.frage + '|' + (t.code || t.struktogramm || t.sql || '') + (t.graph || t.matrix ? JSON.stringify((t.graph || t.matrix).m) : '') + (t.dfd || t.blatt || t.formel ? JSON.stringify([t.dfd, t.blatt, t.formel]) : '') + '|' + (t.bild || '') + '|' + (t.optionen || []).join('|') + (t.typ === 'schema' ? t.spalten.map(s => s.n).sort().join() : ''));
       const w = `${f} [${g.id}]`, texte = [t.frage, t.erklaerung, t.hinweis || '', ...(t.optionen || []), ...(t.optionHinweise || []), ...(t.diagnosen || []).map(x => x.text)];
       if (!t.frage || !t.erklaerung) err(w, 'frage oder erklaerung fehlt');
       for (const x of texte) { if (/undefined|NaN|null|Infinity/.test(x)) { err(w, 'Text enthält undefined/NaN: ' + x.slice(0, 80)); break; }
@@ -477,7 +518,7 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
         if (soll === null || !(Math.abs(soll * einh - t.richtig) <= Math.max(1e-6, Math.abs(t.richtig) * 5e-4))) err(w, `Gegenprobe mit dem Netzwerk-Löser weicht ab: ${soll} statt ${t.richtig} (${m.art} ${m.id || ''})`);
       }
       if (t.loesungTeX) { try { katex.renderToString(t.loesungTeX, { throwOnError: true }); } catch (e) { err(w, 'Formelfehler in loesungTeX: ' + t.loesungTeX.slice(0, 60)); } }
-      pruefeZahlModell(w, t); pruefeJava(w, t); pruefeSql(w, t); pruefeFormel(w, t);
+      pruefeGraph(w, t); pruefeZahlModell(w, t); pruefeJava(w, t); pruefeSql(w, t); pruefeFormel(w, t);
       if (t.typ === 'zahl' && t.modell && t.modell.f && t.modell.ziel !== undefined) {   // Gesucht ist die obere Grenze: Das Integral bis zur Lösung muss den Zielwert ergeben
         const v = analysis.integral(term.parse(t.modell.f), t.modell.von, t.richtig); if (!(Math.abs(v - t.modell.ziel) <= 1e-6 * (1 + Math.abs(v)))) err(w, `Obere Grenze passt nicht: Integral ${v} statt ${t.modell.ziel}`);
       } else if (t.typ === 'zahl' && t.modell && t.modell.f && t.modell.uneigentlich) {   // Gegenprobe für uneigentliche Integrale: x = a + s/(1-s) (bis unendlich) oder x = a + s² (Polstelle bei a)
@@ -605,14 +646,14 @@ for (const f of dateien.filter(f => f.endsWith('aufgaben.json'))) {
           for (const x of t.punkte || term.STANDARD) { const h = 1e-5, d = (r(x + h) - r(x - h)) / (2 * h), v = ff(x); if (!Number.isFinite(d) || !Number.isFinite(v) || Math.abs(d - v) > 1e-5 * (1 + Math.abs(v))) err(w, `Ableitung der Lösung passt bei x=${x} nicht zu f (${d} statt ${v}): ${t.f}  →  ${t.richtig}`); } } catch (e) { err(w, 'Term nicht lesbar: ' + e.message + ' (' + t.richtig + ')'); }
       } else if (t.typ === 'funktion') pruefeFunktion(w, t);
       else if (t.typ === 'zahl') {
-        if (!Number.isFinite(t.richtig) || !(t.toleranz > 0) || (!t.einheit && !t.modell)) err(w, 'Zahlaufgabe unvollständig');
+        if (!Number.isFinite(t.richtig) || !(t.toleranz > 0) || (!t.einheit && !t.modell && !t.pruef)) err(w, 'Zahlaufgabe unvollständig');
         for (const x of t.diagnosen || []) if (!Number.isFinite(x.wert) || !x.text) err(w, 'ungültige Diagnose');
         for (const x of t.diagnosen || []) if (Math.abs(x.wert - t.richtig) <= Math.max(t.toleranz, Math.abs(t.richtig) * 0.01)) err(w, `Diagnose liegt bei der richtigen Lösung (${x.wert})`);
       } else if (t.typ === 'auswahl') {
         if (!Array.isArray(t.optionen) || t.optionen.length < 3 || new Set(t.optionen).size !== t.optionen.length) err(w, 'Optionen fehlen oder doppelt: ' + JSON.stringify(t.optionen));
         if (!Number.isInteger(t.richtig) || t.richtig < 0 || t.richtig >= (t.optionen || []).length) err(w, 'richtig ist kein gültiger Index');
         if (t.optionHinweise && t.optionHinweise.length !== t.optionen.length) err(w, 'optionHinweise passt nicht zu optionen');
-      } else if (t.typ === 'text') { if (!Array.isArray(t.richtig) || !t.richtig.length || !t.modell) err(w, 'Textaufgabe braucht richtig (Liste) und modell');
+      } else if (t.typ === 'text') { if (!Array.isArray(t.richtig) || !t.richtig.length || !t.modell && !t.pruef) err(w, 'Textaufgabe braucht richtig (Liste) und modell');
       } else if (t.typ === 'schema') pruefeSchema(w, t); else if (t.typ !== 'java' && t.typ !== 'sql' && t.typ !== 'formel') err(w, 'Typ nicht erlaubt: ' + t.typ);
       if (t.daten) pruefeDaten(w, t);
       }

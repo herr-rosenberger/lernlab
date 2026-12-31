@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graphen-Werkstatt – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Graphen-Werkstatt</h1>
+    <p>Zeichne Graphen und beobachte ihre Adjazenzmatrix, bestimme Eigenschaften und übersetze Texte in Graphen. Lehrplanbezug: vernetzte Strukturen modellieren und klassifizieren.</p>
+  </div>
+  <details class="merk"><summary>Das Wichtigste zu Graphen</summary><div class="regeln"><div class="regel"><p><strong>Graph</strong></p><p>Ein Graph besteht aus Knoten und Kanten. Eine Kante verbindet zwei Knoten.</p></div><div class="regel"><p><strong>Gerichtet, gewichtet</strong></p><p>Gerichtete Kanten gelten nur in Pfeilrichtung. Gewichtete Kanten tragen eine Zahl, zum Beispiel eine Länge oder Dauer.</p></div><div class="regel"><p><strong>Pfad, erreichbar</strong></p><p>Ein Pfad ist eine Folge von Knoten, die durch Kanten verbunden sind. Gibt es einen Pfad von A nach B, ist B von A aus erreichbar.</p></div><div class="regel"><p><strong>Zyklus</strong></p><p>Ein Pfad, der zu seinem Anfang zurückkehrt und dabei keine Kante doppelt benutzt. Ohne Zyklus heißt der Graph zyklenfrei.</p></div><div class="regel"><p><strong>Zusammenhängend</strong></p><p>In einem ungerichteten Graphen ist jeder Knoten von jedem aus erreichbar. Gerichtete Graphen heißen dann stark zusammenhängend. Hängt der Graph nur zusammen, wenn man die Richtungen nicht beachtet, heißt er schwach zusammenhängend.</p></div><div class="regel"><p><strong>Adjazenzmatrix</strong></p><p>Tabelle mit einer Zeile und einer Spalte je Knoten. In Zeile A, Spalte B steht das Gewicht der Kante von A nach B. Ohne Gewichte steht dort 1. Eine 0 bedeutet: keine Kante.</p></div></div></details>
+  <div class="app-layout einspaltig">
+    <section class="panel stage" aria-label="Werkstatt">
+      <div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="zeichnen">1 Zeichnen und Matrix</button><button type="button" data-tab="eigenschaften">2 Eigenschaften</button><button type="button" data-tab="modellieren">3 Modellieren</button></div>
+      <div class="pad">
+      <div data-bereich="zeichnen"><div class="field"><label for="b1">Beispiel</label><select id="b1"></select></div><p id="b1t"></p><div class="al-zwei"><div id="e1"></div><div id="m1"></div></div></div>
+      <div data-bereich="eigenschaften" hidden><div class="aktionen"><button type="button" class="btn kl" id="n2">Neuer Graph</button><button type="button" class="btn ghost kl" id="e2">Mein Graph aus Bereich 1</button></div><div class="al-zwei"><div><div id="g2"></div><div id="w2"></div></div><div id="q2" aria-live="polite"></div></div></div>
+      <div data-bereich="modellieren" hidden><div class="field"><label for="f3">Fall</label><select id="f3"></select></div><div id="t3"></div><div id="z3" hidden><h2>Schritt 2: Graph zeichnen</h2><p>Stelle ein, ob der Graph gerichtet und gewichtet ist. Zeichne dann alle Kanten aus dem Text.</p><div id="e3" style="max-width:40rem"></div><div class="aktionen"><button type="button" class="btn" id="p3b">Graph prüfen</button></div><div id="r3b" aria-live="polite"></div></div></div>
+      </div>
+    </section>
+  </div>
+  <section class="panel" style="margin-bottom:1.25rem"><h2>Forschungsaufträge</h2><div id="auf"></div></section>
+  <section class="panel" style="margin-bottom:3rem"><details><summary>Für Lehrkräfte</summary><p>Bereich 1 eignet sich zum Einführen der Adjazenzmatrix: Graph und Matrix ändern sich immer gemeinsam, auch ein Klick in die Matrix zeichnet oder löscht eine Kante. In Bereich 2 legen sich die Schüler zuerst fest. Danach zeigt die App zu ihrer Begründung einen Zyklus oder zwei Knoten ohne Pfad.</p><p>Vereinbarungen: Eine 0 steht für „keine Kante“, Kanten von einem Knoten zu sich selbst kommen nicht vor. In ungerichteten Graphen darf ein Zyklus keine Kante doppelt benutzen. Hin und zurück über dieselbe Kante zählt also nicht.</p><p>Weiter geht es im <a href="../wege-labor/">Wege-Labor</a> mit der Breitensuche. Programmiert wird die Klasse <code>Graph</code> im <a href="../../../lernapps/11/routenplaner/">Projekt Routenplaner</a>.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/graph.js"></script>
+  <script src="../../../js/graph-editor.js"></script>
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wege-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Wege-Labor</h1>
+    <p>Finde heraus, welche Knoten erreichbar sind und welcher Weg der kürzeste ist. Schau den Algorithmen zu und führe sie dann selbst durch. Lehrplanbezug: Breitensuche und Dijkstra-Algorithmus.</p>
+  </div>
+  <details class="merk"><summary>Das Wichtigste zu beiden Algorithmen</summary><div class="regeln"><div class="regel"><p><strong>Breitensuche</strong></p><p>Sie besucht vom Startknoten aus alle erreichbaren Knoten: zuerst die direkten Nachbarn, dann deren Nachbarn und so weiter. So findet sie Wege mit möglichst wenigen Kanten.</p></div><div class="regel"><p><strong>Warteschlange</strong></p><p>Neue Knoten stellen sich hinten an. Bearbeitet wird immer der vorderste.</p></div><div class="regel"><p><strong>Dijkstra-Algorithmus</strong></p><p>Er findet in gewichteten Graphen die kürzesten Wege vom Startknoten zu allen anderen Knoten. Fertig wird immer der Knoten mit der kleinsten vorläufigen Entfernung. Ausgesprochen wird der Name „Deikstra“.</p></div><div class="regel"><p><strong>Vorgänger</strong></p><p>Zu jedem Knoten merkt man sich, woher man gekommen ist. Vom Ziel aus rückwärts gelesen ergibt das den Weg.</p></div></div></details>
+  <div class="app-layout einspaltig">
+    <section class="panel stage" aria-label="Labor">
+      <div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="breitensuche">1 Breitensuche</button><button type="button" data-tab="dijkstra">2 Dijkstra</button><button type="button" data-tab="vergleich">3 Vergleich</button><button type="button" data-tab="navi">4 Navi</button></div>
+      <div class="pad">
+      <div data-bereich="breitensuche"><div id="b1"></div></div>
+      <div data-bereich="dijkstra" hidden><div id="d2"></div></div>
+      <div data-bereich="vergleich" hidden><p>Derselbe Graph, derselbe Start, dasselbe Ziel: Finden beide Algorithmen denselben Weg?</p><div id="v3"></div></div>
+      <div data-bereich="navi" hidden><p>Ein Navi sucht mit einem Verfahren wie dem Dijkstra-Algorithmus. Was als „beste Route“ gilt, legen Menschen fest: Sie entscheiden, welche Zahlen an den Kanten stehen.</p><div id="n4"></div>
+        <details><summary>Fragen zum Diskutieren</summary><ul><li>Wer entscheidet, welche Route ein Navi zuerst anzeigt? Welche Interessen können dabei eine Rolle spielen?</li><li>Alle Autos bekommen denselben Tipp zur Stauumfahrung. Was passiert dann auf der Ausweichstrecke?</li><li>Eine Gemeinde möchte den Verkehr vor der Schule verringern. Was kann sie tun? Was müsste sich im Graphen ändern?</li><li>Wo bestimmen Algorithmen noch deinen Alltag? Denke an Videovorschläge, Suchergebnisse, Fahrpläne oder Lieferdienste. Welche „Gewichte“ könnten dort stecken?</li></ul></details></div>
+      </div>
+    </section>
+  </div>
+  <section class="panel" style="margin-bottom:1.25rem"><h2>Forschungsaufträge</h2><div id="auf"></div></section>
+  <section class="panel" style="margin-bottom:3rem"><details><summary>Für Lehrkräfte</summary><p>In den Bereichen 1 und 2 gibt es jeweils „Zuschauen“ und „Selbst machen“. Beim Selbstmachen wird jeder Schritt sofort geprüft, typische Fehler werden erklärt. Neue Graphen entstehen zufällig. Der erste Graph ist immer gleich und eignet sich für die gemeinsame Einführung.</p><p>Die Warteschlange ist als Feld mit den Stellen „vorne“ und „hinten“ gezeichnet. Genau so wird sie im <a href="../../../lernapps/11/routenplaner/">Projekt Routenplaner</a> programmiert. Entnommene Knoten bleiben durchgestrichen stehen.</p><p>Der Lehrplan verlangt, den Dijkstra-Algorithmus zu analysieren, zu erläutern und anzuwenden. Programmieren müssen ihn die Schüler nicht. In Bereich 4 sind Ort und Zahlen erfunden. Beim Gleichstand zweier Knoten entscheidet hier das Alphabet.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/graph.js"></script>
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

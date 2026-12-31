@@ -18,8 +18,8 @@
   }
   const lage = (q, pos) => maske(q).art[pos];
   const bilanz = (q, auf, zu) => { let n = 0; for (const c of maske(q).o) n += c === auf ? 1 : c === zu ? -1 : 0; return n; };
-  const woerter = s => [...s.matchAll(new RegExp(`[A-Za-zÄÖÜäöüß_][${ID}]*(?:\\[\\])?|\\d+(?:\\.\\d+)?|"[^"\\n]*"?|'[^'\\n]*'?|\\S`, 'g'))].map(m => ({ v: m[0], i: m.index }));
-  const istWort = t => !!t && /^[A-Za-zÄÖÜäöüß_]/.test(t.v), istTyp = t => istWort(t) && (PRIM.includes(t.v.replace('[]', '')) || /^[A-ZÄÖÜ]/.test(t.v));
+  const woerter = s => [...s.matchAll(new RegExp(`[A-Za-zÄÖÜäöüß_][${ID}]*(?:\\[\\])*|\\d+(?:\\.\\d+)?|"[^"\\n]*"?|'[^'\\n]*'?|\\S`, 'g'))].map(m => ({ v: m[0], i: m.index }));
+  const istWort = t => !!t && /^[A-Za-zÄÖÜäöüß_]/.test(t.v), istTyp = t => istWort(t) && (PRIM.includes(t.v.replace(/\[\]/g, '')) || /^[A-ZÄÖÜ]/.test(t.v));
 
   // Klassen sammeln und an der Stelle pos festhalten, welche Klasse, Methode und Variablen gelten
   function sammle(T, pos) {

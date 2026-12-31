@@ -83,6 +83,17 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 | Lern-App | [Projektwerkstatt](https://herr-rosenberger.github.io/lernlab/lernapps/10/projektwerkstatt/) | Im Team ein Projekt planen, modellieren, arbeitsteilig implementieren, testen und dokumentieren |
 | Lern-App | [Testfälle finden](https://herr-rosenberger.github.io/lernlab/lernapps/10/testfaelle-finden/) | Programme hinsichtlich der Anforderungen testen: Testfälle an Grenzen wählen, Fehler finden und beheben |
 
+### Klasse 11
+
+#### Inf11 1 Graphen
+
+| Art | App | Inhalt |
+|---|---|---|
+| Simulation | [Graphen-Werkstatt](https://herr-rosenberger.github.io/lernlab/simulationen/11/graphen-werkstatt/) | Vernetzte Strukturen als Graphen modellieren und anhand ihrer Eigenschaften klassifizieren, Adjazenzmatrix |
+| Simulation | [Wege-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/11/wege-labor/) | Breitensuche erläutern, formulieren und anwenden, Dijkstra-Algorithmus analysieren und anwenden |
+| Lern-App | [Graphen üben](https://herr-rosenberger.github.io/lernlab/lernapps/11/graphen-ueben/) | Graphen klassifizieren und mit Adjazenzmatrix darstellen, Breitensuche und Dijkstra-Algorithmus anwenden |
+| Lern-App | [Projekt Routenplaner](https://herr-rosenberger.github.io/lernlab/lernapps/11/routenplaner/) | Datenstruktur Graph mit Adjazenzmatrix implementieren, Breitensuche implementieren und anpassen |
+
 ## Mathematik
 
 ### Klasse 5

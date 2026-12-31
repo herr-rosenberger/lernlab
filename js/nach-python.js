@@ -45,7 +45,7 @@
         case 'kl': { const u = aus1(e.a, C); return u[1] === 9 ? u : [`(${u[0]})`, 9]; } case 'this': return ['self', 9];
         case 'var': if (e.n === 'PUNKTE_') return ['…', 9]; if (!lok(C, e.n) && C.k && attr(C.k, e.n)) return ['self.' + aname(C.k, e.n), 9]; return [e.n, 9];
         case 'feld': { const t = typ(e.o, C); if (t && t.endsWith('[]') || !t && e.n === 'length') return [`len(${x(e.o, C)})`, 9]; return [`${kl(aus1(e.o, C), 9)}.${aname(t, e.n)}`, 9]; } case 'idx': return [`${kl(aus1(e.o, C), 9)}[${x(e.i, C)}]`, 9];
-        case 'neuf': return [`[${START[e.et] || 'None'}] * ${kl(aus1(ohneKl(e.n), C), 7)}`, 6]; case 'feldw': return [`[${e.l.map(a => komma(a, e.et, C)).join(', ')}]`, 9];
+        case 'neuf': if (e.n2) stopp('Ein neues Feld mit zwei Indizes lässt sich nur übertragen, wenn es direkt einer Variablen oder einem Attribut zugewiesen wird.', e.z); return [`[${START[e.et] || 'None'}] * ${kl(aus1(ohneKl(e.n), C), 7)}`, 6]; case 'feldw': return [`[${e.l.map(a => komma(a, e.et, C)).join(', ')}]`, 9];
         case 'neu': { const k = kette(e.n).map(n => KL[n]).find(k => k.kon.length); return [`${e.n}(${args(e.args, k && k.kon[0].ps, C)})`, 9]; }
         case 'cast': { if (e.typ === 'int') { const n = zufall(e.a, C); if (n) { bibl.add('random'); return [`random.randrange(${x(n, C)})`, 9]; } return [`int(${x(e.a, C)})`, 9]; } return [`float(${x(e.a, C)})`, 9]; }
         case 'un': { if (e.op !== '!') return [e.op + kl(aus1(e.a, C), 7), 7]; const u = ohneKl(e.a); if (u.k === 'ruf' && u.n === 'equals') return [`${kl(aus1(u.o, C), 5)} != ${kl(aus1(u.args[0], C), 5)}`, 4]; if (u.k === 'un' && u.op === '!') return aus1(ohneKl(u.a), C); return ['not ' + kl(aus1(e.a, C), 3), 3]; }
@@ -69,25 +69,27 @@
     const zeile = (n, t) => { aus.push(t ? '    '.repeat(n) + t : ''); frisch = false; };
     const leerDavor = z => { if (!frisch && aus.length && aus[aus.length - 1] !== '') for (let i = Math.max(letzte, 1); i < z - 1; i++) if (zq[i] !== undefined && !zq[i].trim()) { aus.push(''); break; } };
     const komm = (z, n) => { while (ki < K0.length && K0[ki].z < z) { const k = K0[ki++]; if (k.fertig) continue; leerDavor(k.z); zeile(n, '#' + k.t.replace(/\b(true|false|null)\b/g, m => WORT[m])); letzte = k.z; } };
-    const setze = (n, t, z) => { if (z) { komm(z, n); leerDavor(z); } t.split('\n').forEach(y => zeile(n, y)); if (z) { letzte = z; const k = K0.find(y => y.z === z && !y.eigen && !y.fertig); if (k) { k.fertig = true; aus[aus.length - 1] += '  #' + k.t; } } };
+    const setze = (n, t, z) => { if (z) { komm(z, n); leerDavor(z); } const erste = aus.length; t.split('\n').forEach(y => zeile(n, y)); if (z) { letzte = z; const k = K0.find(y => y.z === z && !y.eigen && !y.fertig); if (k) { k.fertig = true; aus[erste] += '  #' + k.t; } } };
     const PUNKT = l => l.length === 1 && l[0].k === 'aus' && l[0].e.n === 'PUNKTE_';
     function rumpf(s, n, C) { const l = !s ? [] : s.k === 'block' ? s.l : [s], v = aus.length; C.v.push({}); frisch = true; if (s) letzte = s.k === 'block' ? s.z : letzte; l.forEach(y => an(y, n, C)); if (s && s.k === 'block') { komm(s.ze, n); letzte = s.ze; } C.v.pop(); if (!aus.slice(v).some(y => y.trim() && !y.trim().startsWith('#'))) zeile(n, 'pass'); frisch = false; }
     const vars = (y, l = new Set()) => { if (y && typeof y === 'object') { if (Array.isArray(y)) y.forEach(w => vars(w, l)); else { if (y.k === 'zuw') { let g = y.ziel; while (g.k === 'idx') g = g.o; l.add(g.n); } Object.values(y).forEach(w => vars(w, l)); } } return l; };
     const nutzt = (e, s) => { let r = false; const geh = y => { if (y && typeof y === 'object') { if (Array.isArray(y)) y.forEach(geh); else { if ((y.k === 'var' || y.k === 'feld') && s.has(y.n)) r = true; Object.values(y).forEach(geh); } } }; geh(e); return r; };
     const plus = (e, d, C) => { const u = ohneKl(e); if (u.k === 'lit') return String(u.v + d); if (u.k === 'bin' && (u.op === '-' || u.op === '+') && ohneKl(u.b).k === 'lit') { const w = (u.op === '+' ? 1 : -1) * ohneKl(u.b).v + d; return w === 0 ? x(u.a, C) : `${kl(aus1(u.a, C), 5)} ${w > 0 ? '+' : '-'} ${Math.abs(w)}`; } return `${kl(aus1(u, C), 5)} ${d > 0 ? '+' : '-'} ${Math.abs(d)}`; };
     // Grenze ohne die Längen von Feldern, die in der Schleife nur elementweise geändert werden: Dabei bleibt die Länge gleich
-    const laenge = (e, r) => { const neu = new Set(), geh = y => { if (y && typeof y === 'object') { if (y.k === 'zuw' && y.ziel.k !== 'idx') neu.add(y.ziel.n); Object.values(y).forEach(geh); } }; geh(r); const ohne = y => !y || typeof y !== 'object' ? y : Array.isArray(y) ? y.map(ohne) : y.k === 'feld' && y.n === 'length' && !neu.has(ohneKl(y.o).n) ? null : Object.fromEntries(Object.entries(y).map(([k, w]) => [k, ohne(w)])); return ohne(e); };
+    const laenge = (e, r) => { const neu = new Set(), geh = y => { if (y && typeof y === 'object') { if (y.k === 'zuw' && y.ziel.k !== 'idx') neu.add(y.ziel.n); Object.values(y).forEach(geh); } }; geh(r); const ohne = y => !y || typeof y !== 'object' ? y : Array.isArray(y) ? y.map(ohne) : y.k === 'feld' && y.n === 'length' && !neu.has(ohneKl(y.o).n) ? (ohneKl(y.o).k === 'idx' ? ohne(ohneKl(y.o).i) : null) : Object.fromEntries(Object.entries(y).map(([k, w]) => [k, ohne(w)])); return ohne(e); };
     function bereich(s, C) {   // übliche Zählschleife → range(…), sonst null
       const v = s.a && s.a.k === 'dekl' && s.a.vs.length === 1 && s.a.vs[0], b = s.b && ohneKl(s.b), c = s.c; if (!v || !v.w || !b || b.k !== 'bin' || !c || c.k !== 'zuw' || c.ziel.k !== 'var' || c.ziel.n !== v.n || ohneKl(b.a).k !== 'var' || ohneKl(b.a).n !== v.n) return null;
       let d = c.op === '++' ? 1 : c.op === '--' ? -1 : null; if (d === null) { const w = c.op === '=' ? ohneKl(c.wert) : null; if (['+=', '-='].includes(c.op) && ohneKl(c.wert).k === 'lit') d = (c.op === '+=' ? 1 : -1) * ohneKl(c.wert).v; else if (w && w.k === 'bin' && ['+', '-'].includes(w.op) && w.a.k === 'var' && w.a.n === v.n && w.b.k === 'lit') d = (w.op === '+' ? 1 : -1) * w.b.v; } if (!d) return null;
       if (d > 0 ? !['<', '<='].includes(b.op) : !['>', '>='].includes(b.op)) return null; const veraendert = vars(s.r), feste = laenge(b.b, s.r); if (veraendert.has(v.n) || nutzt(feste, veraendert) || nutzt(b.b, new Set([v.n]))) return null;
       const von = x(v.w, C), bis = b.op === '<=' ? plus(b.b, 1, C) : b.op === '>=' ? plus(b.b, -1, C) : x(b.b, C); return d === 1 ? von === '0' ? `range(${bis})` : `range(${von}, ${bis})` : `range(${von}, ${bis}, ${d})`;
     }
-    const zuweisung = (s, C) => { const z = x(s.ziel, C); if (!s.wert) return `${z} ${s.op[0]}= 1`; const t = typ(s.ziel, C); if (s.op === '+=' && t === 'String') return `${z} += ${text(s.wert, C)[0]}`; if (s.op === '/=' && t === 'int') return `${z} //= ${x(s.wert, C)}`; return `${z} ${s.op} ${komma(s.wert, s.op === '=' ? t : null, C)}`; };
+    // new int[n][m] wird zu einer Schleife, die Zeile für Zeile anhängt. [[0] * m] * n wäre falsch, weil dann alle Zeilen dieselbe Liste sind.
+    const matrix = (ziel, w, C) => { const u = w && ohneKl(w); if (!u || u.k !== 'neuf' || !u.n2) return null; if (ziel === 'x_') stopp('Kein einzelner Ausdruck.', u.z); const et = u.et.slice(0, -2); return `${ziel} = []\nfor zeile in range(${x(u.n, C)}):\n    ${ziel}.append([${START[et] || 'None'}] * ${kl(aus1(ohneKl(u.n2), C), 7)})`; };
+    const zuweisung = (s, C) => { const z = x(s.ziel, C), mx = s.op === '=' && matrix(z, s.wert, C); if (mx) return mx; if (!s.wert) return `${z} ${s.op[0]}= 1`; const t = typ(s.ziel, C); if (s.op === '+=' && t === 'String') return `${z} += ${text(s.wert, C)[0]}`; if (s.op === '/=' && t === 'int') return `${z} //= ${x(s.wert, C)}`; return `${z} ${s.op} ${komma(s.wert, s.op === '=' ? t : null, C)}`; };
     function an(s, n, C) {
       switch (s.k) {
         case 'block': return s.l.forEach(y => an(y, n, C));
-        case 'dekl': return s.vs.forEach((v, i) => { const t = v.w ? komma(v.w, s.typ, C) : null; C.v[C.v.length - 1][v.n] = s.typ; if (t !== null) setze(n, `${v.n} = ${t}`, i ? 0 : s.z); });
+        case 'dekl': return s.vs.forEach((v, i) => { const mx = matrix(v.n, v.w, C), t = mx || !v.w ? null : komma(v.w, s.typ, C); C.v[C.v.length - 1][v.n] = s.typ; if (mx || t !== null) setze(n, mx || `${v.n} = ${t}`, i ? 0 : s.z); });
         case 'zuw': return setze(n, zuweisung(s, C), s.z); case 'aus': return setze(n, x(s.e, C), s.z);
         case 'return': return setze(n, s.w ? `return ${komma(s.w, C.m && C.m.typ, C)}` : 'return', s.z);
         case 'superk': return setze(n, `super().__init__(${args(s.args, (kette(KL[C.k] && KL[C.k].ober).map(k => KL[k]).find(k => k.kon.length) || { kon: [{}] }).kon[0].ps, C)})`, s.z);
@@ -105,7 +107,7 @@
       }
       setze(n, `def ${mname(k.n, m.n)}(${ps}):`, m.z); if (PUNKT(m.r.l)) { aus[aus.length - 1] += ' …'; return; } rumpf(m.r, n + 1, C);
     }
-    const start = (k, n, ohne) => k.attr.forEach(a => { if (!ohne.has(a.n) || a.w) setze(n, `self.${VOR[a.s]}${a.n} = ${a.w ? komma(a.w, a.typ, { k: k.n, v: [{}] }) : START[a.typ] || 'None'}`); });
+    const start = (k, n, ohne) => k.attr.forEach(a => { if (!ohne.has(a.n) || a.w) setze(n, matrix(`self.${VOR[a.s]}${a.n}`, a.w, { k: k.n, v: [{}] }) || `self.${VOR[a.s]}${a.n} = ${a.w ? komma(a.w, a.typ, { k: k.n, v: [{}] }) : START[a.typ] || 'None'}`); });
     function klasse(k, n) {
       setze(n, `class ${k.n}${k.ober ? `(${k.ober})` : ''}:`, k.z); frisch = true; letzte = k.z; const v = aus.length; let init = k.kon.length > 0; glieder(k, n + 1, init); komm(k.ze, n + 1); letzte = k.ze; if (!aus.slice(v).some(y => y.trim() && !y.trim().startsWith('#'))) zeile(n + 1, 'pass'); frisch = false;
     }
@@ -130,9 +132,9 @@
   nachPython.kurz = (s, o = {}) => {
     const t = s.trim(); if (Object.hasOwn(WORT, t)) return WORT[t]; const p = t.replace(/\{\s*(…|\.\.\.)\s*\}/g, '{ PUNKTE_(); }').replace(/…|\.\.\./g, 'PUNKTE_'), O = { ohneImport: true, ...o }, f = q => { try { return nachPython(q, O); } catch (e) { if (!(e instanceof JavaFehler)) throw e; return null; } };
     const eng = r => { const l = r.split('\n'); return l.length === 2 && /:$/.test(l[0]) ? `${l[0]} ${l[1].trim()}` : r; };
-    if (/^[\wÄÖÜäöüß]+(\([\wÄÖÜäöüß, …[\]]*\))?$/.test(t)) return nachPython.text(s.replace(/([(,]\s*)[A-Za-zÄÖÜäöüß]+(?:\[\])? (?=[\wÄÖÜäöüß]+\s*[,)])/g, '$1')); let r;
+    if (/^[\wÄÖÜäöüß]+(\([\wÄÖÜäöüß, …[\]]*\))?$/.test(t)) return nachPython.text(s.replace(/([(,]\s*)[A-Za-zÄÖÜäöüß]+(?:\[\])* (?=[\wÄÖÜäöüß]+\s*[,)])/g, '$1')); let r;
     if (/;$|\}$/.test(p) && (r = f(p)) !== null) return eng(r); if ((r = f(`x_ = ${p};`)) !== null) return r.replace(/^x_ = /, '');
-    if (/^(for|while|if)\s*\(.*\)$/.test(p) && (r = f(p + ' { }')) !== null) return r.split('\n')[0]; if ((r = f(p + ';')) !== null) return eng(r); const kopf = /^((?:public|private|protected)\s+)?(?:([\wÄÖÜäöüß]+(?:\[\])?)\s+)?([\wÄÖÜäöüß]+)\(((?:\s*[\wÄÖÜäöüß]+(?:\[\])?\s+[\wÄÖÜäöüß]+\s*,?)*)\)$/.exec(t); if (kopf) { const ps = kopf[4].split(',').map(x => x.trim().split(/\s+/)[1]).filter(Boolean); return kopf[1] || kopf[2] ? `def ${kopf[1] && /private/.test(kopf[1]) ? '__' : ''}${kopf[3]}(${['self', ...ps].join(', ')})` : `${kopf[3]}(${ps.join(', ')})`; } return s;
+    if (/^(for|while|if)\s*\(.*\)$/.test(p) && (r = f(p + ' { }')) !== null) return r.split('\n')[0]; if ((r = f(p + ';')) !== null) return eng(r); const kopf = /^((?:public|private|protected)\s+)?(?:([\wÄÖÜäöüß]+(?:\[\])*)\s+)?([\wÄÖÜäöüß]+)\(((?:\s*[\wÄÖÜäöüß]+(?:\[\])*\s+[\wÄÖÜäöüß]+\s*,?)*)\)$/.exec(t); if (kopf) { const ps = kopf[4].split(',').map(x => x.trim().split(/\s+/)[1]).filter(Boolean); return kopf[1] || kopf[2] ? `def ${kopf[1] && /private/.test(kopf[1]) ? '__' : ''}${kopf[3]}(${['self', ...ps].join(', ')})` : `${kopf[3]}(${ps.join(', ')})`; } return s;
   };
   // Einzelne Wörter in Texten: true, false, null, Namen der Datentypen, System.out.println
   nachPython.text = t => { t = String(t); return Object.hasOwn(WORT, t) ? WORT[t] : t.replace(/\bSystem\.out\.println\b/g, 'print').replace(/\b([a-zäöüß]\w*)\.length\b/g, 'len($1)').replace(/\bsuper\((?!\))([^)]*)\);?/g, 'super().__init__($1)').replace(/\bsuper\.(?=\w)/g, 'super().').replace(/\b(true|false|null|String|boolean|double)\b/g, m => WORT[m]); };

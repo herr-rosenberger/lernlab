@@ -1,0 +1,18 @@
+{
+ "titel": "Graphen-Werkstatt",
+ "fach": "Informatik",
+ "lehrplanBezug": "Vernetzte Strukturen als Graphen modellieren und anhand ihrer Eigenschaften klassifizieren, Adjazenzmatrix",
+ "lehrplanThema": "Inf11 1 Graphen",
+ "kurzbeschreibung": "Graphen zeichnen und die Adjazenzmatrix live verfolgen, Eigenschaften erkennen und Situationen als Graph modellieren.",
+ "tags": [
+  "Graph",
+  "Knoten",
+  "Kante",
+  "Adjazenzmatrix",
+  "Pfad",
+  "Zyklus",
+  "Zusammenhang",
+  "Modellieren"
+ ],
+ "dauerMin": 90
+}
