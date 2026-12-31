@@ -73,6 +73,10 @@ Standardmodell: `js/teilchen.js` enthält Teilchendaten, den Hadronen-Baukasten 
 
 **Zugriffsrechte:** `js/rechte.js` (`LernLab.rechte`) vergleicht vergebene Rechte (Zeilen und Spalten je Rolle) mit dem Bedarf der Aufgaben und berechnet, was ein gestohlenes Konto preisgibt. Der Rechenkern läuft auch in Node. Verwendet im Rechte-Labor und im Projekt „Pokémon-App prüfen“.
 
+**SQL zum Anlegen und Ändern:** `js/sql-schreiben.js` (`LernLab.sqlDb`) ergänzt `js/sql.js` um CREATE TABLE, INSERT INTO, UPDATE, DELETE FROM und DROP TABLE. `skript(q, db)` führt mehrere Anweisungen aus und liefert die neue Datenbank, die übergebene bleibt unverändert. Datentypen, Primär- und Fremdschlüssel werden geprüft. NULL und ALTER TABLE gibt es nicht. In den Lern-Apps gilt weiterhin nur `js/sql.js`, dort bleiben Änderungen gesperrt.
+
+**Projektwerkstatt:** `lernapps/10/projektwerkstatt/projekt.js` enthält den Projektstand, die Prüfung geladener Dateien, das Zusammenführen zweier Dateien mit gemeinsamem Ausgangsstand, den Vergleich von Modell und Code sowie die Tests. Neue Szenarien kommen in `szenarien.js`: Jede Pflichtanforderung braucht `tests` oder `regeln`. Für Szenarien mit festen Tests gehört ein vollständiges Projekt in `muster.js`, an dem `scripts/check.mjs` alle Pflichtanforderungen prüft. `muster.js` wird von der Seite nicht geladen und eignet sich als Lösung für Lehrkräfte.
+
 **SQL über mehrere Tabellen:** `js/sql.js` erlaubt `FROM a, b` und `JOIN … ON`, sobald eine Tabelle der Datenbank `fk` oder `mehr: true` hat. Ohne diese Angaben gilt der Umfang der 9. Klasse. In Lern-Apps nennt `tabelle` eine Gruppe aus `LernLab.sqlDaten.GR` (`liga`, `buecherei`, `kino`), dann erscheinen alle Tabellen der Gruppe.
 
 **Tabellenformeln:** `js/tabelle.js` rechnet mit Formeln in deutscher Schreibweise (`=WENN(B2>100;B2*0,9;B2)`). `rechne({A1: 'Inhalt'})` berechnet ein Blatt, `kopiere(formel, spalten, zeilen)` verschiebt Bezüge, `testeBlatt(blatt, {ziele, var})` vergleicht mit Musterformeln, auch bei veränderten Eingaben. Neue Funktionen kommen in `FN`. `LernLab.blatt(element, {…})` aus `js/tabellenblatt.js` zeigt ein bedienbares Tabellenblatt.

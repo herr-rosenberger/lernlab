@@ -75,6 +75,14 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 | Lern-App | [Felder und Objekte üben](https://herr-rosenberger.github.io/lernlab/lernapps/10/felder-und-objekte-ueben/) | Felder, Referenzen, Datenkapselung und Polymorphismus anwenden, Struktur zur Verwaltung von Objekten implementieren |
 | Lern-App | [Objekte verbinden](https://herr-rosenberger.github.io/lernlab/lernapps/10/objekte-verbinden/) | Beziehungen des Klassendiagramms durch Referenzen implementieren, Kommunikation durch Methodenaufrufe |
 
+#### Inf10 3 Projekt
+
+| Art | App | Inhalt |
+|---|---|---|
+| Simulation | [Plan-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/10/plan-labor/) | Im Team einen Projektplan erstellen: Aufgaben verteilen, Abhängigkeiten erkennen, auf Ausfälle reagieren |
+| Lern-App | [Projektwerkstatt](https://herr-rosenberger.github.io/lernlab/lernapps/10/projektwerkstatt/) | Im Team ein Projekt planen, modellieren, arbeitsteilig implementieren, testen und dokumentieren |
+| Lern-App | [Testfälle finden](https://herr-rosenberger.github.io/lernlab/lernapps/10/testfaelle-finden/) | Programme hinsichtlich der Anforderungen testen: Testfälle an Grenzen wählen, Fehler finden und beheben |
+
 ## Mathematik
 
 ### Klasse 5

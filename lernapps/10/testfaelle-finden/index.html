@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Testfälle finden – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Testfälle finden</h1>
+    <p>Programme mit versteckten Fehlern: Finde sie mit gut gewählten Testfällen und behebe sie. Lehrplanbezug: ein Programm hinsichtlich der Anforderungen testen.</p>
+  </div>
+  <div class="app-layout einspaltig">
+    <section class="panel stage" aria-label="Übung">
+      <div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="grenzen">1 Grenzen</button><button type="button" data-tab="jagd">2 Fehler entlarven</button><button type="button" data-tab="beheben">3 Fehler beheben</button></div>
+      <div class="pad">
+      <div data-bereich="grenzen"><p>Ein <b>Testfall</b> besteht aus einer Eingabe und dem Ergebnis, das du dafür erwartest. Aber welche Eingaben lohnen sich?</p><p>Der Eintritt ins Kino kostet unter 6 Jahren nichts, von 6 bis 17 Jahren 5 €, ab 18 Jahren 9 € und ab 65 Jahren 6 €. Fünf Programmierer haben je eine Fassung geschrieben, und jede enthält einen anderen Fehler. Probiere aus, mit welchem Alter du sie entlarvst.</p><div id="g-bild"></div><label for="g-a">Alter: <b id="g-w"></b></label><input type="range" id="g-a" min="0" max="80" value="30" style="width:100%;max-width:42rem;display:block"><div class="aktionen"><button class="btn" type="button" id="g-t">Mit diesem Alter testen</button><button class="btn ghost kl" type="button" id="g-neu">Von vorn</button></div><div id="g-m" aria-live="polite"></div><div id="g-stand"></div><h2>Fragen</h2><div id="f-grenzen"></div></div>
+      <div data-bereich="jagd" hidden><p>Zu jeder Methode gibt es mehrere fehlerhafte Fassungen. Du siehst nur die Beschreibung. Wähle Eingaben, trage das richtige Ergebnis ein und entlarve alle Fassungen. Die Zahl der Testfälle ist begrenzt.</p><div class="seg frei" id="j-nr" role="group" aria-label="Methode wählen"></div><div id="jagd"></div></div>
+      <div data-bereich="beheben" hidden><p>Ein Testfall ist fehlgeschlagen. Jetzt geht es darum, die Ursache im Code zu finden und zu beheben. Danach laufen noch weitere Testfälle.</p><div class="seg frei" id="b-nr" role="group" aria-label="Aufgabe wählen"></div><div id="beheben"></div></div>
+      </div>
+    </section>
+  </div>
+  <section class="panel" style="margin-bottom:3rem"><details><summary>Für Lehrkräfte</summary><p>Die Übung bereitet das Testen im Projekt vor. Der erste Bereich zeigt, warum Testfälle an Grenzen mehr finden als Werte aus der Mitte. In der Fachsprache heißen die Bereiche Äquivalenzklassen und die Werte am Rand Grenzwerte.</p><p>Im zweiten Bereich sind sechs Methoden mit je vier bis fünf fehlerhaften Fassungen hinterlegt. Die Fassungen laufen wirklich, sie sind nicht nur beschrieben. Ein Testfall zählt nur, wenn das erwartete Ergebnis zur Beschreibung passt.</p><p>Die Methoden zum Feld setzen Lernbereich 2 voraus, die anderen kommen mit Verzweigungen aus. Passt gut vor die Projektwerkstatt. Dort schreiben die Teams eigene Testfälle zu ihrem Projekt.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/java.js"></script>
+  <script src="../../../js/vorschlag.js"></script>
+  <script src="../../../js/codefeld.js"></script>
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

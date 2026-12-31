@@ -1,0 +1,16 @@
+{
+ "titel": "Testfälle finden",
+ "fach": "Informatik",
+ "lehrplanBezug": "Programme hinsichtlich der Anforderungen testen: Testfälle an Grenzen wählen, Fehler finden und beheben",
+ "lehrplanThema": "Inf10 3 Projekt",
+ "kurzbeschreibung": "Versteckte Fehler in Java-Methoden mit gut gewählten Testfällen entlarven, besonders an Grenzen, und fehlerhaften Code verbessern.",
+ "tags": [
+  "Testen",
+  "Testfall",
+  "Grenzwerte",
+  "Java",
+  "Fehlersuche",
+  "Projekt"
+ ],
+ "dauerMin": 60
+}

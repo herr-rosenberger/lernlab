@@ -1,0 +1,16 @@
+{
+ "titel": "Plan-Labor",
+ "fach": "Informatik",
+ "lehrplanBezug": "Im Team einen Projektplan erstellen: Aufgaben verteilen, Abhängigkeiten erkennen, auf Ausfälle reagieren",
+ "lehrplanThema": "Inf10 3 Projekt",
+ "kurzbeschreibung": "Aufgaben eines Informatikprojekts auf ein Team verteilen, Abhängigkeiten im Netzplan untersuchen, Teamgrößen vergleichen und Ausfälle auffangen.",
+ "tags": [
+  "Projektplan",
+  "Netzplan",
+  "kritischer Pfad",
+  "Teamarbeit",
+  "Gantt-Diagramm",
+  "Projekt"
+ ],
+ "dauerMin": 45
+}

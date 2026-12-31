@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projektwerkstatt – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Projektwerkstatt</h1>
+    <p>Plant im Team ein eigenes Projekt, zeichnet das Modell, programmiert arbeitsteilig, testet und dokumentiert. Lehrplanbezug: Planung, Modellierung, Implementierung, Test und Dokumentation eines Projekts.</p>
+  </div>
+  <div class="app-layout einspaltig">
+    <section class="panel stage" aria-label="Projektwerkstatt">
+      <div class="seg noprint" id="reiter" role="group" aria-label="Bereich wählen" hidden><button type="button" data-tab="start">Start</button><button type="button" data-tab="anf">Anforderungen</button><button type="button" data-tab="plan">Plan</button><button type="button" data-tab="modell">Modell</button><button type="button" data-tab="code">Code</button><button type="button" data-tab="tests">Tests</button><button type="button" data-tab="doku">Dokumentation</button></div>
+      <div class="pad">
+      <div class="aktionen pw-datei"><button class="btn ghost kl" type="button" id="sichern" hidden>Projekt speichern</button><button class="btn ghost kl" type="button" id="laden">Projekt laden</button><input class="visually-hidden" id="lade" type="file" accept=".json,application/json" tabindex="-1" aria-label="Projektdatei wählen"><input class="visually-hidden" id="lade2" type="file" accept=".json,application/json" tabindex="-1" aria-label="Datei aus dem Team wählen"><input class="visually-hidden" id="lade3" type="file" accept=".json,application/json" tabindex="-1" aria-label="Arena-Datei wählen"><span id="stand" class="muted" aria-live="polite"></span></div>
+      <div id="meldung" class="noprint" aria-live="polite"></div>
+      <div data-bereich="start" id="start"></div>
+      <div data-bereich="anf" id="anf" hidden></div>
+      <div data-bereich="plan" id="plan" hidden></div>
+      <div data-bereich="modell" id="modell" hidden></div>
+      <div data-bereich="code" id="code" hidden></div>
+      <div data-bereich="tests" id="tests" hidden></div>
+      <div data-bereich="doku" id="doku" hidden></div>
+      </div>
+    </section>
+  </div>
+  <section class="panel" style="margin-bottom:3rem"><details><summary>Für Lehrkräfte</summary><p>Die Werkstatt begleitet das ganze Projekt, etwa zwölf Stunden. Zur Wahl stehen ein Spiel zur Monster-Arena, das Pokémon-Center als Datenbank, eine Kinokasse als Programm oder als Datenbank und eine eigene Idee. Gut als Vorbereitung eignen sich das Plan-Labor und „Testfälle finden“.</p><p><b>Arbeiten im Team:</b> Ein Mitglied richtet das Projekt ein, legt einen gemeinsamen Stand fest und verteilt die Datei, zum Beispiel über das Austauschlaufwerk der Schule. Danach arbeitet jeder an seinen Dateien. Am Ende der Stunde öffnet ein Mitglied die eigene Datei und nimmt die der anderen dazu. Haben zwei Personen dasselbe geändert, fragt die Werkstatt nach. Anschließend wird ein neuer gemeinsamer Stand verteilt.</p><p><b>Was geprüft wird:</b> Bei den Java-Szenarien testet die Werkstatt die Pflichtanforderungen mit festen Klassen- und Methodennamen. Bei den Datenbanken prüft sie nur den Aufbau, also zum Beispiel die Zahl der Tabellen und Abfragen. Ob Plan, Modell, Abfragen und Dokumentation sinnvoll sind, beurteilst du. Der Vergleich von Modell und Code zeigt Unterschiede an, bewertet sie aber nicht.</p><p>Java und SQL sind vereinfacht. In Java fehlen unter anderem ArrayList, static und mehrdimensionale Felder. In SQL braucht jede Spalte einen Wert, NULL und ALTER TABLE gibt es nicht. Für echte Projekte mit größerem Umfang sind BlueJ oder ein richtiges Datenbanksystem besser geeignet.</p><p>Im Browser wird nichts gespeichert und nichts übertragen. Der ganze Stand steckt in der Projektdatei, auch die eingetragenen Namen. Vornamen oder Kürzel genügen. Pokémon ist eine Marke von Nintendo, das Projekt steht in keiner Verbindung dazu.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/java.js"></script>
+  <script src="../../../js/vorschlag.js"></script>
+  <script src="../../../js/sql.js"></script>
+  <script src="../../../js/sql-schreiben.js"></script>
+  <script src="../../../js/codefeld.js"></script>
+  <script src="../../../lernapps/9/monster-arena/etappen.js"></script>
+  <script src="projekt.js"></script>
+  <script src="szenarien.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>
