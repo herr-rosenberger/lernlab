@@ -1,0 +1,19 @@
+{
+ "titel": "Projekt Gerüchteküche",
+ "fach": "Informatik",
+ "lehrplanBezug": "Weiterführende Problemstellung zu Graphen: Ausbreitung in einem ungerichteten Graphen simulieren, Adjazenzmatrix auswerten, Knoten vergleichen",
+ "lehrplanThema": "Inf11 5 Vertiefung",
+ "kurzbeschreibung": "In Java oder Python ein Gerücht durch ein Freundesnetz laufen lassen, die einflussreichste Person finden und gezielt aufklären.",
+ "tags": [
+  "Graph",
+  "Ungerichteter Graph",
+  "Adjazenzmatrix",
+  "Simulation",
+  "Soziales Netzwerk",
+  "Falschmeldungen",
+  "Java",
+  "Python",
+  "Projekt"
+ ],
+ "dauerMin": 240
+}

@@ -131,6 +131,8 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 | Art | App | Inhalt |
 |---|---|---|
 | Lern-App | [Projekt Geheime Bilder](https://herr-rosenberger.github.io/lernlab/lernapps/11/geheime-bilder/) | Weiterführende Problemstellung zu Codierung und Verschlüsselung: Binärdarstellung, Zeichensatz, Farbwerte, Vigenère-Verfahren |
+| Lern-App | [Projekt Gerüchteküche](https://herr-rosenberger.github.io/lernlab/lernapps/11/geruechtekueche/) | Weiterführende Problemstellung zu Graphen: Ausbreitung in einem ungerichteten Graphen simulieren, Adjazenzmatrix auswerten, Knoten vergleichen |
+| Lern-App | [Projekt RSA-Schlüssel](https://herr-rosenberger.github.io/lernlab/lernapps/11/rsa-schluessel/) | Weiterführende Problemstellung zur Verschlüsselung: RSA-Verfahren mit kleinen Zahlen, öffentlicher und privater Schlüssel, digitale Signatur |
 | Lern-App | [Projekt Suchmaschine](https://herr-rosenberger.github.io/lernlab/lernapps/11/suchmaschine/) | Weiterführende Problemstellung zu Graphen und Internet: gerichteter Graph, Adjazenzmatrix, Breitensuche, Bewertung von Webseiten nach Links |
 | Lern-App | [Vertiefung wählen](https://herr-rosenberger.github.io/lernlab/lernapps/11/vertiefung-waehlen/) | Weiterführende Problemstellung zu einem der Lernbereiche 1 bis 4 auswählen und mit Methoden der Projektarbeit bearbeiten |
 | Lern-App | [Projekt Ziffernerkenner](https://herr-rosenberger.github.io/lernlab/lernapps/11/ziffernerkenner/) | Weiterführende Problemstellung zur künstlichen Intelligenz: k-nächste-Nachbarn-Algorithmus, Trainings- und Testdaten, Konfusionsmatrix |

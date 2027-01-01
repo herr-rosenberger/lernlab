@@ -1,0 +1,20 @@
+{
+ "titel": "Projekt RSA-Schlüssel",
+ "fach": "Informatik",
+ "lehrplanBezug": "Weiterführende Problemstellung zur Verschlüsselung: RSA-Verfahren mit kleinen Zahlen, öffentlicher und privater Schlüssel, digitale Signatur",
+ "lehrplanThema": "Inf11 5 Vertiefung",
+ "kurzbeschreibung": "In Java oder Python ein eigenes RSA-Schlüsselpaar erzeugen, Nachrichten verschlüsseln und signieren und zu kurze Schlüssel knacken.",
+ "tags": [
+  "Verschlüsselung",
+  "RSA",
+  "Asymmetrische Verschlüsselung",
+  "Primzahlen",
+  "Öffentlicher Schlüssel",
+  "Digitale Signatur",
+  "Hashwert",
+  "Java",
+  "Python",
+  "Projekt"
+ ],
+ "dauerMin": 270
+}

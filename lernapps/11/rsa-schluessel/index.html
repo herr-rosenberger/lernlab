@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projekt RSA-Schlüssel – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Projekt RSA-Schlüssel</h1>
+    <p>Erzeuge dein eigenes Schlüsselpaar, tausche verschlüsselte und signierte Nachrichten und knacke Schlüssel, die zu kurz sind. Lehrplanbezug: eine weiterführende Problemstellung zur asymmetrischen Verschlüsselung lösen.</p>
+  </div>
+  <section class="panel" aria-label="Projekt">
+    <div class="ma-kopf"><div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="bauen">1 Programmieren</button><button type="button" data-tab="post">2 Nachrichten</button><button type="button" data-tab="knacken">3 Knacken</button></div><div id="datei"></div></div>
+    <p class="muted" id="hinweis" aria-live="polite">Speichere dein Projekt vor dem Schließen als Datei. Im Browser wird nichts gespeichert.</p>
+    <div data-bereich="bauen"></div>
+    <div data-bereich="post" hidden><h2>Nachrichten austauschen</h2><p>Alle Zahlen berechnet dein Programm. Schreibe deinen öffentlichen Schlüssel an die Tafel, dann können dir die anderen Gruppen schreiben.</p><div id="in-post"></div></div>
+    <div data-bereich="knacken" hidden><h2>Zu kurze Schlüssel knacken</h2><p>Hier bist du Carl. Du kennst nur den öffentlichen Schlüssel und die geheimen Zahlen.</p><div id="in-knacken"></div></div>
+  </section>
+  <section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Ideen für die eigene Erweiterung</summary><ul><li>eine schnellere Methode für Potenzen: 3<sup>16</sup> erreichst du durch viermaliges Quadrieren statt durch 16 Multiplikationen</li><li>eine Methode, die zählt, wie viele Teiler beim Knacken ausprobiert wurden, und ein Vergleich verschieden langer Schlüssel</li><li>ein Angriff ohne Primzahlen: Carl verschlüsselt selbst alle Zeichen mit dem öffentlichen Schlüssel und vergleicht</li><li>zwei Zeichen zu einer Zahl zusammenfassen, solange n dafür groß genug ist</li><li>zwei verschiedene Texte suchen, die denselben Hashwert haben</li></ul></details>
+    <details><summary>Zum Nachdenken</summary><ul><li>Gleiche Zeichen ergeben hier immer dieselbe geheime Zahl. Welche Angriffe kennst du, die das ausnutzen? Echte Programme verschlüsseln deshalb nie Zeichen für Zeichen und mischen Zufall dazu.</li><li>Woher weißt du, dass der öffentliche Schlüssel an der Tafel wirklich von der anderen Gruppe stammt?</li><li>Warum darf man die beiden Primzahlen nach dem Erzeugen nicht herumliegen lassen?</li></ul></details>
+    <details><summary>Für Lehrkräfte</summary><p><strong>Einordnung.</strong> Der Lernbereich 2 behandelt asymmetrische Verschlüsselung und digitale Signatur als Prinzip. Dieses Projekt zeigt an kleinen Zahlen, wie das Rechnen dahinter aussieht. Als Einstieg eignet sich <a href="../sichere-post/">Sichere Post für Berta</a>.</p><p><strong>Mathematik.</strong> Gebraucht werden Primzahlen, Teiler, Potenzen und der Rest beim Teilen. Warum das Entschlüsseln den alten Text liefert, wird nicht bewiesen. Interessierte können nach dem Satz von Euler suchen. Das Projekt ist mathematisch das schwierigste der fünf.</p><p><strong>Vereinfachungen.</strong> Die Schlüssel sind viel zu kurz, es gibt keinen Zufall beim Verschlüsseln, und der Hashwert ist ein einfaches Rechenbeispiel. Für echte Nachrichten ist das Programm ungeeignet. Sprich das an, damit kein falscher Eindruck von Sicherheit entsteht.</p><p><strong>Zahlenbereich.</strong> Erlaubt sind Primzahlen von 17 bis 211. Damit bleiben alle Zwischenergebnisse im Bereich von <code>int</code>, und jedes übliche Zeichen passt in eine Zahl.</p><p><strong>Lösungen der Nachrichten.</strong> 1: „Treffpunkt: Sporthalle“ (17 · 23), 2: „Der Schlüssel war zu kurz.“ (59 · 83), 3: „Auch fünf Stellen reichen nicht.“ (151 · 197).</p><p><strong>Arbeitsteilung.</strong> Die Etappen 1, 2 und 3 hängen nicht voneinander ab. Etappe 4 braucht Etappe 3, Etappe 5 braucht Etappe 2.</p><p><strong>Zeitbedarf.</strong> Etwa vier Stunden für die Etappen, eine bis zwei für die Erweiterung.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/java.js"></script>
+  <script src="../../../js/python.js"></script>
+  <script src="../../../js/nach-python.js"></script>
+  <script src="../../../js/prog.js"></script>
+  <script src="../../../js/vorschlag.js"></script>
+  <script src="../../../js/vorschlag-python.js"></script>
+  <script src="../../../js/codefeld.js"></script>
+  <script src="../../../js/etappen.js"></script>
+  <script src="../../../js/projekt.js"></script>
+  <script src="daten.js"></script>
+  <script src="etappen.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>
