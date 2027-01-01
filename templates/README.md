@@ -97,6 +97,10 @@ Standardmodell: `js/teilchen.js` enthält Teilchendaten, den Hadronen-Baukasten 
 
 **KI im Alltag (Inf11 4, `lernapps/11/ki-im-alltag/`):** kleiner Textgenerator (zählt Wortfolgen) und Fälle zum Abwägen in `daten.js`. Keine der Apps verbindet sich mit einem echten KI-Dienst.
 
+**Vertiefung (Inf11 5):** Die Projekte Ziffernerkenner, Geheime Bilder und Suchmaschine bestehen nur aus Inhalten. `js/etappen.js` (`LernLab.etappen`) macht aus Musterlösungen, Prüfpunkten und Fehlerbeispielen ein Etappenprojekt in Java und Python, `js/projekt.js` (`LernLab.projekt`) liefert dazu Editor, Tests, Tipps, Probelauf und Projektdatei. Der Aufbau steht jeweils am Anfang der Datei. Für ein neues Projekt genügen `etappen.js` mit den Aufgaben und `app.js` mit den eigenen Bereichen. Ältere Projekte haben noch eine eigene Oberfläche.
+
+**Vertiefung wählen (`lernapps/11/vertiefung-waehlen/`):** Projektkarten, Bogen zur Arbeitsteilung und Bewertungsbogen. Ein neues Projekt kommt in `daten.js` dazu. Titel und Reihenfolge der Etappen vergleicht `scripts/check.mjs` mit dem Projekt.
+
 **Objekte verbinden** (`lernapps/10/objekte-verbinden/`): Ein neuer Fall kommt in `faelle.js` dazu, der Aufbau steht dort am Anfang. Im Quelltext markieren `//A0`, `//A1` … die Stellen für die Methoden. Frühere Aufgaben werden mit der Musterlösung gefüllt.
 
 **Feld-Labor und Objekt-Labor** (`simulationen/10/`): Die Beispiele stehen jeweils in `daten.js`. Sequenzdiagramme entstehen aus dem ausgeführten Quelltext (`nachrichten`).

@@ -1,0 +1,20 @@
+{
+ "titel": "Projekt Suchmaschine",
+ "fach": "Informatik",
+ "lehrplanBezug": "Weiterführende Problemstellung zu Graphen und Internet: gerichteter Graph, Adjazenzmatrix, Breitensuche, Bewertung von Webseiten nach Links",
+ "lehrplanThema": "Inf11 5 Vertiefung",
+ "kurzbeschreibung": "In Java oder Python eine kleine Suchmaschine programmieren, die Seiten sammelt, durchsucht und nach Links ordnet, und testen, wie man sie austrickst.",
+ "tags": [
+  "Graph",
+  "Breitensuche",
+  "Adjazenzmatrix",
+  "Suchmaschine",
+  "Internet",
+  "Links",
+  "PageRank",
+  "Java",
+  "Python",
+  "Projekt"
+ ],
+ "dauerMin": 270
+}

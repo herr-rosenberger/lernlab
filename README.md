@@ -126,6 +126,15 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 | Lern-App | [KI üben](https://herr-rosenberger.github.io/lernlab/lernapps/11/ki-ueben/) | Entscheidungsbaum, Trainings- und Testdaten, Konfusionsmatrix, künstliches Neuron, Delta-Lernregel, neuronales Netz |
 | Lern-App | [Projekt Pokémon-Erkenner](https://herr-rosenberger.github.io/lernlab/lernapps/11/pokemon-erkenner/) | Künstliches Neuron implementieren, Delta-Lernregel, Training und Test, Konfusionsmatrix, Entscheidungsbaum im Programm |
 
+#### Inf11 5 Vertiefung
+
+| Art | App | Inhalt |
+|---|---|---|
+| Lern-App | [Projekt Geheime Bilder](https://herr-rosenberger.github.io/lernlab/lernapps/11/geheime-bilder/) | Weiterführende Problemstellung zu Codierung und Verschlüsselung: Binärdarstellung, Zeichensatz, Farbwerte, Vigenère-Verfahren |
+| Lern-App | [Projekt Suchmaschine](https://herr-rosenberger.github.io/lernlab/lernapps/11/suchmaschine/) | Weiterführende Problemstellung zu Graphen und Internet: gerichteter Graph, Adjazenzmatrix, Breitensuche, Bewertung von Webseiten nach Links |
+| Lern-App | [Vertiefung wählen](https://herr-rosenberger.github.io/lernlab/lernapps/11/vertiefung-waehlen/) | Weiterführende Problemstellung zu einem der Lernbereiche 1 bis 4 auswählen und mit Methoden der Projektarbeit bearbeiten |
+| Lern-App | [Projekt Ziffernerkenner](https://herr-rosenberger.github.io/lernlab/lernapps/11/ziffernerkenner/) | Weiterführende Problemstellung zur künstlichen Intelligenz: k-nächste-Nachbarn-Algorithmus, Trainings- und Testdaten, Konfusionsmatrix |
+
 ## Mathematik
 
 ### Klasse 5

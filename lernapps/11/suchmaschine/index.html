@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projekt Suchmaschine – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Projekt Suchmaschine</h1>
+    <p>Programmiere eine kleine Suchmaschine: Seiten sammeln, Wörter finden und die wichtigsten Treffer nach oben stellen. Lehrplanbezug: eine weiterführende Problemstellung zu Graphen und zum Internet lösen.</p>
+  </div>
+  <section class="panel" aria-label="Projekt">
+    <div class="ma-kopf"><div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="bauen">1 Programmieren</button><button type="button" data-tab="web">2 Miniweb</button><button type="button" data-tab="suchen">3 Suchen</button></div><div id="datei"></div></div>
+    <p class="muted" id="hinweis" aria-live="polite">Speichere dein Projekt vor dem Schließen als Datei. Im Browser wird nichts gespeichert.</p>
+    <div data-bereich="bauen"></div>
+    <div data-bereich="web" hidden><h2>Ein kleines Web zum Ausprobieren</h2><p>Jeder Kreis ist eine erfundene Webseite, jeder Pfeil ein Link. Alle Zahlen berechnet dein Programm. Tippe eine Seite an, um ihre Links hervorzuheben.</p><div id="in-web"></div></div>
+    <div data-bereich="suchen" hidden><h2>Deine Suchmaschine</h2><p>Gesucht wird im Miniweb aus dem zweiten Bereich. Geänderte Links wirken sich hier aus.</p><div id="in-suchen"></div></div>
+  </section>
+  <section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Ideen für die eigene Erweiterung</summary><ul><li>nach zwei Wörtern gleichzeitig suchen</li><li>eine Methode, die für eine Linkfarm verdächtige Seiten findet, zum Beispiel Seiten, die sich nur gegenseitig verlinken</li><li>zählen, wie viele Klicks jede Seite von der Startseite entfernt ist</li><li>bestimmte Seiten sperren und prüfen, was das an der Reihenfolge ändert</li><li>so lange Runden rechnen, bis sich die Punkte kaum noch ändern</li></ul></details>
+    <details><summary>Zum Nachdenken</summary><ul><li>Wer entscheidet, welche Seite oben steht? Was bedeutet das für Seiten, die niemand verlinkt?</li><li>Manche Firmen kaufen Links, um nach oben zu kommen. Wem schadet das?</li><li>Große Suchmaschinen nutzen heute sehr viele Merkmale und zeigen dir bezahlte Treffer. Woran erkennst du sie?</li></ul></details>
+    <details><summary>Für Lehrkräfte</summary><p><strong>Einordnung.</strong> Das Projekt verbindet gerichtete Graphen, Adjazenzmatrix und Breitensuche aus dem Lernbereich 1 mit Webseiten und Links aus dem Lernbereich 3. Das Verfahren in Etappe 4 heißt PageRank. Ein Sortierverfahren ist nicht nötig: Die Trefferliste entsteht durch wiederholte Suche nach dem Maximum.</p><p><strong>Was zu erwarten ist.</strong> Bei der Suche nach „eis“ steht ohne Linkfarm eisdiele-luna oben (rund 2,7 Punkte) und billig-eis auf Platz 5 (rund 0,6). Mit Linkfarm kommt billig-eis auf rund 3,1 Punkte und damit auf Platz 1. Die Seite insel-urlaub enthält das Wort auch, wird aber nie gefunden, weil kein Link auf sie zeigt.</p><p><strong>Vereinfachung.</strong> In der Formel gehen die Punkte von Seiten ohne ausgehende Links verloren. Im Miniweb kommt das am Anfang nicht vor.</p><p><strong>Arbeitsteilung.</strong> Die Klassen <code>Netz</code> und <code>Suchmaschine</code> lassen sich getrennt programmieren. Nach Etappe 1 können Etappe 2, 3 und 4 gleichzeitig bearbeitet werden.</p><p><strong>Zeitbedarf.</strong> Etwa vier Stunden für die Etappen, eine bis zwei für die Erweiterung.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/java.js"></script>
+  <script src="../../../js/python.js"></script>
+  <script src="../../../js/nach-python.js"></script>
+  <script src="../../../js/prog.js"></script>
+  <script src="../../../js/vorschlag.js"></script>
+  <script src="../../../js/vorschlag-python.js"></script>
+  <script src="../../../js/codefeld.js"></script>
+  <script src="../../../js/etappen.js"></script>
+  <script src="../../../js/projekt.js"></script>
+  <script src="daten.js"></script>
+  <script src="etappen.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

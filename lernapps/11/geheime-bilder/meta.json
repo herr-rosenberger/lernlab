@@ -1,0 +1,20 @@
+{
+ "titel": "Projekt Geheime Bilder",
+ "fach": "Informatik",
+ "lehrplanBezug": "Weiterführende Problemstellung zu Codierung und Verschlüsselung: Binärdarstellung, Zeichensatz, Farbwerte, Vigenère-Verfahren",
+ "lehrplanThema": "Inf11 5 Vertiefung",
+ "kurzbeschreibung": "In Java oder Python ein Programm schreiben, das Nachrichten in den Farbwerten von Bildern versteckt, wieder ausliest und verschlüsselt.",
+ "tags": [
+  "Codierung",
+  "Verschlüsselung",
+  "Steganographie",
+  "Binärzahlen",
+  "Bits",
+  "Farbwerte",
+  "Vigenère",
+  "Java",
+  "Python",
+  "Projekt"
+ ],
+ "dauerMin": 270
+}

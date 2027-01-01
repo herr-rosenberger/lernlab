@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projekt Geheime Bilder – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Projekt Geheime Bilder</h1>
+    <p>Verstecke Nachrichten in den Farbwerten eines Bildes, sodass niemand etwas davon sieht. Lehrplanbezug: eine weiterführende Problemstellung zu Codierung und Verschlüsselung lösen.</p>
+  </div>
+  <section class="panel" aria-label="Projekt">
+    <div class="ma-kopf"><div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="bauen">1 Programmieren</button><button type="button" data-tab="verstecken">2 Verstecken</button><button type="button" data-tab="finden">3 Finden</button></div><div id="datei"></div></div>
+    <p class="muted" id="hinweis" aria-live="polite">Speichere dein Projekt vor dem Schließen als Datei. Im Browser wird nichts gespeichert.</p>
+    <div data-bereich="bauen"></div>
+    <div data-bereich="verstecken" hidden><h2>Eine Nachricht verstecken</h2><p>Wähle ein Bild und schreibe eine Nachricht. Dein Programm verteilt sie auf die Farbwerte. Das gespeicherte Bild gibst du an eine andere Gruppe weiter.</p><div id="in-verstecken"></div></div>
+    <div data-bereich="finden" hidden><h2>Eine Nachricht finden</h2><p>Dein Programm liest die letzten Bits der Farbwerte und setzt daraus den Text zusammen.</p><div id="in-finden"></div></div>
+  </section>
+  <section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Ideen für die eigene Erweiterung</summary><ul><li>die Nachricht erst ab einer geheimen Stelle beginnen lassen</li><li>nur jeden dritten Farbwert benutzen, zum Beispiel immer den blauen</li><li>am Ende eine Prüfziffer mitschicken, damit Schäden auffallen</li><li>eine Methode, die schätzt, ob in einem Bild überhaupt etwas versteckt ist</li><li>die zwei letzten Bits benutzen: Dann passt doppelt so viel hinein. Ab wann sieht man es?</li></ul></details>
+    <details><summary>Zum Nachdenken</summary><p>Verstecken und Verschlüsseln lösen verschiedene Aufgaben. Beim Verschlüsseln darf jeder sehen, dass es eine Nachricht gibt, aber niemand kann sie lesen. Beim Verstecken soll niemand merken, dass es sie gibt. Wer das Verfahren kennt, liest eine nur versteckte Nachricht sofort mit.</p></details>
+    <details><summary>Für Lehrkräfte</summary><p><strong>Einordnung.</strong> Das Projekt verbindet Zeichencodierung, Binärzahlen und Vigenère aus dem Lernbereich 2. Das Fachwort für das Verstecken von Nachrichten ist Steganographie. Im Lehrplan steht es nicht.</p><p><strong>Bilder weitergeben.</strong> Die Nachricht bleibt nur erhalten, wenn die PNG-Datei unverändert ankommt, etwa über die Lernplattform oder einen USB-Stick. Messenger und Bildbearbeitung zerstören sie meist. Der Knopf „In JPG umwandeln“ macht das sichtbar. Manche Browser verändern Bilddaten zum Schutz vor Wiedererkennung. Das Projekt prüft das vor dem Speichern.</p><p><strong>Rätselbilder.</strong> Bild 1 enthält eine lesbare Nachricht mit dem Hinweis auf den Schlüssel für Bild 2. Der Schlüssel lautet PIKACHU. In Bild 3 ist nichts versteckt.</p><p><strong>Arbeitsteilung.</strong> Etappe 1, 2 und 5 hängen nicht voneinander ab. Etappe 3 und 4 brauchen beide die Etappen 1 und 2 und lassen sich dann wieder aufteilen.</p><p><strong>Zeitbedarf.</strong> Etwa vier Stunden für die Etappen, eine bis zwei für die Erweiterung.</p><p><strong>Datenschutz.</strong> Eigene Bilder werden nur im Browser verarbeitet und nicht übertragen. Fotos von Personen sollten trotzdem nicht ohne deren Einverständnis weitergegeben werden.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/java.js"></script>
+  <script src="../../../js/python.js"></script>
+  <script src="../../../js/nach-python.js"></script>
+  <script src="../../../js/prog.js"></script>
+  <script src="../../../js/vorschlag.js"></script>
+  <script src="../../../js/vorschlag-python.js"></script>
+  <script src="../../../js/codefeld.js"></script>
+  <script src="../../../js/etappen.js"></script>
+  <script src="../../../js/projekt.js"></script>
+  <script src="etappen.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

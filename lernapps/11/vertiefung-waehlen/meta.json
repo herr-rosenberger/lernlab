@@ -1,0 +1,16 @@
+{
+ "titel": "Vertiefung wählen",
+ "fach": "Informatik",
+ "lehrplanBezug": "Weiterführende Problemstellung zu einem der Lernbereiche 1 bis 4 auswählen und mit Methoden der Projektarbeit bearbeiten",
+ "lehrplanThema": "Inf11 5 Vertiefung",
+ "kurzbeschreibung": "Startseite für die Projektphase: drei Projekte vergleichen, Arbeit aufteilen, Ergebnisse vorstellen und bewerten.",
+ "tags": [
+  "Projekt",
+  "Projektarbeit",
+  "Arbeitsteilung",
+  "Planung",
+  "Präsentation",
+  "Bewertung"
+ ],
+ "dauerMin": 45
+}

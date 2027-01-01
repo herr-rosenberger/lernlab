@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vertiefung wählen – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Vertiefung wählen</h1>
+    <p>Sucht euch ein Projekt aus, teilt die Arbeit auf und stellt euer Ergebnis vor. Lehrplanbezug: eine weiterführende Problemstellung mit Methoden der Projektarbeit lösen.</p>
+  </div>
+  <section class="panel" aria-label="Vertiefung">
+    <div class="seg noprint" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="projekte">1 Projekt wählen</button><button type="button" data-tab="plan">2 Aufteilen</button><button type="button" data-tab="wertung">3 Vorstellen</button></div>
+    <div data-bereich="projekte"><h2>Drei Projekte zur Wahl</h2><p>Arbeitet zu zweit oder zu dritt. Jedes Projekt hat fünf Etappen, und euer Programm wird bei jeder Etappe getestet. Ob ihr Java oder Python benutzt, wählt ihr im Projekt selbst.</p><div class="vt-karten" id="karten"></div>
+      <h2>So könnten die sieben Stunden aussehen</h2><ol class="vt-ab" id="ablauf"></ol>
+      <p>Ihr habt eine eigene Idee? Dann plant sie in der <a href="../../10/projektwerkstatt/">Projektwerkstatt</a>. Dort könnt ihr Anforderungen, Modell, Programm, Tests und Dokumentation in einer Datei sammeln.</p></div>
+    <div data-bereich="plan" hidden><h2 id="plan-t" tabindex="-1">Bogen zur Arbeitsteilung</h2><p class="noprint">Füllt den Bogen am Bildschirm aus oder druckt ihn leer. Die Eingaben werden nicht gespeichert. Druckt den Bogen, bevor ihr die Seite schließt.</p><div id="bogen"></div>
+      <div class="aktionen noprint"><button class="btn ghost kl" type="button" id="druckPlan">Bogen drucken</button></div>
+      <div class="noprint"><h3>So arbeitet ihr gleichzeitig</h3><ul><li>Etappe 1 löst ihr gemeinsam. Danach speichert ihr das Projekt, und alle bekommen dieselbe Datei.</li><li>Jede Person schreibt und testet ihre Methoden auf dem eigenen Gerät.</li><li>Am Ende der Stunde fügt eine Person die fertigen Methoden der anderen in ihr Projekt ein, testet alle Etappen und speichert. Diese Datei ist der neue gemeinsame Stand.</li></ul></div></div>
+    <div data-bereich="wertung" hidden><h2>Vorstellen und bewerten</h2>
+      <div class="noprint"><p>Plant etwa acht Minuten für die Vorstellung:</p><ol><li>Zeigt euer fertiges Programm an einem Beispiel.</li><li>Erklärt eine Methode, die euch wichtig ist. Lest sie nicht vor, sondern beschreibt die Idee.</li><li>Stellt eure eigene Erweiterung vor.</li><li>Erzählt, was schwierig war und wie ihr es gelöst habt.</li></ol></div>
+      <h3>Bewertungsbogen</h3><div id="wertung"></div><div class="aktionen noprint"><button class="btn ghost kl" type="button" id="druckWert">Bogen drucken</button></div></div>
+  </section>
+  <section class="panel noprint" style="margin:1.25rem 0 3rem"><details><summary>Für Lehrkräfte</summary><p><strong>Einordnung.</strong> Der Lernbereich 5 umfasst im naturwissenschaftlich-technologischen Gymnasium etwa sieben Stunden. Die Klasse bearbeitet eine weiterführende Problemstellung zu einem der vier Lernbereiche davor. Inhalte aus den Jahrgangsstufen 12 und 13 kommen in den Projekten nicht vor.</p><p><strong>Auswahl.</strong> Der Anspruch ist eine Einschätzung und bezieht sich nur auf die drei Projekte untereinander. Für Gruppen, die langsamer arbeiten, genügen vier Etappen. Bei „Geheime Bilder“ kann Etappe 5 entfallen, bei „Ziffernerkenner“ ebenso. Die Suchmaschine braucht für die Trefferliste alle fünf.</p><p><strong>Musterlösungen.</strong> Jede Etappe hat eine Musterlösung, damit keine Gruppe hängen bleibt. Lass die Gruppen kennzeichnen, was sie daraus übernommen haben. Beim Bewerten hilft es, eine Methode zuzulosen und erklären zu lassen.</p><p><strong>Bewertung.</strong> Der Bogen ist ein Vorschlag mit 30 Punkten. Er eignet sich auch für die Rückmeldung unter den Gruppen. Passe ihn an die Absprachen deiner Fachschaft an.</p><p><strong>Datenschutz.</strong> Alle Eingaben bleiben im Browser und sind nach dem Schließen der Seite weg.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

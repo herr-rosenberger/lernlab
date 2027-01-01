@@ -1,0 +1,20 @@
+{
+ "titel": "Projekt Ziffernerkenner",
+ "fach": "Informatik",
+ "lehrplanBezug": "Weiterführende Problemstellung zur künstlichen Intelligenz: k-nächste-Nachbarn-Algorithmus, Trainings- und Testdaten, Konfusionsmatrix",
+ "lehrplanThema": "Inf11 5 Vertiefung",
+ "kurzbeschreibung": "In Java oder Python ein Programm schreiben, das selbst gemalte Ziffern erkennt, und untersuchen, was die Trefferquote verbessert.",
+ "tags": [
+  "Künstliche Intelligenz",
+  "k-nächste-Nachbarn",
+  "kNN",
+  "Ziffernerkennung",
+  "Trainingsdaten",
+  "Testdaten",
+  "Konfusionsmatrix",
+  "Java",
+  "Python",
+  "Projekt"
+ ],
+ "dauerMin": 270
+}

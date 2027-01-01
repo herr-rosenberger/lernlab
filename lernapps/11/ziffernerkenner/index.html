@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projekt Ziffernerkenner – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Projekt Ziffernerkenner</h1>
+    <p>Male Ziffern und programmiere ein Verfahren, das sie erkennt: Die ähnlichsten Beispiele stimmen ab. Lehrplanbezug: eine weiterführende Problemstellung zur künstlichen Intelligenz lösen (k-nächste-Nachbarn-Algorithmus).</p>
+  </div>
+  <section class="panel" aria-label="Projekt">
+    <div class="ma-kopf"><div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="bauen">1 Programmieren</button><button type="button" data-tab="malen">2 Malen</button><button type="button" data-tab="testen">3 Testen</button></div><div id="datei"></div></div>
+    <p class="muted" id="hinweis" aria-live="polite">Speichere dein Projekt vor dem Schließen als Datei. Im Browser wird nichts gespeichert.</p>
+    <div data-bereich="bauen"></div>
+    <div data-bereich="malen" hidden><h2>Ziffern malen und erkennen</h2><p>Male Beispiele und merke sie als Trainingsdaten. Danach malst du eine neue Ziffer und dein Programm sagt, was es erkennt.</p><div id="in-malen"></div></div>
+    <div data-bereich="testen" hidden><h2>Wie gut ist dein Programm?</h2><p>Verändere immer nur eine Einstellung und vergleiche. Was bringt mehr: mehr Beispiele, andere Nachbarn oder ausgerichtete Bilder?</p><div id="in-testen"></div></div>
+  </section>
+  <section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Ideen für die eigene Erweiterung</summary><ul><li>eine Methode, die ein Bild ausrichtet, also die Ziffer in die linke obere Ecke schiebt</li><li>eine Abstimmung, bei der sehr ähnliche Bilder mehr Stimmen bekommen</li><li>eine Methode, die „unsicher“ meldet, wenn die Abstimmung knapp ausgeht</li><li>eine Methode, die das Ziffernpaar findet, das am häufigsten verwechselt wird</li><li>Bilder der ganzen Klasse sammeln: Wie gut erkennt das Programm fremde Handschriften?</li></ul></details>
+    <details><summary>Für Lehrkräfte</summary><p><strong>Einordnung.</strong> Der k-nächste-Nachbarn-Algorithmus ist im Lehrplan die Alternative zum Entscheidungsbaum. Wer im Lernbereich 4 den Baum behandelt hat, lernt hier das zweite Verfahren kennen. Verfahren aus den Jahrgangsstufen 12 und 13 kommen nicht vor.</p><p><strong>Was beim Testen zu erwarten ist.</strong> Mittelwerte aus 60 Durchgängen mit 10 Beispielen je Ziffer und k = 1: ohne Ausrichten rund 52 % richtig, mit Ausrichten rund 95 %. Sind 20 % der Beispiele falsch beschriftet, sinkt der Wert mit k = 1 auf rund 69 %. Mit k = 5 sind es dann rund 85 %. Einzelne Durchgänge weichen davon deutlich ab, weil nur 30 Bilder getestet werden.</p><p><strong>Zum Nachfragen.</strong> In der letzten Etappe wird k mit den Testdaten ausgewählt. Die Genauigkeit fällt dadurch etwas zu gut aus. Für ein ehrliches Urteil braucht man danach noch einmal neue Daten, dafür gibt es den Knopf „Neue Daten ziehen“.</p><p><strong>Arbeitsteilung.</strong> Die Etappen 2 und 3 bauen nur auf Etappe 1 auf und lassen sich aufteilen. In Etappe 4 können <code>zaehle</code>, <code>teste</code> und die Kennzahlen getrennt geschrieben werden.</p><p><strong>Zeitbedarf.</strong> Etwa vier Stunden für die Etappen, eine bis zwei für die Erweiterung.</p><p><strong>Daten.</strong> Die gemalten Bilder bleiben im Browser und verlassen ihn nur als Datei, wenn jemand sie speichert.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/java.js"></script>
+  <script src="../../../js/python.js"></script>
+  <script src="../../../js/nach-python.js"></script>
+  <script src="../../../js/prog.js"></script>
+  <script src="../../../js/vorschlag.js"></script>
+  <script src="../../../js/vorschlag-python.js"></script>
+  <script src="../../../js/codefeld.js"></script>
+  <script src="../../../js/etappen.js"></script>
+  <script src="../../../js/projekt.js"></script>
+  <script src="daten.js"></script>
+  <script src="etappen.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>
