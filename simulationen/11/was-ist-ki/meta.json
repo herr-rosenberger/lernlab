@@ -1,0 +1,18 @@
+{
+ "titel": "Was ist KI?",
+ "fach": "Informatik",
+ "lehrplanBezug": "Ansätze zur Definition von künstlicher Intelligenz, Grundideen von KI-Verfahren, maschinelles Lernen, Anwendungsbereiche",
+ "lehrplanThema": "Inf11 4 Künstliche Intelligenz",
+ "kurzbeschreibung": "Anwendungen einordnen, gegen eine lernende Nim-Maschine spielen, Grundideen von KI-Verfahren zuordnen und Definitionen vergleichen.",
+ "tags": [
+  "Künstliche Intelligenz",
+  "maschinelles Lernen",
+  "überwachtes Lernen",
+  "bestärkendes Lernen",
+  "Turing-Test",
+  "Definition",
+  "Nim",
+  "Anwendungen"
+ ],
+ "dauerMin": 90
+}

@@ -1,0 +1,1013 @@
+{
+ "runde": 8,
+ "generator": {
+  "skript": "generator.js",
+  "module": [
+   "ki.js"
+  ],
+  "anteil": 0.8
+ },
+ "aufgaben": [
+  {
+   "id": "f1",
+   "typ": "zahl",
+   "richtig": 4,
+   "toleranz": 0.001,
+   "ki": {
+    "D": {
+     "t": "Gefällt Ben das Lied?",
+     "ding": "Lied",
+     "attr": [
+      {
+       "n": "Tempo",
+       "w": [
+        "schnell",
+        "langsam"
+       ]
+      },
+      {
+       "n": "Gesang",
+       "w": [
+        "ja",
+        "nein"
+       ]
+      },
+      {
+       "n": "Länge",
+       "w": [
+        "lang",
+        "kurz"
+       ]
+      }
+     ],
+     "ziel": {
+      "n": "gefällt",
+      "w": [
+       "ja",
+       "nein"
+      ]
+     },
+     "z": [
+      [
+       "schnell",
+       "nein",
+       "kurz",
+       "nein"
+      ],
+      [
+       "langsam",
+       "nein",
+       "kurz",
+       "nein"
+      ],
+      [
+       "langsam",
+       "ja",
+       "lang",
+       "nein"
+      ],
+      [
+       "langsam",
+       "nein",
+       "lang",
+       "ja"
+      ],
+      [
+       "langsam",
+       "ja",
+       "kurz",
+       "ja"
+      ],
+      [
+       "schnell",
+       "ja",
+       "lang",
+       "ja"
+      ],
+      [
+       "langsam",
+       "ja",
+       "lang",
+       "nein"
+      ],
+      [
+       "langsam",
+       "ja",
+       "kurz",
+       "ja"
+      ]
+     ]
+    },
+    "tab": true
+   },
+   "pruef": {
+    "ki": "fehler",
+    "a": 2
+   },
+   "frage": "Gefällt Ben das Lied? Die Trainingsdaten werden nach dem Attribut „Länge“ aufgeteilt. In jedem Zweig entscheidet die Mehrheit. Wie viele Trainingsdaten werden dann falsch eingeordnet?",
+   "hinweis": "Zähle für jeden Wert des Attributs beide Klassen. Die kleinere Anzahl ergibt die Fehler.",
+   "erklaerung": "Länge lang: 2-mal „ja“, 2-mal „nein“, also 2 Fehler. Länge kurz: 2-mal „ja“, 2-mal „nein“, also 2 Fehler.",
+   "diagnosen": [
+    {
+     "wert": 2,
+     "text": "Das sind nur die Fehler in einem der beiden Zweige."
+    }
+   ]
+  },
+  {
+   "id": "f2",
+   "typ": "auswahl",
+   "ki": {
+    "D": {
+     "t": "Gefällt Ben das Lied?",
+     "ding": "Lied",
+     "attr": [
+      {
+       "n": "Tempo",
+       "w": [
+        "schnell",
+        "langsam"
+       ]
+      },
+      {
+       "n": "Gesang",
+       "w": [
+        "ja",
+        "nein"
+       ]
+      },
+      {
+       "n": "Länge",
+       "w": [
+        "lang",
+        "kurz"
+       ]
+      }
+     ],
+     "ziel": {
+      "n": "gefällt",
+      "w": [
+       "ja",
+       "nein"
+      ]
+     },
+     "z": [
+      [
+       "schnell",
+       "nein",
+       "kurz",
+       "nein"
+      ],
+      [
+       "langsam",
+       "nein",
+       "kurz",
+       "nein"
+      ],
+      [
+       "langsam",
+       "ja",
+       "lang",
+       "nein"
+      ],
+      [
+       "langsam",
+       "nein",
+       "lang",
+       "ja"
+      ],
+      [
+       "langsam",
+       "ja",
+       "kurz",
+       "ja"
+      ],
+      [
+       "schnell",
+       "ja",
+       "lang",
+       "ja"
+      ],
+      [
+       "langsam",
+       "ja",
+       "lang",
+       "nein"
+      ],
+      [
+       "langsam",
+       "ja",
+       "kurz",
+       "ja"
+      ]
+     ]
+    },
+    "tab": true
+   },
+   "pruef": {
+    "ki": "wurzel"
+   },
+   "frage": "Gefällt Ben das Lied? Nach welchem Attribut wird an der Wurzel des Entscheidungsbaums aufgeteilt, wenn möglichst wenige Fehler übrig bleiben sollen?",
+   "hinweis": "Bestimme für alle drei Attribute die Zahl der Fehler.",
+   "erklaerung": "Fehler: Tempo 4, Gesang 3, Länge 4.",
+   "optionen": [
+    "Länge",
+    "Gesang",
+    "Tempo"
+   ],
+   "richtig": 1,
+   "optionHinweise": [
+    "Hier bleiben 4 Fehler übrig. Ein anderes Attribut ist besser.",
+    "",
+    "Hier bleiben 4 Fehler übrig. Ein anderes Attribut ist besser."
+   ]
+  },
+  {
+   "id": "f3",
+   "typ": "auswahl",
+   "ki": {
+    "D": {
+     "t": "Gefällt Ben das Lied?",
+     "ding": "Lied",
+     "attr": [
+      {
+       "n": "Tempo",
+       "w": [
+        "schnell",
+        "langsam"
+       ]
+      },
+      {
+       "n": "Gesang",
+       "w": [
+        "ja",
+        "nein"
+       ]
+      },
+      {
+       "n": "Länge",
+       "w": [
+        "lang",
+        "kurz"
+       ]
+      }
+     ],
+     "ziel": {
+      "n": "gefällt",
+      "w": [
+       "ja",
+       "nein"
+      ]
+     },
+     "z": [
+      [
+       "schnell",
+       "nein",
+       "kurz",
+       "nein"
+      ],
+      [
+       "langsam",
+       "nein",
+       "kurz",
+       "nein"
+      ],
+      [
+       "langsam",
+       "ja",
+       "lang",
+       "nein"
+      ],
+      [
+       "langsam",
+       "nein",
+       "lang",
+       "ja"
+      ],
+      [
+       "langsam",
+       "ja",
+       "kurz",
+       "ja"
+      ],
+      [
+       "schnell",
+       "ja",
+       "lang",
+       "ja"
+      ],
+      [
+       "langsam",
+       "ja",
+       "lang",
+       "nein"
+      ],
+      [
+       "langsam",
+       "ja",
+       "kurz",
+       "ja"
+      ]
+     ]
+    },
+    "tab": true
+   },
+   "pruef": {
+    "ki": "zweig",
+    "a": 1,
+    "wert": "ja"
+   },
+   "frage": "Gefällt Ben das Lied? An der Wurzel wird nach „Gesang“ aufgeteilt. Was steht im Knoten darunter, wenn Gesang den Wert „ja“ hat?",
+   "hinweis": "Betrachte nur die Zeilen, in denen Gesang den Wert „ja“ hat. Wiederhole damit das Verfahren.",
+   "erklaerung": "In diesem Zweig liegen 5 Datensätze. Fehler: Tempo 2, Länge 1.",
+   "optionen": [
+    "die Frage nach Tempo",
+    "ein Blatt mit gefällt: nein",
+    "die Frage nach Länge",
+    "ein Blatt mit gefällt: ja"
+   ],
+   "richtig": 2,
+   "optionHinweise": [
+    "In diesem Zweig bleiben damit 2 Fehler übrig.",
+    "In diesem Zweig sind noch beide Klassen gemischt.",
+    "",
+    "In diesem Zweig sind noch beide Klassen gemischt."
+   ]
+  },
+  {
+   "id": "f4",
+   "typ": "zahl",
+   "richtig": 1,
+   "toleranz": 0.001,
+   "ki": {
+    "D": {
+     "t": "Ist eine E-Mail Spam?",
+     "ding": "E-Mail",
+     "attr": [
+      {
+       "n": "Link",
+       "w": [
+        "ja",
+        "nein"
+       ]
+      },
+      {
+       "n": "Absender",
+       "w": [
+        "bekannt",
+        "fremd"
+       ]
+      },
+      {
+       "n": "Anrede",
+       "w": [
+        "persönlich",
+        "allgemein"
+       ]
+      }
+     ],
+     "ziel": {
+      "n": "Spam",
+      "w": [
+       "ja",
+       "nein"
+      ]
+     },
+     "z": [
+      [
+       "nein",
+       "bekannt",
+       "allgemein",
+       "ja"
+      ],
+      [
+       "ja",
+       "fremd",
+       "persönlich",
+       "ja"
+      ],
+      [
+       "nein",
+       "fremd",
+       "allgemein",
+       "ja"
+      ],
+      [
+       "ja",
+       "bekannt",
+       "persönlich",
+       "nein"
+      ],
+      [
+       "nein",
+       "fremd",
+       "persönlich",
+       "nein"
+      ],
+      [
+       "ja",
+       "fremd",
+       "persönlich",
+       "ja"
+      ],
+      [
+       "ja",
+       "fremd",
+       "allgemein",
+       "nein"
+      ],
+      [
+       "ja",
+       "fremd",
+       "allgemein",
+       "nein"
+      ]
+     ]
+    },
+    "baum": true,
+    "test": [
+     [
+      "ja",
+      "bekannt",
+      "allgemein",
+      "ja"
+     ],
+     [
+      "ja",
+      "bekannt",
+      "persönlich",
+      "nein"
+     ],
+     [
+      "nein",
+      "bekannt",
+      "allgemein",
+      "ja"
+     ],
+     [
+      "ja",
+      "fremd",
+      "persönlich",
+      "nein"
+     ],
+     [
+      "ja",
+      "fremd",
+      "persönlich",
+      "ja"
+     ],
+     [
+      "nein",
+      "bekannt",
+      "allgemein",
+      "ja"
+     ],
+     [
+      "ja",
+      "bekannt",
+      "allgemein",
+      "ja"
+     ]
+    ]
+   },
+   "pruef": {
+    "ki": "zelle",
+    "k": "fp"
+   },
+   "frage": "Ist eine E-Mail Spam? Der Baum wird mit sieben Testdaten geprüft. Positiv bedeutet „Spam: ja“. Wie viele Vorhersagen sind falsch positiv?",
+   "hinweis": "Bestimme für jede Zeile die Vorhersage und vergleiche sie mit der letzten Spalte. Das zweite Wort beschreibt die Vorhersage.",
+   "erklaerung": "Richtig positiv: 3, falsch positiv: 1, falsch negativ: 2, richtig negativ: 1.",
+   "diagnosen": [
+    {
+     "wert": 2,
+     "text": "Achte darauf, was „positiv“ und „negativ“ hier bedeuten: Es geht um die Vorhersage des Baums."
+    },
+    {
+     "wert": 3,
+     "text": "So viele Fehler gibt es insgesamt."
+    },
+    {
+     "wert": 4,
+     "text": "So viele Vorhersagen stimmen insgesamt."
+    }
+   ]
+  },
+  {
+   "id": "f5",
+   "typ": "zahl",
+   "richtig": 2,
+   "toleranz": 0.001,
+   "ki": {
+    "D": {
+     "t": "Ist eine E-Mail Spam?",
+     "ding": "E-Mail",
+     "attr": [
+      {
+       "n": "Link",
+       "w": [
+        "ja",
+        "nein"
+       ]
+      },
+      {
+       "n": "Absender",
+       "w": [
+        "bekannt",
+        "fremd"
+       ]
+      },
+      {
+       "n": "Anrede",
+       "w": [
+        "persönlich",
+        "allgemein"
+       ]
+      }
+     ],
+     "ziel": {
+      "n": "Spam",
+      "w": [
+       "ja",
+       "nein"
+      ]
+     },
+     "z": [
+      [
+       "nein",
+       "bekannt",
+       "allgemein",
+       "ja"
+      ],
+      [
+       "ja",
+       "fremd",
+       "persönlich",
+       "ja"
+      ],
+      [
+       "nein",
+       "fremd",
+       "allgemein",
+       "ja"
+      ],
+      [
+       "ja",
+       "bekannt",
+       "persönlich",
+       "nein"
+      ],
+      [
+       "nein",
+       "fremd",
+       "persönlich",
+       "nein"
+      ],
+      [
+       "ja",
+       "fremd",
+       "persönlich",
+       "ja"
+      ],
+      [
+       "ja",
+       "fremd",
+       "allgemein",
+       "nein"
+      ],
+      [
+       "ja",
+       "fremd",
+       "allgemein",
+       "nein"
+      ]
+     ]
+    },
+    "baum": true,
+    "test": [
+     [
+      "ja",
+      "bekannt",
+      "allgemein",
+      "ja"
+     ],
+     [
+      "ja",
+      "bekannt",
+      "persönlich",
+      "nein"
+     ],
+     [
+      "nein",
+      "bekannt",
+      "allgemein",
+      "ja"
+     ],
+     [
+      "ja",
+      "fremd",
+      "persönlich",
+      "nein"
+     ],
+     [
+      "ja",
+      "fremd",
+      "persönlich",
+      "ja"
+     ],
+     [
+      "nein",
+      "bekannt",
+      "allgemein",
+      "ja"
+     ],
+     [
+      "ja",
+      "bekannt",
+      "allgemein",
+      "ja"
+     ]
+    ]
+   },
+   "pruef": {
+    "ki": "zelle",
+    "k": "fn"
+   },
+   "frage": "Ist eine E-Mail Spam? Der Baum wird mit sieben Testdaten geprüft. Positiv bedeutet „Spam: ja“. Wie viele Vorhersagen sind falsch negativ?",
+   "hinweis": "Bestimme für jede Zeile die Vorhersage und vergleiche sie mit der letzten Spalte. Das zweite Wort beschreibt die Vorhersage.",
+   "erklaerung": "Richtig positiv: 3, falsch positiv: 1, falsch negativ: 2, richtig negativ: 1.",
+   "diagnosen": [
+    {
+     "wert": 1,
+     "text": "Achte darauf, was „positiv“ und „negativ“ hier bedeuten: Es geht um die Vorhersage des Baums."
+    },
+    {
+     "wert": 3,
+     "text": "So viele Fehler gibt es insgesamt."
+    },
+    {
+     "wert": 4,
+     "text": "So viele Vorhersagen stimmen insgesamt."
+    }
+   ]
+  },
+  {
+   "id": "f6",
+   "typ": "zahl",
+   "richtig": 87.8,
+   "toleranz": 0.06,
+   "ki": {
+    "D": {
+     "ziel": {
+      "n": "giftig",
+      "w": [
+       "ja",
+       "nein"
+      ]
+     },
+     "attr": [],
+     "z": []
+    },
+    "m": {
+     "rp": 35,
+     "fn": 5,
+     "fp": 11,
+     "rn": 80
+    }
+   },
+   "pruef": {
+    "ki": "kennzahl",
+    "k": "genauigkeit"
+   },
+   "einheit": "%",
+   "frage": "Die Konfusionsmatrix zeigt, wie 131 Fälle eingeordnet wurden. Berechne die Genauigkeit in Prozent. Runde auf eine Nachkommastelle.",
+   "hinweis": "Wie viele Vorhersagen stimmen, verglichen mit allen?",
+   "erklaerung": "115 : 131 = 87,8 %",
+   "diagnosen": [
+    {
+     "wert": 76.1,
+     "text": "Du hast durch alle positiven Vorhersagen geteilt. Gefragt ist etwas anderes."
+    }
+   ]
+  },
+  {
+   "id": "f7",
+   "typ": "zahl",
+   "richtig": 75,
+   "toleranz": 0.06,
+   "ki": {
+    "D": {
+     "ziel": {
+      "n": "giftig",
+      "w": [
+       "ja",
+       "nein"
+      ]
+     },
+     "attr": [],
+     "z": []
+    },
+    "m": {
+     "rp": 18,
+     "fn": 6,
+     "fp": 18,
+     "rn": 70
+    }
+   },
+   "pruef": {
+    "ki": "kennzahl",
+    "k": "sensitivitaet"
+   },
+   "einheit": "%",
+   "frage": "Die Konfusionsmatrix zeigt, wie 112 Fälle eingeordnet wurden. Berechne die Sensitivität in Prozent. Runde auf eine Nachkommastelle.",
+   "hinweis": "Betrachte nur die Fälle, die tatsächlich positiv sind, also die erste Zeile.",
+   "erklaerung": "18 : 24 = 75 %",
+   "diagnosen": [
+    {
+     "wert": 50,
+     "text": "Du hast durch alle positiven Vorhersagen geteilt. Gefragt ist etwas anderes."
+    },
+    {
+     "wert": 78.6,
+     "text": "Das ist die Genauigkeit."
+    }
+   ]
+  },
+  {
+   "id": "f8",
+   "typ": "zahl",
+   "richtig": 85.9,
+   "toleranz": 0.06,
+   "ki": {
+    "D": {
+     "ziel": {
+      "n": "krank",
+      "w": [
+       "ja",
+       "nein"
+      ]
+     },
+     "attr": [],
+     "z": []
+    },
+    "m": {
+     "rp": 7,
+     "fn": 15,
+     "fp": 13,
+     "rn": 79
+    }
+   },
+   "pruef": {
+    "ki": "kennzahl",
+    "k": "spezifitaet"
+   },
+   "einheit": "%",
+   "frage": "Die Konfusionsmatrix zeigt, wie 114 Fälle eingeordnet wurden. Berechne die Spezifität in Prozent. Runde auf eine Nachkommastelle.",
+   "hinweis": "Betrachte nur die Fälle, die tatsächlich negativ sind, also die zweite Zeile.",
+   "erklaerung": "79 : 92 = 85,9 %",
+   "diagnosen": [
+    {
+     "wert": 35,
+     "text": "Du hast durch alle positiven Vorhersagen geteilt. Gefragt ist etwas anderes."
+    },
+    {
+     "wert": 75.4,
+     "text": "Das ist die Genauigkeit."
+    },
+    {
+     "wert": 31.8,
+     "text": "Das ist die Sensitivität."
+    }
+   ]
+  },
+  {
+   "id": "f9",
+   "typ": "auswahl",
+   "pruef": {
+    "ki": "typ"
+   },
+   "frage": "Eine Alarmanlage meldet Einbrüche. Positiv bedeutet: Einbruch. Ein Dieb räumt die Wohnung aus, und der Alarm bleibt stumm. Welcher Fachbegriff passt?",
+   "hinweis": "Frage zuerst: Was wurde vorhergesagt, positiv oder negativ? Und stimmt das?",
+   "erklaerung": "Negativ vorhergesagt, aber falsch: ein übersehener Fall.",
+   "optionen": [
+    "falsch positiv (Fehler 1. Art)",
+    "richtig negativ",
+    "falsch negativ (Fehler 2. Art)",
+    "richtig positiv"
+   ],
+   "richtig": 2,
+   "optionHinweise": [
+    "Dann müsste die Vorhersage positiv sein und nicht stimmen. Das ist ein Fehlalarm.",
+    "Dann müsste die Vorhersage negativ sein und stimmen.",
+    "",
+    "Dann müsste die Vorhersage positiv sein und stimmen."
+   ]
+  },
+  {
+   "id": "f10",
+   "typ": "auswahl",
+   "pruef": {
+    "ki": "typ"
+   },
+   "frage": "Ein Spamfilter prüft E-Mails. Positiv bedeutet: Spam. Die Einladung der Oma landet im Spam-Ordner. Welcher Fachbegriff passt?",
+   "hinweis": "Frage zuerst: Was wurde vorhergesagt, positiv oder negativ? Und stimmt das?",
+   "erklaerung": "Positiv vorhergesagt, aber falsch: ein Fehlalarm.",
+   "optionen": [
+    "richtig positiv",
+    "richtig negativ",
+    "falsch negativ (Fehler 2. Art)",
+    "falsch positiv (Fehler 1. Art)"
+   ],
+   "richtig": 3,
+   "optionHinweise": [
+    "Dann müsste die Vorhersage positiv sein und stimmen.",
+    "Dann müsste die Vorhersage negativ sein und stimmen.",
+    "Dann müsste die Vorhersage negativ sein und nicht stimmen. Das ist ein übersehener Fall.",
+    ""
+   ]
+  },
+  {
+   "id": "f11",
+   "typ": "auswahl",
+   "frage": "Ein Entscheidungsbaum ordnet alle Trainingsdaten richtig ein, liegt bei neuen Daten aber oft falsch. Wie heißt das?",
+   "hinweis": "Überlege, welche Rolle Daten, Fehler und Einstellungen beim Lernen spielen.",
+   "erklaerung": "Der Baum hat Zufälle der Trainingsdaten auswendig gelernt.",
+   "optionen": [
+    "Überanpassung",
+    "Verschlüsselung",
+    "Spezifität"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Das hat mit Lernen nichts zu tun.",
+    "Das ist der Anteil der Negativen, die erkannt werden."
+   ]
+  },
+  {
+   "id": "f12",
+   "typ": "auswahl",
+   "frage": "Womit prüft man, ob ein Programm auch bei unbekannten Fällen richtig liegt?",
+   "hinweis": "Überlege, welche Rolle Daten, Fehler und Einstellungen beim Lernen spielen.",
+   "erklaerung": "Testdaten werden beim Lernen nicht benutzt.",
+   "optionen": [
+    "mit Testdaten",
+    "mit Trainingsdaten",
+    "mit der Lernrate"
+   ],
+   "richtig": 0,
+   "optionHinweise": [
+    "",
+    "Daraus hat das Programm gelernt. Dass es sie kennt, sagt wenig aus.",
+    "Die Lernrate bestimmt, wie stark ein Neuron auf Fehler reagiert."
+   ]
+  },
+  {
+   "id": "f13",
+   "typ": "auswahl",
+   "pruef": {
+    "ki": "feuert",
+    "w": [
+     4,
+     -2
+    ],
+    "s": 5
+   },
+   "frage": "Ein Neuron hat die Gewichte w₁ = 4 und w₂ = −2 und den Schwellenwert s = 5. Bei welchen Eingaben gibt es 1 aus?",
+   "hinweis": "Berechne jeweils die gewichtete Summe. Sie muss mindestens so groß sein wie s.",
+   "erklaerung": "4 · 4 + (−2) · 2 = 12. Das ist mindestens 5.",
+   "optionen": [
+    "x₁ = 0, x₂ = 3",
+    "x₁ = 1, x₂ = 0",
+    "x₁ = 4, x₂ = 2",
+    "x₁ = 3, x₂ = 4"
+   ],
+   "richtig": 2,
+   "optionHinweise": [
+    "Die Summe ist −6, also kleiner als 5.",
+    "Die Summe ist 4, also kleiner als 5.",
+    "",
+    "Die Summe ist 4, also kleiner als 5."
+   ]
+  },
+  {
+   "id": "f14",
+   "typ": "zahl",
+   "richtig": 3,
+   "toleranz": 0.001,
+   "pruef": {
+    "ki": "lerne",
+    "w": [
+     1,
+     -2
+    ],
+    "s": -1,
+    "x": [
+     2,
+     4
+    ],
+    "soll": 1,
+    "a": 1,
+    "k": 0
+   },
+   "frage": "Ein Neuron hat w₁ = 1, w₂ = −2 und s = −1. Es bekommt die Eingaben x₁ = 2 und x₂ = 4, richtig wäre die Ausgabe 1. Die Lernrate ist 1. Wie groß ist das Gewicht w₁ nach einem Schritt der Delta-Lernregel?",
+   "hinweis": "Berechne zuerst die Ausgabe. Dann brauchst du soll − ist.",
+   "erklaerung": "Die Summe ist −6, die Ausgabe 0, also soll − ist = 1. Neu: 1 + 1 · 1 · 2 = 3",
+   "diagnosen": [
+    {
+     "wert": -1,
+     "text": "Das Vorzeichen stimmt nicht. Bei den Gewichten wird addiert, beim Schwellenwert subtrahiert."
+    },
+    {
+     "wert": 1,
+     "text": "Die Ausgabe ist falsch, also muss sich etwas ändern."
+    },
+    {
+     "wert": 2,
+     "text": "Die Eingabe fehlt noch als Faktor."
+    }
+   ]
+  },
+  {
+   "id": "f15",
+   "typ": "zahl",
+   "richtig": 120,
+   "toleranz": 0.001,
+   "pruef": {
+    "ki": "netz",
+    "l": [
+     35,
+     3,
+     5
+    ],
+    "mit": false
+   },
+   "frage": "Ein neuronales Netz hat 35 Eingaben, 3 Neuronen in der Zwischenschicht und 5 Neuronen in der Ausgabeschicht. Jedes Neuron ist mit allen der vorigen Schicht verbunden. Wie viele Gewichte hat das Netz?",
+   "hinweis": "Jede Verbindung hat ein Gewicht. Multipliziere die Anzahlen benachbarter Schichten.",
+   "erklaerung": "35 · 3 + 3 · 5 = 120",
+   "diagnosen": [
+    {
+     "wert": 525,
+     "text": "Die Verbindungen zwischen verschiedenen Schichten werden addiert, nicht multipliziert."
+    },
+    {
+     "wert": 43,
+     "text": "Das ist die Anzahl aller Eingaben und Neuronen."
+    },
+    {
+     "wert": 105,
+     "text": "Die Verbindungen zur Ausgabeschicht fehlen."
+    }
+   ]
+  },
+  {
+   "id": "f16",
+   "typ": "java",
+   "rahmen": "public class Werkzeug {\n//ANTWORT\n}",
+   "frage": "Für eine Pilz-App brauchst du ein künstliches Neuron. Schreibe die Methode gibSumme. Sie multipliziert jedes Gewicht aus w mit der Eingabe aus x an derselben Stelle und gibt die Summe zurück.",
+   "hinweis": "Beginne mit der Summe 0.0 und addiere in einer Wiederholung ein Produkt nach dem anderen.",
+   "erklaerung": "Das ist die gewichtete Summe. Erst danach kommt der Vergleich mit dem Schwellenwert.",
+   "vorlage": "public double gibSumme(double[] w, double[] x) {\n\n}",
+   "loesung": "public double gibSumme(double[] w, double[] x) {\n  double summe = 0.0;\n  for (int i = 0; i < w.length; i++) {\n    summe = summe + w[i] * x[i];\n  }\n  return summe;\n}",
+   "tests": [
+    {
+     "code": "Werkzeug w = new Werkzeug();\ndouble[] w1 = {2.0, 0.5};\ndouble[] x1 = {3.0, 4.0};\nSystem.out.println(w.gibSumme(w1, x1));",
+     "soll": "8.0"
+    },
+    {
+     "code": "Werkzeug w = new Werkzeug();\ndouble[] w1 = {1.0, -1.0, 2.0};\ndouble[] x1 = {1.0, 3.0, 0.5};\nSystem.out.println(w.gibSumme(w1, x1));",
+     "soll": "-1.0",
+     "text": "Es können auch mehr als zwei Eingaben sein."
+    }
+   ],
+   "falsch": [
+    "public double gibSumme(double[] w, double[] x) {\n  return w[0] * x[0] + w[1] * x[1];\n}",
+    "public double gibSumme(double[] w, double[] x) {\n  double summe = 0.0;\n  for (int i = 0; i < w.length; i++) {\n    summe = w[i] * x[i];\n  }\n  return summe;\n}"
+   ]
+  },
+  {
+   "id": "f17",
+   "typ": "java",
+   "rahmen": "public class Werkzeug {\n//ANTWORT\n}",
+   "frage": "Wie oft schlägt ein Pokémon-Erkenner falschen Alarm? Schreibe die Methode zaehleFalschPositiv. In soll stehen die richtigen Klassen, in ist die Vorhersagen. 1 bedeutet positiv, 0 negativ.",
+   "hinweis": "Falsch positiv heißt: vorhergesagt wurde 1, richtig wäre 0.",
+   "erklaerung": "Falsch positive Vorhersagen sind Fehler 1. Art.",
+   "vorlage": "public int zaehleFalschPositiv(int[] soll, int[] ist) {\n\n}",
+   "loesung": "public int zaehleFalschPositiv(int[] soll, int[] ist) {\n  int anzahl = 0;\n  for (int i = 0; i < soll.length; i++) {\n    if (soll[i] == 0 && ist[i] == 1) {\n      anzahl = anzahl + 1;\n    }\n  }\n  return anzahl;\n}",
+   "tests": [
+    {
+     "code": "Werkzeug w = new Werkzeug();\nint[] soll = {1, 0, 1, 0, 0};\nint[] ist = {1, 1, 0, 0, 1};\nSystem.out.println(w.zaehleFalschPositiv(soll, ist));",
+     "soll": "2"
+    },
+    {
+     "code": "Werkzeug w = new Werkzeug();\nint[] soll = {1, 1, 0};\nint[] ist = {0, 0, 0};\nSystem.out.println(w.zaehleFalschPositiv(soll, ist));",
+     "soll": "0",
+     "text": "Übersehene Fälle zählen hier nicht."
+    }
+   ],
+   "falsch": [
+    "public int zaehleFalschPositiv(int[] soll, int[] ist) {\n  int anzahl = 0;\n  for (int i = 0; i < soll.length; i++) {\n    if (soll[i] != ist[i]) {\n      anzahl = anzahl + 1;\n    }\n  }\n  return anzahl;\n}",
+    "public int zaehleFalschPositiv(int[] soll, int[] ist) {\n  int anzahl = 0;\n  for (int i = 0; i < soll.length; i++) {\n    if (soll[i] == 1 && ist[i] == 0) {\n      anzahl = anzahl + 1;\n    }\n  }\n  return anzahl;\n}"
+   ]
+  }
+ ]
+}

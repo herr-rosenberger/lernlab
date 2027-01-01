@@ -89,6 +89,14 @@ Standardmodell: `js/teilchen.js` enthält Teilchendaten, den Hadronen-Baukasten 
 
 **Praxisphase mit WebNetSim2 (Inf11 3, `lernapps/11/webnetsim-praxis/`):** nur eigenes Begleitmaterial und Links, keine Inhalte aus WebNetSim übernehmen. Karten, Bogen und Fragen stehen in `karten.js`, `?rolle=provider` wählt eine Rolle aus.
 
+**Künstliche Intelligenz (Inf11 4):** `js/ki.js` (`LernLab.ki`) baut Entscheidungsbäume, zeichnet sie, zählt Konfusionsmatrizen aus und rechnet künstliche Neuronen samt Delta-Lernregel. Auswahlregel im Baum: das Attribut mit den wenigsten falsch eingeordneten Trainingsdaten. `zufall` erzeugt Datensätze mit drei Attributen und acht Zeilen, deren Baum immer dieselbe Form hat (eine Seite mit Blättern in Tiefe 2, die andere bis Tiefe 3) und bei denen an jedem Knoten genau ein Attribut am besten ist. Schreibweise beim Neuron: Ausgabe 1, wenn die gewichtete Summe mindestens so groß ist wie der Schwellenwert. Üben-Aufgaben rechnet `scripts/check.mjs` mit `pruef: {ki: …}` ohne `js/ki.js` nach (`pruefeKi`), die Abbildung zur Aufgabe steht im Feld `ki`.
+
+**Labore zur KI (`simulationen/11/`):** Beispiele und Fragen von Baum-Labor, „Was ist KI?“ und Neuron-Labor stehen jeweils in `daten.js`. Bei Fragen ist die erste Antwort in `o` die richtige, in `w` stehen die Rückmeldungen zu den falschen. Die Apps mischen die Reihenfolge.
+
+**Projekt Pokémon-Erkenner (Inf11 4, `lernapps/11/pokemon-erkenner/`):** Dateien `Neuron`, `Auswertung` und `Baum`. Umfang `?weg=neuron` ohne Entscheidungsbaum. Die Trainingsdaten sind dieselben wie im Baum-Labor, das prüft `scripts/check.mjs`.
+
+**KI im Alltag (Inf11 4, `lernapps/11/ki-im-alltag/`):** kleiner Textgenerator (zählt Wortfolgen) und Fälle zum Abwägen in `daten.js`. Keine der Apps verbindet sich mit einem echten KI-Dienst.
+
 **Objekte verbinden** (`lernapps/10/objekte-verbinden/`): Ein neuer Fall kommt in `faelle.js` dazu, der Aufbau steht dort am Anfang. Im Quelltext markieren `//A0`, `//A1` … die Stellen für die Methoden. Frühere Aufgaben werden mit der Musterlösung gefüllt.
 
 **Feld-Labor und Objekt-Labor** (`simulationen/10/`): Die Beispiele stehen jeweils in `daten.js`. Sequenzdiagramme entstehen aus dem ausgeführten Quelltext (`nachrichten`).

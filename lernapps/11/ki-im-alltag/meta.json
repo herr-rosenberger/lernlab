@@ -1,0 +1,19 @@
+{
+ "titel": "KI im Alltag",
+ "fach": "Informatik",
+ "lehrplanBezug": "Zu Einsatzmöglichkeiten künstlicher Intelligenz Stellung nehmen, Chancen und Risiken, Verantwortung",
+ "lehrplanThema": "Inf11 4 Künstliche Intelligenz",
+ "kurzbeschreibung": "Einen kleinen Textgenerator untersuchen, fünf Anwendungen von Bewerbung bis Deepfake beurteilen und eine Stellungnahme schreiben.",
+ "tags": [
+  "Künstliche Intelligenz",
+  "Chatbot",
+  "Sprachmodell",
+  "Deepfake",
+  "Gesichtserkennung",
+  "Bias",
+  "Ethik",
+  "Chancen und Risiken",
+  "Stellungnahme"
+ ],
+ "dauerMin": 90
+}

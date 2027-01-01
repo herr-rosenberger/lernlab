@@ -1,0 +1,20 @@
+{
+ "titel": "Projekt Pokémon-Erkenner",
+ "fach": "Informatik",
+ "lehrplanBezug": "Künstliches Neuron implementieren, Delta-Lernregel, Training und Test, Konfusionsmatrix, Entscheidungsbaum im Programm",
+ "lehrplanThema": "Inf11 4 Künstliche Intelligenz",
+ "kurzbeschreibung": "In Java oder Python ein lernendes Neuron programmieren, das Pokémon-Typen und selbst gemalte Ziffern erkennt.",
+ "tags": [
+  "Künstliche Intelligenz",
+  "künstliches Neuron",
+  "Perzeptron",
+  "Delta-Lernregel",
+  "Java",
+  "Python",
+  "Projekt",
+  "Pokémon",
+  "Konfusionsmatrix",
+  "Entscheidungsbaum"
+ ],
+ "dauerMin": 180
+}

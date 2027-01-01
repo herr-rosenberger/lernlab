@@ -1,0 +1,21 @@
+{
+ "titel": "Baum-Labor",
+ "fach": "Informatik",
+ "lehrplanBezug": "Algorithmus des maschinellen Lernens (Entscheidungsbaum), Trainings- und Testdaten, Einfluss von Daten und Parametern auf die Zuverlässigkeit",
+ "lehrplanThema": "Inf11 4 Künstliche Intelligenz",
+ "kurzbeschreibung": "Aus wenigen Datensätzen einen Entscheidungsbaum bauen, mit Testdaten prüfen, Konfusionsmatrix ausfüllen und Fehler 1. und 2. Art unterscheiden.",
+ "tags": [
+  "Künstliche Intelligenz",
+  "maschinelles Lernen",
+  "Entscheidungsbaum",
+  "Trainingsdaten",
+  "Testdaten",
+  "Konfusionsmatrix",
+  "falsch positiv",
+  "falsch negativ",
+  "Sensitivität",
+  "Überanpassung",
+  "Pokémon"
+ ],
+ "dauerMin": 180
+}

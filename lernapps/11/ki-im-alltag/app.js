@@ -1,0 +1,34 @@
+// KI im Alltag: Textgenerator, Fälle untersuchen und abwägen, Stellungnahme schreiben. Es wird nichts gespeichert und nichts gesendet.
+(() => {
+  const { $, reiter, fmt } = LernLab.labor, D = LernLab.kiAlltag, A = LernLab.auftrag, esc = A.esc, pz = p => fmt(p * 100, 0) + ' %';
+  const seg = (id, l, liste, an) => `<div class="pk-wahl"><span id="${id}l">${l}</span><div class="seg frei" id="${id}" role="group" aria-labelledby="${id}l">${liste.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${String(k) === String(an)}">${t}</button>`).join('')}</div></div>`, klick = (id, cb) => { $(id).onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; cb(b.dataset.k); $(id).querySelector('[aria-pressed=true]').focus({ preventScroll: true }); }; };
+
+  // ---------- 1 Textgenerator ----------
+  const T = { q: 'staedte', t: D.TEXTE.staedte.t, n: 1, art: 'zufall', b: ['Die'], saetze: [] }, start = () => (D.TEXTE[T.q] && D.worte(T.t).includes(D.TEXTE[T.q].start) ? D.TEXTE[T.q].start : D.worte(T.t)[0]) || '', fertig = () => /^[.!?]$/.test(T.b[T.b.length - 1] || '');
+  function generator(f) {
+    const w = D.worte(T.t), l = fertig() ? [] : D.weiter(T.t, T.n, T.b), ur = T.saetze.map(s => [s, D.stimmt(s)]), falsch = ur.filter(u => u[1] === false).length, geprueft = ur.filter(u => u[1] !== null).length;
+    $('g1').innerHTML = `<div class="al-zwei gleich"><div>${seg('gq', 'Trainingstext', [...Object.entries(D.TEXTE).map(([k, x]) => [k, x.n])], T.q)}<label for="gt">Aus diesem Text lernt der Generator. Du kannst ihn ändern oder ersetzen.</label><textarea id="gt" class="ds-t" rows="7" maxlength="6000" spellcheck="false">${esc(T.t)}</textarea><p class="muted">${w.length} Wörter und Satzzeichen</p>${seg('gn', 'Der Generator beachtet', [[1, 'das letzte Wort'], [2, 'die letzten zwei Wörter']], T.n)}${seg('ga', 'Auswahl', [['zufall', 'nach Wahrscheinlichkeit'], ['fest', 'immer das häufigste']], T.art)}</div>
+      <div><p class="kr-et">Entstehender Satz</p><p class="ka-s" aria-live="polite">${esc(D.text(T.b))}${fertig() ? '' : ' <span aria-hidden="true">…</span>'}</p>${fertig() ? '' : l.length ? `<p class="kr-et">Mögliche nächste Wörter</p><div class="ka-w" id="gw">${l.slice(0, 8).map((x, i) => `<button type="button" data-i="${i}"><b>${esc(x.wort)}</b><span><i style="width:${(x.p * 100).toFixed(0)}%"></i></span><small>${x.zahl}-mal, ${pz(x.p)}</small></button>`).join('')}</div>` : '<p class="muted">Auf dieses Wort folgt im Trainingstext nichts.</p>'}
+      <div class="aktionen">${l.length ? '<button type="button" class="btn" id="g2">Nächstes Wort</button><button type="button" class="btn ghost kl" id="g3">Satz beenden</button>' : ''}<button type="button" class="btn ${l.length ? 'ghost kl' : ''}" id="g4">Neuer Satz</button><button type="button" class="btn ghost kl" id="g5">10 Sätze</button></div>${ur.length ? `<p class="kr-et">Erzeugte Sätze</p><ul class="ka-l">${ur.slice(-10).reverse().map(([s, u]) => `<li class="${u === false ? 'f' : ''}">${esc(s)}${u === false ? ' <b>falsch</b>' : u ? ' <b>stimmt</b>' : ''}</li>`).join('')}</ul>${geprueft ? `<p class="meldung">Von ${geprueft} Sätzen über Hauptstädte ${falsch === 1 ? 'ist' : 'sind'} <b>${falsch}</b> falsch. Im Trainingstext stimmt jeder Satz${T.t === D.TEXTE.staedte.t ? '' : ', wenn du ihn nicht geändert hast'}.</p>` : ''}` : ''}</div></div>`;
+    const neu = () => { T.b = [start()]; }, ende = () => { if (fertig()) T.saetze.push(D.text(T.b)); }, wort = x => { T.b.push(x); ende(); };
+    klick('gq', k => { T.q = k; T.t = D.TEXTE[k].t; T.saetze = []; neu(); generator(); }); klick('gn', k => { T.n = +k; T.saetze = []; neu(); generator(); }); klick('ga', k => { T.art = k; T.saetze = []; neu(); generator(); }); $('gt').onchange = e => { T.t = e.target.value; T.saetze = []; neu(); generator(); };
+    if ($('gw')) $('gw').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { wort(l[+b.dataset.i].wort); generator($('g2') ? 'g2' : 'g4'); } }; if ($('g2')) { $('g2').onclick = () => { wort(D.waehle(l, T.art, Math.random)); generator('g2'); }; $('g3').onclick = () => { while (!fertig() && T.b.length < 25) { const m = D.weiter(T.t, T.n, T.b); if (!m.length) break; T.b.push(D.waehle(m, T.art, Math.random)); } ende(); generator('g4'); }; }
+    $('g4').onclick = () => { neu(); generator('g4'); }; $('g5').onclick = () => { if (!start()) return; for (let i = 0; i < 10; i++) { T.b = D.satz(T.t, T.n, start(), T.art, Math.random); ende(); } generator('g5'); }; if (f) ($(f) || $('g4')).focus({ preventScroll: true });
+  }
+  let da = false; const start1 = () => { generator(); if (!da) { da = true; A.wahl($('g6'), D.FRAGEN); } };
+
+  // ---------- 2 Fälle ----------
+  const F = { i: 0, st: D.FAELLE.map(() => ({ w: {}, g: {} })) }, geloest = i => D.FAELLE[i].f.every((_, k) => F.st[i].w[k] === 0);
+  const nummern = () => { $('f0').innerHTML = D.FAELLE.map((x, i) => `<button type="button" data-k="${i}" aria-pressed="${i === F.i}">${x.n}${geloest(i) ? ' ✓' : ''}</button>`).join(''); };
+  function faelle() { const x = D.FAELLE[F.i], s = F.st[F.i]; nummern(); $('f1').innerHTML = `<h2>${x.titel}</h2><p>${x.t}</p><div id="f2"></div><h2>${x.frage}</h2><p>Wie wichtig ist dir jedes Argument? Diskutiert danach zu zweit, wo ihr verschieden gewichtet habt.</p><div id="f3"></div><p class="meldung"><b>Das Recht dazu:</b> ${x.recht}</p>`; A.wahl($('f2'), x.f, s.w, nummern); A.waage($('f3'), x, s.g); }
+  $('f0').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { F.i = +b.dataset.k; faelle(); $('f0').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); } };
+
+  // ---------- 3 Stellungnahme ----------
+  const ST = { i: 0, t: {} };
+  function stellung() {
+    const x = D.FAELLE[ST.i], g = F.st[ST.i].g, top = s => x[s].map((t, i) => [(g[s] || [])[i] || 0, t]).filter(a => a[0]).sort((a, b) => b[0] - a[0]).slice(0, 2).map(a => a[1]);
+    $('s1').innerHTML = `${seg('s0', 'Thema', D.FAELLE.map((y, i) => [i, y.n]), ST.i)}<h2>${x.frage}</h2>${top('fuer').length + top('gegen').length ? `<p>Das war dir im Bereich 2 am wichtigsten:</p><ul>${top('fuer').map(t => `<li>dafür: ${t}</li>`).join('')}${top('gegen').map(t => `<li>dagegen: ${t}</li>`).join('')}</ul>` : '<p class="muted">Wenn du im Bereich 2 Argumente gewichtest, erscheinen die wichtigsten hier.</p>'}<div id="s2"></div>`;
+    A.text($('s2'), { id: 'st', name: 'Deine Stellungnahme', start: 'Meiner Meinung nach sollte …', liste: ['Meine Meinung steht klar am Anfang.', 'Ich nenne mindestens ein Argument dafür und eines dagegen.', 'Ich erkläre, welche Fehler die KI machen kann und wen sie treffen.', 'Ich nenne eine Bedingung, unter der ich meine Meinung ändern würde.', 'Ich schreibe, wer die Verantwortung trägt.'] }, ST.t[ST.i] = ST.t[ST.i] || {}); klick('s0', k => { ST.i = +k; stellung(); });
+  }
+  LernLab.ka = { T, F }; reiter('reiter', t => { ({ text: start1, faelle, stellung })[t](); });
+})();

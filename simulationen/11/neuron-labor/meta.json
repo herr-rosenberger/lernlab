@@ -1,0 +1,20 @@
+{
+ "titel": "Neuron-Labor",
+ "fach": "Informatik",
+ "lehrplanBezug": "Künstliches Neuron (Perzeptron), Delta-Lernregel, grundsätzlicher Aufbau eines neuronalen Netzes",
+ "lehrplanThema": "Inf11 4 Künstliche Intelligenz",
+ "kurzbeschreibung": "Gewichte und Schwellenwert einstellen, Punkte mit einer Geraden trennen, mit der Delta-Lernregel lernen und ein kleines Netz bauen.",
+ "tags": [
+  "Künstliche Intelligenz",
+  "maschinelles Lernen",
+  "künstliches Neuron",
+  "Perzeptron",
+  "Delta-Lernregel",
+  "neuronales Netz",
+  "Schwellenwert",
+  "Trenngerade",
+  "XOR",
+  "Pokémon"
+ ],
+ "dauerMin": 135
+}

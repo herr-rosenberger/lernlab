@@ -115,6 +115,17 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 | Lern-App | [Netzwerke üben](https://herr-rosenberger.github.io/lernlab/lernapps/11/netzwerke-ueben/) | Adressierung, Schichten und Protokolle, DNS, Ports, HTTP und HTML, Chancen und Risiken des Internets |
 | Lern-App | [Praxisphase mit WebNetSim2](https://herr-rosenberger.github.io/lernlab/lernapps/11/webnetsim-praxis/) | Struktur und Funktionsweise des Internets mit Client, Server, Router, IP-Adresse und DNS praktisch erkunden |
 
+#### Inf11 4 Künstliche Intelligenz
+
+| Art | App | Inhalt |
+|---|---|---|
+| Simulation | [Baum-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/11/baum-labor/) | Algorithmus des maschinellen Lernens (Entscheidungsbaum), Trainings- und Testdaten, Einfluss von Daten und Parametern auf die Zuverlässigkeit |
+| Simulation | [Neuron-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/11/neuron-labor/) | Künstliches Neuron (Perzeptron), Delta-Lernregel, grundsätzlicher Aufbau eines neuronalen Netzes |
+| Simulation | [Was ist KI?](https://herr-rosenberger.github.io/lernlab/simulationen/11/was-ist-ki/) | Ansätze zur Definition von künstlicher Intelligenz, Grundideen von KI-Verfahren, maschinelles Lernen, Anwendungsbereiche |
+| Lern-App | [KI im Alltag](https://herr-rosenberger.github.io/lernlab/lernapps/11/ki-im-alltag/) | Zu Einsatzmöglichkeiten künstlicher Intelligenz Stellung nehmen, Chancen und Risiken, Verantwortung |
+| Lern-App | [KI üben](https://herr-rosenberger.github.io/lernlab/lernapps/11/ki-ueben/) | Entscheidungsbaum, Trainings- und Testdaten, Konfusionsmatrix, künstliches Neuron, Delta-Lernregel, neuronales Netz |
+| Lern-App | [Projekt Pokémon-Erkenner](https://herr-rosenberger.github.io/lernlab/lernapps/11/pokemon-erkenner/) | Künstliches Neuron implementieren, Delta-Lernregel, Training und Test, Konfusionsmatrix, Entscheidungsbaum im Programm |
+
 ## Mathematik
 
 ### Klasse 5

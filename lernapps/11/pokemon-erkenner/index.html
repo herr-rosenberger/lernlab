@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projekt Pokémon-Erkenner – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Projekt Pokémon-Erkenner</h1>
+    <p>Programmiere ein künstliches Neuron, das aus Beispielen lernt. Danach erkennt es Pokémon-Typen und selbst gemalte Ziffern. Lehrplanbezug: ein künstliches Neuron implementieren, Delta-Lernregel, Trainings- und Testdaten.</p>
+  </div>
+  <section class="panel" aria-label="Projekt">
+    <div class="ma-kopf"><div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="bauen">1 Programmieren</button><button type="button" data-tab="pokemon">2 Pokémon</button><button type="button" data-tab="ziffern">3 Ziffern</button></div>
+      <div class="ma-datei"><button class="btn ghost kl" type="button" id="sichern">Projekt speichern</button><button class="btn ghost kl" type="button" id="laden">Projekt laden</button><input class="visually-hidden" id="lade" type="file" accept=".json,application/json" tabindex="-1" aria-label="Projektdatei wählen"></div></div>
+    <p class="muted" id="hinweis" aria-live="polite">Speichere dein Projekt vor dem Schließen als Datei. Im Browser wird nichts gespeichert.</p>
+    <div data-bereich="bauen">
+      <div class="gr-um"><div class="seg" id="umfang" role="group" aria-label="Umfang wählen"><button type="button" data-w="alles">Alles</button><button type="button" data-w="neuron">Nur das Neuron</button></div><p class="muted" id="umfangText" aria-live="polite"></p></div>
+      <div class="ma-et" id="etappen" role="group" aria-label="Etappe wählen"></div>
+      <h2 id="titel" tabindex="-1"></h2>
+      <div class="al-zwei"><div>
+        <div id="auftrag"></div>
+        <div class="seg" id="dateien" role="group" aria-label="Datei wählen"></div>
+        <label class="visually-hidden" for="code">Quelltext</label><textarea id="code" rows="20"></textarea>
+        <div class="aktionen"><button class="btn" type="button" id="testen">Testen</button><button class="btn ghost kl" type="button" id="tipp">Tipp</button><button class="btn ghost kl" type="button" id="loesen">Musterlösung einsetzen</button><button class="btn ghost kl" type="button" id="zurueck" hidden>Rückgängig</button></div>
+        <div id="meld" aria-live="polite"></div>
+      </div><div>
+        <details id="kkbox"><summary><b>Diese Methoden sind schon fertig</b></summary><div id="kk"></div></details>
+        <h2>Probelauf</h2><div id="probe"></div>
+      </div></div>
+    </div>
+    <div data-bereich="pokemon" hidden><h2>Pokémon erkennen</h2><p>Wähle zwei Typen und zwei Werte. Dein Neuron soll lernen, die Typen zu unterscheiden.</p><div id="pokemon"></div></div>
+    <div data-bereich="ziffern" hidden><h2>Ziffern erkennen</h2><p>Dein Neuron bekommt jetzt 35 Eingaben, eine für jedes Kästchen. Am Quelltext musst du dafür nichts ändern.</p><div id="ziffern"></div></div>
+  </section>
+  <section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Ideen zum Weiterbauen</summary><ul><li>eine Methode, die das Training nach jeder Runde protokolliert und die Fehlerzahl ausgibt</li><li>eine Methode, die sich die besten Gewichte merkt, falls nie eine Runde fehlerfrei ist</li><li>eine Klasse mit zehn Neuronen, eines für jede Ziffer: Es gewinnt das Neuron, dessen Summe den Schwellenwert am deutlichsten übertrifft</li><li>drei Neuronen so verbinden, dass sie „entweder-oder“ berechnen</li></ul></details>
+    <details><summary>Für Lehrkräfte</summary><p><strong>Zwei Umfänge.</strong> „Nur das Neuron“ umfasst die ersten drei Etappen und erfüllt damit die Forderung des Lehrplans, ein künstliches Neuron zu implementieren. „Alles“ ergänzt die Auswertung mit der Konfusionsmatrix und den Entscheidungsbaum. Die kurze Fassung kannst du direkt verteilen: <a href="?weg=neuron" id="wegLink">Link zu „Nur das Neuron“</a>. Auch „Link zeigen“ oben auf der Seite enthält immer die gerade gewählte Fassung.</p><p><strong>Vorwissen.</strong> Das Neuron-Labor sollte vorausgehen, für die letzte Etappe auch das Baum-Labor. Klassen, Wiederholungen und Felder oder Listen sind aus den Jahrgangsstufen 9 und 10 bekannt.</p><p><strong>Was im Bereich Pokémon zu erwarten ist.</strong> Die Typen lassen sich nur teilweise trennen. Bei Elektro und Gestein sind im Mittel etwa 7 von 10 Testdaten richtig, je nach Ziehung auch deutlich mehr oder weniger. Bei vielen anderen Paaren ist das Neuron kaum besser als Raten. Findet das Neuron keine fehlerfreie Lösung, springt die Gerade bis zum Schluss hin und her. Auch das ist ein Ergebnis: Die gewählten Werte sagen zu wenig über den Typ aus.</p><p><strong>Zeitbedarf.</strong> Etwa vier Stunden für alles, zwei bis drei Stunden für das Neuron allein.</p><p><strong>Daten.</strong> Pokémon-Werte und Bilder stammen aus der PokéAPI und liegen im Projekt Pokédex. Es zählt der erste Typ.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/java.js"></script>
+  <script src="../../../js/python.js"></script>
+  <script src="../../../js/nach-python.js"></script>
+  <script src="../../../js/prog.js"></script>
+  <script src="../../../js/vorschlag.js"></script>
+  <script src="../../../js/vorschlag-python.js"></script>
+  <script src="../../../js/codefeld.js"></script>
+  <script src="../../9/pokedex/daten.js"></script>
+  <script src="../../../js/ki.js"></script>
+  <script src="etappen.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

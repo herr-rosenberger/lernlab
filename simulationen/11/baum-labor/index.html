@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baum-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Baum-Labor</h1>
+    <p>Baue aus wenigen Datensätzen einen Entscheidungsbaum, prüfe ihn mit Testdaten und benenne seine Fehler. Lehrplanbezug: Algorithmus des maschinellen Lernens, Trainings- und Testdaten, Einfluss von Daten und Parametern auf die Zuverlässigkeit.</p>
+  </div>
+  <details class="merk"><summary>Das Wichtigste zum Entscheidungsbaum</summary><div class="regeln"><div class="regel"><p><strong>Entscheidungsbaum</strong></p><p>In jedem inneren Knoten steht ein Attribut, an den Kanten stehen seine Werte. Jedes Blatt nennt die vorhergesagte Klasse.</p></div><div class="regel"><p><strong>Tiefe</strong></p><p>Die Wurzel hat die Tiefe 0. Jede Kante nach unten erhöht die Tiefe um 1. Die Tiefe eines Blatts ist also die Zahl der Fragen bis dorthin.</p></div><div class="regel"><p><strong>Aufteilen</strong></p><p>Zähle für jeden Wert eines Attributs, wie viele Datensätze nicht zur Mehrheit gehören. Das sind die Fehler. Wähle das Attribut mit den wenigsten Fehlern.</p></div><div class="regel"><p><strong>Aufhören</strong></p><p>Gehören alle Datensätze an einem Knoten zur selben Klasse, wird er zum Blatt. Sonst teilst du ihn mit den übrigen Attributen weiter auf.</p></div><div class="regel"><p><strong>Trainings- und Testdaten</strong></p><p>Aus den Trainingsdaten entsteht der Baum. Mit den Testdaten prüfst du, ob er auch bei unbekannten Fällen richtig liegt.</p></div><div class="regel"><p><strong>Konfusionsmatrix</strong></p><p>Sie zählt, wie oft Vorhersage und Wirklichkeit zusammenpassen: richtig positiv, falsch positiv, falsch negativ, richtig negativ.</p></div><div class="regel"><p><strong>Fehler 1. und 2. Art</strong></p><p>Falsch positiv heißt auch Fehler 1. Art: ein Fehlalarm. Falsch negativ heißt auch Fehler 2. Art: ein übersehener Fall.</p></div><div class="regel"><p><strong>Kennzahlen</strong></p><p>Genauigkeit: Anteil der richtigen Vorhersagen. Sensitivität: Anteil der Positiven, die erkannt werden. Spezifität: Anteil der Negativen, die erkannt werden.</p></div><div class="regel"><p><strong>Überanpassung</strong></p><p>Ein zu tiefer Baum lernt Zufälle der Trainingsdaten auswendig. Bei den Trainingsdaten wird er besser, bei den Testdaten schlechter.</p></div></div></details>
+  <div class="app-layout einspaltig">
+    <section class="panel stage" aria-label="Labor">
+      <div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="bauen">1 Bauen</button><button type="button" data-tab="testen">2 Testen</button><button type="button" data-tab="fehler">3 Fehlertypen</button><button type="button" data-tab="daten">4 Daten und Tiefe</button><button type="button" data-tab="blatt">5 Arbeitsblatt</button></div>
+      <div class="pad">
+      <div data-bereich="bauen"><div id="b1"></div></div>
+      <div data-bereich="testen" hidden><div id="t1"></div></div>
+      <div data-bereich="fehler" hidden><h2>Welcher Fehler ist das?</h2><p>Jede Vorhersage gehört zu einem von vier Fällen. Das erste Wort sagt, ob sie stimmt. Das zweite Wort sagt, was vorhergesagt wurde.</p><div id="f1"></div>
+        <h2>Die Grenze verschieben</h2><p>Ein Spamfilter gibt jeder E-Mail 0 bis 10 Verdachtspunkte. Ab der Grenze gilt sie als Spam. Jeder Punkt im Bild ist eine E-Mail.</p><div class="pk-wahl"><label for="fg">Als Spam gilt eine E-Mail</label><input type="range" id="fg" min="0" max="11" step="1" value="6"><output id="fgo" for="fg"></output></div><div class="al-zwei gleich"><div id="fv"></div><div id="fm"></div></div><p>Verschiebst du die Grenze, wird eine Fehlerart seltener und die andere häufiger. Welche Grenze gut ist, hängt von den Folgen der Fehler ab.</p>
+        <h2>Welcher Fehler wiegt schwerer?</h2><div id="f2"></div></div>
+      <div data-bereich="daten" hidden><p>Jetzt lernt der Computer aus mehr Pokémon mit acht Attributen: blau, grün, rot, braun, schnell, gepanzert, stark, zäh. Ändere immer nur eine Einstellung und beobachte, was mit den Testdaten geschieht.</p><div id="d1"></div></div>
+      <div data-bereich="blatt" hidden><div id="a1"></div></div>
+      </div>
+    </section>
+  </div>
+  <section class="panel noprint" style="margin-bottom:1.25rem"><h2>Forschungsaufträge</h2><div id="auf"></div></section>
+  <section class="panel noprint" style="margin-bottom:3rem"><details><summary>Für Lehrkräfte</summary><p><strong>Auswahlregel.</strong> Gewählt wird das Attribut mit den wenigsten Fehlklassifikationen. Das lässt sich von Hand auszählen. Andere Verfahren nutzen die Gini-Impurity oder die Entropie und kommen manchmal zu anderen Bäumen.</p><p><strong>Form der Bäume.</strong> Alle kleinen Datensätze haben drei Attribute mit je zwei Werten und ein gesuchtes Attribut. Auf einer Seite der Wurzel liegen die Blätter in Tiefe 2, auf der anderen reicht der Baum bis Tiefe 3. Bei jedem Schritt ist genau ein Attribut das beste, die Lösung ist also eindeutig.</p><p><strong>Ablauf für etwa vier Stunden.</strong> Stunde 1: Pokémon-Baum gemeinsam mit Zählhilfe bauen. Stunde 2: „selbst zählen“ mit Zufallsdaten, dann Arbeitsblatt Teil a. Stunde 3: Testen, Konfusionsmatrix, Fehlertypen. Stunde 4: Daten und Tiefe, Überanpassung, Arbeitsblatt Teil b.</p><p><strong>Daten.</strong> Die Pokémon-Werte stammen aus der PokéAPI, es zählt der erste Typ. Die Testdaten im Bereich 2 sind so gewählt, dass beide Fehlerarten vorkommen. Im Bereich 4 werden Trainings- und Testdaten zufällig gezogen, die Kurven sind Mittelwerte aus 30 Ziehungen.</p><p><strong>Zum Nachdenken.</strong> Die Attribute passen nur mäßig zum Typ. Bei „Wasser oder Pflanze?“ kommen die Bäume mit 50 Trainingsdaten im Mittel auf höchstens etwa 84 % Genauigkeit bei den Testdaten. Gute Attribute sind oft wichtiger als ein besseres Verfahren.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/auftrag.js"></script>
+  <script src="../../../lernapps/9/pokedex/daten.js"></script>
+  <script src="../../../js/ki.js"></script>
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

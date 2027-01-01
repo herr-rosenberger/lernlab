@@ -1,0 +1,21 @@
+{
+ "titel": "KI üben",
+ "fach": "Informatik",
+ "lehrplanBezug": "Entscheidungsbaum, Trainings- und Testdaten, Konfusionsmatrix, künstliches Neuron, Delta-Lernregel, neuronales Netz",
+ "lehrplanThema": "Inf11 4 Künstliche Intelligenz",
+ "kurzbeschreibung": "Immer neue Aufgaben zu Entscheidungsbaum, Konfusionsmatrix, Fehlern 1. und 2. Art, Neuron und Lernregel, dazu kurze Methoden.",
+ "tags": [
+  "Künstliche Intelligenz",
+  "Entscheidungsbaum",
+  "Konfusionsmatrix",
+  "Fehler 1. Art",
+  "Fehler 2. Art",
+  "künstliches Neuron",
+  "Delta-Lernregel",
+  "neuronales Netz",
+  "Java",
+  "Python",
+  "Arbeitsblatt"
+ ],
+ "dauerMin": 45
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KI üben – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>KI üben</h1>
+    <p>Übe Entscheidungsbäume, Konfusionsmatrix und Fehlertypen, rechne mit künstlichen Neuronen und schreibe kurze Methoden. Lehrplanbezug: Algorithmen des maschinellen Lernens, künstliches Neuron, Delta-Lernregel.</p>
+  </div>
+  <details class="merk" data-spr="java"><summary>Das Wichtigste zur künstlichen Intelligenz</summary><div class="regeln"><div class="regel"><p><strong>Entscheidungsbaum</strong></p><p>Teile nach dem Attribut auf, bei dem die wenigsten Fehler übrig bleiben. Fehler sind in jedem Zweig die Datensätze, die nicht zur Mehrheit gehören.</p></div><div class="regel"><p><strong>Konfusionsmatrix</strong></p><p>Das zweite Wort nennt die Vorhersage, das erste sagt, ob sie stimmt. Falsch positiv: Fehlalarm, Fehler 1. Art. Falsch negativ: übersehen, Fehler 2. Art.</p></div><div class="regel"><p><strong>Kennzahlen</strong></p><p>Genauigkeit: alle richtigen geteilt durch alle. Sensitivität: richtig positiv geteilt durch alle tatsächlich Positiven. Spezifität: richtig negativ geteilt durch alle tatsächlich Negativen.</p></div><div class="regel"><p><strong>Künstliches Neuron</strong></p><p>Jede Eingabe mal ihr Gewicht, alles addieren. Ist die Summe mindestens so groß wie der Schwellenwert, ist die Ausgabe 1, sonst 0.</p></div><div class="regel"><p><strong>Delta-Lernregel</strong></p><p>Gewicht neu = Gewicht + Lernrate · (soll − ist) · Eingabe. Schwellenwert neu = Schwellenwert − Lernrate · (soll − ist).</p></div><div class="regel"><p><strong>Neuronales Netz</strong></p><p>Neuronen in Schichten. Jede Verbindung zwischen zwei Schichten hat ein eigenes Gewicht.</p></div><div class="regel"><p><strong>Im Programm</strong></p><pre class="fa-http">summe = summe + w[i] * x[i];
+if (soll[i] == 0 &amp;&amp; ist[i] == 1) { … }</pre></div></div></details>
+  <details class="merk" data-spr="python"><summary>Das Wichtigste zur künstlichen Intelligenz</summary><div class="regeln"><div class="regel"><p><strong>Entscheidungsbaum</strong></p><p>Teile nach dem Attribut auf, bei dem die wenigsten Fehler übrig bleiben. Fehler sind in jedem Zweig die Datensätze, die nicht zur Mehrheit gehören.</p></div><div class="regel"><p><strong>Konfusionsmatrix</strong></p><p>Das zweite Wort nennt die Vorhersage, das erste sagt, ob sie stimmt. Falsch positiv: Fehlalarm, Fehler 1. Art. Falsch negativ: übersehen, Fehler 2. Art.</p></div><div class="regel"><p><strong>Kennzahlen</strong></p><p>Genauigkeit: alle richtigen geteilt durch alle. Sensitivität: richtig positiv geteilt durch alle tatsächlich Positiven. Spezifität: richtig negativ geteilt durch alle tatsächlich Negativen.</p></div><div class="regel"><p><strong>Künstliches Neuron</strong></p><p>Jede Eingabe mal ihr Gewicht, alles addieren. Ist die Summe mindestens so groß wie der Schwellenwert, ist die Ausgabe 1, sonst 0.</p></div><div class="regel"><p><strong>Delta-Lernregel</strong></p><p>Gewicht neu = Gewicht + Lernrate · (soll − ist) · Eingabe. Schwellenwert neu = Schwellenwert − Lernrate · (soll − ist).</p></div><div class="regel"><p><strong>Neuronales Netz</strong></p><p>Neuronen in Schichten. Jede Verbindung zwischen zwei Schichten hat ein eigenes Gewicht.</p></div><div class="regel"><p><strong>Im Programm</strong></p><pre class="fa-http">summe = summe + w[i] * x[i]
+if soll[i] == 0 and ist[i] == 1:
+    …</pre></div></div></details>
+  <div class="app-layout einspaltig">
+    <section class="panel" id="quiz" aria-live="polite"><noscript>Diese Lern-App braucht JavaScript.</noscript></section>
+  <script src="../../../js/math.js"></script>
+  <script src="../../../js/java.js"></script>
+  <script src="../../../js/python.js"></script>
+  <script src="../../../js/nach-python.js"></script>
+  <script src="../../../js/prog.js"></script>
+  <script src="../../../js/vorschlag.js"></script>
+  <script src="../../../js/vorschlag-python.js"></script>
+  <script src="../../../js/codefeld.js"></script>
+  <script src="../../../js/ki.js"></script>
+  <script src="../../../js/lernapp.js"></script>
+  </div>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

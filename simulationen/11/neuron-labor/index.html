@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neuron-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Neuron-Labor</h1>
+    <p>Stelle ein künstliches Neuron ein, trenne mit ihm Pokémon-Typen, lass es aus Fehlern lernen und verbinde mehrere zu einem Netz. Lehrplanbezug: künstliches Neuron (Perzeptron), Delta-Lernregel, grundsätzlicher Aufbau eines neuronalen Netzes.</p>
+  </div>
+  <details class="merk"><summary>Das Wichtigste zum künstlichen Neuron</summary><div class="regeln"><div class="regel"><p><strong>Künstliches Neuron (Perzeptron)</strong></p><p>Es multipliziert jede Eingabe mit ihrem Gewicht und addiert alles zur gewichteten Summe. Ist sie mindestens so groß wie der Schwellenwert, gibt es 1 aus, sonst 0.</p></div><div class="regel"><p><strong>Vorbild Gehirn</strong></p><p>Eine Nervenzelle feuert, wenn genug Reize bei ihr ankommen. Das künstliche Neuron ist ein stark vereinfachtes Modell davon.</p></div><div class="regel"><p><strong>Trenngerade</strong></p><p>Bei zwei Eingaben teilt ein Neuron die Ebene durch eine Gerade. Auf einer Seite ist die Ausgabe 1, auf der anderen 0.</p></div><div class="regel"><p><strong>Delta-Lernregel</strong></p><p>Gewicht neu = Gewicht + Lernrate · (soll − ist) · Eingabe<br>Schwellenwert neu = Schwellenwert − Lernrate · (soll − ist)</p></div><div class="regel"><p><strong>Lernrate</strong></p><p>Sie bestimmt, wie stark ein Fehler die Gewichte verändert.</p></div><div class="regel"><p><strong>Neuronales Netz</strong></p><p>Viele Neuronen in Schichten: Eingabeschicht, eine oder mehrere Zwischenschichten, Ausgabeschicht. Die Ausgaben einer Schicht sind die Eingaben der nächsten.</p></div></div></details>
+  <div class="app-layout einspaltig">
+    <section class="panel stage" aria-label="Labor">
+      <div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="aufbau">1 Aufbau</button><button type="button" data-tab="trennen">2 Trennen</button><button type="button" data-tab="lernen">3 Lernen</button><button type="button" data-tab="netz">4 Netz</button></div>
+      <div class="pad">
+      <div data-bereich="aufbau"><p>Schalte die Eingaben um, ändere die Einstellungen und beobachte, wann das Neuron feuert.</p><div id="a1"></div></div>
+      <div data-bereich="trennen" hidden><p>Finde von Hand eine Gerade, die beide Gruppen trennt.</p><div id="t1"></div></div>
+      <div data-bereich="lernen" hidden><p>Am Anfang sind beide Gewichte und der Schwellenwert 0. Nach jedem falschen Beispiel passt die Delta-Lernregel sie an. Eine Runde bedeutet: Alle Beispiele waren einmal an der Reihe.</p><div id="l1"></div></div>
+      <div data-bereich="netz" hidden><p>Ein Neuron allein schafft „entweder-oder“ nicht. Hier arbeiten drei Neuronen zusammen: A und B in der Zwischenschicht, C in der Ausgabeschicht.</p><div id="n1"></div></div>
+      </div>
+    </section>
+  </div>
+  <section class="panel" style="margin-bottom:1.25rem"><h2>Forschungsaufträge</h2><div id="auf"></div></section>
+  <section class="panel" style="margin-bottom:3rem"><details><summary>Für Lehrkräfte</summary><p><strong>Schreibweise.</strong> Das Neuron feuert, wenn die gewichtete Summe mindestens so groß ist wie der Schwellenwert. Manche Materialien verlangen „größer als“ oder ersetzen den Schwellenwert durch ein Gewicht mit fester Eingabe (Bias). Das Projekt Pokémon-Erkenner verwendet dieselbe Schreibweise wie dieses Labor.</p><p><strong>Selbst rechnen.</strong> Im Bereich 3 rechnen die Schülerinnen und Schüler mit „UND“ und der Lernrate 1 nur mit ganzen Zahlen. Eine Runde hat vier Beispiele, das passt gut ins Heft.</p><p><strong>Was hier fehlt.</strong> Netze mit Zwischenschicht werden nur von Hand eingestellt. Wie man sie trainiert, verlangt der Lehrplan nicht. Große Netze benutzen außerdem andere Neuronen, die Zwischenwerte zwischen 0 und 1 oder beliebige Zahlen ausgeben können.</p><p><strong>Zeitbedarf.</strong> Etwa drei Stunden, je eine für Aufbau und Trennen, Lernen, Netz.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../lernapps/9/pokedex/daten.js"></script>
+  <script src="../../../js/ki.js"></script>
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>
