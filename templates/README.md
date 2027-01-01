@@ -81,6 +81,14 @@ Standardmodell: `js/teilchen.js` enthält Teilchendaten, den Hadronen-Baukasten 
 
 **Projekt Geheimagentur (Inf11 2, `lernapps/11/geheimagentur/`):** Dateien `Alphabet`, `Caesar`, `Vigenere` und `Pruefziffer`. Zwei Umfänge wie beim Routenplaner: alles selbst programmieren oder nur Caesar (`?weg=caesar`) mit fertiger Klasse `Alphabet` und Klassenkarte. `OFFEN` legt fest, welche Etappen zu welchem Umfang gehören. Die Karte ist dieselbe wie im Routenplaner, `FUNK` enthält die Funksprüche.
 
+**Netzwerke (Inf11 3):** `js/netz.js` (`LernLab.netz`) beschreibt ein Netz aus Geräten und Kabeln, sucht Wege, prüft Hin- und Rückweg, fragt DNS-Server und erklärt Fehler (`rufe`, `sende`, `hinUndZurueck`). Vereinfachung: Die ersten drei Zahlen der IP-Adresse nennen immer das Netz. Domains enden in allen Apps auf `.example`, öffentliche Adressen stammen aus `203.0.113.…` und `198.51.100.…` (beides für Beispiele reserviert). Üben-Aufgaben rechnet `scripts/check.mjs` mit `pruef: {nw: …}` nach (`pruefeNetz`).
+
+**Labore zu Netzwerken (`simulationen/11/`):** Aufträge und Störungen der Netz-Werkstatt, die Abläufe des Paket-Labors und die Server des Web-Labors stehen jeweils in `daten.js`. Neue Aufträge brauchen `ziele` mit Prüffunktion und eine `loesung`, neue Störungen `heile` und `geloest`. Selbst geschriebenes HTML wird nur in einem abgeschotteten Rahmen (`sandbox=""`) angezeigt.
+
+**Projekt Fahrplanauskunft (Inf11 3, `lernapps/11/fahrplanauskunft/`):** Dateien `Client` und `Auskunft`, Umfang `?weg=seite` ohne Fahrplan. Die Klasse `Verbindung` enthält in der App einen simulierten Server. `programme.js` erzeugt die Programme für den eigenen Rechner (Server, Client, Klasse `Verbindung`) in Java und Python. Nach Änderungen dort beide Server und beide Clients wirklich starten, das prüft `scripts/check.mjs` nicht.
+
+**Praxisphase mit WebNetSim2 (Inf11 3, `lernapps/11/webnetsim-praxis/`):** nur eigenes Begleitmaterial und Links, keine Inhalte aus WebNetSim übernehmen. Karten, Bogen und Fragen stehen in `karten.js`, `?rolle=provider` wählt eine Rolle aus.
+
 **Objekte verbinden** (`lernapps/10/objekte-verbinden/`): Ein neuer Fall kommt in `faelle.js` dazu, der Aufbau steht dort am Anfang. Im Quelltext markieren `//A0`, `//A1` … die Stellen für die Methoden. Frühere Aufgaben werden mit der Musterlösung gefüllt.
 
 **Feld-Labor und Objekt-Labor** (`simulationen/10/`): Die Beispiele stehen jeweils in `daten.js`. Sequenzdiagramme entstehen aus dem ausgeführten Quelltext (`nachrichten`).

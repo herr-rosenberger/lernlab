@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projekt Fahrplanauskunft – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Projekt Fahrplanauskunft</h1>
+    <p>Programmiere deinen eigenen Client: Er fordert Webseiten an und fragt einen Server nach der schnellsten Verbindung. Lehrplanbezug: einen einfachen Client implementieren, Zusammenspiel von Client und Server.</p>
+  </div>
+  <section class="panel" aria-label="Projekt">
+    <div class="ma-kopf"><div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="bauen">1 Programmieren</button><button type="button" data-tab="browser">2 Mein Browser</button><button type="button" data-tab="karte">3 Fahrplan</button><button type="button" data-tab="echt">Echtes Netz</button></div>
+      <div class="ma-datei"><button class="btn ghost kl" type="button" id="sichern">Projekt speichern</button><button class="btn ghost kl" type="button" id="laden">Projekt laden</button><input class="visually-hidden" id="lade" type="file" accept=".json,application/json" tabindex="-1" aria-label="Projektdatei wählen"></div></div>
+    <p class="muted" id="hinweis" aria-live="polite">Speichere dein Projekt vor dem Schließen als Datei. Im Browser wird nichts gespeichert.</p>
+    <div data-bereich="bauen">
+      <div class="gr-um"><div class="seg" id="umfang" role="group" aria-label="Umfang wählen"><button type="button" data-w="alles">Alles</button><button type="button" data-w="seite">Nur Webseite anfordern</button></div><p class="muted" id="umfangText" aria-live="polite"></p></div>
+      <div class="ma-et" id="etappen" role="group" aria-label="Etappe wählen"></div>
+      <h2 id="titel" tabindex="-1"></h2>
+      <div class="al-zwei"><div>
+        <div id="auftrag"></div>
+        <div class="seg" id="dateien" role="group" aria-label="Datei wählen"></div>
+        <label class="visually-hidden" for="code">Quelltext</label><textarea id="code" rows="20"></textarea>
+        <div class="aktionen"><button class="btn" type="button" id="testen">Testen</button><button class="btn ghost kl" type="button" id="tipp">Tipp</button><button class="btn ghost kl" type="button" id="loesen">Musterlösung einsetzen</button><button class="btn ghost kl" type="button" id="zurueck" hidden>Rückgängig</button></div>
+        <div id="meld" aria-live="polite"></div>
+      </div><div>
+        <details id="kkbox"><summary><b>Klassenkarte von Verbindung</b></summary><div id="kk"></div></details>
+        <details id="clbox"><summary><b>Das kann dein Client schon</b></summary><div id="cl"></div></details>
+        <h2>Probelauf</h2><div id="probe"></div>
+      </div></div>
+    </div>
+    <div data-bereich="browser" hidden><h2>Mein Browser</h2><p>Hier lädt dein eigener Client die Seiten. Die Darstellung übernimmt die App. Öffne die Startseite und folge den Links.</p><div id="browser"></div></div>
+    <div data-bereich="karte" hidden><h2>Fahrplanauskunft</h2><p>Wähle Start und Ziel. Dein Programm fragt den Server, die App zeichnet die Antwort in die Karte ein.</p><div id="karte"></div></div>
+    <div data-bereich="echt" hidden><h2>Im echten Netz</h2><div id="echt"></div></div>
+  </section>
+  <section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Ideen zum Weiterbauen</summary><ul><li>eine Methode, die eine Reise über mehrere Zwischenziele plant und die Gesamtdauer ausgibt</li><li>eine Methode, die aus der Seite <code>/orte.html</code> alle Ortsnamen herausliest</li><li>eine Methode, die alle Seiten besucht, die von der Startseite aus über Links erreichbar sind</li><li>den Fahrplanserver erweitern: eine eigene Seite ergänzen oder die Abfragen mitzählen</li></ul></details>
+    <details><summary>Für Lehrkräfte</summary><p><strong>Zwei Umfänge.</strong> Bei „Alles“ schreiben die Schüler die Klassen <code>Client</code> und <code>Auskunft</code>. Bei „Nur Webseite anfordern“ entfällt die Fahrplanauskunft, damit ist die Forderung des Lehrplans nach einem einfachen Client erfüllt. Diese Fassung kannst du direkt verteilen: <a href="?weg=seite" id="wegLink">Link zu „Nur Webseite anfordern“</a>. Auch „Link zeigen“ oben auf der Seite enthält immer die gerade gewählte Fassung.</p><p><strong>Simuliert und echt.</strong> In der App ist der Server Teil der Klasse <code>Verbindung</code>, es wird nichts gesendet. Die Anfrage entspricht aber genau dem Protokoll HTTP/1.1. Derselbe Quelltext läuft deshalb mit der Klasse aus dem Bereich „Echtes Netz“ gegen einen wirklichen Server. Probiere die beiden Programme vor der Stunde auf einem Schulrechner aus: Auf manchen Rechnern ist das Starten eigener Programme gesperrt, und die Firewall kann Anfragen von Nachbarrechnern abweisen.</p><p><strong>Sicherheit.</strong> Der Fahrplanserver beantwortet nur Anfragen vom eigenen Rechner, bis die Einstellung geändert wird. Er liefert ausschließlich seine eingebauten Seiten aus und greift nicht auf Dateien zu.</p><p><strong>Vereinfachung.</strong> Die Zeile <code>Connection: close</code> sorgt dafür, dass der Server die Verbindung nach der Antwort beendet. Ohne sie müsste der Client aus der Angabe <code>Content-Length</code> berechnen, wann die Antwort zu Ende ist.</p><p><strong>Karte.</strong> Es ist dieselbe Region wie im Projekt Routenplaner. Dort haben die Schüler den kürzesten Weg selbst berechnet, hier übernimmt das der Server.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/java.js"></script>
+  <script src="../../../js/python.js"></script>
+  <script src="../../../js/nach-python.js"></script>
+  <script src="../../../js/prog.js"></script>
+  <script src="../../../js/vorschlag.js"></script>
+  <script src="../../../js/vorschlag-python.js"></script>
+  <script src="../../../js/codefeld.js"></script>
+  <script src="../../../js/graph.js"></script>
+  <script src="etappen.js"></script>
+  <script src="programme.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

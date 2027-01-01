@@ -1,0 +1,19 @@
+{
+ "titel": "Paket-Labor",
+ "fach": "Informatik",
+ "lehrplanBezug": "Kommunikation in Schichten, Bedeutung von Protokollen, Adressierung mit MAC, IP und Port",
+ "lehrplanThema": "Inf11 3 Kommunikation in Netzwerken, Internet",
+ "kurzbeschreibung": "Ein Paket durch vier Schichten und mehrere Netze begleiten, Verluste ausgleichen und Ports zuordnen.",
+ "tags": [
+  "Schichtenmodell",
+  "Protokoll",
+  "TCP",
+  "IP",
+  "HTTP",
+  "MAC-Adresse",
+  "Port",
+  "Router",
+  "Paket"
+ ],
+ "dauerMin": 90
+}

@@ -104,6 +104,17 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 | Lern-App | [Sichere Post für Berta](https://herr-rosenberger.github.io/lernlab/lernapps/11/sichere-post/) | Symmetrische und asymmetrische Verschlüsselung, Hashfunktion, digitale Signatur, Zertifikat |
 | Lern-App | [Codierung und Verschlüsselung üben](https://herr-rosenberger.github.io/lernlab/lernapps/11/verschluesselung-ueben/) | Binär- und Hexadezimalsystem, Prüfziffern, Caesar und Vigenère, Schlüssel und Signaturen |
 
+#### Inf11 3 Kommunikation in Netzwerken, Internet
+
+| Art | App | Inhalt |
+|---|---|---|
+| Simulation | [Netz-Werkstatt](https://herr-rosenberger.github.io/lernlab/simulationen/11/netz-werkstatt/) | Struktur und Funktionsweise des Internets, Adressierung mit IP, MAC und DNS, Client, Server, Router |
+| Simulation | [Paket-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/11/paket-labor/) | Kommunikation in Schichten, Bedeutung von Protokollen, Adressierung mit MAC, IP und Port |
+| Simulation | [Web-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/11/web-labor/) | Zusammenspiel von Client und Server, WWW, Browser, HTML, Cookies, Schutz persönlicher Daten |
+| Lern-App | [Projekt Fahrplanauskunft](https://herr-rosenberger.github.io/lernlab/lernapps/11/fahrplanauskunft/) | Einfachen Client implementieren, Webseite anfordern, Zusammenspiel von Client und Server am Beispiel Fahrplanauskunft |
+| Lern-App | [Netzwerke üben](https://herr-rosenberger.github.io/lernlab/lernapps/11/netzwerke-ueben/) | Adressierung, Schichten und Protokolle, DNS, Ports, HTTP und HTML, Chancen und Risiken des Internets |
+| Lern-App | [Praxisphase mit WebNetSim2](https://herr-rosenberger.github.io/lernlab/lernapps/11/webnetsim-praxis/) | Struktur und Funktionsweise des Internets mit Client, Server, Router, IP-Adresse und DNS praktisch erkunden |
+
 ## Mathematik
 
 ### Klasse 5

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Praxisphase mit WebNetSim2 – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Praxisphase mit WebNetSim2</h1>
+    <p>Eure Klasse baut gemeinsam ein kleines Internet auf. Hier findest du Auftragskarten für deine Rolle, einen Beobachtungsbogen und Fragen zur Auswertung. Lehrplanbezug: Struktur und Funktionsweise des Internets, Adressierung.</p>
+  </div>
+  <section class="panel" aria-label="Praxisphase">
+    <p class="noprint"><a class="btn" href="https://wns2.de/" target="_blank" rel="noopener noreferrer">WebNetSim2 öffnen (fremde Seite, neuer Tab)</a></p>
+    <p class="noprint">Gib dort den Netzwerknamen deiner Lehrkraft ein. Benutze einen Fantasienamen und keine echten Passwörter. Die Beschriftungen können je nach Version etwas anders lauten.</p>
+    <div class="seg noprint" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="karten">1 Aufträge</button><button type="button" data-tab="bogen">2 Beobachtungen</button><button type="button" data-tab="auswertung">3 Auswertung</button></div>
+    <div data-bereich="karten"><h2>Auftragskarten</h2>
+      <div class="seg noprint" id="rollen" role="group" aria-label="Rolle wählen"><button type="button" data-w="haushalt">Haushalt</button><button type="button" data-w="provider">Provider</button><button type="button" data-w="anbieter">Website-Anbieter</button></div>
+      <div id="karten"></div>
+      <div class="aktionen"><button class="btn ghost kl" type="button" id="druckKarten">Karten für alle Rollen drucken</button></div></div>
+    <div data-bereich="bogen" hidden><h2>Beobachtungsbogen</h2><p class="noprint">Fülle den Bogen am Bildschirm aus oder drucke ihn leer. Deine Eingaben werden nicht gespeichert. Drucke den Bogen, bevor du die Seite schließt.</p><div id="bogen"></div><div class="aktionen"><button class="btn ghost kl" type="button" id="druckBogen">Bogen drucken</button></div></div>
+    <div data-bereich="auswertung" hidden><h2>Auswertung</h2><p>Nimm deinen Bogen dazu. Deine Beobachtungen helfen dir bei den Antworten.</p><div id="fragen"></div>
+      <h2>Von der Beobachtung zu den Schichten</h2><p>In der Praxisphase hattest du mit vier verschiedenen Aufgaben zu tun. Im Internet sind sie auf vier Schichten verteilt. Jede Schicht kümmert sich nur um ihre eigene Aufgabe.</p><div id="schichten"></div>
+      <p>Wie geht es weiter? Im <a href="../../../simulationen/11/paket-labor/">Paket-Labor</a> verfolgst du ein einzelnes Paket durch alle Schichten. Im <a href="../../../simulationen/11/web-labor/">Web-Labor</a> siehst du, was Browser und Webserver einander schreiben.</p></div>
+  </section>
+  <section class="panel noprint" style="margin:1.25rem 0 3rem"><details><summary>Für Lehrkräfte</summary>
+    <p><strong>Worum es geht.</strong> WebNetSim2 ist eine Simulation, in der eine Klasse gemeinsam ein Netz aus Haushalten, Providern und Website-Anbietern aufbaut. Sie stammt nicht von LernLab. Die bayerische Fassung betreut die Didaktik der Informatik der FAU Erlangen-Nürnberg, das ursprüngliche <a href="https://webnetsim.de/" target="_blank" rel="noopener noreferrer">WebNetSim</a> hat Michael Hielscher (PH Schwyz) entwickelt. Diese Seite liefert nur eigenes Begleitmaterial dazu.</p>
+    <p><strong>Rollen verteilen.</strong> Faustregel: auf 30 Personen etwa 4 Provider, der Rest je zur Hälfte Haushalte und Website-Anbieter. Nötig sind mindestens drei Personen.</p>
+    <div class="aktionen"><label for="anzahl">Personen in der Klasse</label><input class="fa-ein" id="anzahl" type="number" min="3" max="60" value="26"><output id="verteilung" for="anzahl" aria-live="polite"></output></div>
+    <p><strong>Vorschlag für drei Stunden.</strong></p><ul><li>Stunde 1: Netzwerk starten, Rollen verteilen, Karte 1. Zum Schluss den Netzwerkgraphen zeigen und die Adressen an der Tafel sammeln.</li><li>Stunde 2: Karte 2. Die Provider arbeiten hier unter Zeitdruck. Kläre vorher, wer Anträge für Domains annimmt.</li><li>Stunde 3: Karte 3, danach die Auswertung gemeinsam.</li></ul>
+    <p><strong>Vorbereiten.</strong> Die Lehrkraft startet das Netzwerk als Manager und gibt den Netzwerknamen weiter. Speichere den Stand am Ende der Stunde als Datei. In der nächsten Stunde lädst du ihn und stellst die Verbindungen wieder her. Fehlt jemand, kannst du die Rolle selbst übernehmen. Probiere alles vorher im Schulnetz aus.</p>
+    <p><strong>Datenschutz.</strong> Lass Fantasienamen benutzen. Eigene Webseiten können in WebNetSim2 auf einen echten Server hochgeladen werden. Dort gehören keine persönlichen Daten und keine fremden Bilder hin. Zugriffe auf das echte Internet lassen sich in den Einstellungen verbieten.</p>
+    <p><strong>Sicherheit als Thema.</strong> In der Rolle Lehrkraft gibt es einen Webserver, der Phishing und Schadsoftware nachstellt. Das passt gut nach dem Web-Labor. Besprich danach offen, was gespielt war und wer worauf hereingefallen ist, ohne jemanden bloßzustellen.</p>
+    <p><strong>Was hier nicht vorkommt.</strong> MAC-Adressen und der Aufbau der Pakete sind in WebNetSim2 bewusst ausgespart. Der Lehrplan verlangt beides, es folgt im Paket-Labor.</p>
+    <p><strong>Kein Zugang?</strong> Mit der <a href="../../../simulationen/11/netz-werkstatt/">Netz-Werkstatt</a> bauen die Schüler allein oder zu zweit ein ähnliches Netz auf, ohne fremde Seite und auch offline.</p>
+    <p><strong>Karten verteilen.</strong> „Link zeigen“ oben auf der Seite enthält immer die gerade gewählte Rolle.</p>
+    <p><strong>Quellen.</strong> <a href="https://www.ddi.tf.fau.de/files/2026/04/Praesentation-WebNetSim2.pdf" target="_blank" rel="noopener noreferrer">Präsentation zu WebNetSim2 (FAU, 15.04.2026)</a>, <a href="https://www.ddi.tf.fau.de/files/2026/06/WebNetSim2_Release_Notes.pdf" target="_blank" rel="noopener noreferrer">Versionshinweise (FAU, 18.06.2026)</a></p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="karten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

@@ -1,0 +1,20 @@
+{
+ "titel": "Netzwerke üben",
+ "fach": "Informatik",
+ "lehrplanBezug": "Adressierung, Schichten und Protokolle, DNS, Ports, HTTP und HTML, Chancen und Risiken des Internets",
+ "lehrplanThema": "Inf11 3 Kommunikation in Netzwerken, Internet",
+ "kurzbeschreibung": "Immer neue Aufgaben zu IP-Adressen, Schichten, Ports, DNS, HTTP und Cookies, dazu Fälle aus dem Alltag und kurze Methoden.",
+ "tags": [
+  "IP-Adresse",
+  "Schichten",
+  "Port",
+  "DNS",
+  "HTTP",
+  "HTML",
+  "Cookies",
+  "Phishing",
+  "Datenschutz",
+  "Arbeitsblatt"
+ ],
+ "dauerMin": 45
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paket-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Paket-Labor</h1>
+    <p>Verfolge ein Datenpaket durch vier Schichten und mehrere Netze, lass Pakete verschwinden und finde heraus, warum die Seite trotzdem ankommt. Lehrplanbezug: Kommunikation in Schichten, Protokolle, IP-Adresse, MAC-Adresse, Port.</p>
+  </div>
+  <details class="merk"><summary>Das Wichtigste zu den Schichten</summary><div class="regeln"><div class="regel"><p><strong>Protokoll</strong></p><p>Ein Protokoll legt fest, wie zwei Seiten miteinander kommunizieren: welche Nachrichten es gibt, wie sie aufgebaut sind und in welcher Reihenfolge sie kommen.</p></div><div class="regel"><p><strong>Anwendungsschicht</strong></p><p>Hier sprechen die Programme miteinander, zum Beispiel Browser und Webserver mit HTTP.</p></div><div class="regel"><p><strong>Transportschicht</strong></p><p>Ports führen zum richtigen Programm. TCP nummeriert die Pakete, bestätigt sie und sendet fehlende noch einmal.</p></div><div class="regel"><p><strong>Vermittlungsschicht</strong></p><p>Mit den IP-Adressen finden die Pakete über viele Router in das richtige Netz.</p></div><div class="regel"><p><strong>Netzzugangsschicht</strong></p><p>Mit den MAC-Adressen kommt das Paket zum nächsten Gerät, per Kabel oder Funk.</p></div></div></details>
+  <div class="app-layout einspaltig">
+    <section class="panel stage" aria-label="Labor">
+      <div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="schichten">1 Schichten</button><button type="button" data-tab="reise">2 Reise</button><button type="button" data-tab="verlust">3 Verlust</button><button type="button" data-tab="ports">4 Ports</button></div>
+      <div class="pad">
+      <div data-bereich="schichten"><p>Jede Schicht erledigt eine Aufgabe und schreibt dafür eigene Angaben auf das Paket. Beim Empfänger liest sie die gleiche Schicht wieder aus.</p><div id="s1"></div></div>
+      <div data-bereich="reise" hidden><p>Mia ruft www.mensa.example auf. Begleite die Pakete Abschnitt für Abschnitt und achte darauf, welche Adressen sich ändern.</p><div id="r1"></div></div>
+      <div data-bereich="verlust" hidden><p>Ein Foto wird in acht Paketen verschickt. Unterwegs kann jedes davon verloren gehen.</p><div id="v1"></div></div>
+      <div data-bereich="ports" hidden><div class="al-zwei gleich"><div id="p1"></div><div id="p2"></div></div></div>
+      </div>
+    </section>
+  </div>
+  <section class="panel" style="margin-bottom:1.25rem"><h2>Forschungsaufträge</h2><div id="auf"></div></section>
+  <section class="panel" style="margin-bottom:3rem"><details><summary>Für Lehrkräfte</summary><p>Das Labor schließt an die Netz-Werkstatt oder an eine Praxisphase mit WebNetSim2 an. Dort geht es um Geräte und Adressen, hier um die vier Schichten und ihre Protokolle.</p><p><strong>Vereinfachungen.</strong> Der Verbindungsaufbau von TCP, bei dem sich beide Seiten zuerst begrüßen, fehlt. Bei echtem TCP zählen die Nummern Bytes statt Pakete, und eine Quittung kann für mehrere Pakete gelten. Wie ein Gerät die MAC-Adresse seines Nachbarn erfährt, ist weggelassen: Es fragt mit dem Protokoll ARP alle Geräte im eigenen Netz. Auch die Umsetzung privater Adressen im Heimrouter fehlt.</p><p><strong>WLAN und Kabel.</strong> In Wirklichkeit hat ein Laptop für WLAN und Kabel je einen eigenen Anschluss mit eigener MAC-Adresse und oft auch eigener IP-Adresse. Die Simulation lässt beide gleich, damit nur die Art der Übertragung wechselt.</p><p><strong>Ohne Quittung.</strong> Diese Art der Übertragung entspricht dem Protokoll UDP. Es wird unter anderem für Videoanrufe, Spiele und DNS benutzt.</p><p><strong>Domains.</strong> Alle Domains enden auf .example. Diese Endung ist für Beispiele reserviert, dahinter steht nie eine echte Webseite.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/netz.js"></script>
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

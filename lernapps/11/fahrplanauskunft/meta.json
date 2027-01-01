@@ -1,0 +1,18 @@
+{
+ "titel": "Projekt Fahrplanauskunft",
+ "fach": "Informatik",
+ "lehrplanBezug": "Einfachen Client implementieren, Webseite anfordern, Zusammenspiel von Client und Server am Beispiel Fahrplanauskunft",
+ "lehrplanThema": "Inf11 3 Kommunikation in Netzwerken, Internet",
+ "kurzbeschreibung": "In Java oder Python einen Client programmieren, der Webseiten anfordert und einen Server nach der schnellsten Verbindung fragt.",
+ "tags": [
+  "Client",
+  "Server",
+  "HTTP",
+  "Java",
+  "Python",
+  "Projekt",
+  "Webanwendung",
+  "Protokoll"
+ ],
+ "dauerMin": 135
+}

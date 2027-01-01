@@ -1,0 +1,18 @@
+{
+ "titel": "Praxisphase mit WebNetSim2",
+ "fach": "Informatik",
+ "lehrplanBezug": "Struktur und Funktionsweise des Internets mit Client, Server, Router, IP-Adresse und DNS praktisch erkunden",
+ "lehrplanThema": "Inf11 3 Kommunikation in Netzwerken, Internet",
+ "kurzbeschreibung": "Auftragskarten für drei Rollen, Beobachtungsbogen und Auswertung für ein gemeinsames Klassennetz in WebNetSim2.",
+ "tags": [
+  "WebNetSim",
+  "Netzwerk",
+  "Rollenspiel",
+  "Provider",
+  "DNS",
+  "Router",
+  "Gruppenarbeit",
+  "Arbeitsblatt"
+ ],
+ "dauerMin": 135
+}

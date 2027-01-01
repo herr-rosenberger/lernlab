@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Netzwerke üben – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Netzwerke üben</h1>
+    <p>Übe Adressen, Schichten, Ports und Protokolle, fordere Webseiten an, entscheide in Fällen aus dem Alltag und schreibe kurze Methoden. Lehrplanbezug: Aufbau des Internets, Schichten und Protokolle, Chancen und Risiken.</p>
+  </div>
+  <details class="merk" data-spr="java"><summary>Das Wichtigste zu Netzwerken</summary><div class="regeln"><div class="regel"><p><strong>Adressen</strong></p><p>Bei uns nennen die ersten drei Zahlen der IP-Adresse das Netz, die letzte nennt das Gerät. Jede Zahl liegt zwischen 0 und 255. In andere Netze geht es über den Standard-Router.</p></div><div class="regel"><p><strong>IP und MAC</strong></p><p>Die Ziel-IP-Adresse bleibt auf dem ganzen Weg gleich. Die MAC-Adressen gelten nur für einen Abschnitt.</p></div><div class="regel"><p><strong>Schichten</strong></p><p>Anwendungsschicht: HTTP, DNS, SMTP. Transportschicht: Ports, Nummern, Quittungen. Vermittlungsschicht: IP-Adressen. Netzzugangsschicht: MAC-Adressen, Kabel und Funk.</p></div><div class="regel"><p><strong>Ports</strong></p><p>80: HTTP, 443: HTTPS, 53: DNS, 25: E-Mail (SMTP). Der Client benutzt einen freien Port. Dorthin geht die Antwort.</p></div><div class="regel"><p><strong>Webseite anfordern</strong></p><p>Erste Zeile: <code>GET /seite.html HTTP/1.1</code>, zweite Zeile: <code>Host:</code> und die Domain. Am Ende steht eine leere Zeile.</p></div><div class="regel"><p><strong>Links prüfen</strong></p><p>Die Domain steht vor dem ersten einzelnen Schrägstrich. Lies sie von hinten. HTTPS verschlüsselt den Weg, macht einen Betreiber aber nicht vertrauenswürdig.</p></div><div class="regel"><p><strong>Felder und Texte</strong></p><p><code>ip[0]</code> ist die erste Zahl. <code>adresse.charAt(i)</code> liefert ein Zeichen, <code>adresse.length()</code> die Länge.</p></div></div></details>
+  <details class="merk" data-spr="python"><summary>Das Wichtigste zu Netzwerken</summary><div class="regeln"><div class="regel"><p><strong>Adressen</strong></p><p>Bei uns nennen die ersten drei Zahlen der IP-Adresse das Netz, die letzte nennt das Gerät. Jede Zahl liegt zwischen 0 und 255. In andere Netze geht es über den Standard-Router.</p></div><div class="regel"><p><strong>IP und MAC</strong></p><p>Die Ziel-IP-Adresse bleibt auf dem ganzen Weg gleich. Die MAC-Adressen gelten nur für einen Abschnitt.</p></div><div class="regel"><p><strong>Schichten</strong></p><p>Anwendungsschicht: HTTP, DNS, SMTP. Transportschicht: Ports, Nummern, Quittungen. Vermittlungsschicht: IP-Adressen. Netzzugangsschicht: MAC-Adressen, Kabel und Funk.</p></div><div class="regel"><p><strong>Ports</strong></p><p>80: HTTP, 443: HTTPS, 53: DNS, 25: E-Mail (SMTP). Der Client benutzt einen freien Port. Dorthin geht die Antwort.</p></div><div class="regel"><p><strong>Webseite anfordern</strong></p><p>Erste Zeile: <code>GET /seite.html HTTP/1.1</code>, zweite Zeile: <code>Host:</code> und die Domain. Am Ende steht eine leere Zeile.</p></div><div class="regel"><p><strong>Links prüfen</strong></p><p>Die Domain steht vor dem ersten einzelnen Schrägstrich. Lies sie von hinten. HTTPS verschlüsselt den Weg, macht einen Betreiber aber nicht vertrauenswürdig.</p></div><div class="regel"><p><strong>Listen und Texte</strong></p><p><code>ip[0]</code> ist die erste Zahl. <code>adresse[i]</code> liefert ein Zeichen, <code>len(adresse)</code> die Länge.</p></div></div></details>
+  <div class="app-layout einspaltig">
+    <section class="panel" id="quiz" aria-live="polite"><noscript>Diese Lern-App braucht JavaScript.</noscript></section>
+  <script src="../../../js/math.js"></script>
+  <script src="../../../js/java.js"></script>
+  <script src="../../../js/python.js"></script>
+  <script src="../../../js/nach-python.js"></script>
+  <script src="../../../js/prog.js"></script>
+  <script src="../../../js/vorschlag.js"></script>
+  <script src="../../../js/vorschlag-python.js"></script>
+  <script src="../../../js/codefeld.js"></script>
+  <script src="../../../js/lernapp.js"></script>
+  </div>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

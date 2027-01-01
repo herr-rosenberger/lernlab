@@ -1,0 +1,20 @@
+{
+ "titel": "Web-Labor",
+ "fach": "Informatik",
+ "lehrplanBezug": "Zusammenspiel von Client und Server, WWW, Browser, HTML, Cookies, Schutz persönlicher Daten",
+ "lehrplanThema": "Inf11 3 Kommunikation in Netzwerken, Internet",
+ "kurzbeschreibung": "Anfragen und Antworten mitlesen, HTML schreiben, Cookies im Warenkorb und beim Tracking verfolgen, HTTP mit HTTPS vergleichen.",
+ "tags": [
+  "WWW",
+  "HTTP",
+  "HTTPS",
+  "HTML",
+  "Cookies",
+  "Tracking",
+  "Datenschutz",
+  "Client",
+  "Server",
+  "Browser"
+ ],
+ "dauerMin": 90
+}

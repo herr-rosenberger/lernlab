@@ -1,0 +1,19 @@
+{
+ "titel": "Netz-Werkstatt",
+ "fach": "Informatik",
+ "lehrplanBezug": "Struktur und Funktionsweise des Internets, Adressierung mit IP, MAC und DNS, Client, Server, Router",
+ "lehrplanThema": "Inf11 3 Kommunikation in Netzwerken, Internet",
+ "kurzbeschreibung": "Ein eigenes Netz aus Computern, Switches, Routern und Servern bauen, Webseiten abrufen und defekte Netze reparieren.",
+ "tags": [
+  "Netzwerk",
+  "IP-Adresse",
+  "MAC-Adresse",
+  "Router",
+  "Switch",
+  "DNS",
+  "Webserver",
+  "Client",
+  "Fehlersuche"
+ ],
+ "dauerMin": 120
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Web-Labor</h1>
+    <p>Sieh zu, was Browser und Webserver miteinander austauschen, schreibe eine eigene Seite und finde heraus, wozu Cookies gut sind und wer mitliest. Lehrplanbezug: Zusammenspiel von Client und Server, WWW, HTML, Cookies, Schutz persönlicher Daten.</p>
+  </div>
+  <details class="merk"><summary>Das Wichtigste zum World Wide Web</summary><div class="regeln"><div class="regel"><p><strong>Internet und WWW</strong></p><p>Das Internet verbindet Rechner auf der ganzen Welt. Das World Wide Web ist nur einer der Dienste darin, E-Mail ist ein anderer.</p></div><div class="regel"><p><strong>HTTP</strong></p><p>Der Browser schickt eine Anfrage, der Webserver antwortet. Jede Anfrage steht für sich, der Server merkt sich von allein nichts.</p></div><div class="regel"><p><strong>HTML</strong></p><p>In dieser Sprache steht, woraus eine Seite besteht: Überschriften, Absätze, Listen, Bilder, Links. Der Browser stellt sie dar.</p></div><div class="regel"><p><strong>Cookie</strong></p><p>Ein kleiner Text, den ein Server im Browser speichern lässt. Der Browser schickt ihn bei jeder weiteren Anfrage an diesen Server mit.</p></div><div class="regel"><p><strong>HTTPS</strong></p><p>Wie HTTP, aber verschlüsselt. Ein Zertifikat belegt, dass der Server wirklich zu dieser Domain gehört. Ob der Anbieter ehrlich ist, belegt es nicht.</p></div></div></details>
+  <div class="app-layout einspaltig">
+    <section class="panel stage" aria-label="Labor">
+      <div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="anfrage">1 Anfrage</button><button type="button" data-tab="html">2 HTML</button><button type="button" data-tab="korb">3 Warenkorb</button><button type="button" data-tab="tracking">4 Tracking</button><button type="button" data-tab="mitlesen">5 Mitlesen</button></div>
+      <div class="pad">
+      <div data-bereich="anfrage"><p>Links siehst du den Browser, rechts die Nachrichten, die dabei ausgetauscht werden.</p><div id="w1"></div></div>
+      <div data-bereich="html" hidden><p>Webseiten sind Textdateien. Ändere den Text links und beobachte, was der Browser daraus macht.</p><div id="h1"></div></div>
+      <div data-bereich="korb" hidden><p>Für einen Webserver ist jede Anfrage neu. Trotzdem weiß ein Shop, was du in den Warenkorb gelegt hast. Wie geht das?</p><div id="k1"></div></div>
+      <div data-bereich="tracking" hidden><p>Auf vielen Seiten stehen Anzeigen, die von einem anderen Server kommen. Dieser Server ist der Drittanbieter.</p><div id="t1"></div></div>
+      <div data-bereich="mitlesen" hidden><p>Mia sitzt im Café und meldet sich über ein offenes WLAN in einem Forum an.</p><div id="m1"></div></div>
+      </div>
+    </section>
+  </div>
+  <section class="panel" style="margin-bottom:1.25rem"><h2>Forschungsaufträge</h2><div id="auf"></div></section>
+  <section class="panel" style="margin-bottom:3rem"><details><summary>Für Lehrkräfte</summary><p>Alle Server sind simuliert. Die Seite stellt keine Verbindung zu ihnen her und setzt selbst keine Cookies. Die Vorschau im Bereich HTML ist abgeschottet: Programme werden nicht ausgeführt, fremde Bilder nicht geladen.</p><p><strong>Selbst nachsehen.</strong> Was hier vereinfacht ist, zeigen echte Browser in den Entwicklerwerkzeugen (Taste F12, Bereich „Netzwerk“). Dort lässt sich auch zählen, wie viele Anfragen eine bekannte Nachrichtenseite auslöst und wie viele davon an andere Server gehen.</p><p><strong>Tracking.</strong> Einige Browser blockieren Cookies von Drittanbietern ab Werk, andere nicht. Werbenetze nutzen auch andere Merkmale, etwa Bildschirmgröße und installierte Schriften. Das Blockieren von Cookies hilft also, schützt aber nicht vollständig.</p><p><strong>HTTPS.</strong> Die Domain bleibt meist sichtbar, weil sie beim Aufbau der Verbindung und bei der DNS-Anfrage unverschlüsselt übertragen wird. Zertifikate und der Angriff in der Mitte werden in „Sichere Post für Berta“ behandelt.</p><p><strong>Domains.</strong> Alle Domains enden auf .example. Diese Endung ist für Beispiele reserviert, dahinter steht nie eine echte Webseite.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>
