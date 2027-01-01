@@ -1,0 +1,16 @@
+{
+ "titel": "Interferenz-Labor",
+ "fach": "Physik",
+ "lehrplanBezug": "Beugung, Superpositionsprinzip, Zweistrahlinterferenz und Gangunterschied",
+ "lehrplanThema": "Ph11 2 Schwingungen und Wellen",
+ "kurzbeschreibung": "Wellen überlagern, Beugung am Spalt beobachten und mit dem Gangunterschied Verstärkung und Auslöschung vorhersagen.",
+ "tags": [
+  "Interferenz",
+  "Beugung",
+  "Superposition",
+  "Gangunterschied",
+  "Wellenwanne",
+  "Gegenschall"
+ ],
+ "dauerMin": 90
+}

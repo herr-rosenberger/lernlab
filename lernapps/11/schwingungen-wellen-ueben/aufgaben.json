@@ -1,0 +1,281 @@
+{
+ "runde": 10,
+ "generator": {
+  "skript": "generator.js",
+  "anteil": 0.5
+ },
+ "aufgaben": [
+  {
+   "id": "s1",
+   "typ": "auswahl",
+   "frage": "Was ist die Amplitude einer Schwingung?",
+   "optionen": [
+    "die größte Auslenkung aus der Ruhelage",
+    "der Abstand zwischen den beiden Umkehrpunkten",
+    "die Zeit für eine Schwingung",
+    "die Zahl der Schwingungen pro Sekunde"
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Amplitude zählt von der Ruhelage aus. Zwischen den Umkehrpunkten liegen zwei Amplituden."
+  },
+  {
+   "id": "s2",
+   "typ": "auswahl",
+   "frage": "In einem Zeit-Auslenkungs-Diagramm werden die Hochpunkte immer niedriger, ihr Abstand bleibt gleich. Was liegt vor?",
+   "optionen": [
+    "eine gedämpfte Schwingung",
+    "eine ungedämpfte harmonische Schwingung",
+    "eine Schwingung mit wachsender Frequenz",
+    "gar keine Schwingung"
+   ],
+   "richtig": 0,
+   "erklaerung": "Durch Reibung geht Energie verloren, die Amplitude sinkt. Die Periodendauer bleibt fast gleich."
+  },
+  {
+   "id": "s3",
+   "typ": "auswahl",
+   "frage": "Zwei gleich lange Fadenpendel tragen 50 g und 200 g. Welches braucht länger für eine Schwingung?",
+   "optionen": [
+    "Beide brauchen gleich lang.",
+    "das schwerere",
+    "das leichtere",
+    "Das lässt sich ohne den Ort auf der Erde nicht sagen."
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Masse kommt in $T=2\\pi\\sqrt{\\dfrac lg}$ nicht vor. Auf die größere Masse wirkt eine größere Kraft, sie ist aber auch träger."
+  },
+  {
+   "id": "s4",
+   "typ": "auswahl",
+   "frage": "Du trägst bei Fadenpendeln verschiedener Länge T² gegen l auf. Was erwartest du?",
+   "optionen": [
+    "eine Gerade durch den Ursprung",
+    "eine waagrechte Gerade",
+    "eine Parabel",
+    "eine Hyperbel"
+   ],
+   "richtig": 0,
+   "erklaerung": "T² ist proportional zu l. Die Steigung ist $\\dfrac{4\\pi^2}{g}$."
+  },
+  {
+   "id": "s5",
+   "typ": "auswahl",
+   "frage": "Warum stoppt man zehn Schwingungen statt einer?",
+   "optionen": [
+    "Der Fehler beim Drücken der Stoppuhr verteilt sich auf zehn Schwingungen.",
+    "Das Pendel schwingt dann gleichmäßiger.",
+    "Dann kann man die Reibung vernachlässigen.",
+    "Die Stoppuhr zeigt sonst keine Zehntelsekunden."
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Reaktionszeit ist gleich groß, wird beim Teilen durch 10 aber ebenfalls durch 10 geteilt."
+  },
+  {
+   "id": "s6",
+   "typ": "auswahl",
+   "frage": "Was sagt die Standardabweichung einer Messreihe?",
+   "optionen": [
+    "wie stark die einzelnen Messwerte um den Mittelwert streuen",
+    "wie weit der Mittelwert vom Tabellenwert abweicht",
+    "wie viele Messwerte falsch sind",
+    "wie groß der größte Messwert ist"
+   ],
+   "richtig": 0,
+   "erklaerung": "Eine kleine Standardabweichung bedeutet, dass die Werte nahe beieinander liegen. Ein systematischer Fehler bleibt dabei unbemerkt."
+  },
+  {
+   "id": "s7",
+   "typ": "auswahl",
+   "frage": "Eine Welle läuft über einen See. Auf dem Wasser schwimmt ein Blatt. Was macht es?",
+   "optionen": [
+    "Es bewegt sich auf und ab und bleibt etwa am selben Ort.",
+    "Es wandert mit der Welle ans Ufer.",
+    "Es bewegt sich gegen die Wellenrichtung.",
+    "Es bleibt völlig in Ruhe."
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Welle transportiert Energie, aber keine Materie. Ans Ufer treiben Blätter durch Wind und Strömung."
+  },
+  {
+   "id": "s8",
+   "typ": "auswahl",
+   "frage": "Was ist eine Längswelle (Longitudinalwelle)?",
+   "optionen": [
+    "Die Teilchen schwingen parallel zur Ausbreitungsrichtung.",
+    "Die Teilchen schwingen senkrecht zur Ausbreitungsrichtung.",
+    "Die Wellenlänge ist besonders groß.",
+    "Die Teilchen laufen mit der Welle mit."
+   ],
+   "richtig": 0,
+   "erklaerung": "Ein Beispiel ist Schall in Luft."
+  },
+  {
+   "id": "s9",
+   "typ": "auswahl",
+   "frage": "Schall geht von Luft in Wasser über. Die Frequenz bleibt gleich, die Geschwindigkeit wird größer. Was macht die Wellenlänge?",
+   "optionen": [
+    "Sie wird größer.",
+    "Sie wird kleiner.",
+    "Sie bleibt gleich."
+   ],
+   "richtig": 0,
+   "erklaerung": "$\\lambda=\\dfrac vf$: Bei gleicher Frequenz gehört zur größeren Geschwindigkeit die größere Wellenlänge."
+  },
+  {
+   "id": "s10",
+   "typ": "auswahl",
+   "frage": "Was zeigt das Zeitbild einer Welle?",
+   "optionen": [
+    "wie ein einziges Teilchen im Lauf der Zeit schwingt",
+    "wo sich alle Teilchen zu einem Zeitpunkt befinden",
+    "die Bahn, auf der die Welle läuft",
+    "die Geschwindigkeit der Welle an jedem Ort"
+   ],
+   "richtig": 0,
+   "erklaerung": "Aus dem Zeitbild liest du die Periodendauer ab, aus dem Ortsbild die Wellenlänge."
+  },
+  {
+   "id": "s11",
+   "typ": "auswahl",
+   "frage": "Wann ist die Beugung einer Welle an einem Spalt besonders deutlich?",
+   "optionen": [
+    "wenn der Spalt etwa so breit wie die Wellenlänge oder schmaler ist",
+    "wenn der Spalt viel breiter als die Wellenlänge ist",
+    "wenn die Amplitude groß ist",
+    "nur bei Licht"
+   ],
+   "richtig": 0,
+   "erklaerung": "Es kommt auf das Verhältnis von Spaltbreite und Wellenlänge an."
+  },
+  {
+   "id": "s12",
+   "typ": "auswahl",
+   "frage": "Zwei Wellen laufen durcheinander hindurch. Was geschieht danach?",
+   "optionen": [
+    "Beide laufen unverändert weiter.",
+    "Beide sind schwächer als vorher.",
+    "Sie prallen voneinander ab.",
+    "Sie bilden gemeinsam eine neue Welle."
+   ],
+   "richtig": 0,
+   "erklaerung": "Nur dort, wo sie sich gerade treffen, addieren sich die Auslenkungen."
+  },
+  {
+   "id": "s13",
+   "typ": "auswahl",
+   "frage": "Für welche Gangunterschiede verstärken sich zwei Wellen, die im Gleichtakt starten?",
+   "optionen": [
+    "$\\Delta s=0;\\ \\lambda;\\ 2\\lambda;\\ \\dots$",
+    "$\\Delta s=\\dfrac\\lambda2;\\ \\dfrac{3\\lambda}2;\\ \\dots$",
+    "$\\Delta s=\\dfrac\\lambda4;\\ \\dfrac{\\lambda}2;\\ \\dots$",
+    "nur für $\\Delta s=0$"
+   ],
+   "richtig": 0,
+   "erklaerung": "Ist der Gangunterschied ein ganzes Vielfaches der Wellenlänge, trifft Berg auf Berg."
+  },
+  {
+   "id": "s14",
+   "typ": "auswahl",
+   "frage": "Was ist ein Knoten einer stehenden Welle?",
+   "optionen": [
+    "eine Stelle, die immer in Ruhe bleibt",
+    "eine Stelle mit besonders großer Auslenkung",
+    "eine Stelle, an der die Welle reißt",
+    "der Augenblick, in dem das Seil gerade ist"
+   ],
+   "richtig": 0,
+   "erklaerung": "Benachbarte Knoten sind eine halbe Wellenlänge voneinander entfernt."
+  },
+  {
+   "id": "s15",
+   "typ": "auswahl",
+   "frage": "Wie entsteht eine stehende Welle auf einem Seil?",
+   "optionen": [
+    "Eine hinlaufende und eine zurückgeworfene Welle überlagern sich.",
+    "Die Welle bleibt am Seilende stehen.",
+    "Das Seil wird sehr schnell bewegt.",
+    "Zwei Wellen mit verschiedener Frequenz laufen in dieselbe Richtung."
+   ],
+   "richtig": 0,
+   "erklaerung": "Beide Wellen haben dieselbe Frequenz und laufen in entgegengesetzte Richtungen."
+  },
+  {
+   "id": "s16",
+   "typ": "auswahl",
+   "frage": "Welche Farbe hat sichtbares Licht mit der größten Wellenlänge?",
+   "optionen": [
+    "Rot",
+    "Violett",
+    "Grün",
+    "Blau"
+   ],
+   "richtig": 0,
+   "erklaerung": "Rotes Licht hat rund 700 nm, violettes rund 400 nm."
+  },
+  {
+   "id": "s17",
+   "typ": "auswahl",
+   "frage": "Warum gibt es am Doppelspalt dunkle Streifen?",
+   "optionen": [
+    "Dort löschen sich die Lichtwellen aus den beiden Spalten aus.",
+    "Dorthin gelangt kein Licht, weil der Steg im Weg ist.",
+    "Dort wird das Licht vom Schirm verschluckt.",
+    "Dort stoßen die Photonen zusammen."
+   ],
+   "richtig": 0,
+   "erklaerung": "Der Gangunterschied beträgt dort $\\dfrac\\lambda2$, $\\dfrac{3\\lambda}2$ und so weiter."
+  },
+  {
+   "id": "s18",
+   "typ": "auswahl",
+   "frage": "Welche Formel beschreibt die Lage des k-ten hellen Streifens am Doppelspalt (b Spaltabstand, a Abstand zum Schirm)?",
+   "optionen": [
+    "$d_k=k\\cdot\\dfrac{\\lambda\\cdot a}{b}$",
+    "$d_k=k\\cdot\\dfrac{\\lambda\\cdot b}{a}$",
+    "$d_k=k\\cdot\\dfrac{a\\cdot b}{\\lambda}$",
+    "$d_k=\\dfrac{\\lambda\\cdot a}{k\\cdot b}$"
+   ],
+   "richtig": 0,
+   "erklaerung": "Großer Schirmabstand und große Wellenlänge ziehen das Muster auseinander, ein großer Spaltabstand drückt es zusammen."
+  },
+  {
+   "id": "s19",
+   "typ": "auswahl",
+   "frage": "In der Herleitung der Streifenformel wird $\\sin\\alpha\\approx\\tan\\alpha$ verwendet. Wann darf man das?",
+   "optionen": [
+    "wenn der Winkel klein ist, also $d_k$ viel kleiner als a",
+    "wenn der Spaltabstand groß ist",
+    "nur für rotes Licht",
+    "immer"
+   ],
+   "richtig": 0,
+   "erklaerung": "Bei 5° unterscheiden sich Sinus und Tangens um weniger als 0,5 %."
+  },
+  {
+   "id": "s20",
+   "typ": "auswahl",
+   "frage": "Ein einzelnes Photon geht durch die Anordnung mit dem Doppelspalt. Was sieht man auf dem Schirm?",
+   "optionen": [
+    "einen einzigen Treffer an einer zufälligen Stelle",
+    "ein schwaches, vollständiges Streifenmuster",
+    "zwei Treffer, einen hinter jedem Spalt",
+    "immer einen Treffer genau in der Mitte"
+   ],
+   "richtig": 0,
+   "erklaerung": "Erst viele Treffer zusammen ergeben das Streifenmuster. Ein Photon wird immer als Ganzes nachgewiesen."
+  },
+  {
+   "id": "s21",
+   "typ": "auswahl",
+   "frage": "Welche Beobachtung erklärt das Photonenmodell, nicht aber das Wellenmodell?",
+   "optionen": [
+    "Bei sehr schwachem Licht weist ein Detektor einzelne Treffer nach.",
+    "Hinter einem schmalen Spalt wird ein Lichtbündel breiter.",
+    "Am Doppelspalt entstehen dunkle Streifen.",
+    "Seifenblasen schillern farbig."
+   ],
+   "richtig": 0,
+   "erklaerung": "Beugung und Interferenz erklärt das Wellenmodell. Die Abgabe der Energie in Portionen erklärt das Photonenmodell."
+  }
+ ]
+}

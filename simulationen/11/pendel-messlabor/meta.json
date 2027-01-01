@@ -1,0 +1,17 @@
+{
+ "titel": "Pendel-Messlabor",
+ "fach": "Physik",
+ "lehrplanBezug": "Hypothesen zur Schwingungsdauer des Fadenpendels prüfen, graphisch auswerten, Messunsicherheit quantifizieren",
+ "lehrplanThema": "Ph11 2 Schwingungen und Wellen",
+ "kurzbeschreibung": "Vermutungen zum Fadenpendel prüfen, mit der Stoppuhr messen, Diagramme auswerten und die Messunsicherheit bestimmen.",
+ "tags": [
+  "Fadenpendel",
+  "Schwingungsdauer",
+  "Hypothese",
+  "Messunsicherheit",
+  "Standardabweichung",
+  "Mittelwert",
+  "Schülerexperiment"
+ ],
+ "dauerMin": 90
+}

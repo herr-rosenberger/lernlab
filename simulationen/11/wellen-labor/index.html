@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wellen-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Wellen-Labor</h1>
+    <p>Schicke Wellen durch eine Kette von Teilchen und finde heraus, was sich wirklich ausbreitet. Lehrplanbezug: Longitudinal- und Transversalwellen, Zusammenhang zwischen Phasengeschwindigkeit, Frequenz und Wellenlänge.</p>
+  </div>
+  <section class="panel" aria-label="Wellen untersuchen">
+    <div class="seg" id="reiter" role="group" aria-label="Abschnitt wählen"><button type="button" data-tab="kette">1 Teilchenkette</button><button type="button" data-tab="bilder">2 Ortsbild und Zeitbild</button><button type="button" data-tab="arten">3 Wellenarten</button></div>
+    <div data-bereich="kette"><div class="seg frei" id="art" role="group" aria-label="Wellenart wählen"><button type="button" data-a="quer">Querwelle (transversal)</button><button type="button" data-a="laengs">Längswelle (longitudinal)</button></div><div class="kb-svg sw-breit" id="bild"></div>
+      <div class="zm-zwei"><div><div class="field"><label for="f">Frequenz f <output id="fO"></output></label><input id="f" type="range" min="0.5" max="2" step="0.25" value="0.75"></div><div class="field"><label for="c">Geschwindigkeit v der Welle <output id="cO"></output></label><input id="c" type="range" min="1" max="4" step="0.5" value="1.5"></div></div>
+      <div><div class="field"><label for="tempo">Ablauf</label><select id="tempo"><option value="1">normal</option><option value="0.3">Zeitlupe</option></select></div><label class="check"><input type="checkbox" id="bahn"><span>Bewegung des markierten Teilchens zeigen</span></label><br><label class="check"><input type="checkbox" id="lz"><span>Wellenlänge λ einzeichnen</span></label></div></div>
+      <div class="aktionen"><button class="btn" type="button" id="pause">Anhalten</button><button class="btn ghost" type="button" id="start">Neu starten</button><span>Zeit: <b id="zeit"></b></span></div></div>
+    <div data-bereich="bilder" hidden><h2>Zwei Bilder derselben Welle</h2><p>Das <b>Ortsbild</b> ist ein Foto: Es zeigt alle Orte zu einem Zeitpunkt. Das <b>Zeitbild</b> zeigt ein einziges Teilchen über die Zeit. Der dicke Punkt ist in beiden Bildern dasselbe Teilchen im selben Augenblick.</p>
+      <div class="sw-wahl"><div><h3>Ortsbild</h3><canvas class="sw-dia" id="ort" role="img" aria-label="Auslenkung über dem Ort zu einem festen Zeitpunkt"></canvas><div class="field"><label for="t0">Foto zur Zeit t <output id="t0O"></output></label><input id="t0" type="range" min="0" max="100" step="1" value="0"></div></div><div><h3>Zeitbild</h3><canvas class="sw-dia" id="zeitb" role="img" aria-label="Auslenkung über der Zeit an einem festen Ort"></canvas><div class="field"><label for="x0">Teilchen am Ort x <output id="x0O"></output></label><input id="x0" type="range" min="0" max="100" step="1" value="30"></div></div></div>
+      <form id="lesen" novalidate><div class="ku-kopf"><div class="field"><label for="el">Wellenlänge in m</label><input id="el" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="et">Periodendauer in s</label><input id="et" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="ec">Geschwindigkeit in m/s</label><input id="ec" type="text" inputmode="decimal" autocomplete="off"></div></div><div class="aktionen"><button class="btn" type="submit">Prüfen</button><button class="btn ghost" type="button" id="neu2">Neue Welle</button></div></form><div id="les" aria-live="polite"></div></div>
+    <div data-bereich="arten" hidden><h2>Querwelle oder Längswelle?</h2><p>Vergleiche immer zwei Richtungen: Wohin läuft die Welle? Wohin schwingen die Teilchen? Stehen die Richtungen senkrecht aufeinander, ist es eine Querwelle. Sind sie parallel, ist es eine Längswelle.</p><div id="zu"></div></div>
+  </section>
+  <section class="panel" data-bereich="kette" aria-label="Forschungsaufträge" style="margin:1.25rem 0 3rem"><h2>Forschungsaufträge</h2><div id="a1"></div></section>
+  <script src="../../../js/math.js"></script>
+  <script src="../../../js/plot.js"></script>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/kreis.js"></script>
+  <script src="../../../js/wellen.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

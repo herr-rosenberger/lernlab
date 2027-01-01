@@ -1,0 +1,17 @@
+{
+ "titel": "Schwingungs-Labor",
+ "fach": "Physik",
+ "lehrplanBezug": "Diagramme zu schwingungsfähigen Systemen anhand charakteristischer Größen beschreiben, harmonische Schwingung",
+ "lehrplanThema": "Ph11 2 Schwingungen und Wellen",
+ "kurzbeschreibung": "Feder- und Fadenpendel beobachten, Amplitude, Periodendauer und Frequenz ablesen und Diagramme zuordnen.",
+ "tags": [
+  "Schwingung",
+  "Federpendel",
+  "Fadenpendel",
+  "Amplitude",
+  "Periodendauer",
+  "Frequenz",
+  "Dämpfung"
+ ],
+ "dauerMin": 60
+}

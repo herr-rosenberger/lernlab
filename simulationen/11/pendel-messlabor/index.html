@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pendel-Messlabor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Pendel-Messlabor</h1>
+    <p>Wovon hängt es ab, wie lange ein Pendel für eine Schwingung braucht? Vermute, miss und bestimme, wie genau dein Ergebnis ist. Lehrplanbezug: Hypothesen zum Fadenpendel, graphische Auswertung, Messunsicherheit.</p>
+  </div>
+  <section class="panel" aria-label="Messlabor">
+    <div class="seg" id="reiter" role="group" aria-label="Abschnitt wählen"><button type="button" data-tab="vermuten">1 Vermuten</button><button type="button" data-tab="messen">2 Messen</button><button type="button" data-tab="genau">3 Wie genau?</button><button type="button" data-tab="eigene">4 Eigene Messwerte</button></div>
+    <div data-bereich="vermuten"><h2>Was beeinflusst die Schwingungsdauer?</h2><p>Die Schwingungsdauer T ist die Zeit für einmal hin und zurück. Lege dich fest, bevor du misst.</p><div id="hyp" class="zm-hyp"></div><div id="hypfb" aria-live="polite"></div></div>
+    <div data-bereich="messen" hidden><h2>Messreihen aufnehmen</h2><div class="zm-zwei"><div><div class="kb-svg" id="pend"></div>
+        <div class="field"><label for="l">Länge l <output id="lO"></output></label><input id="l" type="range" min="20" max="160" step="10" value="80"></div><div class="field"><label for="m">Masse m <output id="mO"></output></label><input id="m" type="range" min="50" max="400" step="50" value="100"></div><div class="field"><label for="p">Auslenkwinkel φ <output id="pO"></output></label><input id="p" type="range" min="5" max="60" step="5" value="10"></div></div>
+      <div><div class="field"><label for="n">So viele Schwingungen stoppst du</label><select id="n"><option value="1">1 Schwingung</option><option value="5">5 Schwingungen</option><option value="10">10 Schwingungen</option></select></div><p class="sw-gross" id="uhr">0,00 s</p><div class="aktionen"><button class="btn" type="button" id="stopp">Stoppuhr starten</button><button class="btn ghost" type="button" id="auto">Messen lassen</button></div><p class="muted">Bei „Messen lassen“ stoppt eine gedachte Person mit normaler Reaktionszeit.</p><div id="mfb" aria-live="polite"></div>
+        <div class="tabwrap sw-tab zm-tab" id="tab"></div><div class="aktionen"><button class="btn ghost kl" type="button" id="csv">Als CSV speichern</button><button class="btn ghost kl" type="button" id="leer">Alle löschen</button></div></div></div>
+      <h3>Auswertung</h3><div class="rs-r"><div class="field"><label for="xa">Diagramm</label><select id="xa"><option value="l">T gegen Länge</option><option value="l2">T² gegen Länge</option><option value="m">T gegen Masse</option><option value="p">T gegen Winkel</option></select></div><div id="fitW"><label class="check"><input type="checkbox" id="fit"><span>Gerade durch den Ursprung anpassen</span></label></div></div>
+      <canvas class="zm-dia" id="dia" role="img" aria-label="Diagramm der Messwerte"></canvas><div id="deut" aria-live="polite"></div><div id="stand"></div></div>
+    <div data-bereich="genau" hidden><h2>Wie genau ist dein Ergebnis?</h2><p>Ein Pendel mit 80 cm Länge wird immer wieder gestoppt: einmal nur eine Schwingung, einmal zehn Schwingungen am Stück, geteilt durch 10. Jeder Punkt ist ein Ergebnis für T.</p><div class="aktionen"><button class="btn" type="button" id="u1">5-mal 1 Schwingung stoppen</button><button class="btn" type="button" id="u10">5-mal 10 Schwingungen stoppen</button><button class="btn ghost" type="button" id="uweg">Löschen</button></div><canvas class="zm-dia" id="diaU" role="img" aria-label="Streuung der Messwerte für eine und für zehn Schwingungen"></canvas><div class="tabwrap" id="tabU"></div><div id="deutU" aria-live="polite"></div>
+      <details class="merk"><summary>Was bedeuten die Zahlen?</summary><div class="regeln"><div class="regel"><p><b>Mittelwert:</b> Summe aller Werte geteilt durch ihre Anzahl n.</p></div><div class="regel"><p><b>Standardabweichung s:</b> Sie sagt, wie stark einzelne Messwerte streuen. Etwa zwei Drittel aller Werte liegen höchstens um s neben dem Mittelwert (farbiger Streifen).</p></div><div class="regel"><p><b>Unsicherheit des Mittelwerts s/√n:</b> Sie sagt, wie verlässlich der Mittelwert ist. Sie wird kleiner, wenn du öfter misst.</p></div></div></details></div>
+    <div data-bereich="eigene" hidden><h2>Werte aus eurem Experiment auswerten</h2><p>Schreibt in jede Zeile die Länge in cm und dahinter eine oder mehrere gestoppte Zeiten in s, getrennt durch Strichpunkte. Die Werte bleiben im Browser.</p><form id="einf"><div class="zm-zwei"><div class="field"><label for="roh">Messwerte</label><textarea id="roh" rows="7" spellcheck="false" placeholder="40; 12,7; 12,6; 12,8&#10;80; 17,9; 18,1; 17,8"></textarea></div><div><div class="field"><label for="nE">Jede Zeit gehört zu</label><select id="nE"><option value="1">1 Schwingung</option><option value="5">5 Schwingungen</option><option value="10" selected>10 Schwingungen</option><option value="20">20 Schwingungen</option></select></div><div class="aktionen"><button class="btn" type="submit">Auswerten</button><button class="btn ghost" type="button" id="bsp">Beispielwerte</button></div></div></div></form><div id="fbE" aria-live="polite"></div><canvas class="zm-dia" id="diaE" role="img" aria-label="Diagramm T² gegen Länge mit euren Messwerten" hidden></canvas><div id="deutE" aria-live="polite"></div>
+      <details class="merk"><summary>Tipps für euer Experiment</summary><div class="regeln"><div class="regel"><p>Messt die Länge vom Aufhängepunkt bis zur <b>Mitte</b> des Pendelkörpers.</p></div><div class="regel"><p>Lenkt nur wenig aus, höchstens etwa 10°.</p></div><div class="regel"><p>Stoppt beim Durchgang durch die <b>Ruhelage</b>. Dort ist das Pendel schnell, und der Zeitpunkt lässt sich genauer treffen als am Umkehrpunkt.</p></div><div class="regel"><p>Zählt beim Start „null“, nicht „eins“.</p></div></div></details></div>
+  </section>
+  <section class="panel" data-bereich="messen genau" aria-label="Forschungsaufträge" style="margin-top:1.25rem"><h2>Forschungsaufträge</h2><div data-bereich="messen" id="a2"></div><div data-bereich="genau" id="a3"></div></section>
+  <section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Für Lehrkräfte</summary><p><strong>Einsatz.</strong> Die App bereitet das Schülerexperiment zum Fadenpendel vor und hilft beim Auswerten. Sie ersetzt das Experiment nicht, das der Lehrplan vorsieht.</p><p><strong>Modell.</strong> Die Schwingungsdauer ist auch für große Winkel genau berechnet. Beim automatischen Stoppen streut die gemessene Zeit mit einer Standardabweichung von 0,09 s. Luftreibung fehlt.</p><p><strong>Statistik.</strong> Die Standardabweichung wird mit n − 1 im Nenner berechnet. Viele Taschenrechner nennen sie s oder σₙ₋₁.</p></details></section>
+  <script src="../../../js/math.js"></script>
+  <script src="../../../js/plot.js"></script>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/kreis.js"></script>
+  <script src="../../../js/wellen.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

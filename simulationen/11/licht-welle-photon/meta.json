@@ -1,0 +1,17 @@
+{
+ "titel": "Licht: Welle oder Photon?",
+ "fach": "Physik",
+ "lehrplanBezug": "Interferenz am Doppelspalt im Wellenmodell, Farbe und Wellenlänge, Vergleich von Photonen- und Wellenmodell",
+ "lehrplanThema": "Ph11 2 Schwingungen und Wellen",
+ "kurzbeschreibung": "Licht am Doppelspalt untersuchen, die Formel für die Lage der Streifen herleiten und anwenden und Wellen- und Photonenmodell vergleichen.",
+ "tags": [
+  "Doppelspalt",
+  "Interferenz",
+  "Wellenlänge",
+  "Laser",
+  "Photon",
+  "Wellenmodell",
+  "Streifenabstand"
+ ],
+ "dauerMin": 120
+}

@@ -239,6 +239,18 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 | Lern-App | [Kurve im Griff](https://herr-rosenberger.github.io/lernlab/lernapps/11/kurve-im-griff/) | Kritische Situationen im Straßenverkehr untersuchen, Maßnahmen bewerten und adressatenbezogen Stellung nehmen |
 | Lern-App | [Welche Kraft hält auf der Bahn?](https://herr-rosenberger.github.io/lernlab/lernapps/11/zentripetalkraft-erkennen/) | Kreisbewegungen in Alltag und Technik: die Kraft identifizieren, die als Zentripetalkraft wirkt, auch in überhöhten Kurven |
 
+#### Ph11 2 Schwingungen und Wellen
+
+| Art | App | Inhalt |
+|---|---|---|
+| Simulation | [Interferenz-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/11/interferenz-labor/) | Beugung, Superpositionsprinzip, Zweistrahlinterferenz und Gangunterschied |
+| Simulation | [Licht: Welle oder Photon?](https://herr-rosenberger.github.io/lernlab/simulationen/11/licht-welle-photon/) | Interferenz am Doppelspalt im Wellenmodell, Farbe und Wellenlänge, Vergleich von Photonen- und Wellenmodell |
+| Simulation | [Pendel-Messlabor](https://herr-rosenberger.github.io/lernlab/simulationen/11/pendel-messlabor/) | Hypothesen zur Schwingungsdauer des Fadenpendels prüfen, graphisch auswerten, Messunsicherheit quantifizieren |
+| Simulation | [Schwingungs-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/11/schwingungs-labor/) | Diagramme zu schwingungsfähigen Systemen anhand charakteristischer Größen beschreiben, harmonische Schwingung |
+| Simulation | [Stehende Wellen](https://herr-rosenberger.github.io/lernlab/simulationen/11/stehende-wellen/) | Stehende Wellen als Überlagerung, Eigenschwingungen von Saite und Luftsäule |
+| Simulation | [Wellen-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/11/wellen-labor/) | Ausbreitung mechanischer Wellen, Longitudinal- und Transversalwellen, Zusammenhang von Phasengeschwindigkeit, Frequenz und Wellenlänge |
+| Lern-App | [Schwingungen und Wellen üben](https://herr-rosenberger.github.io/lernlab/lernapps/11/schwingungen-wellen-ueben/) | Schwingungsgrößen, Fadenpendel, Wellengleichung, Gangunterschied, stehende Wellen und Doppelspalt |
+
 ### Klasse 13
 
 #### Ph13 3 Strukturuntersuchungen zum Aufbau der Materie

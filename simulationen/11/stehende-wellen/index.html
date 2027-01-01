@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stehende Wellen – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Stehende Wellen</h1>
+    <p>Wie entsteht aus zwei laufenden Wellen eine, die auf der Stelle schwingt? Und was hat das mit Gitarren und Flöten zu tun? Lehrplanbezug: stehende Wellen als Überlagerung, Eigenschwingungen.</p>
+  </div>
+  <section class="panel" aria-label="Stehende Wellen untersuchen">
+    <div class="seg" id="reiter" role="group" aria-label="Abschnitt wählen"><button type="button" data-tab="hin">1 Hin und zurück</button><button type="button" data-tab="saite">2 Seil und Saite</button><button type="button" data-tab="luft">3 Luftsäule</button></div>
+    <div data-bereich="hin"><div class="seg frei" id="ende" role="group" aria-label="Seilende wählen"><button type="button" data-e="fest">Festes Ende</button><button type="button" data-e="los">Loses Ende</button></div><div class="kb-svg sw-breit" id="bild1"></div><div class="aktionen"><button class="btn" type="button" id="pause">Anhalten</button><button class="btn ghost" type="button" id="start">Neu starten</button><button class="btn ghost" type="button" id="voll">Einlaufen überspringen</button></div><div id="w1"></div>
+      <div class="zm-zwei"><div class="field"><label for="lam">Wellenlänge λ <output id="lamO"></output></label><input id="lam" type="range" min="0.8" max="4" step="0.2" value="2"></div><div><label class="check"><input type="checkbox" id="kno"><span>Knoten und Bäuche markieren</span></label><br><label class="check"><input type="checkbox" id="hue"><span>größte Auslenkung zeigen</span></label></div></div></div>
+    <div data-bereich="saite" hidden><h2>Ein Seil zum Schwingen bringen</h2><p>Links bewegt ein Motor das Seilende ganz wenig auf und ab, rechts ist das Seil befestigt. Die Bewegung ist verlangsamt gezeigt.</p><div class="kb-svg sw-breit" id="bild2"></div><div class="field"><label for="sf">Frequenz des Motors f <output id="sfO"></output></label><input id="sf" type="range" min="0.5" max="20" step="0.1" value="2"></div><div id="w2" aria-live="polite"></div>
+      <div class="zm-zwei"><div><div class="field"><label for="sl">Seillänge L <output id="slO"></output></label><input id="sl" type="range" min="1" max="3" step="0.5" value="2"></div><div class="field"><label for="sc">Geschwindigkeit v der Welle <output id="scO"></output></label><input id="sc" type="range" min="6" max="18" step="2" value="12"></div></div><div class="tabwrap" id="tab2"></div></div><div id="deut2" aria-live="polite"></div>
+      <h3>Auf der Gitarre</h3><p>Die A-Saite ist 65 cm lang und schwingt leer mit 110 Hz. Wer sie auf dem Griffbrett niederdrückt, verkürzt den schwingenden Teil.</p><div class="field zm-reg"><label for="gl">Länge des schwingenden Teils <output id="glO"></output></label><input id="gl" type="range" min="32.5" max="65" step="0.5" value="65"></div><div class="aktionen"><button class="btn" type="button" id="gton">Ton abspielen</button><span>Grundfrequenz: <b id="gfO"></b></span></div></div>
+    <div data-bereich="luft" hidden><h2>Luft im Rohr</h2><div class="seg frei" id="rart" role="group" aria-label="Rohr wählen"><button type="button" data-r="oo">Beide Enden offen</button><button type="button" data-r="og">Ein Ende geschlossen</button></div><div class="kb-svg sw-breit" id="bild3"></div><p class="muted">Die Striche sind Luftschichten. Sie schwingen längs des Rohrs hin und her. Die Kurven zeigen, wie weit sie an jeder Stelle ausschlagen: am offenen Ende stark (Bauch), am geschlossenen Ende gar nicht (Knoten).</p>
+      <div class="zm-zwei"><div><div class="field"><label for="rl">Rohrlänge L <output id="rlO"></output></label><input id="rl" type="range" min="20" max="120" step="5" value="60"></div><div class="field"><label for="rn">Eigenschwingung</label><select id="rn"><option value="1">1. (Grundton)</option><option value="2">2.</option><option value="3">3.</option></select></div><div class="aktionen"><button class="btn ghost" type="button" id="rton">Ton abspielen</button></div></div>
+      <form id="rohrf" novalidate><p>Lies am Bild ab und rechne. Schall läuft mit 343 m/s.</p><div class="field"><label for="ql">Wellenlänge in m</label><input id="ql" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="qf">Frequenz in Hz</label><input id="qf" type="text" inputmode="decimal" autocomplete="off"></div><div class="aktionen"><button class="btn" type="submit">Prüfen</button></div></form></div><div id="rfb" aria-live="polite"></div></div>
+    <p id="tonfb" class="muted" aria-live="polite"></p>
+  </section>
+  <section class="panel" aria-label="Forschungsaufträge" style="margin:1.25rem 0"><h2>Forschungsaufträge</h2><div data-bereich="hin" id="a1"></div><div data-bereich="saite" id="a2"></div><div data-bereich="luft" id="a3"></div></section>
+  <section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Für Lehrkräfte</summary><p><strong>Töne.</strong> Sie werden im Browser erzeugt, sind leise und klingen nur nach einem Klick. Kopfhörer sind im Unterricht sinnvoll.</p><p><strong>Modell.</strong> Das Seil wird mit kleiner Dämpfung berechnet, deshalb schlägt es bei den Eigenfrequenzen stark, aber nicht unbegrenzt aus. Beim Rohr fehlt die Mündungskorrektur: Der Bauch liegt in Wirklichkeit etwas außerhalb des offenen Endes.</p></details></section>
+  <script src="../../../js/math.js"></script>
+  <script src="../../../js/plot.js"></script>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/kreis.js"></script>
+  <script src="../../../js/wellen.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>
