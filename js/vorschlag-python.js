@@ -3,7 +3,7 @@
 (() => {
   const G = typeof window !== 'undefined' ? window : globalThis, Y = (G.LernLab && G.LernLab.python) || require('./python.js'), ID = 'A-Za-zÄÖÜäöüß_0-9', NAME = '[A-Za-zÄÖÜäöüß_][' + ID + ']*';
   const M = (typ, ...ps) => ({ typ, ps: ps.map(n => ({ n, typ: '' })) }), hol = (x, n) => x && Object.prototype.hasOwnProperty.call(x, n) ? x[n] : undefined;
-  const EIN = { print: M('', 'wert'), len: M('int', 'liste'), str: M('String', 'wert'), int: M('int', 'wert'), float: M('double', 'wert'), abs: M('', 'x'), max: M('', 'a', 'b'), min: M('', 'a', 'b'), sum: M('', 'liste'), round: M('', 'x'), range: M('int[]', 'ende') };
+  const EIN = { print: M('', 'wert'), len: M('int', 'liste'), ord: M('int', 'zeichen'), chr: M('String', 'nummer'), str: M('String', 'wert'), int: M('int', 'wert'), float: M('double', 'wert'), abs: M('', 'x'), max: M('', 'a', 'b'), min: M('', 'a', 'b'), sum: M('', 'liste'), round: M('', 'x'), range: M('int[]', 'ende') };
   const TEXT = { upper: M('String'), lower: M('String') }, LISTE = { append: M('', 'wert'), pop: M('') }, MODUL = { random: { random: M('double'), randint: M('int', 'von', 'bis'), randrange: M('int', 'ende') }, math: { sqrt: M('double', 'x') } };
 
   // Text in Zeichenketten und Kommentaren durch Leerzeichen ersetzen, Länge bleibt gleich. art[i]: Lage vor dem Zeichen i

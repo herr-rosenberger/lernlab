@@ -73,6 +73,14 @@ Standardmodell: `js/teilchen.js` enthält Teilchendaten, den Hadronen-Baukasten 
 
 **Projekt Routenplaner (Inf11 1, `lernapps/11/routenplaner/`):** Dateien `Graph` und `Suche`. Es gibt zwei Umfänge: alles selbst programmieren oder nur die Breitensuche (`?weg=breitensuche`), dann ist `Graph` fertig und die Schüler arbeiten mit der Klassenkarte (`KLASSE` in `etappen.js`). `Suche` darf `Graph` nur über die Methoden dieser Karte benutzen, das prüft `scripts/check.mjs`. Die Methoden der Klasse `Suche` stehen einzeln in `M`, Lösungen und Fehlerbeispiele entstehen daraus.
 
+**Rechnen mit Zeichen (Inf11 2):** `js/java.js` kennt `char` in Rechnungen, `(char) (…)`, `(int) c`, Vergleiche und `c++`. In Python werden daraus `ord` und `chr`. Bei negativen Zahlen liefert `%` in Java und Python verschiedene Ergebnisse, Musterlösungen addieren deshalb vorher 26. Steht in einem Hinweis Java-Schreibweise wie `charAt`, bekommt die Aufgabe zusätzlich `python: {hinweis: …}`.
+
+**Codierung und Verschlüsselung (Inf11 2):** `js/krypto.js` (`LernLab.krypto`) enthält Zahlensysteme, Prüfziffern (GTIN, IBAN), Strichcode, Caesar, Vigenère, Schlüsselsuche über Häufigkeiten, QR-Code und SHA-256. In Üben-Aufgaben rechnet `scripts/check.mjs` die Lösung mit dem Feld `pruef: {kr: …}` ohne diesen Baustein nach (`pruefeKrypto`). Nur erfundene Kontonummern verwenden.
+
+**Sichere Post für Berta (Inf11 2, `lernapps/11/sichere-post/`):** `situationen.js` enthält die sieben aufeinander aufbauenden Situationen (`SITUATIONEN`), die Schlüsselpaare (RSA mit kleinen Zahlen, nur zum Zeigen), Signaturen, Zertifikate, die gemischten Fälle (`FAELLE`) und die Bewertung für das freie Probieren (`angriff`). Bei Auswahlschritten steht in `w` zu jeder Antwort aus `o` die Rückmeldung, die richtige hat einen leeren Text. Die Adressen `#1` bis `#7`, `#faelle` und `#frei` öffnen einen Teil direkt.
+
+**Projekt Geheimagentur (Inf11 2, `lernapps/11/geheimagentur/`):** Dateien `Alphabet`, `Caesar`, `Vigenere` und `Pruefziffer`. Zwei Umfänge wie beim Routenplaner: alles selbst programmieren oder nur Caesar (`?weg=caesar`) mit fertiger Klasse `Alphabet` und Klassenkarte. `OFFEN` legt fest, welche Etappen zu welchem Umfang gehören. Die Karte ist dieselbe wie im Routenplaner, `FUNK` enthält die Funksprüche.
+
 **Objekte verbinden** (`lernapps/10/objekte-verbinden/`): Ein neuer Fall kommt in `faelle.js` dazu, der Aufbau steht dort am Anfang. Im Quelltext markieren `//A0`, `//A1` … die Stellen für die Methoden. Frühere Aufgaben werden mit der Musterlösung gefüllt.
 
 **Feld-Labor und Objekt-Labor** (`simulationen/10/`): Die Beispiele stehen jeweils in `daten.js`. Sequenzdiagramme entstehen aus dem ausgeführten Quelltext (`nachrichten`).

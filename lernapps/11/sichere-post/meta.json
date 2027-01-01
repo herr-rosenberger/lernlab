@@ -1,0 +1,18 @@
+{
+ "titel": "Sichere Post für Berta",
+ "fach": "Informatik",
+ "lehrplanBezug": "Symmetrische und asymmetrische Verschlüsselung, Hashfunktion, digitale Signatur, Zertifikat",
+ "lehrplanThema": "Inf11 2 Codierung und Verschlüsselung",
+ "kurzbeschreibung": "Andre schreibt Berta, Carl sitzt auf der Leitung: In sieben Situationen entsteht Schritt für Schritt eine sichere Verbindung.",
+ "tags": [
+  "Digitale Signatur",
+  "Zertifikat",
+  "Man in the Middle",
+  "Asymmetrische Verschlüsselung",
+  "Öffentlicher Schlüssel",
+  "Hashfunktion",
+  "Authentifizierung",
+  "Integrität"
+ ],
+ "dauerMin": 135
+}

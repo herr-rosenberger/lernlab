@@ -1,0 +1,18 @@
+{
+ "titel": "Krypto-Labor",
+ "fach": "Informatik",
+ "lehrplanBezug": "Symmetrische Verschlüsselung mit Caesar und Vigenère, Brute-Force-Angriff, Sicherheit",
+ "lehrplanThema": "Inf11 2 Codierung und Verschlüsselung",
+ "kurzbeschreibung": "Drehscheibe und Vigenère-Quadrat bedienen, Geheimtexte knacken und messen, wie die Schlüssellänge schützt.",
+ "tags": [
+  "Verschlüsselung",
+  "Caesar",
+  "Vigenère",
+  "Schlüssel",
+  "Klartext",
+  "Geheimtext",
+  "Brute Force",
+  "Häufigkeitsanalyse"
+ ],
+ "dauerMin": 120
+}

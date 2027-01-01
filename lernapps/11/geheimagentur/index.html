@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projekt Geheimagentur – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Projekt Geheimagentur</h1>
+    <p>Team Rocket verabredet sich mit verschlüsselten Funksprüchen. Schreibe ein Programm, das sie knackt, und verfolge die Spur durch die Region. Lehrplanbezug: symmetrische Verfahren implementieren, Brute-Force-Angriff.</p>
+  </div>
+  <section class="panel" aria-label="Projekt">
+    <div class="ma-kopf"><div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="bauen">1 Programmieren</button><button type="button" data-tab="funk">2 Funkzentrale</button><button type="button" data-tab="eigene">3 Eigene Nachricht</button></div>
+      <div class="ma-datei"><button class="btn ghost kl" type="button" id="sichern">Projekt speichern</button><button class="btn ghost kl" type="button" id="laden">Projekt laden</button><input class="visually-hidden" id="lade" type="file" accept=".json,application/json" tabindex="-1" aria-label="Projektdatei wählen"></div></div>
+    <p class="muted" id="hinweis" aria-live="polite">Speichere dein Projekt vor dem Schließen als Datei. Im Browser wird nichts gespeichert.</p>
+    <div data-bereich="bauen">
+      <div class="gr-um"><div class="seg" id="umfang" role="group" aria-label="Umfang wählen"><button type="button" data-w="alles">Alles selbst programmieren</button><button type="button" data-w="caesar">Nur Caesar</button></div><p class="muted" id="umfangText" aria-live="polite"></p></div>
+      <div class="ma-et" id="etappen" role="group" aria-label="Etappe wählen"></div>
+      <h2 id="titel" tabindex="-1"></h2>
+      <div class="al-zwei"><div>
+        <div id="auftrag"></div>
+        <div class="seg" id="dateien" role="group" aria-label="Datei wählen"></div>
+        <label class="visually-hidden" for="code">Quelltext</label><textarea id="code" rows="20"></textarea>
+        <div class="aktionen"><button class="btn" type="button" id="testen">Testen</button><button class="btn ghost kl" type="button" id="tipp">Tipp</button><button class="btn ghost kl" type="button" id="loesen">Musterlösung einsetzen</button><button class="btn ghost kl" type="button" id="zurueck" hidden>Rückgängig</button></div>
+        <div id="meld" aria-live="polite"></div>
+      </div><div>
+        <details id="kkbox"><summary><b>Klassenkarte von Alphabet</b></summary><div id="kk"></div></details>
+        <details id="tafelbox"><summary><b>Nummern der Buchstaben</b></summary><div id="tafel"></div></details>
+        <h2>Probelauf</h2><div id="probe"></div>
+      </div></div>
+    </div>
+    <div data-bereich="funk" hidden><div id="funk"></div></div>
+    <div data-bereich="eigene" hidden><h2>Eigene Nachricht</h2><p>Verschlüssle eine Nachricht mit deinem Programm und gib den Geheimtext an deine Nachbarn weiter. Können sie ihn lesen, wenn du ihnen den Schlüssel sagst? Und wenn nicht? Schreibe nichts hinein, was wirklich geheim bleiben muss.</p><div id="eigene"></div></div>
+  </section>
+  <section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Ideen zum Weiterbauen</summary><ul><li>eine Methode, die Kleinbuchstaben vor dem Verschlüsseln in Großbuchstaben umwandelt</li><li>eine Methode, die alle Schlüssel ausgibt, bei denen ein bestimmtes Wort irgendwo im Text vorkommt</li><li>eine Klasse für ein Verfahren, bei dem jeder Buchstabe durch einen beliebigen anderen ersetzt wird</li><li>Vigenère mit bekannter Schlüssellänge knacken: Jede Stelle des Schlüsselworts ist ein eigenes Caesar</li></ul></details>
+    <details><summary>Für Lehrkräfte</summary><p><strong>Zwei Umfänge.</strong> Bei „Alles selbst programmieren“ schreiben die Schüler die Klassen <code>Alphabet</code>, <code>Caesar</code> und <code>Vigenere</code>. Bei „Nur Caesar“ ist <code>Alphabet</code> fertig vorgegeben und nur über die Klassenkarte bekannt, Vigenère entfällt. Diese Fassung kannst du direkt verteilen: <a href="?weg=caesar" id="wegLink">Link zu „Nur Caesar“</a>. Auch „Link zeigen“ oben auf der Seite enthält immer die gerade gewählte Fassung. Ein Wechsel ist jederzeit möglich, der eigene Quelltext bleibt erhalten.</p><p>Der Lehrplan verlangt, ein einfaches symmetrisches Verfahren zu implementieren. Das ist mit der Etappe „Caesar“ erfüllt. Brute Force vertieft die Bewertung der Sicherheit, die beiden Zusatzaufgaben gehen darüber hinaus.</p><p><strong>Rest bei Division.</strong> <span data-spr="java">In Java ist <code>-3 % 26</code> gleich -3. Wer beim Entschlüsseln den Schlüssel einfach abzieht, bekommt deshalb falsche Zeichen. Darum führt der Tipp zu <code>26 - schluessel</code>.</span><span data-spr="python">In Python ist <code>-3 % 26</code> gleich 23. Wer beim Entschlüsseln den Schlüssel einfach abzieht, bekommt deshalb auch das richtige Ergebnis. In Java wäre das anders.</span></p><p>Die Prüfung verlangt nur das beschriebene Verhalten, eigene Methoden sind erlaubt. Zum Vorbereiten eignet sich das <a href="../../../simulationen/11/krypto-labor/">Krypto-Labor</a>. Die Orte stammen aus dem <a href="../routenplaner/">Projekt Routenplaner</a>, das man dafür nicht bearbeitet haben muss.</p></details>
+    <details><summary>Rechte</summary><p>Pokémon ist eine Marke von Nintendo. Dies ist ein inoffizielles Unterrichtsprojekt ohne Verbindung zu Nintendo oder The Pokémon Company.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/java.js"></script>
+  <script src="../../../js/python.js"></script>
+  <script src="../../../js/nach-python.js"></script>
+  <script src="../../../js/prog.js"></script>
+  <script src="../../../js/vorschlag.js"></script>
+  <script src="../../../js/vorschlag-python.js"></script>
+  <script src="../../../js/codefeld.js"></script>
+  <script src="../../../js/graph.js"></script>
+  <script src="../../../js/krypto.js"></script>
+  <script src="etappen.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

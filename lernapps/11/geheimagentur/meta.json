@@ -1,0 +1,19 @@
+{
+ "titel": "Projekt Geheimagentur",
+ "fach": "Informatik",
+ "lehrplanBezug": "Caesar und Vigenère implementieren, Brute-Force-Angriff, Prüfziffer berechnen",
+ "lehrplanThema": "Inf11 2 Codierung und Verschlüsselung",
+ "kurzbeschreibung": "Programmierprojekt: Knacke mit deinem eigenen Programm die Funksprüche von Team Rocket. Auch nur mit Caesar möglich.",
+ "tags": [
+  "Java",
+  "Python",
+  "Verschlüsselung",
+  "Caesar",
+  "Vigenère",
+  "Brute Force",
+  "Prüfziffer",
+  "Projekt",
+  "Pokémon"
+ ],
+ "dauerMin": 200
+}

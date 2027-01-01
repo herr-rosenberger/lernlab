@@ -1,0 +1,20 @@
+{
+ "titel": "Codierung und Verschlüsselung üben",
+ "fach": "Informatik",
+ "lehrplanBezug": "Binär- und Hexadezimalsystem, Prüfziffern, Caesar und Vigenère, Schlüssel und Signaturen",
+ "lehrplanThema": "Inf11 2 Codierung und Verschlüsselung",
+ "kurzbeschreibung": "Immer neue Aufgaben zu Zahlensystemen, Prüfziffern, Caesar, Vigenère und Signaturen. Eigene Methoden werden automatisch getestet.",
+ "tags": [
+  "Binärsystem",
+  "Hexadezimalsystem",
+  "Prüfziffer",
+  "Caesar",
+  "Vigenère",
+  "Digitale Signatur",
+  "Zertifikat",
+  "Java",
+  "Python",
+  "Arbeitsblatt"
+ ],
+ "dauerMin": 45
+}

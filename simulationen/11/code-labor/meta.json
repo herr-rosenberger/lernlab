@@ -1,0 +1,20 @@
+{
+ "titel": "Code-Labor",
+ "fach": "Informatik",
+ "lehrplanBezug": "Prinzip der Codierung, Binär- und Hexadezimalsystem, Prüfsummen",
+ "lehrplanThema": "Inf11 2 Codierung und Verschlüsselung",
+ "kurzbeschreibung": "Bits schalten, Farben mischen, Strichcode und IBAN prüfen und einen QR-Code beschädigen, bis er nicht mehr lesbar ist.",
+ "tags": [
+  "Codierung",
+  "Binärsystem",
+  "Hexadezimalsystem",
+  "Bit",
+  "Byte",
+  "RGB",
+  "Prüfziffer",
+  "GTIN",
+  "IBAN",
+  "QR-Code"
+ ],
+ "dauerMin": 120
+}

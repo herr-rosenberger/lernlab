@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Code-Labor</h1>
+    <p>Computer speichern alles als Folge von Nullen und Einsen. Finde heraus, wie daraus Zahlen, Farben, Strichcodes und QR-Codes werden und wie Prüfziffern Tippfehler aufdecken. Lehrplanbezug: Codierung, Binär- und Hexadezimalsystem, Prüfsummen.</p>
+  </div>
+  <details class="merk"><summary>Das Wichtigste zur Codierung</summary><div class="regeln"><div class="regel"><p><strong>Codierung</strong></p><p>Eine Vereinbarung, wie man Information darstellt. Nur wer die Vereinbarung kennt, kann den Code richtig lesen. Geheim ist sie nicht.</p></div><div class="regel"><p><strong>Bit und Byte</strong></p><p>Ein Bit ist eine Stelle mit 0 oder 1. Acht Bit sind ein Byte. Damit gibt es 256 verschiedene Werte, von 0 bis 255.</p></div><div class="regel"><p><strong>Binär und hexadezimal</strong></p><p>Im Binärsystem verdoppelt sich der Stellenwert von rechts nach links. Im Hexadezimalsystem wird er jedes Mal 16-mal so groß. Die Ziffern A bis F stehen für 10 bis 15. Eine Hexadezimalziffer ersetzt genau vier Bit.</p></div><div class="regel"><p><strong>Prüfziffer</strong></p><p>Sie wird aus den anderen Ziffern berechnet. Passt sie nicht, ist beim Lesen oder Tippen etwas schiefgegangen.</p></div></div></details>
+  <div class="app-layout einspaltig">
+    <section class="panel stage" aria-label="Labor">
+      <div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="zahlen">1 Zahlen</button><button type="button" data-tab="farben">2 Farben</button><button type="button" data-tab="strichcode">3 Strichcode</button><button type="button" data-tab="iban">4 IBAN</button><button type="button" data-tab="qr">5 QR-Code</button></div>
+      <div class="pad">
+      <div data-bereich="zahlen"><p>Das ist ein Byte: acht Schalter, jeder steht auf 0 oder 1. Tippe sie an.</p><div id="z1"></div><h2>Triff die Zahl</h2><div id="z2"></div><h2>Dezimalzahl umrechnen</h2><div id="z3"></div></div>
+      <div data-bereich="farben" hidden><p>Ein Bildschirm mischt jede Farbe aus Rot, Grün und Blau. Für jeden Anteil gibt es ein Byte. Der Farbcode schreibt die drei Bytes hexadezimal hintereinander.</p><div id="f1"></div></div>
+      <div data-bereich="strichcode" hidden><p>Auf fast jeder Verpackung steht eine GTIN mit 13 Ziffern. Die letzte ist die Prüfziffer.</p><div id="s1"></div><h2>Fällt ein Tippfehler auf?</h2><div id="s2"></div></div>
+      <div data-bereich="iban" hidden><p>Eine deutsche IBAN besteht aus dem Land, zwei Prüfziffern, der Bankleitzahl und der Kontonummer. Alle Nummern hier sind erfunden. <b>Gib keine echte Kontonummer ein.</b></p><div id="i1"></div><h2>IBAN prüfen</h2><div id="i2"></div></div>
+      <div data-bereich="qr" hidden><p>Schreibe einen kurzen Text und beschädige dann den Code: Wie viel darf kaputtgehen, bis er nicht mehr lesbar ist? Du kannst ihn zur Kontrolle mit dem Handy scannen.</p><div id="q1"></div></div>
+      </div>
+    </section>
+  </div>
+  <section class="panel" style="margin-bottom:1.25rem"><h2>Forschungsaufträge</h2><div id="auf"></div></section>
+  <section class="panel" style="margin-bottom:3rem"><details><summary>Für Lehrkräfte</summary><p>Die fünf Bereiche sind voneinander unabhängig. Für den Lehrplan sind die Bereiche 1 und 3 am wichtigsten, dazu passt 2 als Anwendung und 4 oder 5 zur Vertiefung.</p><p><strong>Strichcode.</strong> Der gezeichnete Code ist ein gültiger EAN-13 und lässt sich scannen. Vertauschte Nachbarziffern bleiben unbemerkt, wenn sie sich um genau 5 unterscheiden. Das Labor zählt für jede Nummer selbst nach.</p><p><strong>IBAN.</strong> Gerechnet wird mit dem Rest bei Division durch 97. Weil 97 eine Primzahl ist und die Zahl 10 mehrfach mit sich malgenommen erst nach 96 Schritten wieder den Rest 1 ergibt, fällt jede einzelne falsche Ziffer und jede Vertauschung zweier benachbarter Ziffern auf.</p><p><strong>QR-Code.</strong> Gezeigt wird Version 2 mit 25 × 25 Feldern. Text und Fehlerkorrektur stehen zusammen in 44 Codewörtern zu je 8 Bit. Das Verfahren von Reed und Solomon korrigiert halb so viele falsche Codewörter, wie es Korrekturwörter gibt. Genau danach entscheidet das Labor. Eine Scanner-App kann etwas früher aufgeben, vor allem, wenn ein Suchmuster fehlt.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/krypto.js"></script>
+  <script src="../../../assets/qr/qrcode.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

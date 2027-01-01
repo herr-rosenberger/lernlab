@@ -94,6 +94,16 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 | Lern-App | [Graphen üben](https://herr-rosenberger.github.io/lernlab/lernapps/11/graphen-ueben/) | Graphen klassifizieren und mit Adjazenzmatrix darstellen, Breitensuche und Dijkstra-Algorithmus anwenden |
 | Lern-App | [Projekt Routenplaner](https://herr-rosenberger.github.io/lernlab/lernapps/11/routenplaner/) | Datenstruktur Graph mit Adjazenzmatrix implementieren, Breitensuche implementieren und anpassen |
 
+#### Inf11 2 Codierung und Verschlüsselung
+
+| Art | App | Inhalt |
+|---|---|---|
+| Simulation | [Code-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/11/code-labor/) | Prinzip der Codierung, Binär- und Hexadezimalsystem, Prüfsummen |
+| Simulation | [Krypto-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/11/krypto-labor/) | Symmetrische Verschlüsselung mit Caesar und Vigenère, Brute-Force-Angriff, Sicherheit |
+| Lern-App | [Projekt Geheimagentur](https://herr-rosenberger.github.io/lernlab/lernapps/11/geheimagentur/) | Caesar und Vigenère implementieren, Brute-Force-Angriff, Prüfziffer berechnen |
+| Lern-App | [Sichere Post für Berta](https://herr-rosenberger.github.io/lernlab/lernapps/11/sichere-post/) | Symmetrische und asymmetrische Verschlüsselung, Hashfunktion, digitale Signatur, Zertifikat |
+| Lern-App | [Codierung und Verschlüsselung üben](https://herr-rosenberger.github.io/lernlab/lernapps/11/verschluesselung-ueben/) | Binär- und Hexadezimalsystem, Prüfziffern, Caesar und Vigenère, Schlüssel und Signaturen |
+
 ## Mathematik
 
 ### Klasse 5

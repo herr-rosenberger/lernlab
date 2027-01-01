@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krypto-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Krypto-Labor</h1>
+    <p>Verschlüssle Nachrichten mit zwei berühmten Verfahren, knacke fremde Geheimtexte und finde heraus, wann ein Schlüssel sicher ist. Lehrplanbezug: symmetrische Verschlüsselung, Caesar, Vigenère, Brute Force.</p>
+  </div>
+  <details class="merk"><summary>Das Wichtigste zur Verschlüsselung</summary><div class="regeln"><div class="regel"><p><strong>Klartext, Geheimtext, Schlüssel</strong></p><p>Der Klartext ist die lesbare Nachricht. Mit dem Schlüssel wird daraus der Geheimtext. Nur wer den Schlüssel kennt, soll zurückrechnen können.</p></div><div class="regel"><p><strong>Symmetrisch</strong></p><p>Zum Verschlüsseln und Entschlüsseln dient derselbe Schlüssel. Beide Seiten müssen ihn kennen und geheim halten.</p></div><div class="regel"><p><strong>Caesar</strong></p><p>Jeder Buchstabe wird im Alphabet um gleich viele Stellen verschoben. Nach Z geht es bei A weiter.</p></div><div class="regel"><p><strong>Vigenère</strong></p><p>Der Schlüssel ist ein Wort. Jeder seiner Buchstaben gibt eine eigene Verschiebung an. Ist das Wort zu Ende, beginnt es von vorne.</p></div><div class="regel"><p><strong>Brute Force</strong></p><p>Alle Schlüssel werden der Reihe nach ausprobiert. Dagegen hilft nur eine sehr große Anzahl möglicher Schlüssel.</p></div></div></details>
+  <div class="app-layout einspaltig">
+    <section class="panel stage" aria-label="Labor">
+      <div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="caesar">1 Caesar</button><button type="button" data-tab="vigenere">2 Vigenère</button><button type="button" data-tab="angriff">3 Caesar knacken</button><button type="button" data-tab="laenge">4 Schlüssellänge</button></div>
+      <div class="pad">
+      <div data-bereich="caesar"><p>Drehe die innere Scheibe. Außen steht der Klartext, innen der Geheimtext.</p><div id="c1"></div></div>
+      <div data-bereich="vigenere" hidden><p>Unter jeden Buchstaben des Textes kommt ein Buchstabe des Schlüsselworts. Tippe auf eine Spalte und verfolge die Rechnung im Quadrat.</p><div id="v1"></div></div>
+      <div data-bereich="angriff" hidden><p>Du hast einen Geheimtext abgefangen und weißt nur: Er wurde mit Caesar verschlüsselt.</p><div id="a1"></div><h2>Weg 1: Alle Schlüssel ausprobieren</h2><div id="a2"></div><h2>Weg 2: Buchstaben zählen</h2><div id="a3"></div></div>
+      <div data-bereich="laenge" hidden><h2>Dein Gerät als Angreifer</h2><p>Eine Nachricht ist mit Vigenère verschlüsselt. Dein Gerät probiert wirklich alle Schlüsselwörter der gewählten Länge aus. Es erkennt den richtigen Text daran, dass darin das Wort TREFFPUNKT vorkommt.</p><div id="l1"></div><h2>Hochgerechnet</h2><div id="l2"></div></div>
+      </div>
+    </section>
+  </div>
+  <section class="panel" style="margin-bottom:1.25rem"><h2>Forschungsaufträge</h2><div id="auf"></div></section>
+  <section class="panel" style="margin-bottom:3rem"><details><summary>Für Lehrkräfte</summary><p>Das Labor bereitet die Implementierung im Projekt „Geheimagentur“ vor. Gerechnet wird überall mit den Nummern 0 bis 25 für A bis Z. Umlaute werden zu AE, OE und UE, ß wird zu SS, alle anderen Zeichen bleiben stehen.</p><p><strong>Vigenère.</strong> Leerzeichen und Satzzeichen verbrauchen keinen Schlüsselbuchstaben. Manche Bücher machen das anders, dann weichen die Ergebnisse ab.</p><p><strong>Häufigkeiten.</strong> Die Vergleichswerte sind gerundete Durchschnitte langer deutscher Texte. Bei kurzen Nachrichten weicht die Verteilung stark ab. Das ist beabsichtigt und lässt sich mit einem eigenen, kurzen Text zeigen.</p><p><strong>Schlüssellänge.</strong> Der Bereich 4 vergleicht nur das Ausprobieren aller Schlüssel. Vigenère mit kurzem Schlüsselwort lässt sich schneller knacken, weil jeder Schlüsselbuchstabe eine eigene Caesar-Verschiebung ist. Ein langer Schlüssel ist also nötig, aber er genügt nicht. Die Geschwindigkeiten sind grobe Richtwerte.</p></details></section>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/krypto.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

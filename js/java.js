@@ -1,7 +1,7 @@
 // Vereinfachtes Java im Browser (Informatik 9 und 10): Lesen, Prüfen (Typen, Sichtbarkeit, return) und Ausführen, auch Schritt für Schritt. Läuft im Browser und in Node.
 // Umfang: Klassen mit Attributen, Konstruktoren, Methoden, Vererbung (extends, super, Überschreiben), Sichtbarkeit; int, double, boolean, char, String;
-//   Felder (int[] a = new int[5]; Pokemon[] team = {p, q}; a[i], a.length), auch mit zwei Indizes (int[][] m = new int[3][4]; m[i][j], m.length, m[i].length; {{1, 2}, {3, 4}}); Zuweisungen, if/else, while, do-while, for, return; System.out.println/print; String: equals, length, charAt; Math: abs, max, min, sqrt, pow, random.
-// Abweichungen von Java: Anweisungen außerhalb der Klassen bilden das Hauptprogramm. Kein static, kein import, keine Felder mit mehr als zwei Indizes. Zeichenketten vergleicht man nur mit equals (== ist hier ein Fehler).
+//   Felder (int[] a = new int[5]; Pokemon[] team = {p, q}; a[i], a.length), auch mit zwei Indizes (int[][] m = new int[3][4]; m[i][j], m.length, m[i].length; {{1, 2}, {3, 4}}); Zuweisungen, if/else, while, do-while, for, return; System.out.println/print; String: equals, length, charAt; Math: abs, max, min, sqrt, pow, random; Rechnen mit Zeichen: 'C' - 'A', (char) ('A' + 2), (int) c, c++.
+// Abweichungen von Java: Anweisungen außerhalb der Klassen bilden das Hauptprogramm. Kein static, kein import, keine Felder mit mehr als zwei Indizes. Zeichenketten vergleicht man nur mit equals (== ist hier ein Fehler). Von char nach int muss man mit (int) umwandeln.
 // Nutzung: const p = J.uebersetze(quelle)   wirft JavaFehler {message, zeile}
 //   Zufall festlegen (für Tests): fuehreAus(p, {zufall: () => 0.5}).
 //   J.fuehreAus(p) → {ausgabe, objekte}   ·   J.schritte(p) → {bilder:[{zeile, stapel, objekte, ausgabe, rueck}], fehler}   ·   J.sitzung(p).fuehre('auto1.tanken(5);')
@@ -129,7 +129,7 @@
   // ---------- Prüfen (Typen, Namen, Sichtbarkeit) ----------
   const MATHE = { abs: 1, max: 2, min: 2, sqrt: 1, pow: 2, random: 0 };
   function pruefer(P) {
-    const K = P.klassen, num = t => t === 'int' || t === 'double', istKl = t => t in K;
+    const K = P.klassen, num = t => t === 'int' || t === 'double', rz = t => num(t) || t === 'char', istKl = t => t in K;
     const unter = (a, b) => { for (let k = a; k; k = K[k].ober) if (k === b) return true; return false; };
     const passt = (ziel, q) => ziel === q || (ziel === 'double' && q === 'int') || (q === 'null' && !PRIM.includes(ziel)) || (istKl(ziel) && istKl(q) && unter(q, ziel));
     const typOk = (t, z) => { t = t.replace(/(\[\])+$/, ''); if (PRIM.includes(t) || t === 'String' || istKl(t) || t === 'void') return; const h = { string: 'String', Int: 'int', integer: 'int', Integer: 'int', Double: 'double', bool: 'boolean', Boolean: 'boolean', Char: 'char', float: 'double', long: 'int' }[t] || Object.keys(K).find(k => k.toLowerCase() === t.toLowerCase()); stopp(`Den Datentyp oder die Klasse ${t} gibt es nicht.${h ? ` Meinst du ${h}?` : ''}`, z); };
@@ -138,7 +138,7 @@
     const alleM = k => { const l = []; for (; k; k = K[k].ober) l.push(...K[k].meth); return l; };
     const anz = n => n === 0 ? 'keinen Übergabewert' : n === 1 ? 'genau einen Übergabewert' : `genau ${n} Übergabewerte`;
     const zeige = t => t === 'null' ? 'null' : t;
-    const falschTyp = (ziel, q, z, was) => stopp(`${was} hat den Datentyp ${ziel}, der Wert aber ${zeige(q)}.${ziel === 'int' && q === 'double' ? ' Nachkommastellen gingen verloren.' : ziel === 'String' && q !== 'void' ? ' Zeichenketten stehen in " ".' : ''}`, z);
+    const falschTyp = (ziel, q, z, was) => stopp(`${was} hat den Datentyp ${ziel}, der Wert aber ${zeige(q)}.${ziel === 'char' && q === 'int' ? ' Zur Nummer gehört ein Zeichen, das liefert (char) (…).' : ziel === 'char' && q === 'String' ? ' Einzelne Zeichen stehen in einfachen Anführungszeichen.' : num(ziel) && q === 'char' ? ' Die Nummer eines Zeichens liefert (int).' : ''}${ziel === 'int' && q === 'double' ? ' Nachkommastellen gingen verloren.' : ziel === 'String' && q !== 'void' ? ' Zeichenketten stehen in " ".' : ''}`, z);
     // C: {klasse, methode, sc:[{name:typ}]}
     const finde = (C, n) => { for (let i = C.sc.length - 1; i >= 0; i--) if (Object.hasOwn(C.sc[i], n)) return C.sc[i][n]; return null; };
     const sichtOk = (C, s, k, was, z, hilfe) => { if (s === 'private' && C.klasse !== k) stopp(`${was} ist in der Klasse ${k} als private vereinbart. Von hier aus ist kein Zugriff möglich.${hilfe}`, z); };
@@ -172,14 +172,14 @@
         case 'feld': { const t = ex(C, e.o); if (t.endsWith('[]')) { if (e.n !== 'length') stopp(`Ein Feld hat kein Attribut ${e.n}. Meinst du ein Element, zum Beispiel feld[0].${e.n}?`, e.z); e.art = 'laenge'; return 'int'; } if (!istKl(t)) stopp(t === 'String' && e.n === 'length' ? 'length ist eine Methode: length()' : `Ein Wert vom Datentyp ${zeige(t)} hat keine Attribute.`, e.z); const f = attr(t, e.n); if (!f) stopp(`Das Attribut ${e.n} gibt es in der Klasse ${t} nicht.${alleM(t).some(m => m.n === e.n) ? ' Beim Methodenaufruf fehlen die Klammern ().' : ''}`, e.z); sichtOk(C, f.a.s, f.k, `Das Attribut ${e.n}`, e.z, ' Rufe stattdessen eine Methode des Objekts auf.'); return f.a.typ; }
         case 'ruf': return ruf(C, e);
         case 'neu': { typOk(e.n, e.z); if (!istKl(e.n)) stopp(`${e.n} ist keine Klasse. Mit new erzeugst du Objekte.`, e.z); const k = K[e.n], c = k.kon.find(x => x.ps.length === e.args.length); if (k.nativ) stopp(`Von der Klasse ${e.n} gibt es hier schon ein Objekt.`, e.z); if (!c) { if (k.kon.length) stopp(`Der Konstruktor von ${e.n} erwartet ${anz(k.kon[0].ps.length)}, übergeben ${e.args.length === 1 ? 'wird einer' : `werden ${e.args.length || 'keine'}`}.`, e.z); if (e.args.length) stopp(`Die Klasse ${e.n} hat keinen Konstruktor mit Parametern.`, e.z); return e.n; } sichtOk(C, c.s, e.n, `Der Konstruktor von ${e.n}`, e.z, ''); args(C, e, c.ps, `Der Konstruktor von ${e.n}`); return e.n; }
-        case 'cast': { const t = ex(C, e.a); if (!(num(t) && num(e.typ))) stopp(`Umwandeln mit (${e.typ}) geht hier nur bei Zahlen.`, e.z); return e.typ; }
+        case 'cast': { const t = ex(C, e.a); if (!(rz(t) && rz(e.typ)) || t === 'double' && e.typ === 'char') stopp(e.typ === 'char' && t === 'double' ? 'Umwandeln mit (char) geht nur bei ganzen Zahlen.' : `Umwandeln mit (${e.typ}) geht hier nur bei Zahlen und einzelnen Zeichen.`, e.z); return e.typ; }
         case 'un': { const t = ex(C, e.a); if (e.op === '!') { if (t !== 'boolean') stopp('Das Zeichen ! braucht einen Wahrheitswert (boolean).', e.z); return 'boolean'; } if (!num(t)) stopp(`Das Vorzeichen ${e.op} braucht eine Zahl.`, e.z); return t; }
         case 'bin': { const a = ex(C, e.a), b = ex(C, e.b), op = e.op; if (a === 'void' || b === 'void') stopp('Eine Methode mit void liefert keinen Wert zum Weiterrechnen.', e.z);
           if (op === '&&' || op === '||') { if (a !== 'boolean' || b !== 'boolean') stopp(`Links und rechts von ${op} muss jeweils eine vollständige Bedingung stehen.`, e.z); return 'boolean'; }
           if (op === '==' || op === '!=') { if (a === 'String' && b === 'String') stopp('Zeichenketten vergleichst du mit equals: a.equals(b)', e.z); if (!(a === b || num(a) && num(b) || passt(a, b) || passt(b, a))) stopp(`Die Datentypen ${zeige(a)} und ${zeige(b)} kann man nicht vergleichen.`, e.z); return 'boolean'; }
           if (['<', '>', '<=', '>='].includes(op)) { if (!(num(a) && num(b)) && !(a === 'char' && b === 'char')) stopp(a === 'boolean' ? `Vergleiche kann man nicht aneinanderhängen. Verbinde zwei Bedingungen mit &&.` : `Mit ${op} vergleicht man Zahlen, nicht ${zeige(num(a) ? b : a)}.`, e.z); return 'boolean'; }
           if (op === '+' && (a === 'String' || b === 'String')) { if (a.endsWith('[]') || b.endsWith('[]')) stopp('Ein ganzes Feld kann man nicht an einen Text hängen. Nimm einzelne Elemente.', e.z); return 'String'; }
-          if (!num(a) || !num(b)) stopp(`Mit ${op} kann man ${zeige(a)} und ${zeige(b)} nicht verrechnen.`, e.z); return a === 'double' || b === 'double' ? 'double' : 'int'; }
+          if (!rz(a) || !rz(b)) stopp(`Mit ${op} kann man ${zeige(a)} und ${zeige(b)} nicht verrechnen.`, e.z); return a === 'double' || b === 'double' ? 'double' : 'int'; }
       }
     }
     const nullTeiler = e => e.k === 'kl' ? nullTeiler(e.a) : e.k === 'lit' && e.v === 0;
@@ -190,8 +190,8 @@
       switch (s.k) {
         case 'block': return inBlock(C, () => folge(C, s.l));
         case 'dekl': typOk(s.typ, s.z); return s.vs.forEach(v => { if (v.w) { const t = ex(C, v.w); if (!passt(s.typ, t)) falschTyp(s.typ, t, s.z, `Die Variable ${v.n}`); } neuV(C, v.n, s.typ, s.z); });
-        case 'zuw': { if (s.ziel.k === 'var' && !finde(C, s.ziel.n) && !(C.klasse && attr(C.klasse, s.ziel.n))) { try { ex(C, s.ziel); } catch (f) { if (/Meinst du/.test(f.message)) throw f; stopp(`Die Variable ${s.ziel.n} ist nicht deklariert. Bei der Deklaration steht der Datentyp davor.`, s.z); } } const t = ex(C, s.ziel); if (s.ziel.art === 'laenge') stopp('Die Länge eines Feldes ist fest und lässt sich nicht ändern.', s.z); if (!s.wert) { if (!num(t)) stopp(`${s.op} geht nur bei Zahlen.`, s.z); return; } const w = ex(C, s.wert);
-          if (s.op === '=') { if (!passt(t, w)) falschTyp(t, w, s.z, s.ziel.k === 'var' && s.ziel.art === 'lokal' ? `Die Variable ${s.ziel.n}` : s.ziel.k === 'idx' ? 'Das Element des Feldes' : `Das Attribut ${s.ziel.n}`); return; } if (s.op === '+=' && t === 'String' && w !== 'void') return; if (!num(t) || !num(w)) stopp(`${s.op} rechnet nur mit Zahlen.`, s.z); return; }
+        case 'zuw': { if (s.ziel.k === 'var' && !finde(C, s.ziel.n) && !(C.klasse && attr(C.klasse, s.ziel.n))) { try { ex(C, s.ziel); } catch (f) { if (/Meinst du/.test(f.message)) throw f; stopp(`Die Variable ${s.ziel.n} ist nicht deklariert. Bei der Deklaration steht der Datentyp davor.`, s.z); } } const t = ex(C, s.ziel); if (s.ziel.art === 'laenge') stopp('Die Länge eines Feldes ist fest und lässt sich nicht ändern.', s.z); if (!s.wert) { if (!rz(t)) stopp(`${s.op} geht nur bei Zahlen.`, s.z); return; } const w = ex(C, s.wert);
+          if (s.op === '=') { if (!passt(t, w)) falschTyp(t, w, s.z, s.ziel.k === 'var' && s.ziel.art === 'lokal' ? `Die Variable ${s.ziel.n}` : s.ziel.k === 'idx' ? 'Das Element des Feldes' : `Das Attribut ${s.ziel.n}`); return; } if (s.op === '+=' && t === 'String' && w !== 'void') return; if (!rz(t) || !rz(w) || t === 'char' && w === 'double') stopp(`${s.op} rechnet nur mit Zahlen.`, s.z); return; }
         case 'aus': ex(C, s.e); return;
         case 'if': bedingung(C, s.b, s.z); [s.d, s.s].forEach(x => { if (x) { if (x.k === 'dekl') stopp('Eine Deklaration braucht hier einen Block in { }.', x.z); an(C, x); } }); return;
         case 'while': case 'do': bedingung(C, s.b, s.zb || s.z); return inBlock(C, () => an(C, s.r));
@@ -248,6 +248,7 @@
     const stelle = (o, i, z) => { obj(o, z, 'Der Zugriff auf ein Element'); const n = o.attr.length; if (i < 0 || i >= n) stopp(n ? `Den Index ${i} gibt es nicht. Das Feld hat die Länge ${n}, erlaubt sind 0 bis ${n - 1}.` : `Den Index ${i} gibt es nicht. Das Feld hat die Länge 0.`, z); return i; };
     const rahmen = (n, self, k) => ({ n, self, k, sc: [{}], z: 0 }); M.haupt = rahmen('Hauptprogramm', null, null); for (const [n, k] of Object.entries(P.global)) M.haupt.sc[0][n] = { typ: k, wert: objekt(k), art: 'vorgegeben' };
     const top = () => M.stapel[M.stapel.length - 1], finde = n => { const f = top(); for (let i = f.sc.length - 1; i >= 0; i--) if (Object.hasOwn(f.sc[i], n)) return f.sc[i][n]; return null; };
+    const nummer = (v, t) => t === 'char' ? v.charCodeAt(0) : v;   // Nummer eines Zeichens beim Rechnen und Umwandeln
     const passe = (v, t) => t === 'int' ? v | 0 : v;
     const obj = (o, z, was) => { if (o === null || o === undefined) stopp(`Hier ist kein Objekt vorhanden (null). ${was} ist deshalb nicht möglich.`, z); return o; };
     function* takt(z, was) { const f = top(); f.z = z; if (++M.n > MAX) stopp('Das Programm läuft sehr lange. Vermutlich endet eine Schleife nie. Prüfe die Bedingung.', z); yield { z, was }; }
@@ -273,10 +274,10 @@
         case 'idx': { const o = yield* ex(e.o), i = yield* ex(e.i); return o === null ? stelle(o, i, e.z) : o.attr[stelle(o, i, e.z)]; }
         case 'neuf': { const n = yield* ex(e.n), n2 = e.n2 ? yield* ex(e.n2) : 0; for (const y of [n, n2]) if (y < 0) stopp(`Ein Feld kann nicht die Länge ${y} haben.`, e.z); if (n * Math.max(1, n2) > 5000) stopp('Felder dürfen hier höchstens 5000 Elemente haben.', e.z); M.plaetze = (M.plaetze || 0) + n * Math.max(1, n2); if (M.plaetze > 500000) stopp('Das Programm erzeugt sehr viele Felder. Vermutlich endet eine Schleife nie.', e.z); const leer = (t, k) => Array(k).fill(t in START ? START[t] : null); if (!e.n2) return feld(e.et, leer(e.et, n)); const o = feld(e.et, []), et = e.et.slice(0, -2); for (let i = 0; i < n; i++) o.attr.push(feld(et, leer(et, n2))); return o; }
         case 'feldw': { if (!e.et.endsWith('[]')) return feld(e.et, yield* args(e.l)); const o = feld(e.et, []); o.attr = yield* args(e.l); return o; }
-        case 'cast': { const v = yield* ex(e.a); return e.typ === 'int' ? Math.max(-2147483648, Math.min(2147483647, Math.trunc(v))) | 0 : v; }
+        case 'cast': { const v = nummer(yield* ex(e.a), e.a.typ); return e.typ === 'char' ? String.fromCharCode(v & 65535) : e.typ === 'int' ? Math.max(-2147483648, Math.min(2147483647, Math.trunc(v))) | 0 : v; }
         case 'un': { const v = yield* ex(e.a); return e.op === '!' ? !v : e.op === '-' ? (e.typ === 'int' ? -v | 0 : -v) : v; }
         case 'neu': { const w = yield* args(e.args), o = objekt(e.n); yield* konstruiere(o, e.n, w); return o; }
-        case 'bin': { const a = yield* ex(e.a); if (e.op === '&&') return a && (yield* ex(e.b)); if (e.op === '||') return a || (yield* ex(e.b)); const b = yield* ex(e.b); return e.op === '+' && e.typ === 'String' ? (yield* alsText(a, e.a.typ, e.z)) + (yield* alsText(b, e.b.typ, e.z)) : rechne(e.op, a, b, e.typ, e.z); }
+        case 'bin': { const a = yield* ex(e.a); if (e.op === '&&') return a && (yield* ex(e.b)); if (e.op === '||') return a || (yield* ex(e.b)); const b = yield* ex(e.b); return e.op === '+' && e.typ === 'String' ? (yield* alsText(a, e.a.typ, e.z)) + (yield* alsText(b, e.b.typ, e.z)) : ['+', '-', '*', '/', '%'].includes(e.op) ? rechne(e.op, nummer(a, e.a.typ), nummer(b, e.b.typ), e.typ, e.z) : rechne(e.op, a, b, e.typ, e.z); }
         case 'ruf': {
           if (e.art === 'aus') { M.ausgabe += (e.args.length ? yield* alsText(yield* ex(e.args[0]), e.args[0].typ, e.z) : '') + (e.n === 'println' ? '\n' : ''); if (M.ausgabe.length > 20000) stopp('Das Programm gibt sehr viel aus. Vermutlich endet eine Schleife nie.', e.z); return; }
           if (e.art === 'math') { const w = yield* args(e.args); return e.n === 'random' ? (opt.zufall || Math.random)() : passe(Math[e.n](...w), e.typ); }
@@ -292,7 +293,7 @@
       if (t === 'int' && b === 0) stopp('Division durch 0 ist nicht möglich.', z); return op === '/' ? passe(a / b, t) : t === 'int' ? (a % b) | 0 : a % b; };
     function* setze(s) {
       const z = s.ziel, F0 = z.k === 'idx' ? yield* ex(z.o) : null, key = z.k === 'idx' ? stelle(F0, yield* ex(z.i), z.z) : z.n, halter = F0 ? F0.attr : z.k === 'feld' ? obj(yield* ex(z.o), z.z, `Der Zugriff auf ${z.n}`).attr : z.art === 'attr' ? top().self.attr : null, box = halter ? null : finde(z.n), alt = halter ? halter[key] : box.wert; let v;
-      if (s.op === '=') v = yield* ex(s.wert); else { if (alt === undefined) stopp(`Die Variable ${z.n} hat noch keinen Wert.`, s.z); const op = s.op[0]; if (!s.wert) v = passe(alt + (op === '+' ? 1 : -1), z.typ); else { const b = yield* ex(s.wert); if (z.typ === 'String') v = (yield* alsText(alt, 'String')) + (yield* alsText(b, s.wert.typ)); else { const t = z.typ === 'double' || s.wert.typ === 'double' ? 'double' : 'int'; v = rechne(op, alt, b, t, s.z); if (z.typ === 'int') v = Math.trunc(v) | 0; } } }
+      if (s.op === '=') v = yield* ex(s.wert); else { if (alt === undefined) stopp(`Die Variable ${z.n} hat noch keinen Wert.`, s.z); const op = s.op[0]; if (z.typ === 'char') { const r = rechne(op, nummer(alt, 'char'), s.wert ? nummer(yield* ex(s.wert), s.wert.typ) : 1, 'int', s.z); v = String.fromCharCode(r & 65535); } else if (!s.wert) v = passe(alt + (op === '+' ? 1 : -1), z.typ); else { const b = yield* ex(s.wert); if (z.typ === 'String') v = (yield* alsText(alt, 'String')) + (yield* alsText(b, s.wert.typ)); else { const t = z.typ === 'double' || s.wert.typ === 'double' ? 'double' : 'int'; v = rechne(op, alt, nummer(b, s.wert.typ), t, s.z); if (z.typ === 'int') v = Math.trunc(v) | 0; } } }
       if (halter) halter[key] = v; else box.wert = v;
     }
     function* folge(l) { for (const s of l) { const r = yield* an(s); if (r) return r; } return null; }
