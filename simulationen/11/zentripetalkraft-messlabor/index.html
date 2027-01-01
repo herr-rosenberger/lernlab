@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zentripetalkraft-Messlabor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Zentripetalkraft-Messlabor</h1>
+    <p>Stelle Vermutungen auf, miss die Zentripetalkraft und werte deine Messreihen aus. Lehrplanbezug: Abhängigkeit der Zentripetalkraft von verschiedenen Größen, Hypothesen mit dem Experiment prüfen.</p>
+  </div>
+  <section class="panel" aria-label="Messlabor">
+    <div class="seg" id="reiter" role="group" aria-label="Abschnitt wählen"><button type="button" data-tab="vermuten">1 Vermuten</button><button type="button" data-tab="messen">2 Messen</button><button type="button" data-tab="herleiten">3 Herleiten</button><button type="button" data-tab="eigene">4 Eigene Messwerte</button></div>
+    <div data-bereich="vermuten"><h2>Wovon hängt die Zentripetalkraft ab?</h2><p>Denke an eine Kurvenfahrt, ein Karussell oder einen Schlüsselbund, den du an einer Schnur kreisen lässt. Lege dich fest, bevor du misst.</p><div id="hyp" class="zm-hyp"></div><div id="hypfb" aria-live="polite"></div></div>
+    <div data-bereich="messen"><h2>Messreihen aufnehmen</h2><p>Der Körper auf dem Drehteller hängt an einem Faden. Der Kraftsensor in der Mitte misst, wie stark der Faden zieht.</p>
+      <div class="zm-zwei"><div><div class="kb-svg" id="geraet"></div>
+        <div class="field"><label for="m">Masse m <output id="mO"></output></label><input id="m" type="range" min="50" max="200" step="25" value="100"></div><div class="field"><label for="r">Radius r <output id="rO"></output></label><input id="r" type="range" min="10" max="40" step="5" value="20"></div><div class="field"><label for="w">Winkelgeschwindigkeit ω <output id="wO"></output></label><input id="w" type="range" min="0" max="12" step="1" value="6"></div>
+        <div class="aktionen"><button class="btn" type="button" id="messen">Messwert aufnehmen</button><button class="btn ghost" type="button" id="tara">Sensor auf null stellen</button></div><div id="mfb" aria-live="polite"></div></div>
+      <div><div class="tabwrap zm-tab" id="tab"></div><div class="aktionen"><button class="btn ghost kl" type="button" id="csv">Als CSV speichern</button><button class="btn ghost kl" type="button" id="leer">Alle löschen</button></div></div></div>
+      <h3>Auswertung</h3><div class="rs-r"><div class="field"><label for="xa">Auf der x-Achse</label><select id="xa"><option value="m">Masse m</option><option value="r">Radius r</option><option value="w" selected>Winkelgeschwindigkeit ω</option><option value="w2">ω²</option></select></div><label class="check"><input type="checkbox" id="fit"><span>Gerade durch den Ursprung anpassen</span></label></div>
+      <canvas class="zm-dia" id="dia" role="img" aria-label="Diagramm der gemessenen Kraft gegen die gewählte Größe"></canvas><div id="deut" aria-live="polite"></div><div id="stand"></div></div>
+    <div data-bereich="herleiten"><h2>Die Formel aus der Geometrie herleiten</h2><div class="kb-svg zm-geo" id="geo"></div><div class="field zm-reg"><label for="dphi">Winkel Δφ <output id="dphiO"></output></label><input id="dphi" type="range" min="2" max="60" step="1" value="40"></div><div id="sehne" class="zm-reg"></div><div id="schritte" style="margin-top:1.2rem"></div></div>
+    <div data-bereich="eigene"><h2>Eigene Messwerte auswerten</h2><p>Viele Smartphones messen Winkelgeschwindigkeit und Beschleunigung. Apps wie phyphox zeichnen beides auf und exportieren die Werte als CSV-Datei. Die Datei bleibt auf deinem Gerät, sie wird nur hier im Browser gelesen.</p>
+      <details class="merk"><summary>So könnt ihr messen</summary><div class="regeln"><div class="regel"><p><b>Aufbau:</b> Smartphone fest und rutschsicher auf einen Drehstuhl oder eine Salatschleuder kleben. Abstand des Handys von der Drehachse notieren.</p></div><div class="regel"><p><b>Messen:</b> Messung starten, langsam andrehen, schneller werden und ausrollen lassen. So erhaltet ihr viele verschiedene Winkelgeschwindigkeiten.</p></div><div class="regel"><p><b>Sicherheit:</b> Nur mit gut befestigtem Gerät drehen und Abstand halten.</p></div></div></details>
+      <details class="merk" id="sensor"><summary>Wie funktionieren die Sensoren?</summary><div class="regeln"><div class="regel"><p><b>Kraft- und Beschleunigungssensor:</b> Eine kleine Masse hängt an federnden Stegen. Wirkt eine Kraft, verschiebt oder verformt sich etwas ein wenig. Diese Verformung wird elektrisch gemessen, zum Beispiel über die Ladung eines Kondensators im Smartphone oder über den Widerstand eines Dehnungsmessstreifens im Kraftsensor.</p></div><div class="regel"><p><b>Grenzen:</b> Der Sensor sitzt nicht genau in der Mitte des Smartphones. Den Abstand zur Drehachse kennt ihr deshalb nur auf etwa einen Zentimeter genau. Die Messung selbst liefert ihn aber: Er ist die Steigung im a-ω²-Diagramm.</p></div></div></details>
+      <div class="zm-zwei"><div><div class="field"><label for="datei">CSV-Datei öffnen</label><input id="datei" type="file" accept=".csv,.txt,.tsv,text/csv,text/plain"></div><div class="aktionen"><button class="btn ghost kl" type="button" id="bsp">Beispielwerte laden</button></div></div><form id="einf"><div class="field"><label for="roh">oder Werte einfügen, z. B. aus einer Tabelle</label><textarea id="roh" rows="4" spellcheck="false" placeholder="omega;a&#10;2,1;0,62&#10;4,0;2,24"></textarea></div><button class="btn kl" type="submit">Übernehmen</button></form></div><div id="fb4" aria-live="polite"></div>
+      <div id="wahl4" hidden><div class="rs-r"><div class="field"><label for="sx">x-Werte</label><select id="sx"></select></div><div class="field"><label for="sy">y-Werte</label><select id="sy"></select></div><label class="check"><input type="checkbox" id="quad" checked><span>x-Werte quadrieren</span></label></div></div><canvas class="zm-dia" id="dia4" role="img" aria-label="Diagramm der eigenen Messwerte" hidden></canvas><div id="deut4" aria-live="polite"></div></div>
+  </section>
+  <section class="panel" data-bereich="messen" aria-label="Forschungsaufträge" style="margin-top:1.25rem"><h2>Forschungsaufträge</h2><div id="a2"></div></section>
+  <section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Für Lehrkräfte</summary><p><strong>Einsatz.</strong> Das Messlabor bereitet das Schülerexperiment vor und hilft beim Auswerten. Es ersetzt das Experiment nicht, das der Lehrplan vorsieht.</p><p><strong>Modell.</strong> Die Messwerte streuen zufällig. Dazu kommt ein Nullpunktfehler von 0,05 bis 0,14 N, den die Klasse entdecken und beheben soll. Reibung zwischen Körper und Drehteller ist vernachlässigt.</p><p><strong>Eigene Messwerte.</strong> Gelesen werden Textdateien mit Strichpunkt, Komma oder Tabulator. Spalten mit Winkelgeschwindigkeit und Beschleunigung erkennt die Seite an der Überschrift, sonst wählt man sie selbst.</p></details></section>
+  <script src="../../../js/math.js"></script>
+  <script src="../../../js/plot.js"></script>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/kreis.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

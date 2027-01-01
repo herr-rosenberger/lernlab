@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Satelliten-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Satelliten-Labor</h1>
+    <p>Bringe Satelliten auf eine Kreisbahn und bestimme die Masse von Erde, Sonne und Planeten. Lehrplanbezug: Newton’sches Gravitationsgesetz, Bewegung von Himmelskörpern und Satelliten als Kreisbewegung.</p>
+  </div>
+  <div class="app-layout">
+    <section class="panel stage" aria-label="Versuch">
+      <div class="seg" id="reiter" role="group" aria-label="Versuch wählen"><button type="button" data-tab="schuss">1 Abschießen</button><button type="button" data-tab="kreis">2 Kreisbahnen</button><button type="button" data-tab="masse">3 Massen bestimmen</button></div>
+      <div data-bereich="schuss"><div class="kb-svg" id="bild1"></div><div class="pad" id="aus1" aria-live="polite"></div></div>
+      <div data-bereich="kreis"><div class="kb-svg" id="bild2"></div><div class="pad" id="w2"></div><canvas id="dia" role="img" aria-label="Bahngeschwindigkeit in Abhängigkeit vom Abstand zum Mittelpunkt"></canvas></div>
+      <div data-bereich="masse" class="pad"><h2>Wie wiegt man einen Himmelskörper?</h2><p>Kreist etwas um ihn herum, genügen Bahnradius und Umlaufdauer. Die Bahnen von Monden und Planeten sind fast kreisförmig.</p><div class="seg frei" id="sys" role="group" aria-label="System wählen"></div><div id="mass"></div></div>
+    </section>
+    <aside class="panel" aria-label="Einstellungen">
+      <div data-bereich="schuss"><h2>Einstellungen</h2>
+        <div class="field"><label for="ho">Höhe über dem Boden</label><select id="ho"><option value="400">400 km (ISS)</option><option value="2000">2000 km</option><option value="10000">10 000 km</option><option value="35786">35 786 km</option></select></div>
+        <div class="field"><label for="v0">Geschwindigkeit v <output id="v0O"></output></label><input id="v0" type="range" min="1" max="12" step="0.05" value="6"></div>
+        <label class="check"><input type="checkbox" id="kv"><span>Kräfte vergleichen (Satellit mit 1000 kg)</span></label><div id="kraft1" aria-live="polite"></div>
+        <div class="aktionen"><button class="btn" type="button" id="start">Abschießen</button><button class="btn ghost" type="button" id="leer">Bahnen löschen</button></div><div id="liste" class="tabwrap"></div></div>
+      <div data-bereich="kreis"><h2>Einstellungen</h2>
+        <div class="field"><label for="zk">Himmelskörper</label><select id="zk"><option value="erde">Erde</option><option value="mond">Mond</option><option value="mars">Mars</option></select></div>
+        <div class="field"><label for="h2">Höhe h über dem Boden <output id="h2O"></output></label><input id="h2" type="range" min="0" max="1" step="0.0005" value="0.55"></div>
+        <div class="sa-marken" id="marken"></div><div class="aktionen"><button class="btn ghost" type="button" id="pause">Anhalten</button></div>
+        <p class="muted">Zeitraffer: Eine Sekunde entspricht einer Stunde. Der markierte Ort dreht sich mit der Erde.</p></div>
+      <div data-bereich="masse" id="formeln"><h2>So geht es</h2><p>Die Gravitationskraft wirkt als Zentripetalkraft:</p><p>$$G\,\frac{mM}{r^2}=m\,\omega^2r$$</p><p>Mit $\omega=\dfrac{2\pi}{T}$ und aufgelöst nach der Masse des Zentralkörpers:</p><p>$$M=\frac{4\pi^2r^3}{G\,T^2}$$</p><p class="muted">Die Masse m des kreisenden Körpers kürzt sich heraus. Man kann sie auf diesem Weg also nicht bestimmen.</p></div>
+    </aside>
+  </div>
+  <section class="panel" data-bereich="schuss kreis" aria-label="Forschungsaufträge" style="margin-bottom:3rem"><h2>Forschungsaufträge</h2><div data-bereich="schuss" id="a1"></div><div data-bereich="kreis" id="a2"></div></section>
+  <script src="../../../js/math.js"></script>
+  <script src="../../../js/plot.js"></script>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/kreis.js"></script>
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

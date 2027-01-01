@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kurve im Griff – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Kurve im Griff</h1>
+    <p class="noprint">Untersuche eine gefährliche Kurve, vergleiche Maßnahmen und schreibe eine Stellungnahme. Lehrplanbezug: kritische Situationen im Straßenverkehr, adressatenbezogen Stellung nehmen.</p>
+  </div>
+  <section class="panel" aria-label="Kurve untersuchen">
+    <div class="seg noprint" id="reiter" role="group" aria-label="Abschnitt wählen"><button type="button" data-tab="unfall">1 Unfallkurve</button><button type="button" data-tab="mass">2 Maßnahmen</button><button type="button" data-tab="text">3 Stellungnahme</button></div>
+    <div data-bereich="unfall"><h2>Welche Kurve untersuchst du?</h2><div class="seg frei" id="kw" role="group" aria-label="Kurve wählen"></div><p id="ktext" aria-live="polite"></p>
+      <form id="mess" class="ku-mess" novalidate hidden><p>Lege auf einer Karte eine gerade Strecke s zwischen zwei Punkte der Kurve. Miss, wie weit der Bogen in der Mitte über die Strecke hinausragt (h).</p><div class="rs-r"><div class="field"><label for="sehne">Strecke s in m</label><input id="sehne" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="hoehe">Höhe h in m</label><input id="hoehe" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="elim">erlaubt</label><select id="elim"><option>30</option><option>50</option><option selected>70</option><option>80</option><option>100</option></select></div><button class="btn kl" type="submit">Übernehmen</button></div><div id="messfb" aria-live="polite"></div></form>
+      <div class="kr-zwei"><div class="kb-svg" id="bild"></div><div><div class="field"><label for="zu">Straße</label><select id="zu"></select></div><div class="field"><label for="ve">Geschwindigkeit <output id="veO">60 km/h</output></label><input id="ve" type="range" min="10" max="150" step="1" value="60"></div><button class="btn" type="button" id="los">Losfahren</button><div id="aus1" aria-live="polite" style="margin-top:1rem"></div>
+        <p class="muted">Der Zahlenwert μ ist die Haftreibungszahl. Die Werte sind gerundete Richtwerte. Reifen, Belag und Temperatur verändern sie stark.</p></div></div></div>
+    <div data-bereich="mass" hidden><h2>Was macht die Kurve sicherer?</h2><div class="kr-zwei ku-zwei"><div><div class="tabwrap" id="balken"></div><div id="urteil" aria-live="polite"></div></div><div>
+        <div class="field"><label for="lim">Tempolimit <output id="limO"></output></label><input id="lim" type="range" min="20" max="100" step="10" value="70"></div><div class="field"><label for="rad">Kurvenradius <output id="radO"></output></label><input id="rad" type="range" min="50" max="150" step="1" value="50"></div><div class="field"><label for="qn">Querneigung (überhöhte Kurve) <output id="qnO"></output></label><input id="qn" type="range" min="0" max="15" step="1" value="0"></div>
+        <label class="check"><input type="checkbox" id="belag"><span>griffiger Belag (nass μ = 0,6 statt 0,5)</span></label><label class="check"><input type="checkbox" id="halb"><span>Reserve: nur die halbe Haftreibung nutzen</span></label><div class="aktionen"><button class="btn ghost kl" type="button" id="zurueck">Alles zurücksetzen</button></div></div></div>
+      <details class="merk" open><summary>Rechnung</summary><div id="rech"></div></details><h3>Abwägen</h3><div class="tabwrap" id="abw"></div></div>
+    <div data-bereich="text" hidden><div class="noprint"><h2>Stellungnahme schreiben</h2><div class="ku-kopf"><div class="field"><label for="adr">An wen schreibst du?</label><select id="adr"></select></div><div class="field"><label for="titel">Überschrift</label><input id="titel" type="text" maxlength="90" autocomplete="off"></div><div class="field"><label for="name">Name (freiwillig)</label><input id="name" type="text" maxlength="60" autocomplete="off"></div></div><p class="meldung" id="adrtipp" aria-live="polite"></p>
+        <div class="kr-zwei"><div id="teile"></div><div><h3>Deine Werte</h3><p class="muted">Sie stammen aus den ersten beiden Abschnitten. Formuliere daraus ganze Sätze.</p><ul class="ku-fakten" id="fakten"></ul></div></div>
+        <div class="aktionen"><button class="btn" type="button" id="check">Text prüfen</button><button class="btn ghost" type="button" id="druck">Drucken oder als PDF speichern</button><button class="btn ghost" type="button" id="sichern">Als Textdatei sichern</button></div><div id="checkout" aria-live="polite"></div><p class="muted">Dein Text wird nicht gespeichert und nicht gesendet. Sichere ihn, bevor du die Seite schließt.</p><h3>Vorschau</h3></div>
+      <div class="ergebnis ku-brief" id="brief"></div></div>
+  </section>
+  <section class="panel noprint" data-bereich="unfall mass" aria-label="Aufträge" style="margin-top:1.25rem"><h2>Aufträge</h2><div data-bereich="unfall" id="a1"></div><div data-bereich="mass" id="a2"></div></section>
+  <section class="panel noprint" style="margin:1.25rem 0 3rem"><details><summary>Für Lehrkräfte</summary><p><strong>Ablauf.</strong> Eine Doppelstunde reicht für Kurve, Maßnahmen und einen ersten Entwurf. Verschiedene Gruppen können dieselbe Kurve für verschiedene Adressaten beurteilen.</p><p><strong>Modell.</strong> Das Auto ist ein Massenpunkt auf einer Kreisbahn. Umkippen, Bremsen, Federung und Luftwiderstand fehlen. Die Kurven sind erfunden. Die Haftreibungszahlen sind grobe Richtwerte.</p><p><strong>Vorwissen.</strong> Die Kräfte in der überhöhten Kurve erarbeitet die App <a href="../zentripetalkraft-erkennen/#kurve">Welche Kraft hält auf der Bahn?</a>. Die Formel mit Haftreibung und Querneigung ist eine Vertiefung, abgelesen werden kann sie auch ohne Herleitung.</p></details></section>
+  <script src="../../../js/math.js"></script>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/kreis.js"></script>
+  <script src="../../../js/textcheck.js"></script>
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

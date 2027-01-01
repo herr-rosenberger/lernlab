@@ -134,3 +134,11 @@ Standardmodell: `js/teilchen.js` enthält Teilchendaten, den Hadronen-Baukasten 
 **Datenbank aus Use-Cases** (`lernapps/9/datenbank-aus-use-cases/`): Ein neuer Fall kommt in `faelle.js` dazu. Im Ablauf stehen markierbare Stellen als `[Wort|id]`, zu jeder `id` gehört ein Eintrag in `el` mit Art (Klasse, Attribut, nicht speichern), Name und Begründung. Klassen enthalten die Beispieldaten und den Primärschlüssel, dazu kommen Abfragen und eine Nachfrage. `scripts/check.mjs` prüft, ob alles zusammenpasst.
 
 **Eigene Tabellen:** `LernLab.sql.schemaFehler(name, spalten)` prüft Namen, `leseWert(eingabe, spalte)` wandelt eine Eingabe um oder meldet den Fehler, `create(tabelle)` zeigt das passende `CREATE TABLE`. `TRUE` und `FALSE` sind in Abfragen erlaubt und stehen für 1 und 0.
+
+**Kreisbewegung** (`js/kreis.js`): Rechnet Zentripetalkraft, Kurvenfahrt mit und ohne Querneigung, Kreisbahnen und Satellitenbahnen in SI-Einheiten. `kurve(m, v, r, alpha, mu)` liefert Normalkraft, nötige Haftreibung (positiv: hangabwärts) und ob das Auto hält. `pfeil(x, y, dx, dy, art, {t, quer})` zeichnet beschriftete Pfeile als SVG, `lauf(tu, element)` steuert Animationen.
+
+**Kräfte einzeichnen** (`lernapps/11/zentripetalkraft-erkennen/`): Eine neue Situation kommt in `daten.js` dazu: Zeichnung `s`, Richtung zur Kreismitte `mitte`, Kräfte als `[Richtung, Länge]` im 30°-Raster und zwei Fragen. Die erste Antwort ist richtig, die App mischt sie. Die Summe der Kräfte muss zur Kreismitte zeigen.
+
+**Kurve im Griff** (`lernapps/11/kurve-im-griff/`): `daten.js` enthält Kurven, Haftreibungszahlen, Adressaten und die Textprüfung. Zur Textprüfung gehört `tests/kurve-im-griff-musterantwort.txt`.
+
+**Aufgaben unabhängig nachrechnen:** In `lernapps/11/kreisbewegung-ueben/generator.js` trägt jede Aufgabe ein Feld `pruef` mit den Ausgangswerten. `scripts/check.mjs` berechnet daraus die Lösung noch einmal auf einem anderen Weg. Eine neue Aufgabenart braucht dort eine Zeile.

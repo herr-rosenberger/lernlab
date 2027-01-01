@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kreisbahn-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Kreisbahn-Labor</h1>
+    <p>Beschreibe Kreisbewegungen mit Winkel, Winkelgeschwindigkeit und Bahngeschwindigkeit und finde heraus, warum ein Körper auf der Kreisbahn bleibt. Lehrplanbezug: Kreisbewegung mit konstanter Winkelgeschwindigkeit, Zentripetalkraft und Zentrifugalkraft.</p>
+  </div>
+  <div class="app-layout">
+    <section class="panel stage" aria-label="Versuch">
+      <div class="seg" id="reiter" role="group" aria-label="Versuch wählen"><button type="button" data-tab="groessen">1 Größen</button><button type="button" data-tab="faden">2 Faden durchschneiden</button><button type="button" data-tab="blick">3 Zwei Blickwinkel</button></div>
+      <div data-bereich="groessen"><div class="kb-svg" id="bild1"></div><div class="pad" id="w1"></div></div>
+      <div data-bereich="faden"><div class="kb-svg" id="bild2"></div><div class="pad" id="fa" aria-live="polite"></div></div>
+      <div data-bereich="blick"><div class="kb-svg kb-zwei" id="bild3"></div><div class="pad" id="w3" aria-live="polite"></div></div>
+    </section>
+    <aside class="panel" aria-label="Einstellungen">
+      <div data-bereich="groessen">
+        <h2>Einstellungen</h2>
+        <div class="field"><label for="r">Radius r <output id="rO"></output></label><input id="r" type="range" min="0.6" max="2.5" step="0.1" value="1.8"></div>
+        <div class="field"><label for="t">Umlaufdauer T <output id="tO"></output></label><input id="t" type="range" min="2.5" max="8" step="0.1" value="4"></div>
+        <label class="check"><input type="checkbox" id="zv" checked><span>Geschwindigkeit v zeigen</span></label><br><label class="check"><input type="checkbox" id="za" checked><span>Beschleunigung a zeigen</span></label><br><label class="check"><input type="checkbox" id="zz"><span>zweiter Körper bei halbem Radius</span></label>
+        <div class="aktionen"><button class="btn ghost" type="button" id="pause">Anhalten</button></div>
+        <h3>Von der Geraden zum Kreis</h3>
+        <table class="tabelle kb-ana"><thead><tr><th scope="col">geradlinig</th><td>im Kreis</td></tr></thead><tbody><tr><th scope="row">Weg Δs</th><td>Winkel Δφ</td></tr><tr><th scope="row">v = Δs/Δt</th><td>ω = Δφ/Δt</td></tr><tr><th scope="row">Δs = v·Δt</th><td>Δφ = ω·Δt</td></tr></tbody></table>
+        <p class="muted">Beide Seiten hängen zusammen: Δs = r·Δφ und v = r·ω. Der Winkel wird dabei im Bogenmaß gemessen, ein voller Umlauf ist 2π.</p>
+      </div>
+      <div data-bereich="faden">
+        <h2>Deine Vorhersage</h2><p>Ein Körper kreist gegen den Uhrzeigersinn an einem Faden. Du schaust von oben darauf. Welchen Weg nimmt er nach dem Schnitt?</p>
+        <div class="seg frei" id="fw" role="group" aria-label="Weg wählen"><button type="button" data-w="0">A</button><button type="button" data-w="1">B</button><button type="button" data-w="2">C</button><button type="button" data-w="3">D</button></div>
+        <div class="aktionen"><button class="btn ghost" type="button" id="fneu">Neue Stelle</button></div>
+      </div>
+      <div data-bereich="blick">
+        <h2>Einstellungen</h2><p>Jemand hält auf einem Karussell eine Kugel fest (0,5 kg, 2 m von der Mitte). Der Baum steht daneben auf der Wiese.</p>
+        <div class="field"><label for="bt">Umlaufdauer T <output id="btO"></output></label><input id="bt" type="range" min="2.5" max="8" step="0.5" value="5"></div>
+        <div class="aktionen"><button class="btn" type="button" id="los">Kugel loslassen</button><button class="btn ghost" type="button" id="zur">Von vorn</button></div>
+        <p class="muted">Die losgelassene Kugel gleitet hier ganz ohne Reibung.</p>
+      </div>
+    </aside>
+  </div>
+  <section class="panel" aria-label="Forschungsaufträge" style="margin-bottom:3rem"><h2>Forschungsaufträge</h2><div data-bereich="groessen" id="a1"></div><div data-bereich="faden" id="a2"></div><div data-bereich="blick" id="a3"></div></section>
+  <script src="../../../js/math.js"></script>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/kreis.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

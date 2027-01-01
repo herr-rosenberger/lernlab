@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welche Kraft hält auf der Bahn? – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Welche Kraft hält auf der Bahn?</h1>
+    <p>Zeichne Kräfte ein und finde heraus, was jeweils als Zentripetalkraft wirkt: beim Mond, im Kettenkarussell, im Looping und in der überhöhten Kurve. Lehrplanbezug: Kreisbewegungen in Alltag und Technik, Zentripetalkraft.</p>
+  </div>
+  <section class="panel" aria-label="Aufgaben">
+    <div class="seg" id="reiter" role="group" aria-label="Bereich wählen"><button type="button" data-tab="kraefte">1 Kräfte einzeichnen</button><button type="button" data-tab="kurve">2 Überhöhte Kurve</button></div>
+    <div data-bereich="kraefte"><div class="seg frei kr-s-wahl" id="wahl" role="group" aria-label="Situation wählen"></div><div class="kr-zwei"><div class="kb-svg" id="bild"></div><div id="auf"></div></div></div>
+    <div data-bereich="kurve" hidden><h2>Die überhöhte Kurve</h2><p>Straßen, Rennbahnen und Bahngleise sind in Kurven oft zur Mitte hin geneigt. Ein Auto mit 1300 kg fährt durch eine Linkskurve, du schaust ihm hinterher.</p>
+      <div class="kr-zwei"><div class="kb-svg" id="bild2"></div><div>
+        <div class="field"><label for="al">Neigung α <output id="alO"></output></label><input id="al" type="range" min="0" max="40" step="1" value="20"></div><div class="field"><label for="ve">Geschwindigkeit <output id="veO"></output></label><input id="ve" type="range" min="0" max="140" step="1" value="70"></div><div class="field"><label for="ra">Kurvenradius <output id="raO"></output></label><input id="ra" type="range" min="30" max="200" step="10" value="50"></div>
+        <div class="field"><label for="mu">Straße</label><select id="mu"><option value="0.8">trocken (μ = 0,8)</option><option value="0.5">nass (μ = 0,5)</option><option value="0.2">Schnee (μ = 0,2)</option><option value="0.1">Eis (μ = 0,1)</option></select></div>
+        <button class="btn ghost kl" type="button" id="ideal">Geschwindigkeit ohne Haftreibung einstellen</button><div id="aus2" aria-live="polite" style="margin-top:1rem"></div></div></div>
+      <details class="merk" id="herl"><summary>Woher kommt die Formel tan α = v²/(r·g)?</summary><div class="regeln"><div class="regel"><p>Ohne Haftreibung wirken nur die Gewichtskraft $F_\mathrm G=m\,g$ und die Normalkraft $F_\mathrm N$. Das Auto bewegt sich weder nach oben noch nach unten. Also gleicht der senkrechte Anteil der Normalkraft die Gewichtskraft aus: $F_\mathrm N\cos\alpha=m\,g$.</p></div><div class="regel"><p>Der waagrechte Anteil wirkt als Zentripetalkraft: $F_\mathrm N\sin\alpha=\dfrac{m\,v^2}{r}$.</p></div><div class="regel"><p>Teile die zweite Gleichung durch die erste. Dabei kürzen sich $F_\mathrm N$ und m heraus: $\tan\alpha=\dfrac{v^2}{r\,g}$.</p></div></div></details>
+      <h3>Forschungsaufträge</h3><div id="a2"></div></div>
+  </section>
+  <section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Für Lehrkräfte</summary><p><strong>Blickwinkel.</strong> Alle Situationen werden von außen beschrieben, also in einem ruhenden Bezugssystem. Die Fliehkraft steht absichtlich zur Auswahl und wird als Fehler erklärt. Den Vergleich mit der Sicht von Mitfahrenden zeigt das <a href="../../../simulationen/11/kreisbahn-labor/#blick">Kreisbahn-Labor</a>.</p><p><strong>Vereinfachungen.</strong> Die Körper sind Massenpunkte, Antrieb und Luftwiderstand sind weggelassen. In den drei Situationen zur überhöhten Kurve beträgt die Neigung 30°, damit die Pfeile gut zu unterscheiden sind. Echte Landstraßen sind in Kurven meist nur wenige Grad geneigt.</p><p><strong>Überhöhte Kurve.</strong> Die Rechnung mit Haftreibung geht über das übliche Niveau hinaus. Die Simulation übernimmt sie. Für alle geeignet ist der Fall ohne Haftreibung.</p></details></section>
+  <script src="../../../js/math.js"></script>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/kreis.js"></script>
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

@@ -1,0 +1,18 @@
+{
+ "titel": "Kreisbewegung üben",
+ "fach": "Physik",
+ "lehrplanBezug": "Winkelgeschwindigkeit, Zentripetalkraft, überhöhte Kurve, Gravitationsgesetz und Satelliten",
+ "lehrplanThema": "Ph11 1 Kreisbewegung",
+ "kurzbeschreibung": "Immer neue Aufgaben zu Winkelgeschwindigkeit, Zentripetalkraft, Kurvenfahrt, Gravitation und Satelliten mit Rechenwegen.",
+ "tags": [
+  "Übung",
+  "Winkelgeschwindigkeit",
+  "Zentripetalkraft",
+  "Gravitationsgesetz",
+  "Satellit",
+  "Kurvenfahrt",
+  "Überhöhte Kurve",
+  "Looping"
+ ],
+ "dauerMin": 30
+}

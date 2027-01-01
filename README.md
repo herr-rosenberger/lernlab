@@ -226,6 +226,19 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 | Lern-App | [Versuchsprotokoll-Assistent](https://herr-rosenberger.github.io/lernlab/lernapps/8/versuchsprotokoll/) | Schülerexperimente: Kennlinien aufnehmen, Stromstärken und Spannungen in Reihen- und Parallelschaltungen untersuchen, strukturiertes Versuchsprotokoll anfertigen |
 | Lern-App | [Rechnen mit R = U/I](https://herr-rosenberger.github.io/lernlab/lernapps/8/widerstand-berechnen/) | Elektrischer Strom: Widerstand als Quotient aus Spannung und Stromstärke, Gleichung umstellen, Einheiten umrechnen, sinnvoll runden |
 
+### Klasse 11
+
+#### Ph11 1 Kreisbewegung
+
+| Art | App | Inhalt |
+|---|---|---|
+| Simulation | [Kreisbahn-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/11/kreisbahn-labor/) | Kreisbewegung mit konstanter Winkelgeschwindigkeit, Analogie zur geradlinigen Bewegung, Zentripetalkraft und Zentrifugalkraft |
+| Simulation | [Satelliten-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/11/satelliten-labor/) | Newton’sches Gravitationsgesetz, Bewegung von Himmelskörpern und Satelliten als Kreisbewegung, Massenbestimmung |
+| Simulation | [Zentripetalkraft-Messlabor](https://herr-rosenberger.github.io/lernlab/simulationen/11/zentripetalkraft-messlabor/) | Abhängigkeit der Zentripetalkraft von Masse, Radius und Winkelgeschwindigkeit: Hypothesen, Messreihen, Herleitung und Auswertung eigener Sensordaten |
+| Lern-App | [Kreisbewegung üben](https://herr-rosenberger.github.io/lernlab/lernapps/11/kreisbewegung-ueben/) | Winkelgeschwindigkeit, Zentripetalkraft, überhöhte Kurve, Gravitationsgesetz und Satelliten |
+| Lern-App | [Kurve im Griff](https://herr-rosenberger.github.io/lernlab/lernapps/11/kurve-im-griff/) | Kritische Situationen im Straßenverkehr untersuchen, Maßnahmen bewerten und adressatenbezogen Stellung nehmen |
+| Lern-App | [Welche Kraft hält auf der Bahn?](https://herr-rosenberger.github.io/lernlab/lernapps/11/zentripetalkraft-erkennen/) | Kreisbewegungen in Alltag und Technik: die Kraft identifizieren, die als Zentripetalkraft wirkt, auch in überhöhten Kurven |
+
 ### Klasse 13
 
 #### Ph13 3 Strukturuntersuchungen zum Aufbau der Materie

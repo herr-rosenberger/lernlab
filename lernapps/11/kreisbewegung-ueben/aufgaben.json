@@ -1,0 +1,301 @@
+{
+ "runde": 10,
+ "generator": {
+  "skript": "generator.js",
+  "anteil": 0.5
+ },
+ "aufgaben": [
+  {
+   "id": "k1",
+   "typ": "auswahl",
+   "frage": "Ein Auto fährt mit konstant 50 km/h durch eine Kurve. Ist die Bewegung beschleunigt?",
+   "optionen": [
+    "Ja, denn die Richtung der Geschwindigkeit ändert sich.",
+    "Nein, denn der Tacho zeigt immer 50 km/h.",
+    "Nur beim Hineinfahren in die Kurve.",
+    "Nur, wenn die Fahrerin Gas gibt."
+   ],
+   "richtig": 0,
+   "erklaerung": "Geschwindigkeit hat Betrag und Richtung. Ändert sich eines davon, ist die Bewegung beschleunigt."
+  },
+  {
+   "id": "k2",
+   "typ": "auswahl",
+   "frage": "Wohin zeigt die Beschleunigung bei einer Kreisbewegung mit konstantem Tempo?",
+   "optionen": [
+    "zum Mittelpunkt des Kreises",
+    "nach außen",
+    "in Bewegungsrichtung",
+    "entgegen der Bewegungsrichtung"
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Beschleunigung steht senkrecht auf der Geschwindigkeit und zeigt zum Mittelpunkt. Deshalb ändert sich nur die Richtung."
+  },
+  {
+   "id": "k3",
+   "typ": "auswahl",
+   "frage": "Beim Hammerwurf reißt das Seil. Wie fliegt die Kugel von oben gesehen weiter?",
+   "optionen": [
+    "geradeaus entlang der Tangente",
+    "genau vom Mittelpunkt weg",
+    "auf einem größeren Kreis",
+    "auf einer Spirale nach außen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Ohne die Zugkraft des Seils gibt es keine Kraft mehr zur Mitte. Die Kugel behält ihre Geschwindigkeit, und die zeigt entlang der Tangente."
+  },
+  {
+   "id": "k4",
+   "typ": "auswahl",
+   "frage": "Was ist richtig über die Zentripetalkraft?",
+   "optionen": [
+    "Sie ist die Summe aller Kräfte, wenn sich ein Körper mit konstantem Tempo auf einem Kreis bewegt.",
+    "Sie ist eine eigene Kraft und kommt zu Gewichtskraft und Reibung noch dazu.",
+    "Sie hebt sich mit der Fliehkraft auf.",
+    "Sie zeigt in Bewegungsrichtung."
+   ],
+   "richtig": 0,
+   "erklaerung": "Zentripetalkraft ist ein Name für eine Aufgabe. Je nach Situation übernehmen sie Reibung, Seilkraft, Normalkraft oder Gravitation."
+  },
+  {
+   "id": "k5",
+   "typ": "auswahl",
+   "frage": "Im Bus wirst du in einer Linkskurve scheinbar nach rechts gedrückt. Wie beschreibt jemand am Straßenrand die Lage?",
+   "optionen": [
+    "Du bewegst dich erst einmal geradeaus weiter, und der Bus dreht sich unter dir nach links.",
+    "Eine Kraft zieht dich nach rechts.",
+    "Die Zentripetalkraft zieht dich nach rechts.",
+    "Der Bus bremst, deshalb rutschst du."
+   ],
+   "richtig": 0,
+   "erklaerung": "Von außen gesehen wirkt keine Kraft nach rechts. Erst wenn dich Sitz oder Wand nach links drücken, folgst du der Kurve."
+  },
+  {
+   "id": "k6",
+   "typ": "auswahl",
+   "frage": "Zwei Kinder sitzen auf einem Karussell, Mia innen und Ben außen. Was gilt?",
+   "optionen": [
+    "Beide haben dieselbe Winkelgeschwindigkeit, Ben hat die größere Bahngeschwindigkeit.",
+    "Beide haben dieselbe Bahngeschwindigkeit, Ben hat die größere Winkelgeschwindigkeit.",
+    "Beide Geschwindigkeiten sind gleich.",
+    "Mia hat die größere Bahngeschwindigkeit."
+   ],
+   "richtig": 0,
+   "erklaerung": "Beide drehen sich in derselben Zeit um denselben Winkel. Wegen $v=\\omega\\cdot r$ legt Ben dabei den längeren Weg zurück."
+  },
+  {
+   "id": "k7",
+   "typ": "auswahl",
+   "frage": "Auf einem Karussell sitzt Ben doppelt so weit außen wie Mia. Beide haben dieselbe Masse. Welche Zentripetalkraft braucht Ben?",
+   "optionen": [
+    "doppelt so viel wie Mia",
+    "halb so viel wie Mia",
+    "gleich viel wie Mia",
+    "viermal so viel wie Mia"
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Winkelgeschwindigkeit ist für beide gleich. Nach $F_\\mathrm Z=m\\,\\omega^2r$ wächst die Kraft proportional zum Radius.",
+   "hinweis": "Welche Größe ist für beide gleich: v oder ω?"
+  },
+  {
+   "id": "k8",
+   "typ": "auswahl",
+   "frage": "Zwei Autos mit gleicher Masse fahren mit 50 km/h, eines durch eine Kurve mit 40 m Radius, das andere mit 80 m Radius. Was gilt für die Zentripetalkraft?",
+   "optionen": [
+    "In der engeren Kurve ist sie doppelt so groß.",
+    "In der weiteren Kurve ist sie doppelt so groß.",
+    "Sie ist in beiden Kurven gleich.",
+    "In der engeren Kurve ist sie viermal so groß."
+   ],
+   "richtig": 0,
+   "erklaerung": "Hier ist v für beide gleich. Nach $F_\\mathrm Z=\\dfrac{m\\,v^2}{r}$ verdoppelt sich die Kraft, wenn sich der Radius halbiert.",
+   "hinweis": "Welche Größe ist für beide gleich: v oder ω?"
+  },
+  {
+   "id": "k9",
+   "typ": "auswahl",
+   "frage": "Welche Achsen ergeben bei fester Masse und festem Radius eine Gerade durch den Ursprung?",
+   "optionen": [
+    "F gegen ω²",
+    "F gegen ω",
+    "F gegen 1/ω",
+    "F² gegen ω"
+   ],
+   "richtig": 0,
+   "erklaerung": "Wegen $F_\\mathrm Z=m\\,r\\cdot\\omega^2$ ist F proportional zu ω². Die Steigung ist $m\\cdot r$."
+  },
+  {
+   "id": "k10",
+   "typ": "auswahl",
+   "frage": "Ein Auto fährt auf ebener Straße durch eine Kurve. Welche Kraft ist die Zentripetalkraft?",
+   "optionen": [
+    "die Haftreibungskraft zwischen Reifen und Straße",
+    "die Antriebskraft des Motors",
+    "die Normalkraft der Straße",
+    "die Fliehkraft"
+   ],
+   "richtig": 0,
+   "erklaerung": "Gewichtskraft und Normalkraft heben sich auf. Nur die Haftreibungskraft zeigt zur Kurvenmitte."
+  },
+  {
+   "id": "k11",
+   "typ": "auswahl",
+   "frage": "Warum kann ein Auto in einer überhöhten Kurve auch auf Eis fahren, ohne zu rutschen?",
+   "optionen": [
+    "Bei passender Geschwindigkeit ergeben Gewichtskraft und Normalkraft zusammen genau die Zentripetalkraft.",
+    "Die Neigung vergrößert die Haftreibungszahl.",
+    "Die Gewichtskraft wird in der Kurve kleiner.",
+    "In einer überhöhten Kurve ist keine Zentripetalkraft nötig."
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Normalkraft steht senkrecht auf der geneigten Straße. Ihr waagrechter Anteil zeigt zur Kurvenmitte."
+  },
+  {
+   "id": "k12",
+   "typ": "auswahl",
+   "frage": "Ein Auto steht wegen eines Staus in einer stark überhöhten Kurve. Die Straße ist vereist. Was passiert?",
+   "optionen": [
+    "Es rutscht zur Innenseite der Kurve.",
+    "Es rutscht zur Außenseite der Kurve.",
+    "Es bleibt stehen, weil es keine Zentripetalkraft braucht.",
+    "Es rollt von selbst vorwärts durch die Kurve."
+   ],
+   "richtig": 0,
+   "erklaerung": "Ohne Bewegung ist das Auto nur ein Körper auf einer schiefen Ebene. Auf Eis ist die Haftreibung zu klein, um es zu halten."
+  },
+  {
+   "id": "k13",
+   "typ": "auswahl",
+   "frage": "Von welcher Größe hängt es <b>nicht</b> ab, wie schnell ein Auto höchstens durch eine ebene Kurve fahren kann?",
+   "optionen": [
+    "von der Masse des Autos",
+    "vom Kurvenradius",
+    "vom Straßenbelag",
+    "vom Zustand der Reifen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Aus $m\\dfrac{v^2}{r}=\\mu\\,m\\,g$ kürzt sich die Masse heraus: $v=\\sqrt{\\mu\\,g\\,r}$."
+  },
+  {
+   "id": "k14",
+   "typ": "auswahl",
+   "frage": "Der Abstand zweier Himmelskörper verdoppelt sich. Die Gravitationskraft …",
+   "optionen": [
+    "sinkt auf ein Viertel.",
+    "halbiert sich.",
+    "verdoppelt sich.",
+    "bleibt gleich."
+   ],
+   "richtig": 0,
+   "erklaerung": "Im Gravitationsgesetz $F=G\\dfrac{m\\,M}{r^2}$ steht $r^2$ im Nenner."
+  },
+  {
+   "id": "k15",
+   "typ": "auswahl",
+   "frage": "Die Erde zieht den Mond an. Zieht der Mond auch die Erde an?",
+   "optionen": [
+    "Ja, mit einer gleich großen Kraft.",
+    "Ja, aber mit einer viel kleineren Kraft.",
+    "Nein, dafür ist er zu leicht.",
+    "Nein, er kreist ja nur um sie."
+   ],
+   "richtig": 0,
+   "erklaerung": "Das ist das Wechselwirkungsprinzip. Die Erde wird wegen ihrer großen Masse nur viel weniger beschleunigt."
+  },
+  {
+   "id": "k16",
+   "typ": "auswahl",
+   "frage": "Warum fällt ein Satellit auf einer Kreisbahn nicht auf die Erde?",
+   "optionen": [
+    "Er fällt ständig, aber seine Bahn krümmt sich dabei genauso stark wie die Erdoberfläche.",
+    "In dieser Höhe wirkt keine Gravitationskraft mehr.",
+    "Die Fliehkraft hebt von außen gesehen die Gravitationskraft auf.",
+    "Seine Triebwerke halten ihn ständig oben."
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Gravitationskraft ist die Zentripetalkraft. Sie ändert ständig die Richtung der Geschwindigkeit."
+  },
+  {
+   "id": "k17",
+   "typ": "auswahl",
+   "frage": "Ein Satellit wird auf eine höhere Kreisbahn gebracht. Wie ändern sich Bahngeschwindigkeit und Umlaufdauer?",
+   "optionen": [
+    "Die Geschwindigkeit sinkt, die Umlaufdauer steigt.",
+    "Beide steigen.",
+    "Die Geschwindigkeit steigt, die Umlaufdauer sinkt.",
+    "Beide sinken."
+   ],
+   "richtig": 0,
+   "erklaerung": "Wegen $v=\\sqrt{\\dfrac{G\\,M}{r}}$ ist er außen langsamer. Zusätzlich ist der Weg länger."
+  },
+  {
+   "id": "k18",
+   "typ": "auswahl",
+   "frage": "Welche Daten genügen, um die Masse der Sonne zu berechnen?",
+   "optionen": [
+    "Bahnradius und Umlaufdauer der Erde",
+    "Masse und Umlaufdauer der Erde",
+    "Masse und Radius der Erde",
+    "nur der Abstand von Erde und Sonne"
+   ],
+   "richtig": 0,
+   "erklaerung": "Aus $G\\dfrac{m\\,M}{r^2}=m\\,\\omega^2r$ kürzt sich die Masse der Erde heraus. Es bleiben r und T (und die Konstante G)."
+  },
+  {
+   "id": "k19",
+   "typ": "zahl",
+   "frage": "Der Sekundenzeiger einer Uhr dreht sich gleichmäßig. Wie groß ist seine Winkelgeschwindigkeit?",
+   "richtig": 0.105,
+   "toleranz": 0.0021,
+   "einheit": "1/s",
+   "erklaerung": "$\\omega=\\dfrac{2\\pi}{T}=\\dfrac{2\\pi}{60\\,\\mathrm s}=0{,}105\\,\\tfrac1{\\mathrm s}$.",
+   "hinweis": "Wie lange braucht der Zeiger für eine Umdrehung?",
+   "diagnosen": [
+    {
+     "wert": 0.0167,
+     "text": "Das ist die Zahl der Umdrehungen pro Sekunde. Eine Umdrehung entspricht dem Winkel 2π."
+    },
+    {
+     "wert": 6,
+     "text": "Das sind 6 Grad pro Sekunde. Rechne im Bogenmaß."
+    }
+   ]
+  },
+  {
+   "id": "k20",
+   "typ": "zahl",
+   "frage": "Wie schnell bewegt sich ein Ort am Äquator durch die Drehung der Erde? Der Erdradius beträgt 6371 km, eine Drehung dauert rund 24 h.",
+   "richtig": 1668,
+   "toleranz": 34,
+   "einheit": "km/h",
+   "erklaerung": "$v=\\dfrac{2\\pi r}{T}=\\dfrac{2\\pi\\cdot6371\\,\\mathrm{km}}{24\\,\\mathrm h}=1668\\,\\tfrac{\\mathrm{km}}{\\mathrm h}$.",
+   "hinweis": "Teile den Umfang durch die Zeit.",
+   "diagnosen": [
+    {
+     "wert": 834,
+     "text": "Der Umfang ist 2πr, nicht πr."
+    },
+    {
+     "wert": 265.5,
+     "text": "Der Faktor 2π fehlt."
+    }
+   ]
+  },
+  {
+   "id": "k21",
+   "typ": "zahl",
+   "frage": "Die ISS fliegt in 400 km Höhe. Welcher Abstand r gehört in das Gravitationsgesetz? Der Erdradius beträgt 6371 km.",
+   "richtig": 6771,
+   "toleranz": 5,
+   "einheit": "km",
+   "erklaerung": "Der Abstand zählt vom Erdmittelpunkt aus: $r=6371\\,\\mathrm{km}+400\\,\\mathrm{km}$.",
+   "hinweis": "Von welchem Punkt aus wird der Abstand gemessen?",
+   "diagnosen": [
+    {
+     "wert": 400,
+     "text": "Das ist die Höhe über dem Boden. Gesucht ist der Abstand vom Erdmittelpunkt."
+    }
+   ]
+  }
+ ]
+}

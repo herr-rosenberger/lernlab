@@ -1,0 +1,16 @@
+{
+ "titel": "Kreisbahn-Labor",
+ "fach": "Physik",
+ "lehrplanBezug": "Kreisbewegung mit konstanter Winkelgeschwindigkeit, Analogie zur geradlinigen Bewegung, Zentripetalkraft und Zentrifugalkraft",
+ "lehrplanThema": "Ph11 1 Kreisbewegung",
+ "kurzbeschreibung": "Winkel- und Bahngeschwindigkeit vergleichen, den Faden durchschneiden und ein Karussell von außen und als Mitfahrer betrachten.",
+ "tags": [
+  "Kreisbewegung",
+  "Winkelgeschwindigkeit",
+  "Bahngeschwindigkeit",
+  "Zentripetalkraft",
+  "Zentrifugalkraft",
+  "Trägheitssatz"
+ ],
+ "dauerMin": 45
+}

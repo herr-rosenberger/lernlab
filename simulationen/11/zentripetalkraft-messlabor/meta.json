@@ -1,0 +1,18 @@
+{
+ "titel": "Zentripetalkraft-Messlabor",
+ "fach": "Physik",
+ "lehrplanBezug": "Abhängigkeit der Zentripetalkraft von Masse, Radius und Winkelgeschwindigkeit: Hypothesen, Messreihen, Herleitung und Auswertung eigener Sensordaten",
+ "lehrplanThema": "Ph11 1 Kreisbewegung",
+ "kurzbeschreibung": "Vermutungen zur Zentripetalkraft prüfen, Messreihen auswerten, die Formel herleiten und eigene Messwerte vom Smartphone untersuchen.",
+ "tags": [
+  "Zentripetalkraft",
+  "Messreihe",
+  "Hypothese",
+  "Winkelgeschwindigkeit",
+  "Sensor",
+  "Smartphone",
+  "Messunsicherheit",
+  "Schülerexperiment"
+ ],
+ "dauerMin": 90
+}

@@ -1,0 +1,17 @@
+{
+ "titel": "Satelliten-Labor",
+ "fach": "Physik",
+ "lehrplanBezug": "Newton’sches Gravitationsgesetz, Bewegung von Himmelskörpern und Satelliten als Kreisbewegung, Massenbestimmung",
+ "lehrplanThema": "Ph11 1 Kreisbewegung",
+ "kurzbeschreibung": "Satelliten abschießen, Kreisbahnen um Erde, Mond und Mars untersuchen und aus Umlaufdauern die Masse von Himmelskörpern berechnen.",
+ "tags": [
+  "Gravitationsgesetz",
+  "Satellit",
+  "Kreisbahn",
+  "Umlaufdauer",
+  "geostationär",
+  "ISS",
+  "Erdmasse"
+ ],
+ "dauerMin": 60
+}

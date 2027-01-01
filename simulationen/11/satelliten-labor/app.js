@@ -1,0 +1,69 @@
+// Satelliten-Labor: 1 waagrecht abschießen, 2 Kreisbahnen, 3 Massen von Himmelskörpern bestimmen
+(() => {
+  const { $, fmt, sig, zahl, reiter, auftraege, achsen } = LernLab.labor, [BR, HO] = matchMedia('(max-width:600px)').matches ? [440, 340] : [800, 380], K = LernLab.kreis, { KOERPER, MARKEN, SYSTEME } = LernLab.satdaten, E = K.ERDE, km = v => fmt(v / 1000, 0) + ' km', dauer = t => t < 7200 ? fmt(t / 60, 0) + ' min' : t < 172800 ? fmt(t / 3600, 1) + ' h' : fmt(t / 86400, 1) + ' Tage';
+  const erde = (x, y, r, n = '') => `<circle class="sa-e" cx="${x}" cy="${y}" r="${r}"/>${r > 24 && n ? `<text x="${x}" y="${y + 6}">${n}</text>` : ''}`;
+
+  // ---------- 1 Abschießen ----------
+  const A = { l: [], i: 0, s: 1, akt: null }, MX = 260, MY = 250, RAND = 232;
+  const h1 = () => +$('ho').value * 1000, v1 = () => +$('v0').value * 1000;
+  function masstab() { const r0 = E.R + h1(); return RAND / Math.max(r0 * 1.35, ...A.l.map(b => Math.min(b.weit, r0 * 6)).map(x => x * 1.04)); }
+  function bild1() {
+    const s = masstab(), r0 = E.R + h1(), P = (b, n) => b.zug.slice(0, n).map(p => `${(MX + p[0] * s).toFixed(1)} ${(MY - p[1] * s).toFixed(1)}`).join('L'), a = A.akt, y0 = MY - r0 * s; let ort = [0, r0];
+    if (a) { let j = 0; while (j < a.zug.length - 1 && a.zug[j][2] < A.t) j++; A.j = j; ort = a.zug[j]; }
+    $('bild1').innerHTML = `<svg viewBox="0 0 520 500" role="img" aria-label="Erde mit den Bahnen der abgeschossenen Satelliten"><defs><clipPath id="saC"><rect x="0" y="0" width="520" height="500"/></clipPath></defs><g clip-path="url(#saC)">${erde(MX, MY, E.R * s, 'Erde')}<circle class="kb-b" cx="${MX}" cy="${MY}" r="${r0 * s}"/>${A.l.filter(b => b !== a).map(b => `<path class="sa-alt" d="M${P(b, b.zug.length)}"/>`).join('')}${a ? `<path class="kb-spur" d="M${P(a, Math.max(2, A.j + 1))}"/>` : K.pfeil(MX, y0, v1() / 1000 * 11, 0, 'v', { t: 'v' })}<circle class="kb-k" cx="${MX + ort[0] * s}" cy="${MY - ort[1] * s}" r="8"/></g></svg>`;
+  }
+  const ART = { sturz: 'Absturz', kreis: 'Kreisbahn', ellipse: 'Ellipse', weg: 'entkommt' };
+  function text1(b) {
+    const q = b.q, zu = Math.round(Math.abs(q - 1) * 100); return b.art === 'kreis' ? '<p class="meldung ok"><b>Kreisbahn.</b> Die Gravitationskraft ist hier genau so groß wie die Zentripetalkraft, die der Satellit braucht.</p>'
+      : b.art === 'sturz' ? `<p class="meldung nok"><b>Absturz nach ${dauer(b.t)}.</b> Der Satellit war zu langsam. Die Gravitationskraft ist größer als die nötige Zentripetalkraft und krümmt die Bahn so stark, dass sie die Erde trifft.</p>`
+      : b.art === 'weg' ? '<p class="meldung"><b>Der Satellit entkommt der Erde.</b> Die Gravitationskraft bremst ihn zwar, holt ihn aber nicht mehr zurück.</p>'
+      : `<p class="meldung"><b>Der Satellit bleibt oben, aber nicht auf einer Kreisbahn.</b> Er war ${zu < 1 ? 'etwas' : `um ${zu} %`} zu ${q < 1 ? 'langsam und nähert sich der Erde erst einmal' : 'schnell und entfernt sich erst einmal'}. Die Bahn ist eine Ellipse.${b.raus ? ' Sie reicht weit über den Bildausschnitt hinaus.' : ''}</p>`;
+  }
+  function info1() { const r0 = E.R + h1(), m = 1000; $('v0O').textContent = fmt(v1() / 1000, 2) + ' km/s'; $('kraft1').innerHTML = $('kv').checked ? `<dl class="werte"><dt>Gravitationskraft</dt><dd>${fmt(E.GM * m / r0 ** 2, 0)} N</dd><dt>nötige Zentripetalkraft</dt><dd>${fmt(m * v1() ** 2 / r0, 0)} N</dd></dl>` : ''; }
+  function liste1() { $('liste').innerHTML = A.l.length ? `<table class="tabelle"><thead><tr><th scope="col">Höhe</th><td>v</td><td>Ergebnis</td></tr></thead><tbody>${[...A.l].reverse().map(b => `<tr><th scope="row">${km(b.h)}</th><td>${fmt(b.v / 1000, 2)} km/s</td><td>${ART[b.art]}</td></tr>`).join('')}</tbody></table>` : ''; }
+  const L1 = K.lauf(dt => { A.t += A.akt.t / 5 * dt; if (A.t >= A.akt.t) { A.t = A.akt.t; L1.aus(); $('aus1').innerHTML = text1(A.akt); liste1(); $('start').disabled = false; } bild1(); }, $('bild1'));
+  $('start').onclick = () => { const r0 = E.R + h1(), b = K.bahn(r0, v1()), n = Math.max(1, Math.ceil(b.P.length / 400)); b.zug = b.P.filter((_, i) => i % n === 0 || i === b.P.length - 1); b.weit = b.P.reduce((m, p) => Math.max(m, Math.hypot(p[0], p[1])), 0); b.h = h1(); b.v = v1(); delete b.P; A.l = [...A.l.filter(x => x.h === b.h).slice(-4), b]; A.akt = b; A.t = K.ruhig() ? b.t : 0; $('aus1').innerHTML = '<p class="muted">Der Satellit fliegt …</p>'; $('start').disabled = true; L1.an(); };
+  const ruhe = () => { L1.aus(); $('start').disabled = false; A.akt = null; $('aus1').innerHTML = '<p class="muted">Der Satellit startet waagrecht. Luftwiderstand gibt es hier nicht.</p>'; info1(); liste1(); bild1(); };
+  $('v0').addEventListener('input', ruhe); $('ho').addEventListener('change', () => { A.l = []; ruhe(); }); $('kv').onchange = info1; $('leer').onclick = () => { A.l = []; ruhe(); };
+
+  // ---------- 2 Kreisbahnen ----------
+  const B = { phi: 1.2, dreh: 1.2, k: 'erde' }, P2 = LernLab.plot($('dia'), BR, HO), SID = 86164, hoehe = () => 2e5 * (KOERPER[B.k].max / 2e5) ** +$('h2').value;
+  function bild2() {
+    const o = KOERPER[B.k], r = o.R + hoehe(), s = 205 / r, R = Math.max(3, o.R * s), x = 260 + 205 * Math.cos(B.phi), y = 225 - 205 * Math.sin(B.phi), nx = (260 - x) / 205, ny = (225 - y) / 205, c = Math.cos(B.dreh), d = Math.sin(B.dreh);
+    $('bild2').innerHTML = `<svg viewBox="0 0 520 450" role="img" aria-label="Blick von Norden auf ${o.n} mit einem Satelliten auf einer Kreisbahn"><circle class="kb-b" cx="260" cy="225" r="205"/>${erde(260, 225, R)}${B.k === 'erde' && R > 12 ? `<path class="sa-ort" d="M260 225L${260 + R * c} ${225 - R * d}"/><circle class="sa-stadt" cx="${260 + R * c}" cy="${225 - R * d}" r="6"/>` : ''}${K.pfeil(x, y, nx * 60, ny * 60, 'a', { t: 'F', quer: 18 })}${K.pfeil(x, y, ny * 60, -nx * 60, 'v', { t: 'v' })}<circle class="kb-k" cx="${x}" cy="${y}" r="9"/></svg>`;
+  }
+  function werte2() {
+    const o = KOERPER[B.k], h = hoehe(), r = o.R + h, v = K.vKreis(o.GM, r), T = K.umlauf(o.GM, r); $('h2O').textContent = km(h);
+    $('w2').innerHTML = `<dl class="werte"><dt>Abstand vom Mittelpunkt r = R + h</dt><dd>${km(r)}</dd><dt>Gravitationskraft auf 1 kg</dt><dd>${sig(o.GM / r ** 2)} N</dd><dt>Bahngeschwindigkeit v</dt><dd>${fmt(v / 1000, 2)} km/s</dd><dt>Umlaufdauer T</dt><dd>${dauer(T)}</dd></dl>${B.k === 'erde' && Math.abs(T / SID - 1) < .01 ? '<p class="meldung ok"><b>Geostationär:</b> Der Satellit braucht genauso lange wie die Erde für eine Drehung. Kreist er über dem Äquator, steht er immer über demselben Ort.</p>' : ''}`;
+    const f = x => Math.sqrt(o.GM / (x * 1e6)) / 1000, x1 = Math.max(o.R / 1e6 * 8, r / 1e6 * 1.25); P2.view(0, x1, 0, f(o.R / 1e6) * 1.1); P2.clear(); P2.axes(); P2.rect(0, o.R / 1e6, 0, f(o.R / 1e6) * 1.1, P2.farbe('--muted'), .15, false); P2.curve(x => x < o.R / 1e6 ? NaN : f(x), P2.farbe('--accent'), 3); P2.dot(r / 1e6, v / 1000, P2.farbe('--f-mathematik'), 8); achsen(P2, 'Abstand r vom Mittelpunkt in 1000 km', 'Bahngeschwindigkeit in km/s', BR, HO);
+  }
+  const L2 = K.lauf(dt => { const o = KOERPER[B.k]; B.phi += 2 * Math.PI * dt * 3600 / K.umlauf(o.GM, o.R + hoehe()); B.dreh += 2 * Math.PI * dt * 3600 / SID; bild2(); }, $('bild2'));
+  $('marken').innerHTML = MARKEN.map(([n, h], i) => `<button type="button" class="btn ghost kl" data-h="${i}">${n}</button>`).join('');
+  $('marken').onclick = e => { const b = e.target.closest('[data-h]'); if (!b) return; $('zk').value = B.k = 'erde'; $('h2').value = Math.log(MARKEN[b.dataset.h][1] / 2e5) / Math.log(KOERPER.erde.max / 2e5); B.dreh = B.phi; werte2(); bild2(); };
+  $('h2').addEventListener('input', () => { werte2(); bild2(); }); $('zk').onchange = e => { B.k = e.target.value; $('marken').hidden = B.k !== 'erde'; werte2(); bild2(); }; $('pause').onclick = () => { L2.aktiv ? L2.aus() : L2.an(); $('pause').textContent = L2.aktiv ? 'Anhalten' : 'Weiter'; };
+
+  // ---------- 3 Massen ----------
+  let sy = 0; const hoch = n => String(n).replace(/\d/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]), tex = (v, n = 3) => { const e = Math.floor(Math.log10(v)); return `${fmt(v / 10 ** e, n - 1).replace(',', '{,}')}\\cdot10^{${e}}`; };
+  function zeig3() {
+    const s = SYSTEME[sy]; $('sys').innerHTML = SYSTEME.map((x, i) => `<button type="button" data-s="${i}" aria-pressed="${i === sy}">${x.t}</button>`).join('');
+    $('mass').innerHTML = `<dl class="werte sa-w"><dt>Bahnradius r</dt><dd>${s.r.toLocaleString('de-DE')} km</dd><dt>Umlaufdauer T</dt><dd>${String(s.T).replace('.', ',')} Tage</dd><dt>Gravitationskonstante G</dt><dd>6,674·10⁻¹¹ m³/(kg·s²)</dd></dl><form id="mf" class="aktionen" novalidate><label for="me">Masse ${s.um}:</label><input class="fa-ein" id="me" type="text" inputmode="decimal" autocomplete="off"><span>· 10${hoch(s.e)} kg</span><button class="btn kl" type="submit">Prüfen</button><button class="btn ghost kl" type="button" id="mw">Rechenweg</button></form><div id="mfb" aria-live="polite"></div>`;
+    const r = s.r * 1000, T = s.T * 86400, M = K.masse(r, T), weg = `<p>1. Umrechnen: $r=${tex(r, 4)}\\,\\mathrm m$ und $T=${tex(T, 4)}\\,\\mathrm s$.</p><p>2. Einsetzen: $M=\\dfrac{4\\pi^2r^3}{G\\,T^2}=\\dfrac{4\\pi^2\\cdot\\left(${tex(r, 4)}\\,\\mathrm m\\right)^3}{6{,}674\\cdot10^{-11}\\,\\frac{\\mathrm m^3}{\\mathrm{kg\\,s^2}}\\cdot\\left(${tex(T, 4)}\\,\\mathrm s\\right)^2}\\approx${tex(M)}\\,\\mathrm{kg}$.</p>`, sag = (ok, t) => { $('mfb').innerHTML = `<div class="meldung ${ok === null ? '' : ok ? 'ok' : 'nok'}">${t}</div>`; LernLab.mathe($('mfb')); };
+    $('mw').onclick = () => sag(null, weg); $('mf').onsubmit = e => {
+      e.preventDefault(); const v = zahl($('me').value), x = v * 10 ** s.e, nah = w => Math.abs(Math.log10(x / w)) < .015, zehner = Math.log10(x / M); if (!(v > 0)) return sag(false, 'Gib eine positive Zahl ein, zum Beispiel 3,5.'); if (Math.abs(x / M - 1) < .03) return sag(true, `<p><b>Richtig.</b> ${s.notiz}</p>${weg}`);
+      const f = [[K.masse(r, s.T), 'Die Umlaufdauer muss in Sekunden eingesetzt werden. Ein Tag hat 86 400 s.'], [K.masse(r, s.T * 3600), 'Du hast mit Stunden gerechnet. Ein Tag hat 24 · 3600 s.'], [K.masse(r, s.T * 24 * 60), 'Du hast mit Minuten gerechnet. Ein Tag hat 24 · 3600 s.'], [K.masse(s.r, T), 'Der Bahnradius muss in Metern eingesetzt werden.'], [M / (4 * Math.PI ** 2), 'Der Faktor 4π² fehlt.'], [M / Math.PI, 'Im Zähler steht π².'], [M / r, 'Der Radius steht mit der Hochzahl 3 in der Formel.']].find(([w]) => w > 0 && nah(w));
+      sag(false, f ? f[1] : Math.abs(zehner - Math.round(zehner)) < .015 ? 'Die Ziffern stimmen, aber die Zehnerpotenz nicht. Prüfe die Einheiten und die Hochzahlen.' : 'Das passt noch nicht. Rechne zuerst in Meter und Sekunden um und setze dann in die Formel ein. Achte auf die Hochzahlen 3 und 2.');
+    };
+  }
+  $('sys').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; sy = +b.dataset.s; zeig3(); $('sys').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); };
+
+  auftraege($('a1'), [
+    { t: 'Finde in 400 km Höhe die Geschwindigkeit für eine Kreisbahn.', typ: 'zahl', richtig: K.vKreis(E.GM, E.R + 4e5) / 1000, tol: .012, einheit: 'km/s', tipp: 'Blende den Vergleich der Kräfte ein. Für eine Kreisbahn müssen beide gleich groß sein.', erkl: 'Aus $G\\dfrac{mM}{r^2}=m\\dfrac{v^2}{r}$ folgt $v=\\sqrt{\\dfrac{GM}{r}}\\approx7{,}67\\,\\tfrac{\\mathrm{km}}{\\mathrm s}$. Das sind fast 28 000 km/h.' },
+    { t: 'Braucht ein Satellit mit doppelter Masse für dieselbe Kreisbahn eine andere Geschwindigkeit?', typ: 'wahl', optionen: ['Ja, er muss schneller sein.', 'Ja, er muss langsamer sein.', 'Nein, die Masse kürzt sich heraus.'], richtig: 2, erkl: 'Gravitationskraft und nötige Zentripetalkraft verdoppeln sich beide.', warum: ['Die Gravitationskraft wird auch doppelt so groß.', 'Die nötige Zentripetalkraft wird auch doppelt so groß.'] },
+    { t: 'Warum schweben Astronautinnen in der ISS?', typ: 'wahl', optionen: ['In 400 km Höhe gibt es keine Gravitation mehr.', 'Sie fallen zusammen mit der Station ständig um die Erde herum.', 'Die Fliehkraft hebt sie an.'], richtig: 1, erkl: 'Die Gravitationskraft beträgt dort noch fast 90 % des Werts am Boden. Station und Besatzung werden gleich beschleunigt, deshalb drückt niemand gegen den Boden.', warum: ['Sieh bei „Kreisbahnen“ nach: Wie groß ist die Gravitationskraft auf 1 kg?', null, 'Von außen gesehen gibt es keine Fliehkraft. Welche Kraft wirkt auf Station und Besatzung?'] }]);
+  auftraege($('a2'), [
+    { t: 'Ein Satellit fliegt 1000 km über dem Erdboden. Welcher Abstand gehört in die Formel?', typ: 'zahl', richtig: 7371, tol: .003, einheit: 'km', tipp: 'Der Abstand wird vom Erdmittelpunkt aus gemessen. Der Erdradius beträgt 6371 km.', erkl: '$r=R+h=6371\\,\\mathrm{km}+1000\\,\\mathrm{km}=7371\\,\\mathrm{km}$.' },
+    { t: 'In welcher Höhe muss ein Satellit kreisen, damit er immer über demselben Ort am Äquator steht?', typ: 'zahl', richtig: 35790, tol: .02, einheit: 'km', tipp: 'Die Umlaufdauer muss so lang sein wie eine Drehung der Erde, rund 24 h. Beobachte den markierten Ort.', erkl: 'Aus $T=23\\,\\mathrm h\\,56\\,\\mathrm{min}$ folgt $r=\\sqrt[3]{\\dfrac{GM\\,T^2}{4\\pi^2}}\\approx42\\,160\\,\\mathrm{km}$, also eine Höhe von rund 35 800 km.' },
+    { t: 'Der Abstand r wird viermal so groß. Was passiert mit der Bahngeschwindigkeit?', typ: 'wahl', optionen: ['Sie halbiert sich.', 'Sie sinkt auf ein Viertel.', 'Sie verdoppelt sich.'], richtig: 0, erkl: 'Wegen $v=\\sqrt{\\dfrac{GM}{r}}$ sinkt v auf $\\dfrac1{\\sqrt4}=\\dfrac12$.', warum: [null, 'r steht unter der Wurzel.', 'r steht im Nenner. Prüfe es im Diagramm.'] }]);
+  ruhe(); werte2(); bild2(); zeig3(); LernLab.mathe($('formeln')); LernLab.plot.onTheme(werte2);
+  reiter('reiter', t => { L2.aus(); if (t === 'kreis') { if (!K.ruhig()) L2.an(); $('pause').textContent = L2.aktiv ? 'Anhalten' : 'Weiter'; werte2(); } if (t !== 'schuss' && L1.aktiv) ruhe(); }); LernLab.sa = { A, B, zeig3 };
+})();
