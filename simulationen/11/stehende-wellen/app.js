@@ -2,6 +2,10 @@
 (() => {
   const { $, fmt, zahl, reiter, auftraege } = LernLab.labor, K = LernLab.kreis, W = LernLab.wellen, PI2 = W.PI2, X0 = 60, X1 = 740, BX = X1 - X0;
   const druck = (id, attr, v) => $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset[attr] === v));
+  // Abspieltempo und Anhalten gelten für alle drei Abschnitte. akt ist die Animation des offenen Abschnitts.
+  let akt; const tempo = () => +$('tempo').value / 100, knopf = () => { $('pause').textContent = akt.aktiv ? 'Anhalten' : 'Abspielen'; }, tempoText = () => { const v = +$('tempo').value, t = v === 100 ? 'normal' : `Zeitlupe, ${v} %`; $('tempoO').textContent = t; $('tempo').setAttribute('aria-valuetext', t); };
+  $('tempo').addEventListener('input', tempoText); $('pause').onclick = () => { akt.aktiv ? akt.aus() : akt.an(); knopf(); };
+
   // ---------- 1 Hin und zurück: Seil 4 m, v = 2 m/s, rechts wird die Welle zurückgeworfen ----------
   const A = { t: 0, ende: 'fest' }, L0 = 4, C0 = 2;
   function bild1() {
@@ -16,8 +20,8 @@
     $('bild1').innerHTML = `<svg viewBox="0 0 800 380" role="img" aria-label="Oben die hinlaufende Welle, in der Mitte die zurückgeworfene Welle, unten ihre Summe">${h}</svg>`; $('lamO').textContent = fmt(lam, 1) + ' m';
     $('w1').innerHTML = weg < L0 ? '<p class="muted">Die Welle 1 läuft nach rechts. Am Ende wird sie zurückgeworfen.</p>' : !fertig ? '<p class="muted">Die zurückgeworfene Welle 2 läuft nach links. Wo beide sind, addieren sich die Auslenkungen.</p>' : `<p class="meldung">In der Summe wandert kein Wellenberg mehr. Das ist eine <b>stehende Welle</b>. An den <b>Knoten</b> (K) bleibt das Seil immer in Ruhe, an den <b>Bäuchen</b> (B) schwingt es am stärksten.${$('kno').checked ? ` Zwei benachbarte Knoten sind ${fmt(lam / 2, 2)} m voneinander entfernt.` : ''}</p>`;
   }
-  const L1 = K.lauf(dt => { A.t += dt * .8; bild1(); }, $('bild1')), knopf = () => { $('pause').textContent = L1.aktiv ? 'Anhalten' : 'Weiter'; }, neu1 = () => { A.t = K.ruhig() ? 6.1 : 0; bild1(); };
-  $('lam').addEventListener('input', neu1); ['hue', 'kno'].forEach(i => { $(i).onchange = bild1; }); $('pause').onclick = () => { L1.aktiv ? L1.aus() : L1.an(); knopf(); }; $('start').onclick = () => { A.t = 0; L1.an(); knopf(); bild1(); }; $('voll').onclick = () => { A.t = Math.max(A.t, 6.1); bild1(); };
+  const L1 = K.lauf(dt => { A.t += dt * .8 * tempo(); bild1(); }, $('bild1')), neu1 = () => { A.t = K.ruhig() ? 6.1 : 0; bild1(); };
+  $('lam').addEventListener('input', neu1); ['hue', 'kno'].forEach(i => { $(i).onchange = bild1; }); $('start').onclick = () => { A.t = 0; L1.an(); knopf(); bild1(); }; $('voll').onclick = () => { A.t = Math.max(A.t, 6.1); bild1(); };
   $('ende').onclick = e => { const b = e.target.closest('[data-e]'); if (b) { A.ende = b.dataset.e; druck('ende', 'e', A.ende); neu1(); } };
 
   // ---------- 2 Seil anregen ----------
@@ -33,7 +37,7 @@
     $('tab2').innerHTML = `<table class="tabelle"><thead><tr><th scope="col">Bäuche n</th><td>Wellenlänge λ</td><td>Frequenz f</td></tr></thead><tbody>${[1, 2, 3, 4, 5].map(i => `<tr><th scope="row">${i}</th><td>${B.gef.has(i) ? fmt(W.eigen(o.L, i), 2) + ' m' : '?'}</td><td>${B.gef.has(i) ? fmt(i * f1, 2) + ' Hz' : '?'}</td></tr>`).join('')}</tbody></table>`;
     $('deut2').innerHTML = B.gef.size >= 3 ? '<p class="meldung">Auf das Seil passt immer eine ganze Zahl halber Wellenlängen: $L=n\\cdot\\dfrac\\lambda2$. Daraus folgt $f_n=n\\cdot\\dfrac{v}{2L}$. Alle Eigenfrequenzen sind Vielfache der kleinsten, der <b>Grundfrequenz</b>.</p>' : '<p class="muted">Finde mindestens drei Eigenfrequenzen. Dann erscheint hier die Regel.</p>'; LernLab.mathe($('deut2'));
   }
-  const L2 = K.lauf(dt => { B.ph += dt * 5; bild2(); }, $('bild2')); $('sf').addEventListener('input', seil); ['sl', 'sc'].forEach(i => $(i).addEventListener('input', () => { B.gef.clear(); seil(); }));
+  const L2 = K.lauf(dt => { B.ph += dt * 5 * tempo(); bild2(); }, $('bild2')); $('sf').addEventListener('input', seil); ['sl', 'sc'].forEach(i => $(i).addEventListener('input', () => { B.gef.clear(); seil(); }));
   const LG = .65, FG = 110, gitarre = () => { const l = +$('gl').value / 100, f = FG * LG / l; $('glO').textContent = fmt(l * 100, 1) + ' cm'; $('gfO').textContent = fmt(f, 0) + ' Hz'; return f; }; $('gl').addEventListener('input', gitarre);
   const spiele = (f, form) => { $('tonfb').textContent = W.ton(f, 1.4, form) ? '' : 'Dein Browser kann hier keine Töne abspielen.'; }; $('gton').onclick = () => spiele(gitarre(), 'triangle');
 
@@ -45,7 +49,7 @@
     $('bild3').innerHTML = `<svg viewBox="0 0 800 200" role="img" aria-label="Rohr mit schwingender Luft. ${R.art === 'oo' ? 'Beide Enden sind offen.' : 'Das rechte Ende ist geschlossen.'}">${h}<text class="sw-m" x="${X0 - 15}" y="186">offen</text><text class="sw-m" x="${Math.min(xe, 715)}" y="186">${R.art === 'oo' ? 'offen' : 'geschlossen'}</text></svg>`;
   }
   function rohr() { const o = q3(); $('rlO').textContent = fmt(o.L * 100, 0) + ' cm'; $('rfb').innerHTML = ''; ['ql', 'qf'].forEach(i => { $(i).value = ''; }); druck('rart', 'r', R.art); bild3(); }
-  const L3 = K.lauf(dt => { R.ph += dt * 5; bild3(); }, $('bild3')); $('rl').addEventListener('input', rohr); $('rn').onchange = e => { R.n = +e.target.value; rohr(); }; $('rart').onclick = e => { const b = e.target.closest('[data-r]'); if (b) { R.art = b.dataset.r; rohr(); } }; $('rton').onclick = () => spiele(q3().f);
+  const L3 = K.lauf(dt => { R.ph += dt * 5 * tempo(); bild3(); }, $('bild3')); $('rl').addEventListener('input', rohr); $('rn').onchange = e => { R.n = +e.target.value; rohr(); }; $('rart').onclick = e => { const b = e.target.closest('[data-r]'); if (b) { R.art = b.dataset.r; rohr(); } }; $('rton').onclick = () => spiele(q3().f);
   $('rohrf').onsubmit = e => {
     e.preventDefault(); const o = q3(), l = zahl($('ql').value), f = zahl($('qf').value), nah = (a, b) => Math.abs(a - b) <= .02 * b, andere = W.eigen(o.L, R.n, R.art !== 'oo'), z = [], sag = (ok, t) => z.push(`<p class="meldung ${ok ? 'ok' : 'nok'}">${t}</p>`); if (![l, f].every(Number.isFinite)) { $('rfb').innerHTML = '<p class="meldung nok">Trage in beide Felder eine Zahl ein.</p>'; return; }
     nah(l, o.lam) ? sag(1, '<b>Wellenlänge:</b> richtig.') : sag(0, '<b>Wellenlänge:</b> ' + (nah(l, o.lam * 100) ? 'Gib den Wert in Metern an.' : nah(l, o.lam / 2) ? 'Das ist nur die halbe Wellenlänge.' : nah(l, o.L) ? 'Das ist die Rohrlänge. Wie viele Viertelwellen passen in das Rohr?' : nah(l, andere) ? 'Das würde bei der anderen Rohrart stimmen. Achte auf die Enden.' : 'Von einem Bauch bis zum nächsten Knoten ist es eine Viertelwellenlänge. Zähle, wie viele davon in das Rohr passen.'));
@@ -63,6 +67,6 @@
   auftraege($('a3'), [
     { t: 'Ein beidseitig offenes Rohr und ein einseitig geschlossenes Rohr sind gleich lang. Welches hat den tieferen Grundton?', typ: 'wahl', optionen: ['das beidseitig offene', 'das einseitig geschlossene', 'beide klingen gleich'], richtig: 1, erkl: 'In das geschlossene Rohr passt beim Grundton nur eine Viertelwelle. Die Wellenlänge ist doppelt so groß, die Frequenz halb so groß.', warum: ['Vergleiche, welcher Teil einer Welle jeweils in das Rohr passt.', null, 'Spiele beide Töne ab.'] },
     { t: 'Du bläst über eine Flasche, in der die Luftsäule 20 cm hoch ist. Welche Frequenz hätte der Grundton in diesem einfachen Modell (v = 343 m/s)?', typ: 'zahl', richtig: VS / .8, tol: .02, einheit: 'Hz', tipp: 'Unten ist die Luftsäule geschlossen, oben offen. λ = 4·L.', erkl: '$f=\\dfrac{343\\,\\tfrac{\\mathrm m}{\\mathrm s}}{4\\cdot0{,}20\\,\\mathrm m}=429\\,\\mathrm{Hz}$. Eine echte Flasche klingt tiefer, weil ihr enger Hals die Schwingung verändert. Für ein gerades Reagenzglas passt das Modell besser.' }]);
-  druck('ende', 'e', A.ende); neu1(); seil(); gitarre(); rohr();
-  reiter('reiter', t => { [L1, L2, L3].forEach(l => l.aus()); if (!K.ruhig()) ({ hin: L1, saite: L2, luft: L3 })[t].an(); knopf(); }); LernLab.sw2 = { A, B, R, bild1, seil, q3 };
+  druck('ende', 'e', A.ende); neu1(); seil(); gitarre(); rohr(); tempoText();
+  reiter('reiter', t => { [L1, L2, L3].forEach(l => l.aus()); akt = { hin: L1, saite: L2, luft: L3 }[t]; if (!K.ruhig()) akt.an(); knopf(); }); LernLab.sw2 = { A, B, R, bild1, seil, q3 };
 })();

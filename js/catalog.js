@@ -6,10 +6,25 @@ let apps=[];
 const slug=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const ART=[['lernapps','Lernapps'],['simulationen','Simulationen']];       // Reihenfolge der dritten Ebene
 const karte=a=>`<li><a class="card" data-fach="${slug(a.fach)}" href="${esc(a.pfad)}"><h6 class="card-titel">${esc(a.titel)}</h6><p>${esc(a.kurzbeschreibung||'')}</p>${a.dauerMin?`<div class="meta"><span class="chip">ca. ${a.dauerMin} min</span></div>`:''}</a></li>`;
+// Auswahlfelder: [Name im state, Wert einer App, Beschriftung, Reihenfolge]
+const FELDER=[['klasse',a=>String(a.klasse),w=>'Klasse '+w,(a,b)=>a-b],['fach',a=>a.fach,w=>w,(a,b)=>a.localeCompare(b,'de')],['thema',a=>a.lehrplanThema||'',w=>w,(a,b)=>a.localeCompare(b,'de',{numeric:true})]];
+// Passt eine App zu Art und Auswahlfeldern? Das Feld „ohne“ zählt dabei nicht mit.
+const passt=(a,ohne)=>(ohne==='typ'||state.typ==='alle'||a.typ===state.typ)&&FELDER.every(([n,wert])=>n===ohne||!state[n]||wert(a)===state[n]);
+// Jedes Feld bietet nur an, was zu den anderen Feldern passt. Der gewählte Wert bleibt immer stehen.
+function auswahl(){
+  for(const [n,wert,text,ordne] of FELDER){
+    const s=$('#'+n),werte=new Set(apps.filter(a=>passt(a,n)).map(wert).filter(Boolean));if(state[n])werte.add(state[n]);
+    s.replaceChildren(s.options[0],...[...werte].sort(ordne).map(w=>new Option(text(w),w)));s.value=state[n];
+  }
+  const arten=new Set(apps.filter(a=>passt(a,'typ')).map(a=>a.typ));
+  document.querySelectorAll('[data-typ]').forEach(b=>{b.disabled=b.dataset.typ!=='alle'&&b.dataset.typ!==state.typ&&!arten.has(b.dataset.typ)});
+  $('#zurueck').hidden=!(state.q||state.typ!=='alle'||FELDER.some(([n])=>state[n]));
+}
 // Übersicht: 1. Ebene Fach, 2. Ebene Klassenstufe, 3. Ebene Art (Lernapp oder Simulation)
 function render(){
+  auswahl();
   const q=state.q.toLowerCase();
-  const list=apps.filter(a=>(state.typ==='alle'||a.typ===state.typ)&&(!state.klasse||a.klasse==state.klasse)&&(!state.fach||a.fach===state.fach)&&(!state.thema||a.lehrplanThema===state.thema)
+  const list=apps.filter(a=>passt(a)
     &&(!q||[a.titel,a.fach,a.kurzbeschreibung,a.lehrplanBezug,a.lehrplanThema,...(a.tags||[])].join(' ').toLowerCase().includes(q)));
   $('#count').textContent=list.length===1?'1 Treffer':list.length+' Treffer';
   if(!list.length){$('#grid').innerHTML='<p class="empty">Keine Treffer. Setze einen Filter zurück oder suche nach einem anderen Begriff.</p>';$('#fachnav').hidden=true;return}
@@ -32,15 +47,10 @@ fetch('data/apps.json').then(r=>r.json()).then(async liste=>{
     const pfad=e.replace(/\/$/,''),m=pfad.match(/^(simulationen|lernapps)\/(\d+)\//);if(!m)return null;
     try{const meta=await (await fetch(pfad+'/meta.json')).json();return {...meta,typ:m[1],klasse:Number(m[2]),pfad:pfad+'/'}}catch(err){return null}
   }))).filter(Boolean);
-  for(const f of [...new Set(apps.map(a=>a.fach))].sort())$('#fach').add(new Option(f,f));
-  for(const k of [...new Set(apps.map(a=>a.klasse))].sort((a,b)=>a-b))$('#klasse').add(new Option('Klasse '+k,k));
-  for(const t of [...new Set(apps.map(a=>a.lehrplanThema).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de',{numeric:true})))$('#thema').add(new Option(t,t));
   render();
 }).catch(()=>{$('#grid').innerHTML='<p class="empty">Die Übersicht konnte nicht geladen werden. Lade die Seite neu.</p>'});
 $('#q').addEventListener('input',e=>{state.q=e.target.value;render()});
-$('#klasse').addEventListener('change',e=>{state.klasse=e.target.value;render()});
-$('#fach').addEventListener('change',e=>{state.fach=e.target.value;render()});
-$('#thema').addEventListener('change',e=>{state.thema=e.target.value;render()});
-document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
-  state.typ=b.dataset.typ;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();
-}));
+for(const [n] of FELDER)$('#'+n).addEventListener('change',e=>{state[n]=e.target.value;render()});
+const setzeTyp=t=>{state.typ=t;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.typ===t))};
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{setzeTyp(b.dataset.typ);render()}));
+$('#zurueck').addEventListener('click',()=>{for(const [n] of FELDER)state[n]='';state.q=$('#q').value='';setzeTyp('alle');render();$('#klasse').focus()});

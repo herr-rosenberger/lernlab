@@ -299,6 +299,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 /* Startseite: Fach > Klassenstufe > Art */
 .katalog{padding-bottom:4rem}
 .fachnav{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.75rem}
+.fachnav[hidden]{display:none}
 .fachnav a{padding:.4rem 1rem;border:1.5px solid var(--fach,var(--line));border-radius:99px;background:var(--field);color:var(--text);font-weight:600;text-decoration:none}
 .fachnav a:hover{background:color-mix(in srgb,var(--fach,var(--accent)) 16%,transparent)}
 .fach{margin:0 0 2.75rem;padding-left:1.1rem;border-left:6px solid var(--fach,var(--muted));scroll-margin-top:5rem}
@@ -705,3 +706,4 @@ html:not([data-prog=python]) [data-spr=python],html[data-prog=python] [data-spr=
 .aktionen+details,.aktionen+div>.meldung:first-child{margin-top:.8rem}
 .aktionen+h3,:has(>.aktionen:last-child)+h3{margin-top:1.5rem}
 .zm-hyp>div{min-width:0}.zm-hyp select{max-width:100%}@media (max-width:600px){.sw-breit svg text{font-size:36px}.sw-breit svg text.sw-m{font-size:30px}}
+.sw-tempo{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:center;margin:1rem 0}.sw-tempo .field{flex:1 1 14rem;max-width:26rem;margin:0}.sw-tempo .btn{min-width:8.5rem;justify-content:center}
