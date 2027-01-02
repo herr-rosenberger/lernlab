@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stromnetz-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Stromnetz-Labor</h1>
+    <p>Strom muss in jeder Stunde genau in der Menge erzeugt werden, in der er gebraucht wird. Schaffst du das auch an einem trüben Wintertag ohne Wind? Lehrplanbezug: Energiequellen und Struktur der Energieversorgung, Energiespeicherung, Energietransport und Ausbau der Netze.</p>
+  </div>
+  <div class="app-layout">
+    <section class="panel stage" aria-label="Versuch">
+      <div class="seg" id="reiter" role="group" aria-label="Versuch wählen"><button type="button" data-tab="mix">1 Überblick</button><button type="button" data-tab="tag">2 Ein Tag</button><button type="button" data-tab="jahr">3 Ein Jahr</button><button type="button" data-tab="netz">4 Leitungen</button></div>
+      <div data-bereich="mix" class="pad"><h2 id="mT"></h2><div id="balken"></div><div id="mFb" aria-live="polite"></div></div>
+      <div data-bereich="tag" class="pad"><h2 id="tT"></h2><div class="kb-svg sw-breit" id="bildT"></div><div class="en-leg" id="legT"></div><div id="wT" aria-live="polite"></div></div>
+      <div data-bereich="jahr" class="pad"><div class="kb-svg sw-breit" id="bildJ"></div><div class="en-leg" id="legJ"></div><div id="wJ" aria-live="polite"></div></div>
+      <div data-bereich="netz" class="pad"><div class="kb-svg sw-breit" id="bildN"></div><div id="wN" aria-live="polite"></div></div>
+    </section>
+    <aside class="panel" aria-label="Einstellungen">
+      <div data-bereich="mix"><h2>Erst schätzen</h2><p>Wie groß war 2025 in Deutschland der Anteil der erneuerbaren Energien?</p><div class="field"><label for="s1">am erzeugten Strom <output id="s1O"></output></label><input id="s1" type="range" min="0" max="100" value="50"></div><div class="field"><label for="s2">an der gesamten Energie <output id="s2O"></output></label><input id="s2" type="range" min="0" max="100" value="50"></div><div class="aktionen"><button class="btn" type="button" id="mAb">Auflösen</button></div><div id="mS" hidden><p style="margin-top:1rem"><b>Was möchtest du sehen?</b></p><div class="seg" id="sicht" role="group" aria-label="Diagramm wählen"><button type="button" data-v="strom">Strom</button><button type="button" data-v="prim">gesamte Energie</button></div></div></div>
+      <div data-bereich="tag"><h2>Wetter</h2><div class="field"><label for="wetter">Beispieltag</label><select id="wetter"></select></div></div>
+      <div data-bereich="tag jahr"><h2>Kraftwerke und Speicher</h2><div class="field"><label for="wind">Windkraft <output id="windO"></output></label><input id="wind" type="range" min="0" max="300" step="1"></div><div class="field"><label for="pv">Solaranlagen <output id="pvO"></output></label><input id="pv" type="range" min="0" max="500" step="1"></div><div class="field"><label for="sp">Batterien und Pumpspeicher <output id="spO"></output></label><input id="sp" type="range" min="0" max="600" step="10"></div><div class="field"><label for="kw">Regelbare Kraftwerke <output id="kwO"></output></label><input id="kw" type="range" min="0" max="100" step="1"></div><div class="field"><label for="br">Brennstoff dieser Kraftwerke</label><select id="br"><option value="mix">Kohle und Erdgas wie 2025</option><option value="kohle">nur Kohle</option><option value="gas">nur Erdgas</option></select></div></div>
+      <div data-bereich="jahr"><div class="field"><label for="lang">Langzeitspeicher (Wasserstoff) <output id="langO"></output></label><input id="lang" type="range" min="0" max="60" step="1"></div></div>
+      <div data-bereich="tag jahr"><div class="aktionen"><button class="btn ghost kl" type="button" data-vor="heute">Wie 2025</button><button class="btn ghost kl" type="button" data-vor="doppelt">Wind und Sonne verdoppeln</button></div></div>
+      <div data-bereich="netz"><h2>Einstellungen</h2><div class="field"><label for="P">Übertragene Leistung <output id="PO"></output></label><input id="P" type="range" min="50" max="2000" step="50" value="1000"></div><div class="field"><label for="U">Spannung</label><select id="U"><option value="20">20 kV (Ortsnetze)</option><option value="110">110 kV (Region)</option><option value="220">220 kV</option><option value="380" selected>380 kV (Höchstspannung)</option><option value="525">525 kV (neue Gleichstromleitungen)</option></select></div><div class="field"><label for="l">Länge <output id="lO"></output></label><input id="l" type="range" min="10" max="800" step="10" value="600"></div></div>
+    </aside>
+  </div>
+  <section class="panel" aria-label="Forschungsaufträge" style="margin:1.25rem 0"><h2>Forschungsaufträge</h2><div data-bereich="mix"><div id="a1"></div><h3>Wer liefert wann?</h3><p>Ordne jede Anlage zu.</p><div id="zu"></div></div><div data-bereich="tag" id="a2"></div><div data-bereich="jahr" id="a3"></div><div data-bereich="netz" id="a4"></div></section>
+  <section class="panel merk" style="margin:1.25rem 0" aria-label="Merkkasten"><h2>Das Wichtigste</h2><div class="regeln"><div class="regel" data-bereich="mix"><p><b>Strom ist nicht alles</b></p><p>Der größte Teil der Energie wird in Deutschland zum Heizen, im Verkehr und in der Industrie eingesetzt, meist als Erdöl und Erdgas.</p></div><div class="regel" data-bereich="mix"><p><b>Zentral und dezentral</b></p><p>Früher versorgten wenige große Kraftwerke das ganze Land (zentral). Heute speisen Millionen kleiner Anlagen an vielen Orten ein (dezentral). Das verändert die Aufgaben der Stromnetze.</p></div><div class="regel" data-bereich="tag jahr"><p><b>Residuallast</b></p><p>So heißt der Teil des Verbrauchs, den Wind, Sonne, Biomasse und Wasser gerade nicht decken. Ihn müssen Speicher, regelbare Kraftwerke oder Nachbarländer übernehmen.</p></div><div class="regel" data-bereich="tag jahr"><p><b>Leistung und Energie</b></p><p>Kraftwerke werden nach ihrer Leistung (GW) beurteilt, Speicher auch nach ihrer Energie (GWh). 1 GW liefert in 24 Stunden 24 GWh.</p></div><div class="regel" data-bereich="netz"><p><b>Hohe Spannung, wenig Verlust</b></p><p>Aus $P=U\cdot I$ und $P_\text V=R\cdot I^2$ folgt $P_\text V=R\cdot\left(\dfrac{P}{U}\right)^2$. Doppelte Spannung heißt ein Viertel der Verluste.</p></div></div></section>
+  <section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Für Lehrkräfte</summary><p><strong>Daten.</strong> Strom: Nettostromerzeugung 2025 einschließlich Eigenverbrauch nach <a href="https://www.ise.fraunhofer.de/de/presse-und-medien/presseinformationen/2026/oeffentliche-stromerzeugung-2025-wind-und-solar-erstmals-als-doppelspitze.html" target="_blank" rel="noopener">Fraunhofer ISE<span class="extern" aria-hidden="true">↗</span><span class="visually-hidden"> (öffnet in neuem Tab)</span></a>, ohne Müll, Öl und sonstige kleinere Quellen. Gesamte Energie: Primärenergieverbrauch 2025 nach der Schätzung der AG Energiebilanzen vom Dezember 2025, zum Beispiel bei der <a href="https://www.ihk.de/karlsruhe/fachthemen/energie/aktuellesenergie/energieverbrauch-in-deutschland-daten-fuer-2025-6954948" target="_blank" rel="noopener">IHK Karlsruhe<span class="extern" aria-hidden="true">↗</span><span class="visually-hidden"> (öffnet in neuem Tab)</span></a>. Spätere Fassungen weichen leicht ab. Aktuelle Werte zeigt <a href="https://www.energy-charts.info/?l=de&amp;c=DE" target="_blank" rel="noopener">energy-charts.info<span class="extern" aria-hidden="true">↗</span><span class="visually-hidden"> (öffnet in neuem Tab)</span></a>.</p><p><strong>Modell.</strong> Wetter und Verbrauch sind erfunden, aber so angepasst, dass Wind (132 TWh), Sonne (87 TWh) und Verbrauch (495 TWh) zu 2025 passen. Das ganze Land ist ein Punkt: Netzengpässe, Importe, Lastverschiebung und der wachsende Bedarf durch Wärmepumpen und E-Autos fehlen. Speicher haben 80 %, der Langzeitspeicher 35 % Wirkungsgrad. Die Speicher können höchstens ein Drittel ihrer Kapazität je Stunde laden oder abgeben. Ergebnisse zeigen Zusammenhänge, sie sind keine Prognose.</p><p><strong>Speicher 2025.</strong> Rund 25 GWh Batterien (Fraunhofer ISE) und etwa 37 GWh <a href="https://de.wikipedia.org/wiki/Pumpspeicherkraftwerk" target="_blank" rel="noopener">Pumpspeicher<span class="extern" aria-hidden="true">↗</span><span class="visually-hidden"> (öffnet in neuem Tab)</span></a>. Die Leistung der regelbaren Kraftwerke (85 GW) ist ein gerundeter Modellwert.</p><p><strong>Treibhausgase.</strong> Gerechnet wird mit den mittleren Lebenszykluswerten des Weltklimarats (IPCC 2014), also einschließlich Bau und Brennstoffgewinnung, siehe <a href="https://en.wikipedia.org/wiki/Life-cycle_greenhouse_gas_emissions_of_energy_sources" target="_blank" rel="noopener">Übersicht (englisch)<span class="extern" aria-hidden="true">↗</span><span class="visually-hidden"> (öffnet in neuem Tab)</span></a>. Für Biomasse und Wasserkraft ist ein gemeinsamer Mittelwert eingesetzt.</p><p><strong>Leitungen.</strong> Angenommen ist ein Widerstand von 0,03 Ω je km. Die Formel gilt auch für Drehstrom, wenn <i>P</i> die gesamte Leistung, <i>U</i> die Spannung zwischen zwei Leitern und <i>R</i> der Widerstand eines Leiters ist.</p></details></section>
+  <script src="../../../js/math.js"></script>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/kreis.js"></script>
+  <script src="../../../js/energie.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

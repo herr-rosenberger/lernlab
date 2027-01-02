@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entwertungs-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Entwertungs-Labor</h1>
+    <p>Läuft der Film vorwärts oder rückwärts? Finde heraus, warum manche Vorgänge nie von selbst umgekehrt ablaufen und was das mit dem Wirkungsgrad von Kraftwerken zu tun hat. Lehrplanbezug: reversible und irreversible Vorgänge, Energieentwertung, Wirkungsgrad.</p>
+  </div>
+  <div class="app-layout">
+    <section class="panel stage" aria-label="Versuch">
+      <div class="seg" id="reiter" role="group" aria-label="Versuch wählen"><button type="button" data-tab="film">1 Vor oder zurück?</button><button type="button" data-tab="gas">2 Teilchen</button><button type="button" data-tab="fluss">3 Energiefluss</button><button type="button" data-tab="grenze">4 Die Grenze</button></div>
+      <div data-bereich="film" class="pad"><h2 id="fT"></h2><div class="kb-svg sw-breit" id="bild1"></div><div id="fFb" aria-live="polite"></div><div class="tabwrap" id="fTab"></div></div>
+      <div data-bereich="gas" class="pad"><div class="kb-svg sw-breit" id="bild2"></div><div class="kb-svg sw-breit" id="bild2b"></div><div id="w2"></div></div>
+      <div data-bereich="fluss" class="pad"><h2 id="eT"></h2><div class="kb-svg en-rollen" id="bild3" tabindex="0" role="group" aria-label="Energieflussbild, auf kleinen Bildschirmen seitlich verschiebbar"></div><div id="w3" aria-live="polite"></div></div>
+      <div data-bereich="grenze" class="pad"><div class="kb-svg sw-breit" id="bild4"></div><div id="w4" aria-live="polite"></div></div>
+    </section>
+    <aside class="panel" aria-label="Einstellungen">
+      <div data-bereich="film"><h2>Film</h2><div class="field"><label for="film">Film wählen</label><select id="film"></select></div><div class="field"><label for="ft">Stelle im Film</label><input id="ft" type="range" min="0" max="1000" value="0"></div><div class="aktionen"><button class="btn" type="button" id="fAb">Abspielen</button></div><p style="margin-top:1rem"><b>Dieser Film läuft …</b></p><div class="re-knopf" id="fW"><button type="button" class="antwort" data-w="v">vorwärts</button><button type="button" class="antwort" data-w="r">rückwärts</button><button type="button" class="antwort" data-w="x">Das kann man nicht erkennen.</button></div></div>
+      <div data-bereich="gas"><h2>Einstellungen</h2><p>Alle Teilchen sind zuerst links. Dann wird die Trennwand herausgezogen.</p><div class="field"><label for="n">Zahl der Teilchen <output id="nO"></output></label><input id="n" type="range" min="0" max="6" step="1" value="2"></div><div class="aktionen"><button class="btn" type="button" id="gAb">Wand herausziehen</button><button class="btn ghost" type="button" id="gNeu">Zurücksetzen</button></div></div>
+      <div data-bereich="fluss"><h2>Einstellungen</h2><div class="field"><label for="kette">Beispiel</label><select id="kette"></select></div><p>Wirkungsgrad der einzelnen Stufen:</p><div id="regler"></div><div class="aktionen"><button class="btn ghost kl" type="button" id="eNeu">Typische Werte</button></div></div>
+      <div data-bereich="grenze"><h2>Einstellungen</h2><div class="field"><label for="anl">Beispiel</label><select id="anl"></select></div><div class="field"><label for="th">Temperatur der heißen Seite <output id="thO"></output></label><input id="th" type="range" min="50" max="1600" step="10" value="600"></div><div class="field"><label for="tk">Temperatur der kalten Seite <output id="tkO"></output></label><input id="tk" type="range" min="0" max="100" step="5" value="30"></div></div>
+    </aside>
+  </div>
+  <section class="panel" aria-label="Forschungsaufträge" style="margin:1.25rem 0"><h2>Forschungsaufträge</h2><div data-bereich="film" id="a1"></div><div data-bereich="gas" id="a2"></div><div data-bereich="fluss" id="a3"></div><div data-bereich="grenze" id="a4"></div></section>
+  <section class="panel" data-bereich="film" aria-label="Dein eigenes Beispiel" style="margin:1.25rem 0"><h2>Dein eigenes Beispiel</h2><p>Wähle einen Vorgang aus deinem Alltag, der nicht von selbst umgekehrt abläuft, und erkläre ihn. Beschreibe: Was geschieht? Was würde man im rückwärts laufenden Film sehen? Wo ist die Energie danach, und warum ist sie weniger nutzbar?</p><div class="field"><label for="eig">Deine Erklärung</label><textarea id="eig"></textarea></div><div class="aktionen"><button class="btn" type="button" id="eigP">Prüfen</button></div><div id="eigF" aria-live="polite" style="margin-top:1rem"></div><p class="muted">Die Prüfung sucht nur nach Stichwörtern. Dein Text wird nicht gespeichert und nicht gesendet.</p></section>
+  <section class="panel merk" style="margin:1.25rem 0" aria-label="Merkkasten"><h2>Das Wichtigste</h2><div class="regeln"><div class="regel" data-bereich="film"><p><b>Reversibel</b></p><p>Ein Vorgang ist reversibel (umkehrbar), wenn er auch rückwärts von selbst so ablaufen könnte. Ganz reversibel ist nur ein gedachter Idealfall ohne Reibung.</p></div><div class="regel" data-bereich="film"><p><b>Irreversibel</b></p><p>Ein Vorgang ist irreversibel (nicht umkehrbar), wenn er von selbst nur in eine Richtung abläuft. Rückgängig machen kann man ihn nur, wenn man dafür an anderer Stelle Energie einsetzt.</p></div><div class="regel" data-bereich="film fluss"><p><b>Energieentwertung</b></p><p>Energie geht nie verloren. Bei irreversiblen Vorgängen verteilt sich aber ein Teil als innere Energie in der Umgebung und lässt sich kaum noch nutzen. Diese Energie ist entwertet.</p></div><div class="regel" data-bereich="gas"><p><b>Warum nur in eine Richtung?</b></p><p>Der umgekehrte Ablauf ist nicht verboten, aber bei sehr vielen Teilchen so unwahrscheinlich, dass er praktisch nie vorkommt.</p></div><div class="regel" data-bereich="fluss"><p><b>Wirkungsgrad</b></p><p>$\eta=\dfrac{E_\text{nutz}}{E_\text{zu}}$. Bei mehreren Stufen werden die Wirkungsgrade multipliziert.</p></div><div class="regel" data-bereich="grenze"><p><b>Grenze für Wärmekraftmaschinen</b></p><p>Keine Maschine kann innere Energie vollständig in elektrische Energie umwandeln. Ein Teil muss immer an eine kältere Umgebung abgegeben werden. Je heißer die heiße und je kälter die kalte Seite, desto höher liegt die Grenze.</p></div></div></section>
+  <section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Für Lehrkräfte</summary><p><strong>Ablauf.</strong> Die Teile 1 und 3 decken den verbindlichen Inhalt ab (etwa 45 min). Teil 2 begründet die Richtung mit Wahrscheinlichkeiten und passt zur Mathematik der 11. Klasse. Teil 4 ist eine Vertiefung, denn der Lehrplan verlangt nur qualitative Schlüsse auf die Grenzen des Wirkungsgrades.</p><p><strong>Filme.</strong> Die Laufrichtung wird bei jedem Film zufällig gewählt. Pendel und Planet sind als Idealfälle ohne Reibung gerechnet. Ein echtes Pendel kommt langsam zur Ruhe, dann wäre die Richtung erkennbar. Das ist ein guter Anlass für ein Gespräch.</p><p><strong>Teilchen.</strong> Die Teilchen stoßen nur mit den Wänden. Die Wahrscheinlichkeit $\left(\tfrac12\right)^N$ gilt für einen zufälligen Zeitpunkt, lange nachdem sich das Gas verteilt hat. Für die Wartezeit ist angenommen, dass man einmal je Sekunde nachsieht.</p><p><strong>Werte.</strong> Die Wirkungsgrade sind gerundete typische Werte, angelehnt an die Übersicht bei <a href="https://de.wikipedia.org/wiki/Wirkungsgrad" target="_blank" rel="noopener">Wikipedia: Wirkungsgrad<span class="extern" aria-hidden="true">↗</span><span class="visually-hidden"> (öffnet in neuem Tab)</span></a> und <a href="https://de.wikipedia.org/wiki/Pumpspeicherkraftwerk" target="_blank" rel="noopener">Pumpspeicherkraftwerk<span class="extern" aria-hidden="true">↗</span><span class="visually-hidden"> (öffnet in neuem Tab)</span></a>. Einzelne Anlagen können deutlich abweichen. Die Grenze in Teil 4 ist der <a href="https://de.wikipedia.org/wiki/Carnot-Wirkungsgrad" target="_blank" rel="noopener">Carnot-Wirkungsgrad<span class="extern" aria-hidden="true">↗</span><span class="visually-hidden"> (öffnet in neuem Tab)</span></a>.</p></details></section>
+  <script src="../../../js/math.js"></script>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/kreis.js"></script>
+  <script src="../../../js/textcheck.js"></script>
+  <script src="../../../js/energie.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

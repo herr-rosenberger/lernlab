@@ -1,0 +1,18 @@
+{
+ "titel": "Stromnetz-Labor",
+ "fach": "Physik",
+ "lehrplanBezug": "Überblick über Energiequellen und aktuelle Struktur der Energieversorgung, Energietransport, Energiespeicherung und Ausbau der Energienetze",
+ "lehrplanThema": "Ph11 3.3 Energieversorgung",
+ "kurzbeschreibung": "Versorge ein ganzes Land einen Tag und ein Jahr lang mit Strom: Wind, Sonne, Kraftwerke, Speicher und Leitungen sinnvoll kombinieren.",
+ "tags": [
+  "Energie",
+  "Energieversorgung",
+  "Energiewende",
+  "Stromnetz",
+  "Speicher",
+  "Windkraft",
+  "Photovoltaik",
+  "Hochspannung"
+ ],
+ "dauerMin": 60
+}

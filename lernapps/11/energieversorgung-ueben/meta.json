@@ -1,0 +1,18 @@
+{
+ "titel": "Energieversorgung üben",
+ "fach": "Physik",
+ "lehrplanBezug": "Energieentwertung, Grenzen des Wirkungsgrades, Kraftwerke, Speicherung, Transport, Energieeinsparung, Nutzwertanalyse",
+ "lehrplanThema": "Ph11 3.3 Energieversorgung",
+ "kurzbeschreibung": "Immer neue Aufgaben zu Wirkungsgrad, Leistung, Speichern, Netzen, Treibhausgasen und Nutzwert, dazu typische Denkfehler.",
+ "tags": [
+  "Übung",
+  "Energie",
+  "Wirkungsgrad",
+  "Leistung",
+  "Energiespeicher",
+  "Stromnetz",
+  "Energiesparen",
+  "Nutzwertanalyse"
+ ],
+ "dauerMin": 25
+}

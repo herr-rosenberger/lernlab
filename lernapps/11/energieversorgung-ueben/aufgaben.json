@@ -1,0 +1,217 @@
+{
+ "runde": 10,
+ "generator": {
+  "skript": "generator.js",
+  "anteil": 0.5
+ },
+ "aufgaben": [
+  {
+   "id": "w1",
+   "typ": "auswahl",
+   "frage": "Was bedeutet Energieentwertung?",
+   "optionen": [
+    "Energie geht in eine Form über, die sich nur noch schlecht nutzen lässt.",
+    "Energie verschwindet nach und nach.",
+    "Energie wird billiger.",
+    "Energie wird in Masse umgewandelt."
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Energie bleibt erhalten, sie verteilt sich aber meist als Wärme in der Umgebung."
+  },
+  {
+   "id": "w2",
+   "typ": "auswahl",
+   "frage": "Ein Ball springt nach jedem Aufprall weniger hoch. Wo ist die Energie geblieben?",
+   "optionen": [
+    "Ball, Boden und Luft sind etwas wärmer geworden.",
+    "Sie wurde verbraucht und ist weg.",
+    "Sie steckt in der Gewichtskraft des Balls.",
+    "Sie wurde in Zeit umgewandelt."
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Erwärmung ist so gering, dass man sie nicht spürt."
+  },
+  {
+   "id": "w3",
+   "typ": "auswahl",
+   "frage": "Warum kann ein Wärmekraftwerk seine Wärme nicht vollständig in Strom umwandeln?",
+   "optionen": [
+    "Ein Teil der Wärme muss an eine kältere Umgebung abgegeben werden.",
+    "Weil die Maschinen schlecht gebaut sind.",
+    "Weil die Energieerhaltung nur für Strom gilt.",
+    "Weil Wärme keine Energie ist."
+   ],
+   "richtig": 0,
+   "erklaerung": "Auch eine ideale Maschine ohne jede Reibung hätte diese Grenze."
+  },
+  {
+   "id": "w4",
+   "typ": "auswahl",
+   "frage": "Wie lässt sich die Grenze für den Wirkungsgrad eines Wärmekraftwerks erhöhen?",
+   "optionen": [
+    "mit einer höheren Temperatur des Dampfes oder Gases",
+    "mit einer wärmeren Umgebung",
+    "mit einer größeren Anlage bei gleichen Temperaturen",
+    "mit einem längeren Kabel"
+   ],
+   "richtig": 0,
+   "erklaerung": "Entscheidend ist der Temperaturunterschied zwischen heißer und kalter Seite."
+  },
+  {
+   "id": "w5",
+   "typ": "auswahl",
+   "frage": "Was ist der Vorteil, wenn ein Kraftwerk zusätzlich Fernwärme liefert?",
+   "optionen": [
+    "Ein Teil der Abwärme wird noch genutzt.",
+    "Es entsteht mehr Strom.",
+    "Die Energieerhaltung wird umgangen.",
+    "Der Brennstoff wird nicht verbraucht."
+   ],
+   "richtig": 0,
+   "erklaerung": "Man spricht von Kraft-Wärme-Kopplung. Die Stromausbeute sinkt dabei sogar leicht, insgesamt wird aber viel mehr Energie genutzt."
+  },
+  {
+   "id": "w6",
+   "typ": "auswahl",
+   "frage": "Warum muss in einem Stromnetz in jedem Moment gleich viel eingespeist wie entnommen werden?",
+   "optionen": [
+    "Das Netz selbst speichert praktisch keine Energie.",
+    "Sonst wird der Strom zu teuer.",
+    "Weil sonst die Leitungen leer laufen.",
+    "Das muss nur im Jahresmittel stimmen."
+   ],
+   "richtig": 0,
+   "erklaerung": "Passt beides nicht zusammen, ändert sich die Netzfrequenz. Deshalb braucht man regelbare Kraftwerke, Speicher oder flexible Verbraucher."
+  },
+  {
+   "id": "w7",
+   "typ": "auswahl",
+   "frage": "Was bedeutet „dezentrale Energieversorgung“?",
+   "optionen": [
+    "Viele kleinere Anlagen erzeugen Strom in der Nähe der Verbraucher.",
+    "Ein großes Kraftwerk versorgt das ganze Land.",
+    "Jedes Haus ist vom Netz getrennt.",
+    "Strom wird nur im Ausland erzeugt."
+   ],
+   "richtig": 0,
+   "erklaerung": "Auch eine dezentrale Versorgung braucht Netze, denn Erzeugung und Bedarf passen vor Ort selten genau zusammen."
+  },
+  {
+   "id": "w8",
+   "typ": "auswahl",
+   "frage": "„Im letzten Jahr haben wir so viel Solarstrom erzeugt, wie wir gebraucht haben. Also sind wir unabhängig.“ Was wurde übersehen?",
+   "optionen": [
+    "In der Nacht und im Winter fehlt trotzdem Strom.",
+    "Solarstrom zählt nicht als Strom.",
+    "Die Jahresmenge kann nie so groß sein.",
+    "Nichts, der Schluss ist richtig."
+   ],
+   "richtig": 0,
+   "erklaerung": "Eine ausgeglichene Jahresbilanz sagt nichts darüber, ob in jeder Stunde genug Strom da ist."
+  },
+  {
+   "id": "w9",
+   "typ": "auswahl",
+   "frage": "Welcher Speicher eignet sich am ehesten, um Strom vom Sommer für den Winter aufzuheben?",
+   "optionen": [
+    "Wasserstoff in unterirdischen Speichern",
+    "eine Batterie im Keller",
+    "ein Kondensator",
+    "ein Pumpspeicherwerk mittlerer Größe"
+   ],
+   "richtig": 0,
+   "erklaerung": "Der Wirkungsgrad ist zwar klein, dafür lassen sich sehr große Energiemengen lange lagern."
+  },
+  {
+   "id": "w10",
+   "typ": "auswahl",
+   "frage": "Ein Spartipp halbiert den Verbrauch eines Geräts. Wann bringt das am meisten?",
+   "optionen": [
+    "wenn das Gerät vorher sehr viel Energie gebraucht hat",
+    "wenn das Gerät besonders klein ist",
+    "wenn das Gerät selten läuft",
+    "immer gleich viel"
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Hälfte von wenig ist sehr wenig. Deshalb lohnt sich zuerst der Blick auf die größten Posten."
+  },
+  {
+   "id": "w11",
+   "typ": "auswahl",
+   "frage": "Wofür brauchen Haushalte in Deutschland die meiste Energie, wenn man das Auto nicht mitzählt?",
+   "optionen": [
+    "zum Heizen",
+    "für Licht",
+    "für Computer und Fernseher",
+    "zum Kochen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Rund 70 % entfallen auf das Heizen, das Licht macht nur etwa 1 % aus (Stand 2019)."
+  },
+  {
+   "id": "w12",
+   "typ": "auswahl",
+   "frage": "Was beschreibt der Rebound-Effekt?",
+   "optionen": [
+    "Ein Teil der Einsparung geht verloren, weil ein sparsames Gerät mehr genutzt wird.",
+    "Ein Gerät gibt Energie an das Netz zurück.",
+    "Ein Ball springt wieder hoch.",
+    "Sparsame Geräte gehen schneller kaputt."
+   ],
+   "richtig": 0,
+   "erklaerung": "Zum Beispiel leuchten LED-Lampen oft länger und an mehr Stellen als früher die Glühlampen."
+  },
+  {
+   "id": "w13",
+   "typ": "auswahl",
+   "frage": "Was leistet eine Nutzwertanalyse?",
+   "optionen": [
+    "Sie macht sichtbar, wie ein Ergebnis von den gewählten Gewichten abhängt.",
+    "Sie beweist, welche Lösung die richtige ist.",
+    "Sie ersetzt alle Messwerte.",
+    "Sie berechnet den Wirkungsgrad."
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Gewichte sind Wertungen. Darüber muss man sprechen und entscheiden."
+  },
+  {
+   "id": "w14",
+   "typ": "auswahl",
+   "frage": "Welche Aussage ist eine Wertung und keine überprüfbare Tatsache?",
+   "optionen": [
+    "Eine unverbaute Landschaft ist wichtiger als billiger Strom.",
+    "Ein Solarpark liefert im Winter weniger Strom als im Sommer.",
+    "Kohlestrom verursacht mehr Treibhausgase als Windstrom.",
+    "Eine LED braucht weniger Leistung als eine gleich helle Glühlampe."
+   ],
+   "richtig": 0,
+   "erklaerung": "Die anderen Aussagen kann man messen. Was wichtiger ist, müssen Menschen entscheiden."
+  },
+  {
+   "id": "w15",
+   "typ": "auswahl",
+   "frage": "Eine Wärmepumpe liefert 3,5-mal so viel Wärme, wie sie Strom braucht. Woher kommt der Rest?",
+   "optionen": [
+    "aus der Umgebung, zum Beispiel aus der Außenluft",
+    "aus dem Nichts",
+    "aus dem Kältemittel, das dabei verbrennt",
+    "aus der Steckdose, der Zähler misst ihn nur nicht"
+   ],
+   "richtig": 0,
+   "erklaerung": "Auch kalte Luft enthält innere Energie. Die Wärmepumpe bringt sie mithilfe von Strom auf eine höhere Temperatur."
+  },
+  {
+   "id": "w16",
+   "typ": "auswahl",
+   "frage": "Ein E-Auto hat einen Motor mit 95 % Wirkungsgrad. Warum ist der Wirkungsgrad vom Kraftwerk bis zum Rad trotzdem kleiner?",
+   "optionen": [
+    "Auch Stromerzeugung, Netz und Laden haben Verluste.",
+    "Weil Elektromotoren mit der Zeit langsamer werden.",
+    "Weil das Auto schwerer ist.",
+    "Er ist nicht kleiner."
+   ],
+   "richtig": 0,
+   "erklaerung": "Für einen fairen Vergleich muss man bei allen Antrieben die ganze Kette betrachten."
+  }
+ ]
+}

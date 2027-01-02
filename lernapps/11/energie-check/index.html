@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Energie-Check zu Hause – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Energie-Check zu Hause</h1>
+    <p>Wo steckt zu Hause die meiste Energie, und was hilft wirklich beim Sparen? Schätze zuerst, rechne dann nach. Lehrplanbezug: Energieeinsparpotentiale und Energieeffizienz im Kontext der persönlichen Lebensgestaltung.</p>
+  </div>
+  <section class="panel" aria-label="Energie-Check">
+    <div class="seg noprint" id="reiter" role="group" aria-label="Abschnitt wählen"><button type="button" data-tab="haus">1 Haushalt</button><button type="button" data-tab="sparen">2 Sparen</button><button type="button" data-tab="messen">3 Heimversuch</button></div>
+    <div data-bereich="haus sparen" class="noprint" style="margin-top:1rem"><p><b>Welchen Haushalt untersuchst du?</b></p><div class="seg frei" id="hw" role="group" aria-label="Haushalt wählen"></div><p id="ht" aria-live="polite"></p></div>
+    <div data-bereich="haus"><div class="kr-zwei"><div><h2 id="hT">Schätze zuerst</h2><div id="schaetz"></div><div id="bilanz" aria-live="polite"></div></div><div id="einst"></div></div></div>
+    <div data-bereich="sparen"><h2 class="noprint">Was bringt am meisten?</h2><div id="tippen" class="noprint"></div><div id="rang" aria-live="polite"></div></div>
+    <div data-bereich="messen"><h2>Wie gut heizt dein Wasserkocher?</h2><p>Miss den Wirkungsgrad eines Wasserkochers oder einer Herdplatte. Auf der Unterseite des Geräts steht die elektrische Leistung in Watt. Bei einer Angabe wie „1850–2200 W“ rechnest du mit 2200 W. Genauer wird es mit einem Energiemessgerät.</p>
+      <ol class="en-schr"><li>Fülle eine abgemessene Menge kaltes Wasser ein, zum Beispiel 0,5 Liter.</li><li>Miss die Anfangstemperatur.</li><li>Schalte ein und starte gleichzeitig die Stoppuhr.</li><li>Schalte nach genau einer Minute aus, <b>bevor das Wasser siedet</b>.</li><li>Warte einige Sekunden, rühre vorsichtig mit dem Thermometer um und miss die Endtemperatur.</li></ol>
+      <p class="meldung nok"><b>Sicherheit:</b> Heißes Wasser verbrüht. Lass das Gerät nie ohne Wasser laufen und stelle es so, dass es nicht umkippt. Das Thermometer muss für heißes Wasser geeignet sein. Öffne das Gerät nicht. Wenn du unsicher bist, mache den Versuch mit einer erwachsenen Person.</p>
+      <form id="mf" class="en-form" novalidate><div class="field"><label for="mL">Wasser in Litern</label><input id="mL" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="m1">vorher in °C</label><input id="m1" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="m2">nachher in °C</label><input id="m2" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="mP">Leistung in W</label><input id="mP" type="text" inputmode="decimal" autocomplete="off"></div><div class="field"><label for="mt">Zeit in s</label><input id="mt" type="text" inputmode="decimal" autocomplete="off"></div><div class="aktionen"><button class="btn" type="submit">Auswerten</button><button class="btn ghost" type="button" id="bsp">Beispielwerte</button></div></form><div id="mfb" aria-live="polite" style="margin-top:1rem"></div><div class="tabwrap" id="mtab"></div></div>
+    <p class="muted noprint">Deine Eingaben werden nicht gespeichert und nicht gesendet.</p>
+  </section>
+  <section class="panel noprint" aria-label="Aufträge" style="margin:1.25rem 0"><h2>Aufträge</h2><div data-bereich="haus" id="a1"></div><div data-bereich="sparen" id="a2"></div><div data-bereich="messen" id="a3"></div></section>
+  <section class="panel merk noprint" style="margin:1.25rem 0" aria-label="Merkkasten"><h2>Das Wichtigste</h2><div class="regeln"><div class="regel" data-bereich="haus"><p><b>Energie berechnen</b></p><p>Elektrische Geräte: $E=P\cdot t$. Wasser erwärmen: $E=c\cdot m\cdot\Delta T$ mit $c=4{,}19\,\dfrac{\text{kJ}}{\text{kg}\cdot{}^\circ\text C}$. Umrechnen: 1 kWh = 3600 kJ.</p></div><div class="regel" data-bereich="haus"><p><b>Wärme ist der größte Posten</b></p><p>In deutschen Haushalten entfallen rund 70 % der Energie auf das Heizen und rund 15 % auf warmes Wasser (Stand 2019, ohne Auto).</p></div><div class="regel" data-bereich="sparen"><p><b>Effizienz</b></p><p>Derselbe Nutzen mit weniger Energie, zum Beispiel gleich viel Licht mit einer LED.</p></div><div class="regel" data-bereich="sparen"><p><b>Suffizienz</b></p><p>Den Bedarf selbst verringern, zum Beispiel kürzer duschen.</p></div><div class="regel" data-bereich="sparen"><p><b>Rebound-Effekt</b></p><p>Wer durch Effizienz spart, nutzt ein Gerät manchmal länger oder kauft ein größeres. Ein Teil der Einsparung geht dadurch wieder verloren.</p></div><div class="regel" data-bereich="messen"><p><b>Wirkungsgrad beim Erwärmen</b></p><p>$\eta=\dfrac{c\cdot m\cdot\Delta T}{P\cdot t}$</p></div></div></section>
+  <section class="panel noprint" style="margin:1.25rem 0 3rem"><details><summary>Für Lehrkräfte</summary><p><strong>Umgang mit Persönlichem.</strong> Wohnsituation und Geld sind für manche Jugendliche ein heikles Thema. Die Haushalte sind deshalb erfunden. Eigene Werte sind freiwillig und sollten nicht öffentlich verglichen werden.</p><p><strong>Rechenmodell.</strong> Alle Kennwerte sind gerundete Richtwerte: Heizwärme je Quadratmeter nach Bauzustand, 6 % Änderung je Grad Raumtemperatur, Erwärmung des Duschwassers um 28 °C, Wärmepumpe mit Jahresarbeitszahl 3,5 beim Heizen und 2,8 beim Warmwasser, Benzinauto 0,65 kWh und E-Auto 0,2 kWh je Kilometer. Für die 6-%-Regel nennt <a href="https://utopia.de/ratgeber/weniger-heizen-so-viel-geld-sparst-du-pro-grad-2_734434/" target="_blank" rel="noopener">Utopia<span class="extern" aria-hidden="true">↗</span><span class="visually-hidden"> (öffnet in neuem Tab)</span></a> auch abweichende Ergebnisse von 7 % bis 8 %.</p><p><strong>Vergleichswerte.</strong> Ein Haushalt brauchte 2019 im Mittel 17 678 kWh für das Wohnen: 70,7 % Heizen, 14,7 % Warmwasser, 7,8 % Geräte, 5,4 % Kochen und andere Prozesswärme, 1,4 % Licht (<a href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2021/08/PD21_383_85.html" target="_blank" rel="noopener">Statistisches Bundesamt<span class="extern" aria-hidden="true">↗</span><span class="visually-hidden"> (öffnet in neuem Tab)</span></a>). Empfehlungen zum Heizen gibt das <a href="https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/heizen-bauen/heizen-raumtemperatur" target="_blank" rel="noopener">Umweltbundesamt<span class="extern" aria-hidden="true">↗</span><span class="visually-hidden"> (öffnet in neuem Tab)</span></a>.</p><p><strong>Kilowattstunde ist nicht gleich Kilowattstunde.</strong> Das Modell zählt die Energie, die im Haus oder an der Zapfsäule ankommt. Verluste bei der Stromerzeugung sind nicht enthalten. Das ist ein guter Anschluss an das <a href="../../../simulationen/11/entwertungs-labor/#fluss">Entwertungs-Labor</a>.</p><p><strong>Heimversuch.</strong> Typische Ergebnisse liegen beim Wasserkocher zwischen 80 % und 95 %, bei einem Topf auf dem Herd deutlich darunter. Werte über 100 % entstehen meist, weil die tatsächliche Leistung höher ist als angenommen, weil nicht umgerührt wurde oder weil die Zeit zu kurz gestoppt wurde.</p></details></section>
+  <script src="../../../js/math.js"></script>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/energie.js"></script>
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

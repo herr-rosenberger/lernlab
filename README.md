@@ -272,6 +272,16 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 | Lern-App | [Einstein und die „Deutsche Physik“](https://herr-rosenberger.github.io/lernlab/lernapps/11/deutsche-physik/) | Wissenschaft im Spannungsfeld gesellschaftlicher Interessen, Ablehnung der Relativitätstheorie durch Vertreter der „Deutschen Physik“ |
 | Lern-App | [Relativität üben](https://herr-rosenberger.github.io/lernlab/lernapps/11/relativitaet-ueben/) | Einstein’sche Postulate, Relativität der Gleichzeitigkeit, Zeitdilatation und Längenkontraktion auch quantitativ |
 
+#### Ph11 3.3 Energieversorgung
+
+| Art | App | Inhalt |
+|---|---|---|
+| Simulation | [Entwertungs-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/11/entwertungs-labor/) | reversible und irreversible Vorgänge, Energieentwertung, Wirkungsgrad |
+| Simulation | [Stromnetz-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/11/stromnetz-labor/) | Überblick über Energiequellen und aktuelle Struktur der Energieversorgung, Energietransport, Energiespeicherung und Ausbau der Energienetze |
+| Lern-App | [Energie-Check zu Hause](https://herr-rosenberger.github.io/lernlab/lernapps/11/energie-check/) | Energieeinsparpotentiale und Energieeffizienz im Kontext der persönlichen Lebensgestaltung |
+| Lern-App | [Planspiel: Energie für Sonnberg](https://herr-rosenberger.github.io/lernlab/lernapps/11/energie-planspiel/) | zu Fragen der Energieversorgung Stellung nehmen, Nutzwertanalyse, Planspiel, Wirkungen auf die Umwelt, zentrale und dezentrale Versorgung |
+| Lern-App | [Energieversorgung üben](https://herr-rosenberger.github.io/lernlab/lernapps/11/energieversorgung-ueben/) | Energieentwertung, Grenzen des Wirkungsgrades, Kraftwerke, Speicherung, Transport, Energieeinsparung, Nutzwertanalyse |
+
 ### Klasse 13
 
 #### Ph13 3 Strukturuntersuchungen zum Aufbau der Materie

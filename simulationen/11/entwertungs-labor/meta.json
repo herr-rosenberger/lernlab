@@ -1,0 +1,17 @@
+{
+ "titel": "Entwertungs-Labor",
+ "fach": "Physik",
+ "lehrplanBezug": "reversible und irreversible Vorgänge, Energieentwertung, Wirkungsgrad",
+ "lehrplanThema": "Ph11 3.3 Energieversorgung",
+ "kurzbeschreibung": "Läuft der Film vorwärts oder rückwärts? Irreversible Vorgänge erkennen, Energieflüsse verfolgen und die Grenzen des Wirkungsgrades verstehen.",
+ "tags": [
+  "Energie",
+  "Energieentwertung",
+  "Wirkungsgrad",
+  "reversibel",
+  "irreversibel",
+  "Kraftwerk",
+  "Energiefluss"
+ ],
+ "dauerMin": 45
+}
