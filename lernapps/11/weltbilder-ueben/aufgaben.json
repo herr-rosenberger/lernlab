@@ -1,0 +1,266 @@
+{
+ "runde": 10,
+ "generator": {
+  "skript": "generator.js",
+  "anteil": 0.5
+ },
+ "aufgaben": [
+  {
+   "id": "w1",
+   "typ": "auswahl",
+   "frage": "Was steht im geozentrischen Weltbild in der Mitte?",
+   "optionen": [
+    "die Erde",
+    "die Sonne",
+    "der Mond",
+    "ein leerer Punkt zwischen Erde und Sonne"
+   ],
+   "richtig": 0,
+   "erklaerung": "Geo kommt vom griechischen Wort für Erde, Helios ist die Sonne."
+  },
+  {
+   "id": "w2",
+   "typ": "auswahl",
+   "frage": "Wozu brauchte Ptolemäus Epizykel?",
+   "optionen": [
+    "um zu erklären, warum Planeten zeitweise rückwärts laufen",
+    "um Tag und Nacht zu erklären",
+    "um die Gravitation zu beschreiben",
+    "um zu erklären, warum die Erde eine Kugel ist"
+   ],
+   "richtig": 0,
+   "erklaerung": "Auf dem kleinen Kreis bewegt sich der Planet zeitweise entgegen der großen Kreisbewegung. Von der Erde aus entsteht so eine Schleife."
+  },
+  {
+   "id": "w3",
+   "typ": "auswahl",
+   "frage": "Wie erklärt Kopernikus die Schleife des Mars?",
+   "optionen": [
+    "Die Erde überholt den Mars auf ihrer kürzeren Bahn.",
+    "Der Mars kehrt auf seiner Bahn um.",
+    "Der Mars wird vom Mond abgelenkt.",
+    "Der Mars läuft auf einem Epizykel um die Erde."
+   ],
+   "richtig": 0,
+   "erklaerung": "Beim Überholen scheint der Mars vor den Sternen zurückzubleiben."
+  },
+  {
+   "id": "w4",
+   "typ": "auswahl",
+   "frage": "Wann läuft der Mars am Himmel rückwärts?",
+   "optionen": [
+    "wenn die Erde zwischen Sonne und Mars steht",
+    "wenn die Sonne zwischen Erde und Mars steht",
+    "wenn der Mars seinen sonnenfernsten Punkt erreicht",
+    "immer im Winter"
+   ],
+   "richtig": 0,
+   "erklaerung": "Dann überholt die Erde den Mars. Er ist uns dabei besonders nah und leuchtet hell."
+  },
+  {
+   "id": "w5",
+   "typ": "auswahl",
+   "frage": "Welche Beobachtung widerlegte das Modell von Ptolemäus?",
+   "optionen": [
+    "Die Venus ist manchmal fast voll beleuchtet.",
+    "Der Mars läuft manchmal rückwärts.",
+    "Die Sonne geht im Osten auf.",
+    "Der Mond zeigt uns immer dieselbe Seite."
+   ],
+   "richtig": 0,
+   "erklaerung": "Bei Ptolemäus steht die Venus immer zwischen Erde und Sonne. Dann wäre höchstens eine Sichel zu sehen."
+  },
+  {
+   "id": "w6",
+   "typ": "auswahl",
+   "frage": "Warum bewiesen die Venusphasen nicht, dass sich die Erde bewegt?",
+   "optionen": [
+    "Sie passen auch zum Modell von Brahe, in dem die Erde ruht.",
+    "Galilei hatte sich bei der Beobachtung geirrt.",
+    "Sie passen auch zum Modell von Ptolemäus.",
+    "Man kann sie nur bei Tag sehen."
+   ],
+   "richtig": 0,
+   "erklaerung": "Bei Brahe umkreist die Venus die Sonne und die Sonne die Erde. Die drei Körper stehen dabei genauso zueinander wie bei Kopernikus."
+  },
+  {
+   "id": "w7",
+   "typ": "auswahl",
+   "frage": "Galilei entdeckte vier Monde des Jupiter. Warum war das für das Weltbild wichtig?",
+   "optionen": [
+    "Es zeigte, dass nicht alle Himmelskörper um die Erde laufen.",
+    "Es bewies, dass die Erde um die Sonne läuft.",
+    "Es bewies, dass Jupiter größer ist als die Erde.",
+    "Es widerlegte das Modell von Brahe."
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Monde haben einen anderen Mittelpunkt als die Erde. Für oder gegen die Bewegung der Erde sagt das direkt nichts."
+  },
+  {
+   "id": "w8",
+   "typ": "auswahl",
+   "frage": "Wenn die Erde um die Sonne läuft, sollten sich nahe Sterne im Lauf des Jahres scheinbar verschieben. Warum sah man das um 1600 nicht?",
+   "optionen": [
+    "Die Sterne sind so weit entfernt, dass die Verschiebung für die damaligen Geräte zu klein war.",
+    "Die Verschiebung gibt es nicht.",
+    "Die Sterne bewegen sich mit der Erde mit.",
+    "Die Verschiebung ist nur auf der Südhalbkugel zu sehen."
+   ],
+   "richtig": 0,
+   "erklaerung": "Erst 1838 gelang die Messung. Der Winkel beträgt selbst bei nahen Sternen weniger als eine Bogensekunde."
+  },
+  {
+   "id": "w9",
+   "typ": "auswahl",
+   "frage": "Wie lautet das erste Kepler’sche Gesetz?",
+   "optionen": [
+    "Die Planeten laufen auf Ellipsen, in einem Brennpunkt steht die Sonne.",
+    "Die Planeten laufen auf Ellipsen, in deren Mitte die Sonne steht.",
+    "Die Planeten laufen auf Kreisen um die Sonne.",
+    "Die Planeten laufen alle gleich schnell."
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Sonne steht nicht in der Mitte, sondern in einem der beiden Brennpunkte. Der andere ist leer."
+  },
+  {
+   "id": "w10",
+   "typ": "auswahl",
+   "frage": "Was besagt das zweite Kepler’sche Gesetz?",
+   "optionen": [
+    "Die Linie von der Sonne zum Planeten überstreicht in gleichen Zeiten gleich große Flächen.",
+    "Ein Planet legt in gleichen Zeiten gleich lange Wege zurück.",
+    "Alle Planeten überstreichen in einem Jahr dieselbe Fläche.",
+    "Die Fläche der Bahn ist proportional zur Umlaufdauer."
+   ],
+   "richtig": 0,
+   "erklaerung": "Das Gesetz vergleicht verschiedene Abschnitte derselben Bahn. In Sonnennähe ist der Planet schneller."
+  },
+  {
+   "id": "w11",
+   "typ": "auswahl",
+   "frage": "Anfang Januar ist die Erde der Sonne am nächsten. Was folgt daraus?",
+   "optionen": [
+    "Die Erde ist dann auf ihrer Bahn am schnellsten.",
+    "Auf der ganzen Erde ist dann Sommer.",
+    "Die Erde ist dann auf ihrer Bahn am langsamsten.",
+    "Ein Tag dauert dann länger als 25 Stunden."
+   ],
+   "richtig": 0,
+   "erklaerung": "Nach dem zweiten Kepler’schen Gesetz ist sie in Sonnennähe am schnellsten. Die Jahreszeiten entstehen durch die schräge Erdachse, nicht durch den Abstand."
+  },
+  {
+   "id": "w12",
+   "typ": "auswahl",
+   "frage": "Was bedeutet die Exzentrizität e = 0?",
+   "optionen": [
+    "Die Bahn ist ein Kreis.",
+    "Die Bahn ist eine gerade Linie.",
+    "Der Planet steht still.",
+    "Die Bahn ist besonders lang gestreckt."
+   ],
+   "richtig": 0,
+   "erklaerung": "Je näher e an 1 liegt, desto gestreckter ist die Ellipse."
+  },
+  {
+   "id": "w13",
+   "typ": "auswahl",
+   "frage": "Für welche Körper hat T² : a³ denselben Wert?",
+   "optionen": [
+    "für alle Körper, die um denselben Zentralkörper laufen",
+    "für alle Körper im Universum",
+    "nur für Körper mit gleicher Masse",
+    "nur für Planeten auf Kreisbahnen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Der Wert hängt nur von der Masse des Zentralkörpers ab. Für die Monde des Jupiter ist er anders als für die Planeten."
+  },
+  {
+   "id": "w14",
+   "typ": "auswahl",
+   "frage": "Was konnte Newton, was Kepler noch nicht konnte?",
+   "optionen": [
+    "die Planetenbewegung mit einer Kraft begründen",
+    "die Planetenorte messen",
+    "die Form der Bahnen angeben",
+    "die Umlaufdauern der Planeten vergleichen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Kepler fand seine Gesetze in den Messdaten. Newton leitete sie aus dem Gravitationsgesetz her."
+  },
+  {
+   "id": "w15",
+   "typ": "auswahl",
+   "frage": "Das Licht ferner Galaxien ist rotverschoben. Was bedeutet das?",
+   "optionen": [
+    "Seine Wellenlängen sind größer als im Labor.",
+    "Die Galaxien bestehen aus roten Sternen.",
+    "Seine Wellenlängen sind kleiner als im Labor.",
+    "Das Licht ist auf dem Weg langsamer geworden."
+   ],
+   "richtig": 0,
+   "erklaerung": "Während das Licht unterwegs ist, dehnt sich der Raum aus. Dadurch werden auch die Wellen länger."
+  },
+  {
+   "id": "w16",
+   "typ": "auswahl",
+   "frage": "Fast alle Galaxien entfernen sich von uns. Sind wir der Mittelpunkt des Universums?",
+   "optionen": [
+    "Nein, von jeder Galaxie aus sieht es genauso aus.",
+    "Ja, das folgt aus dem Hubble-Gesetz.",
+    "Ja, der Urknall fand in der Milchstraße statt.",
+    "Nein, der Mittelpunkt ist die Andromedagalaxie."
+   ],
+   "richtig": 0,
+   "erklaerung": "Der Raum dehnt sich überall gleichmäßig aus. Einen Mittelpunkt gibt es nicht."
+  },
+  {
+   "id": "w17",
+   "typ": "auswahl",
+   "frage": "Galaxie B ist dreimal so weit entfernt wie Galaxie A. Wie schnell entfernt sich B nach dem Hubble-Gesetz?",
+   "optionen": [
+    "dreimal so schnell wie A",
+    "genauso schnell wie A",
+    "ein Drittel so schnell wie A",
+    "neunmal so schnell wie A"
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Geschwindigkeit ist proportional zur Entfernung: $v=H\\cdot d$."
+  },
+  {
+   "id": "w18",
+   "typ": "auswahl",
+   "frage": "Was ist die kosmische Hintergrundstrahlung?",
+   "optionen": [
+    "Licht aus der Frühzeit des Universums, das heute als Mikrowellenstrahlung ankommt",
+    "Strahlung von Handys und Radiosendern",
+    "das gemeinsame Licht aller Sterne",
+    "radioaktive Strahlung aus der Erde"
+   ],
+   "richtig": 0,
+   "erklaerung": "Sie wurde rund 380 000 Jahre nach dem Urknall frei und kommt aus allen Richtungen fast gleich stark."
+  },
+  {
+   "id": "w19",
+   "typ": "auswahl",
+   "frage": "Warum ist das Bild einer Explosion für den Urknall irreführend?",
+   "optionen": [
+    "Der Raum selbst dehnt sich aus, es gab keinen leeren Raum darum herum.",
+    "Der Urknall war sehr leise.",
+    "Der Urknall ist nur wenige Tausend Jahre her.",
+    "Bei Explosionen wird es immer kälter."
+   ],
+   "richtig": 0,
+   "erklaerung": "Eine Explosion hat einen Ort und breitet sich in vorhandenen Raum aus. Beides trifft auf den Urknall nicht zu."
+  },
+  {
+   "id": "w20",
+   "typ": "zahl",
+   "frage": "Saturn hat eine große Halbachse von 9,54 AE. Wie lange braucht er für einen Umlauf um die Sonne?",
+   "richtig": 29.5,
+   "toleranz": 0.5,
+   "einheit": "Jahre",
+   "hinweis": "Mit Jahren und AE gilt T² = a³.",
+   "erklaerung": "$T=\\sqrt{9{,}54^3}\\ \\text{Jahre}\\approx29{,}5\\ \\text{Jahre}$"
+  }
+ ]
+}

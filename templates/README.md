@@ -139,6 +139,8 @@ Standardmodell: `js/teilchen.js` enthält Teilchendaten, den Hadronen-Baukasten 
 
 **Schwingungen und Wellen** (`js/wellen.js`): Rechnet Pendel, Messstatistik, Gangunterschied, stehende Wellen und Doppelspalt in SI-Einheiten. `TGenau(l, phi)` gilt auch für große Auslenkungen, `hell(d, lam, b, a, B)` ist die Helligkeit auf dem Schirm. `wanne(canvas, B, H)` malt eine Wellenwanne von oben, `ton(f)` spielt einen kurzen leisen Ton und darf nur nach einem Klick aufgerufen werden. In `simulationen/11/licht-welle-photon` ist die Streifenformel Pflicht: Erst danach öffnen sich die Abschnitte zu Photonen und Modellen. Gespeichert wird das nicht, nach erneutem Öffnen schaltet eine Rechenaufgabe frei.
 
+**Astronomische Weltbilder** (`js/himmel.js`): Planetendaten, Keplerbewegung (`ort`, `sektor`, `tempo`), Marsschleife (`mars`) und Venusphasen (`venus(t, modell)` mit `helio`, `brahe` oder `ptol`). Der Himmel bleibt in beiden Designs dunkel (`.hi-himmel`). Die Plakat-Werkstatt liest ihre Themen aus `daten.js`: Jedes Thema hat sieben Sätze, genau einer ist falsch (`falsch` zählt ab 0), dazu vier Leitfragen und mindestens drei Quellen auf verschiedenen Niveaus. Die Reihenfolge der Themen ist die Reihenfolge der Zeitleiste.
+
 **Kräfte einzeichnen** (`lernapps/11/zentripetalkraft-erkennen/`): Eine neue Situation kommt in `daten.js` dazu: Zeichnung `s`, Richtung zur Kreismitte `mitte`, Kräfte als `[Richtung, Länge]` im 30°-Raster und zwei Fragen. Die erste Antwort ist richtig, die App mischt sie. Die Summe der Kräfte muss zur Kreismitte zeigen.
 
 **Kurve im Griff** (`lernapps/11/kurve-im-griff/`): `daten.js` enthält Kurven, Haftreibungszahlen, Adressaten und die Textprüfung. Zur Textprüfung gehört `tests/kurve-im-griff-musterantwort.txt`.

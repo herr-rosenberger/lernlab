@@ -1,0 +1,17 @@
+{
+ "titel": "Universum-Labor",
+ "fach": "Physik",
+ "lehrplanBezug": "Aspekte des modernen astronomischen Weltbilds: Expansion des Universums, Hubble-Gesetz, Weltalter",
+ "lehrplanThema": "Ph11 3.1 Astronomische Weltbilder",
+ "kurzbeschreibung": "Die Ausdehnung des Universums aus verschiedenen Galaxien betrachten, Rotverschiebungen messen und das Weltalter abschätzen.",
+ "tags": [
+  "Universum",
+  "Expansion",
+  "Hubble",
+  "Rotverschiebung",
+  "Galaxien",
+  "Urknall",
+  "Weltalter"
+ ],
+ "dauerMin": 30
+}

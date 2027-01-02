@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kepler-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Kepler-Labor</h1>
+    <p>Johannes Kepler suchte jahrelang nach Regeln in den Messdaten von Tycho Brahe. Finde seine drei Gesetze selbst. Lehrplanbezug: Kepler’sche Gesetze.</p>
+  </div>
+  <div class="app-layout">
+    <section class="panel stage" aria-label="Versuch">
+      <div class="seg" id="reiter" role="group" aria-label="Versuch wählen"><button type="button" data-tab="form">1 Form der Bahn</button><button type="button" data-tab="tempo">2 Schnell und langsam</button><button type="button" data-tab="dauer">3 Abstand und Umlaufdauer</button></div>
+      <div data-bereich="form" class="pad"><div class="kb-svg" id="bild1"></div><div id="w1" aria-live="polite"></div></div>
+      <div data-bereich="tempo" class="pad"><div class="kb-svg" id="bild2"></div><div class="tabwrap" id="tab2"></div></div>
+      <div data-bereich="dauer" class="pad"><h2>Welche Regel steckt in den Daten?</h2><p>Abstand a und Umlaufdauer T hängen zusammen. Kepler suchte eine Rechnung, bei der für <b>alle</b> Planeten dieselbe Zahl herauskommt. Wähle rechts die Hochzahlen.</p><div class="tabwrap" id="tab3"></div><canvas id="dia" role="img" aria-label="Diagramm der gewählten Potenzen für die vier inneren Planeten"></canvas><div id="w3" aria-live="polite"></div></div>
+    </section>
+    <aside class="panel" aria-label="Einstellungen">
+      <div data-bereich="form"><h2>Einstellungen</h2><div class="field"><label for="e1">Exzentrizität e <output id="e1O"></output></label><input id="e1" type="range" min="0" max="0.97" step="0.001" value="0.6"></div><div class="sa-marken" id="marken" role="group" aria-label="Echte Bahnen einstellen"></div><label class="check"><input type="checkbox" id="faden"><span>Gärtnerfaden zeigen</span></label><p class="muted">Eine Ellipse kann man mit zwei Pflöcken und einem Faden zeichnen. Die Pflöcke stehen in den beiden Brennpunkten.</p></div>
+      <div data-bereich="tempo"><h2>Einstellungen</h2><div class="field"><label for="e2">Exzentrizität e <output id="e2O"></output></label><input id="e2" type="range" min="0" max="0.8" step="0.05" value="0.5"></div><div class="field"><label for="q2">Ort auf der Bahn</label><input id="q2" type="range" min="0" max="1" step="0.005" value="0"></div><div class="aktionen"><button class="btn" type="button" id="mess">Ab hier messen</button><button class="btn ghost" type="button" id="leer">Messungen löschen</button></div><p class="muted">Jede Messung dauert gleich lang, nämlich ein Zehntel der Umlaufdauer. Gemessen werden der Weg und die Fläche, die die Linie von der Sonne zum Planeten überstreicht.</p></div>
+      <div data-bereich="form tempo"><div class="field"><label for="tempo">Abspieltempo <output id="tempoO"></output></label><input id="tempo" type="range" min="10" max="100" step="10" value="60"></div><div class="aktionen"><button class="btn" type="button" id="pause">Abspielen</button></div></div>
+      <div data-bereich="dauer"><h2>Einstellungen</h2><div class="hi-hoch"><div class="field"><label for="pm">Umlaufdauer T</label><select id="pm"><option value="1">T</option><option value="2">T²</option><option value="3">T³</option></select></div><span aria-hidden="true">:</span><div class="field"><label for="pn">Halbachse a</label><select id="pn"><option value="1">a</option><option value="2">a²</option><option value="3">a³</option><option value="4">a⁴</option></select></div></div><p class="muted">a ist die große Halbachse der Bahn in Astronomischen Einheiten. 1 AE ist der mittlere Abstand der Erde von der Sonne.</p></div>
+    </aside>
+  </div>
+  <section class="panel" aria-label="Forschungsaufträge" style="margin:1.25rem 0"><h2>Forschungsaufträge</h2><div data-bereich="form" id="a1"></div><div data-bereich="tempo" id="a2"></div><div data-bereich="dauer" id="a3"></div></section>
+  <section class="panel" data-bereich="dauer" aria-label="Warum gilt das dritte Gesetz?" style="margin:1.25rem 0"><h2>Warum gilt das dritte Gesetz?</h2><p>Kepler fand die Regel nur durch Probieren. Erst Newton konnte sie begründen. Für Kreisbahnen schaffst du das auch.</p><div id="her"></div><h3>Gilt es auch für andere Himmelskörper?</h3><p>Galilei entdeckte 1610 vier Monde, die um den Jupiter laufen. Berechne T² : r³ für zwei davon.</p><div class="tabwrap"><table class="tabelle"><thead><tr><th scope="col">Mond</th><td>Bahnradius r in 1000 km</td><td>Umlaufdauer T in Tagen</td></tr></thead><tbody id="monde"></tbody></table></div><div id="a4"></div></section>
+  <section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Für Lehrkräfte</summary><p><strong>Daten.</strong> Große Halbachsen, Exzentrizitäten und Umlaufdauern sind gerundete heutige Werte. Die Bewegung wird mit der Kepler-Gleichung berechnet.</p><p><strong>Anschluss.</strong> Die Herleitung des dritten Gesetzes setzt das Gravitationsgesetz und die Zentripetalkraft aus Ph11 1 voraus. Im <a href="../satelliten-labor/#masse">Satelliten-Labor</a> wird dieselbe Gleichung benutzt, um Himmelskörper zu wiegen.</p></details></section>
+  <script src="../../../js/math.js"></script>
+  <script src="../../../js/plot.js"></script>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/kreis.js"></script>
+  <script src="../../../js/himmel.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

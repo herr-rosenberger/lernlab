@@ -1,0 +1,18 @@
+{
+ "titel": "Kepler-Labor",
+ "fach": "Physik",
+ "lehrplanBezug": "Kepler’sche Gesetze als Teil der Entwicklung des astronomischen Weltbilds",
+ "lehrplanThema": "Ph11 3.1 Astronomische Weltbilder",
+ "kurzbeschreibung": "Ellipsenbahnen untersuchen, Flächen in gleichen Zeiten vergleichen und das dritte Kepler’sche Gesetz aus Planetendaten finden.",
+ "tags": [
+  "Kepler",
+  "Ellipse",
+  "Exzentrizität",
+  "Flächensatz",
+  "Umlaufdauer",
+  "Planeten",
+  "Jupitermonde",
+  "Komet"
+ ],
+ "dauerMin": 60
+}

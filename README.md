@@ -251,6 +251,16 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 | Simulation | [Wellen-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/11/wellen-labor/) | Ausbreitung mechanischer Wellen, Longitudinal- und Transversalwellen, Zusammenhang von Phasengeschwindigkeit, Frequenz und Wellenlänge |
 | Lern-App | [Schwingungen und Wellen üben](https://herr-rosenberger.github.io/lernlab/lernapps/11/schwingungen-wellen-ueben/) | Schwingungsgrößen, Fadenpendel, Wellengleichung, Gangunterschied, stehende Wellen und Doppelspalt |
 
+#### Ph11 3.1 Astronomische Weltbilder
+
+| Art | App | Inhalt |
+|---|---|---|
+| Simulation | [Kepler-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/11/kepler-labor/) | Kepler’sche Gesetze als Teil der Entwicklung des astronomischen Weltbilds |
+| Simulation | [Universum-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/11/universum-labor/) | Aspekte des modernen astronomischen Weltbilds: Expansion des Universums, Hubble-Gesetz, Weltalter |
+| Simulation | [Weltbild-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/11/weltbild-labor/) | Wandel vom geozentrischen zum heliozentrischen Weltbild, Bedeutung von Beobachtungen und Modellen |
+| Lern-App | [Plakat-Werkstatt: Astronomische Weltbilder](https://herr-rosenberger.github.io/lernlab/lernapps/11/plakat-werkstatt/) | Entwicklung des astronomischen Weltbilds, Quellen mit eigener Recherche vergleichen, adressatengerecht präsentieren |
+| Lern-App | [Weltbilder üben](https://herr-rosenberger.github.io/lernlab/lernapps/11/weltbilder-ueben/) | Wandel vom geozentrischen zum heliozentrischen Weltbild, Kepler’sche Gesetze, Expansion des Universums |
+
 ### Klasse 13
 
 #### Ph13 3 Strukturuntersuchungen zum Aufbau der Materie

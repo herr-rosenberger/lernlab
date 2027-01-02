@@ -1,0 +1,18 @@
+{
+ "titel": "Weltbild-Labor",
+ "fach": "Physik",
+ "lehrplanBezug": "Wandel vom geozentrischen zum heliozentrischen Weltbild, Bedeutung von Beobachtungen und Modellen",
+ "lehrplanThema": "Ph11 3.1 Astronomische Weltbilder",
+ "kurzbeschreibung": "Marsschleife und Venusphasen mit den Modellen von Ptolemäus, Kopernikus und Brahe erklären und prüfen, welche Beobachtung wirklich entscheidet.",
+ "tags": [
+  "Weltbild",
+  "Ptolemäus",
+  "Kopernikus",
+  "Galilei",
+  "Brahe",
+  "Epizykel",
+  "Marsschleife",
+  "Venusphasen"
+ ],
+ "dauerMin": 45
+}

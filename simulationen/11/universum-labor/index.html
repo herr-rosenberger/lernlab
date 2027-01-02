@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Universum-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Universum-Labor</h1>
+    <p>Fast alle Galaxien entfernen sich von uns. Sind wir also der Mittelpunkt? Miss nach und schätze ab, wie alt das Universum ist. Lehrplanbezug: modernes astronomisches Weltbild.</p>
+  </div>
+  <div class="app-layout">
+    <section class="panel stage" aria-label="Versuch">
+      <div class="seg" id="reiter" role="group" aria-label="Versuch wählen"><button type="button" data-tab="raum">1 Der Raum dehnt sich aus</button><button type="button" data-tab="hubble">2 Galaxien vermessen</button></div>
+      <div data-bereich="raum" class="pad"><div class="kb-svg" id="bild1"></div><div class="tabwrap" id="tab1"></div></div>
+      <div data-bereich="hubble" class="pad"><h2 class="hi-h" id="gt"></h2><div class="kb-svg sw-breit" id="spek"></div><div id="wg" aria-live="polite"></div><canvas id="dia" role="img" aria-label="Diagramm: Geschwindigkeit der Galaxien über ihrer Entfernung"></canvas></div>
+    </section>
+    <aside class="panel" aria-label="Einstellungen">
+      <div data-bereich="raum"><h2>Einstellungen</h2><p>Du sitzt in einer Galaxie und siehst dich um.</p><div class="seg frei" id="heim" role="group" aria-label="Heimatgalaxie wählen"><button type="button" data-h="0">A</button><button type="button" data-h="1">B</button><button type="button" data-h="2">C</button><button type="button" data-h="3">D</button></div><div class="field"><label for="aus">Ausdehnung <output id="ausO"></output></label><input id="aus" type="range" min="1" max="2" step="0.05" value="1"></div><p class="muted">Die blassen Kreise zeigen, wo die Galaxien früher waren. Alle Abstände im Raum werden mit demselben Faktor größer.</p></div>
+      <div data-bereich="hubble"><h2>Messen</h2><p>Wasserstoff leuchtet im Labor bei 656,3 nm. Im Licht ferner Galaxien ist diese Linie verschoben.</p><div class="field"><label for="ml">Messlinie <output id="mlO"></output></label><input id="ml" type="range" min="650" max="695" step="0.1" value="652"></div><div class="aktionen"><button class="btn" type="button" id="nimm">Wert übernehmen</button><button class="btn ghost" type="button" id="rest" hidden>Übrige Werte laden</button></div><div id="gerade" hidden><h2>Gerade anpassen</h2><div class="field"><label for="hs">Steigung H <output id="hsO"></output></label><input id="hs" type="range" min="20" max="120" step="1" value="30"></div><p class="muted">Verändere die Steigung, bis die Gerade gut zu den Punkten passt.</p></div><p class="muted">Modellwerte. 1 Mpc (Megaparsec) sind rund 3,26 Millionen Lichtjahre.</p></div>
+    </aside>
+  </div>
+  <section class="panel" aria-label="Forschungsaufträge" style="margin:1.25rem 0"><h2>Forschungsaufträge</h2><div data-bereich="raum" id="a1"></div><div data-bereich="hubble" id="a2"></div></section>
+  <section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Für Lehrkräfte</summary><p><strong>Einsatz.</strong> Das Labor passt vor allem zu den Plakatgruppen „Galaxien“, „Expansion“ und „Urknall“ der <a href="../../../lernapps/11/plakat-werkstatt/">Plakat-Werkstatt</a>.</p><p><strong>Modellwerte.</strong> Die acht Galaxien sind erfunden. Ihre Geschwindigkeiten folgen dem Hubble-Gesetz mit 70 km/s je Mpc und enthalten zusätzlich zufällige Eigenbewegungen bis 400 km/s. Aktuelle Messungen ergeben je nach Methode etwa 67 bis 73 km/s je Mpc.</p><p><strong>Weltalter.</strong> Der Kehrwert von H ist nur eine Abschätzung, weil die Ausdehnung erst langsamer und später schneller wurde. Dass er so gut zum heutigen Wert von 13,8 Milliarden Jahren passt, liegt daran, dass sich beides fast ausgleicht.</p></details></section>
+  <script src="../../../js/math.js"></script>
+  <script src="../../../js/plot.js"></script>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/kreis.js"></script>
+  <script src="../../../js/himmel.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>
