@@ -1,0 +1,17 @@
+{
+ "titel": "Gleichzeitig-Labor",
+ "fach": "Physik",
+ "lehrplanBezug": "Einstein’sche Postulate, Bezugssysteme, Relativität der Gleichzeitigkeit",
+ "lehrplanThema": "Ph11 3.2 Einblick in die spezielle Relativitätstheorie",
+ "kurzbeschreibung": "Ein Blitz in der Mitte eines fahrenden Zuges: vorhersagen und prüfen, für wen das Licht beide Enden gleichzeitig erreicht.",
+ "tags": [
+  "Relativitätstheorie",
+  "Einstein",
+  "Postulate",
+  "Bezugssystem",
+  "Inertialsystem",
+  "Gleichzeitigkeit",
+  "Lichtgeschwindigkeit"
+ ],
+ "dauerMin": 45
+}

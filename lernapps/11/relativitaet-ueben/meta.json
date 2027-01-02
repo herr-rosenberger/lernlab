@@ -1,0 +1,17 @@
+{
+ "titel": "Relativität üben",
+ "fach": "Physik",
+ "lehrplanBezug": "Einstein’sche Postulate, Relativität der Gleichzeitigkeit, Zeitdilatation und Längenkontraktion auch quantitativ",
+ "lehrplanThema": "Ph11 3.2 Einblick in die spezielle Relativitätstheorie",
+ "kurzbeschreibung": "Immer neue Aufgaben zu Postulaten, Gleichzeitigkeit, Faktor γ, Zeitdilatation, Längenkontraktion und Myonen mit Rechenwegen.",
+ "tags": [
+  "Übung",
+  "Relativitätstheorie",
+  "Zeitdilatation",
+  "Längenkontraktion",
+  "Gammafaktor",
+  "Gleichzeitigkeit",
+  "Myonen"
+ ],
+ "dauerMin": 25
+}

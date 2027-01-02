@@ -261,6 +261,17 @@ Gesamtübersicht mit Suche und Filtern: **[Zur Startseite](https://herr-rosenber
 | Lern-App | [Plakat-Werkstatt: Astronomische Weltbilder](https://herr-rosenberger.github.io/lernlab/lernapps/11/plakat-werkstatt/) | Entwicklung des astronomischen Weltbilds, Quellen mit eigener Recherche vergleichen, adressatengerecht präsentieren |
 | Lern-App | [Weltbilder üben](https://herr-rosenberger.github.io/lernlab/lernapps/11/weltbilder-ueben/) | Wandel vom geozentrischen zum heliozentrischen Weltbild, Kepler’sche Gesetze, Expansion des Universums |
 
+#### Ph11 3.2 Einblick in die spezielle Relativitätstheorie
+
+| Art | App | Inhalt |
+|---|---|---|
+| Simulation | [Gleichzeitig-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/11/gleichzeitig-labor/) | Einstein’sche Postulate, Bezugssysteme, Relativität der Gleichzeitigkeit |
+| Simulation | [Lichtuhr-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/11/lichtuhr-labor/) | Zeitdilatation quantitativ, Gültigkeitsbereich der klassischen Mechanik |
+| Simulation | [Myonen-Labor](https://herr-rosenberger.github.io/lernlab/simulationen/11/myonen-labor/) | Zeitdilatation und Längenkontraktion, Experiment als Prüfung einer Vorhersage |
+| Lern-App | [Argumente-Werkstatt: Relativitätstheorie](https://herr-rosenberger.github.io/lernlab/lernapps/11/argumente-werkstatt/) | Gedankenexperimente mit Fachtexten nachvollziehen, Struktur physikalischer Argumentationsketten, Vorhersage und Experiment |
+| Lern-App | [Einstein und die „Deutsche Physik“](https://herr-rosenberger.github.io/lernlab/lernapps/11/deutsche-physik/) | Wissenschaft im Spannungsfeld gesellschaftlicher Interessen, Ablehnung der Relativitätstheorie durch Vertreter der „Deutschen Physik“ |
+| Lern-App | [Relativität üben](https://herr-rosenberger.github.io/lernlab/lernapps/11/relativitaet-ueben/) | Einstein’sche Postulate, Relativität der Gleichzeitigkeit, Zeitdilatation und Längenkontraktion auch quantitativ |
+
 ### Klasse 13
 
 #### Ph13 3 Strukturuntersuchungen zum Aufbau der Materie

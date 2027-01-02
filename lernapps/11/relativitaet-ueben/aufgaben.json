@@ -1,0 +1,257 @@
+{
+ "runde": 10,
+ "generator": {
+  "skript": "generator.js",
+  "anteil": 0.5
+ },
+ "aufgaben": [
+  {
+   "id": "w1",
+   "typ": "auswahl",
+   "frage": "Was sagt das Relativitätsprinzip?",
+   "optionen": [
+    "In allen Inertialsystemen gelten dieselben Naturgesetze.",
+    "In allen Inertialsystemen misst man dieselben Zeiten.",
+    "Alles ist relativ, auch die Naturgesetze.",
+    "Nur ein ruhendes Bezugssystem liefert richtige Ergebnisse."
+   ],
+   "richtig": 0,
+   "erklaerung": "Kein Inertialsystem ist bevorzugt. Gemessene Zeiten und Längen können verschieden sein, die Gesetze nicht."
+  },
+  {
+   "id": "w2",
+   "typ": "auswahl",
+   "frage": "Was ist ein Postulat?",
+   "optionen": [
+    "eine Grundannahme, aus der man Folgerungen zieht",
+    "eine Formel, die man aus Messwerten berechnet",
+    "ein Ergebnis, das endgültig bewiesen ist",
+    "eine Vermutung, die man nicht prüfen kann"
+   ],
+   "richtig": 0,
+   "erklaerung": "Ein Postulat wird nicht hergeleitet. Ob es taugt, zeigt sich, wenn man seine Folgerungen mit Messungen vergleicht."
+  },
+  {
+   "id": "w3",
+   "typ": "auswahl",
+   "frage": "Welches Bezugssystem ist näherungsweise ein Inertialsystem?",
+   "optionen": [
+    "ein Zug, der geradeaus mit gleichbleibendem Tempo fährt",
+    "ein Auto, das gleichmäßig durch eine Kurve fährt",
+    "ein Flugzeug beim Start",
+    "ein Kettenkarussell"
+   ],
+   "richtig": 0,
+   "erklaerung": "In einem Inertialsystem ändert sich die Geschwindigkeit weder im Betrag noch in der Richtung."
+  },
+  {
+   "id": "w4",
+   "typ": "auswahl",
+   "frage": "Ein Raumschiff fliegt mit 0,8 c auf die Erde zu und sendet einen Lichtblitz voraus. Wie schnell ist das Licht, von der Erde aus gemessen?",
+   "optionen": [
+    "c",
+    "1,8 c",
+    "0,2 c",
+    "0,8 c"
+   ],
+   "richtig": 0,
+   "erklaerung": "Nach dem zweiten Postulat hängt die Geschwindigkeit des Lichts nicht von der Lichtquelle ab.",
+   "hinweis": "Gilt für Licht dasselbe wie für einen geworfenen Ball?"
+  },
+  {
+   "id": "w5",
+   "typ": "auswahl",
+   "frage": "In der Mitte eines fahrenden Zuges leuchtet ein Blitz auf. Was messen die Leute am Bahnsteig?",
+   "optionen": [
+    "Das Licht erreicht zuerst das hintere Ende.",
+    "Das Licht erreicht zuerst das vordere Ende.",
+    "Das Licht erreicht beide Enden gleichzeitig.",
+    "Das Licht nach vorn ist schneller als das nach hinten."
+   ],
+   "richtig": 0,
+   "erklaerung": "Das hintere Ende kommt dem Licht entgegen. Das Licht ist in beide Richtungen gleich schnell, hat nach hinten aber den kürzeren Weg."
+  },
+  {
+   "id": "w6",
+   "typ": "auswahl",
+   "frage": "Dasselbe Licht erreicht im Zug beide Enden gleichzeitig, vom Bahnsteig aus nicht. Wer hat recht?",
+   "optionen": [
+    "beide, jeweils in ihrem Bezugssystem",
+    "nur die Mitfahrenden, weil sie dabei sind",
+    "nur die Leute am Bahnsteig, weil sie ruhen",
+    "niemand, denn die Zeit ist eine Täuschung"
+   ],
+   "richtig": 0,
+   "erklaerung": "„Gleichzeitig“ hat nur zusammen mit einem Bezugssystem eine Bedeutung."
+  },
+  {
+   "id": "w7",
+   "typ": "auswahl",
+   "frage": "Warum tickt eine bewegte Lichtuhr langsamer?",
+   "optionen": [
+    "Das Licht hat einen längeren, schrägen Weg und ist trotzdem nicht schneller.",
+    "Das Licht wird durch die Bewegung gebremst.",
+    "Die Spiegel rücken weiter auseinander.",
+    "Die Uhr wird durch die hohe Geschwindigkeit beschädigt."
+   ],
+   "richtig": 0,
+   "erklaerung": "Gleiche Geschwindigkeit und längerer Weg bedeuten: Jeder Takt dauert länger."
+  },
+  {
+   "id": "w8",
+   "typ": "auswahl",
+   "frage": "Geht nur die Lichtuhr langsamer oder auch eine Armbanduhr, die mitfliegt?",
+   "optionen": [
+    "Beide gehen gleich langsam, denn es geht um die Zeit selbst.",
+    "Nur die Lichtuhr, denn nur in ihr läuft Licht.",
+    "Nur die Armbanduhr, denn sie enthält bewegte Teile.",
+    "Keine, das sieht von außen nur so aus."
+   ],
+   "richtig": 0,
+   "erklaerung": "Gingen beide verschieden, könnte man an Bord feststellen, dass man sich bewegt. Das widerspräche dem Relativitätsprinzip."
+  },
+  {
+   "id": "w9",
+   "typ": "auswahl",
+   "frage": "Anna ruht auf der Erde, Ben fliegt schnell vorbei. Anna misst, dass Bens Uhr langsamer geht. Was misst Ben?",
+   "optionen": [
+    "Annas Uhr geht langsamer als seine eigene.",
+    "Annas Uhr geht schneller als seine eigene.",
+    "Seine eigene Uhr geht langsamer als sonst.",
+    "Beide Uhren gehen gleich schnell."
+   ],
+   "richtig": 0,
+   "erklaerung": "Für Ben bewegt sich Anna. Die Zeitdilatation ist wechselseitig, solange beide in Inertialsystemen bleiben."
+  },
+  {
+   "id": "w10",
+   "typ": "auswahl",
+   "frage": "Welche Werte kann der Faktor γ annehmen?",
+   "optionen": [
+    "1 oder mehr",
+    "zwischen 0 und 1",
+    "jeden positiven Wert",
+    "höchstens 10"
+   ],
+   "richtig": 0,
+   "erklaerung": "In Ruhe ist γ = 1. Mit wachsender Geschwindigkeit wird γ immer größer, nahe der Lichtgeschwindigkeit beliebig groß."
+  },
+  {
+   "id": "w11",
+   "typ": "auswahl",
+   "frage": "Warum bemerkt man im Auto keine Zeitdilatation?",
+   "optionen": [
+    "γ unterscheidet sich bei diesem Tempo fast nicht von 1.",
+    "Die Relativitätstheorie gilt nur im Weltraum.",
+    "Autos sind keine Lichtuhren.",
+    "Der Motor gleicht den Effekt aus."
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Postulate gelten überall. Der Effekt ist bei Alltagsgeschwindigkeiten nur viel zu klein, um ihn zu bemerken."
+  },
+  {
+   "id": "w12",
+   "typ": "auswahl",
+   "frage": "Ein Raumschiff fliegt sehr schnell waagrecht an dir vorbei. Was misst du?",
+   "optionen": [
+    "Es ist kürzer, aber genauso hoch wie in Ruhe.",
+    "Es ist kürzer und niedriger als in Ruhe.",
+    "Es ist niedriger, aber genauso lang wie in Ruhe.",
+    "Es ist länger als in Ruhe."
+   ],
+   "richtig": 0,
+   "erklaerung": "Längenkontraktion gibt es nur in Bewegungsrichtung."
+  },
+  {
+   "id": "w13",
+   "typ": "auswahl",
+   "frage": "Wird ein schnelles Raumschiff bei der Längenkontraktion zusammengedrückt?",
+   "optionen": [
+    "Nein, die Länge hängt davon ab, in welchem Bezugssystem man misst.",
+    "Ja, die Besatzung spürt den Druck.",
+    "Ja, aber nur das Metall, nicht die Menschen.",
+    "Nein, es sieht von außen nur kürzer aus, das ist eine Täuschung."
+   ],
+   "richtig": 0,
+   "erklaerung": "An Bord merkt man nichts davon und misst die normale Länge. Von außen ist die kürzere Länge trotzdem richtig gemessen."
+  },
+  {
+   "id": "w14",
+   "typ": "auswahl",
+   "frage": "Warum erreichen viele Myonen den Erdboden, obwohl sie nur Mikrosekunden leben? Antworte aus Sicht der Erde.",
+   "optionen": [
+    "Die Uhr der Myonen geht langsamer, deshalb leben sie länger.",
+    "Die Lufthülle ist für die Erde verkürzt.",
+    "Die Myonen sind schneller als das Licht.",
+    "Unterwegs entstehen Myonen aus anderen Myonen."
+   ],
+   "richtig": 0,
+   "erklaerung": "Von der Erde aus gilt die Zeitdilatation. Die verkürzte Lufthülle gehört zum System der Myonen."
+  },
+  {
+   "id": "w15",
+   "typ": "auswahl",
+   "frage": "Und wie erklärt man dasselbe im System der Myonen?",
+   "optionen": [
+    "Die Lufthülle ist verkürzt, der Weg ist also kurz.",
+    "Die Uhr der Myonen geht langsamer.",
+    "Die Myonen haben dort eine längere Lebensdauer.",
+    "Der Boden kommt schneller als das Licht näher."
+   ],
+   "richtig": 0,
+   "erklaerung": "Im eigenen System geht jede Uhr normal. Dafür sind bewegte Längen verkürzt."
+  },
+  {
+   "id": "w16",
+   "typ": "auswahl",
+   "frage": "„Myonen mit γ = 10 müssten im Mittel zehnmal so lange leben wie ruhende.“ Welcher Baustein einer Argumentation ist das?",
+   "optionen": [
+    "eine Vorhersage",
+    "eine Grundannahme",
+    "ein Messergebnis",
+    "ein Denkfehler"
+   ],
+   "richtig": 0,
+   "erklaerung": "Der Satz sagt, was man messen müsste. Ob es stimmt, entscheidet das Experiment."
+  },
+  {
+   "id": "w17",
+   "typ": "auswahl",
+   "frage": "Was kann ein Experiment für eine Theorie leisten?",
+   "optionen": [
+    "Es kann sie bestätigen oder widerlegen.",
+    "Es kann sie für alle Zeiten beweisen.",
+    "Es kann ihre Formeln überflüssig machen.",
+    "Es kann nichts über sie aussagen."
+   ],
+   "richtig": 0,
+   "erklaerung": "Jede bestandene Prüfung stärkt das Vertrauen. Endgültig bewiesen ist eine physikalische Theorie nie."
+  },
+  {
+   "id": "w18",
+   "typ": "auswahl",
+   "frage": "Ist die klassische Mechanik durch die Relativitätstheorie falsch geworden?",
+   "optionen": [
+    "Nein, sie gilt als sehr gute Näherung, solange v viel kleiner als c ist.",
+    "Ja, man darf sie nicht mehr verwenden.",
+    "Nein, sie gilt weiterhin bei jeder Geschwindigkeit.",
+    "Ja, aber nur auf der Erde."
+   ],
+   "richtig": 0,
+   "erklaerung": "Theorien haben einen Gültigkeitsbereich. Für Autos und Brücken ist die klassische Mechanik genau genug."
+  },
+  {
+   "id": "w19",
+   "typ": "auswahl",
+   "frage": "Warum war die Kritik der „Deutschen Physik“ an Einstein keine wissenschaftliche Kritik?",
+   "optionen": [
+    "Sie lehnte die Theorie wegen Einsteins jüdischer Herkunft ab, nicht wegen Messungen.",
+    "Sie kam von Menschen, die nicht Physik studiert hatten.",
+    "Man darf anerkannte Theorien nicht kritisieren.",
+    "Sie wurde nur in Deutschland veröffentlicht."
+   ],
+   "richtig": 0,
+   "erklaerung": "Kritik gehört zur Wissenschaft, sie muss sich aber auf die Sache beziehen und prüfbar sein. Philipp Lenard war sogar Nobelpreisträger, trotzdem war seine Begründung rassistisch."
+  }
+ ]
+}

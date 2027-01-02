@@ -1,0 +1,17 @@
+{
+ "titel": "Lichtuhr-Labor",
+ "fach": "Physik",
+ "lehrplanBezug": "Zeitdilatation quantitativ, Gültigkeitsbereich der klassischen Mechanik",
+ "lehrplanThema": "Ph11 3.2 Einblick in die spezielle Relativitätstheorie",
+ "kurzbeschreibung": "Ruhende und bewegte Lichtuhr vergleichen, den Faktor γ Schritt für Schritt herleiten und herausfinden, ab wann er wichtig wird.",
+ "tags": [
+  "Relativitätstheorie",
+  "Einstein",
+  "Zeitdilatation",
+  "Lichtuhr",
+  "Gammafaktor",
+  "Lorentzfaktor",
+  "Herleitung"
+ ],
+ "dauerMin": 60
+}

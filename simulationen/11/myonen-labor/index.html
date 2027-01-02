@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Myonen-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Myonen-Labor</h1>
+    <p>Myonen entstehen hoch in der Lufthülle und zerfallen in Millionstelsekunden. Eigentlich dürfte kaum eines den Boden erreichen. Was sagt die Messung? Lehrplanbezug: Zeitdilatation, Längenkontraktion.</p>
+  </div>
+  <div class="app-layout">
+    <section class="panel stage" aria-label="Versuch">
+      <div class="seg" id="reiter" role="group" aria-label="Versuch wählen"><button type="button" data-tab="boden">1 Vorhersage und Messung</button><button type="button" data-tab="sicht">2 Aus Sicht der Myonen</button><button type="button" data-tab="echt">3 Die Messung von 1963</button></div>
+      <div data-bereich="boden" class="pad"><div class="kb-svg sw-breit" id="bild1"></div><div class="tabwrap" id="tab1" aria-live="polite"></div></div>
+      <div data-bereich="sicht" class="pad"><div class="kb-svg sw-breit" id="bild2"></div><div class="tabwrap" id="tab2"></div></div>
+      <div data-bereich="echt" class="pad"><h2>Myonen in einer Stunde</h2><div class="kb-svg sw-breit" id="bild3"></div><div id="w3" aria-live="polite"></div></div>
+    </section>
+    <aside class="panel" aria-label="Einstellungen">
+      <div data-bereich="boden"><h2>Einstellungen</h2><p>In 10 km Höhe starten 1 Million Myonen nach unten. In Ruhe zerfällt jeweils die Hälfte von ihnen in <b>1,52 µs</b> (Halbwertszeit).</p><div class="field"><label for="v1">Geschwindigkeit <output id="v1O"></output></label><input id="v1" type="range" min="0.99" max="0.998" step="0.001" value="0.995"></div><div class="re-knopf"><button class="btn" type="button" data-m="klass">1. Ohne Relativitätstheorie rechnen</button><button class="btn" type="button" data-m="mess">2. Messen</button><button class="btn" type="button" data-m="rel">3. Mit Zeitdilatation rechnen</button></div><p class="muted" id="h1" aria-live="polite"></p></div>
+      <div data-bereich="sicht"><h2>Einstellungen</h2><div class="field"><label for="v2">Geschwindigkeit <output id="v2O"></output></label><input id="v2" type="range" min="0.5" max="0.995" step="0.005" value="0.9"></div><div class="field"><label for="p2">Ablauf</label><input id="p2" type="range" min="0" max="100" step="0.5" value="0"></div><div class="aktionen"><button class="btn" type="button" id="pause">Abspielen</button></div><p class="muted">Links ruht die Erde, und das Myon fliegt nach unten. Rechts ruht das Myon, und die Lufthülle rast mit dem Boden nach oben. Beide Bilder haben denselben Maßstab.</p></div>
+      <div data-bereich="echt"><h2>Einstellungen</h2><p>David Frisch und James Smith zählten Myonen auf dem Mount Washington (USA) und auf Meereshöhe, 1,9 km tiefer. Für diese Strecke braucht ein Myon rund 6,4 µs.</p><div class="field"><label for="g3">Faktor γ für die Rechnung <output id="g3O"></output></label><input id="g3" type="range" min="1" max="16" step="0.2" value="1"></div><p class="muted">γ = 1 bedeutet: keine Zeitdilatation.</p></div>
+    </aside>
+  </div>
+  <section class="panel" aria-label="Forschungsaufträge" style="margin:1.25rem 0"><h2>Forschungsaufträge</h2><div data-bereich="boden" id="a1"></div><div data-bereich="sicht" id="a2"></div><div data-bereich="echt" id="a3"></div></section>
+  <section class="panel" data-bereich="sicht" aria-label="Herleitung der Längenkontraktion" style="margin:1.25rem 0"><h2>Woher kommt die Längenkontraktion?</h2><p>Von der Erde aus ist die Lufthülle $L_0$ hoch, und der Flug dauert die Zeit $t$. Jetzt rechnest du im System des Myons.</p><div id="her"></div></section>
+  <section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Für Lehrkräfte</summary><p><strong>Modell.</strong> Im ersten Versuch fliegen alle Myonen gleich schnell und senkrecht nach unten, und sie werden in der Luft nicht gebremst. Die „Messung“ ist eine Zufallsrechnung mit der richtigen Zerfallsstatistik. Echte Myonen entstehen in verschiedenen Höhen mit verschiedenen Energien.</p><p><strong>Messung von 1963.</strong> Frisch und Smith fanden 563 Myonen je Stunde auf dem Berg und 412 auf Meereshöhe. Ohne Zeitdilatation erwarteten sie 27. Sie gaben einen gemessenen Faktor von 8,8 ± 0,8 an. Weil die Myonen in der Luft langsamer werden, sinkt γ unterwegs von etwa 10 auf 7, berechnet wurde ein mittlerer Wert von 8,4 ± 2. Die einfache Rechnung in der App ergibt ohne Zeitdilatation 30 statt 27, weil sie mit einer Halbwertszeit von 1,52 µs für alle Myonen rechnet. Nachlesen: <a href="https://en.wikipedia.org/wiki/Experimental_testing_of_time_dilation" target="_blank" rel="noopener">Wikipedia (englisch)<span class="extern" aria-hidden="true">↗</span><span class="visually-hidden"> (öffnet in neuem Tab)</span></a>.</p><p><strong>Vorwissen.</strong> Der Faktor γ stammt aus dem <a href="../lichtuhr-labor/#formel">Lichtuhr-Labor</a>. Halbwertszeit ist aus der Mittelstufe bekannt.</p></details></section>
+  <script src="../../../js/math.js"></script>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/kreis.js"></script>
+  <script src="../../../js/relativ.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

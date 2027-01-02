@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gleichzeitig-Labor – LernLab</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../../../css/main.css">
+<link rel="stylesheet" href="../../../css/print.css" media="print">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icon-180.png">
+<meta name="theme-color" content="#e6eaf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<script src="../../../js/common.js"></script>
+<script src="../../../js/qr.js"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="l1" d="M5 18c3-9 6-9 9 0s6 9 9 0 3-5 4-6" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle class="l2" cx="27" cy="12" r="2.4"/></svg> LernLab</a><span class="spacer"></span>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Design wechseln (hell/dunkel)"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="app-head">
+    <div class="qr" data-qr></div>
+    <a class="back" href="../../../">Zur Übersicht</a>
+    <h1>Gleichzeitig-Labor</h1>
+    <p>Ein Blitz leuchtet mitten in einem fahrenden Zug auf. Erreicht sein Licht beide Enden gleichzeitig? Sage das Ergebnis vorher und prüfe es. Lehrplanbezug: Einstein’sche Postulate, Relativität der Gleichzeitigkeit.</p>
+  </div>
+  <div class="app-layout">
+    <section class="panel stage" aria-label="Versuch">
+      <div class="seg" id="reiter" role="group" aria-label="Versuch wählen"><button type="button" data-tab="tempo">1 Wer misst welches Tempo?</button><button type="button" data-tab="blitz">2 Blitz im Zug</button></div>
+      <div data-bereich="tempo" class="pad"><div class="kb-svg sw-breit" id="bild1"></div><div id="w1" aria-live="polite"></div></div>
+      <div data-bereich="blitz" class="pad"><h2 id="wer"></h2><div class="kb-svg sw-breit" id="bild2"></div><div id="w2"></div><div id="fb2" aria-live="polite"></div><div class="tabwrap" id="tab2"></div></div>
+    </section>
+    <aside class="panel" aria-label="Einstellungen">
+      <div data-bereich="tempo"><h2>Einstellungen</h2><p>Im Zug startet etwas. Wie schnell ist es?</p><div class="seg" id="ding" role="group" aria-label="Was startet im Zug?"><button type="button" data-d="ball">Ball</button><button type="button" data-d="licht">Lichtblitz</button></div><div class="field"><label for="vz">Tempo des Zuges <output id="vzO"></output></label><input id="vz" type="range" min="0" max="80" step="5" value="30"></div><div class="field" id="uF"><label for="u">Tempo des Balls im Zug <output id="uO"></output></label><input id="u" type="range" min="-30" max="30" step="5" value="20"></div><p class="muted" id="h1"></p></div>
+      <div data-bereich="blitz"><h2>Einstellungen</h2><p><b>Wer misst?</b></p><div class="seg" id="sys" role="group" aria-label="Bezugssystem wählen"><button type="button" data-s="zug">Mitfahrende im Zug</button><button type="button" data-s="bahn">Leute am Bahnsteig</button><button type="button" data-s="schnell">Zug, der überholt</button></div><div class="field"><label for="b">Tempo des Zuges <output id="bO"></output></label><input id="b" type="range" min="0.1" max="0.6" step="0.1" value="0.5"></div><div id="tipps" role="group" aria-label="Deine Vorhersage"></div><div class="field"><label for="t">Zeit seit dem Blitz <output id="tO"></output></label><input id="t" type="range" min="0" max="100" step="0.5" value="0"></div><div class="aktionen"><button class="btn" type="button" id="pause">Abspielen</button></div><p class="muted">Die helle Linie zeigt den Weg des Lichts.</p></div>
+    </aside>
+  </div>
+  <section class="panel" aria-label="Forschungsaufträge" style="margin:1.25rem 0"><h2>Forschungsaufträge</h2><div data-bereich="tempo"><div id="a1"></div><h3>Inertialsystem oder nicht?</h3><p>In einem <b>Inertialsystem</b> bleibt ein Körper in Ruhe oder fliegt geradeaus weiter, wenn keine Kraft auf ihn wirkt. Einsteins Postulate gelten für solche Bezugssysteme.</p><div id="zu"></div></div><div data-bereich="blitz" id="a2"></div></section>
+  <section class="panel" data-bereich="tempo" aria-label="Einsteins Postulate" style="margin:1.25rem 0"><h2>Einsteins zwei Postulate von 1905</h2><div class="regeln"><div class="regel"><p><b>1. Relativitätsprinzip</b></p><p>In allen Inertialsystemen gelten dieselben Naturgesetze. Keines ist bevorzugt.</p></div><div class="regel"><p><b>2. Konstanz der Lichtgeschwindigkeit</b></p><p>Licht im Vakuum hat in jedem Inertialsystem dieselbe Geschwindigkeit, egal wie schnell sich die Lichtquelle bewegt.</p></div></div><p>Ein Postulat ist eine Grundannahme. Man leitet sie nicht her, sondern prüft, ob ihre Folgen zu den Messungen passen. Im zweiten Versuch ziehst du die erste Folgerung.</p></section>
+  <section class="panel" data-bereich="blitz" aria-label="Die Begründung Schritt für Schritt" style="margin:1.25rem 0"><h2>Die Begründung Schritt für Schritt</h2><p>Erkläre, warum das Licht vom Bahnsteig aus zuerst hinten ankommt. Die Simulation brauchst du dafür nicht.</p><div id="her"></div></section>
+  <section class="panel" style="margin:1.25rem 0 3rem"><details><summary>Für Lehrkräfte</summary><p><strong>Zahlen.</strong> Der Zug ist in Ruhe 300 m lang, die Lichtgeschwindigkeit ist auf 300 m je Mikrosekunde gerundet. Die Länge des Zuges vom Bahnsteig aus ist bereits verkürzt gezeichnet. Für die Reihenfolge spielt das keine Rolle, für die Zeitwerte schon.</p><p><strong>Was die Zeiten bedeuten.</strong> Gemeint ist immer der Zeitpunkt, zu dem das Licht am Zugende ankommt, gemessen mit Uhren im jeweiligen Bezugssystem. Es geht nicht darum, wann jemand das Ereignis sieht.</p><p><strong>Weiter.</strong> Im <a href="../lichtuhr-labor/">Lichtuhr-Labor</a> folgt aus denselben Postulaten die Zeitdilatation.</p></details></section>
+  <script src="../../../js/math.js"></script>
+  <script src="../../../js/labor.js"></script>
+  <script src="../../../js/kreis.js"></script>
+  <script src="../../../js/relativ.js"></script>
+  <script src="app.js"></script>
+</main>
+<footer class="site-foot">
+    <div class="wrap"><span>Inhalte CC BY-SA 4.0 · Code MIT</span><a href="../../../impressum.html">Impressum</a><a
+        href="../../../datenschutz.html">Datenschutz</a><a
+        href="https://github.com/herr-rosenberger/lernlab/issues/new/choose">Fehler melden</a></div>
+    <div class="wrap">Die auf dieser Seite bereitgestellten Simulationen, Texte und Apps wurden unter Einsatz von
+      künstlicher Intelligenz erstellt und fachlich durchgesehen. Dennoch können Fehler oder Ungenauigkeiten nicht vollständig ausgeschlossen werden – bei Fragen oder Auffälligkeiten melde bitte den Fehler über den entsprechenden Button.</div>
+  </footer>
+</body></html>

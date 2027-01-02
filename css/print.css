@@ -37,3 +37,4 @@ h1{font-size:20pt}.muted,.app-head p{color:#333!important}
 .sq-w{max-height:none!important;overflow:visible!important;background:none!important;border-color:#666!important;break-inside:avoid}.sq-t{font-size:9pt}.sq-t th,.sq-t td{color:#000!important;background:none!important;padding:.1rem .4rem;position:static}
 #bericht .kd svg{max-width:100%!important;width:auto!important;max-height:22cm}#bericht .pw-kd,#bericht .kd{border:0;max-height:none;overflow:visible}#bericht rect{fill:#fff}#bericht h3{margin-top:.6cm}
 .pk{box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid;max-width:11cm!important}.pk-zeile{border-color:#666!important;height:.9cm}.pk-leiste td,.pk-leiste th{height:1.5cm}
+.ar-skizze{height:7.5cm;border-color:#666!important;break-inside:avoid}

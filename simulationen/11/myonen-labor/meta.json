@@ -1,0 +1,17 @@
+{
+ "titel": "Myonen-Labor",
+ "fach": "Physik",
+ "lehrplanBezug": "Zeitdilatation und Längenkontraktion, Experiment als Prüfung einer Vorhersage",
+ "lehrplanThema": "Ph11 3.2 Einblick in die spezielle Relativitätstheorie",
+ "kurzbeschreibung": "Warum erreichen so viele Myonen den Erdboden? Klassisch vorhersagen, messen, mit Zeitdilatation rechnen und die Längenkontraktion entdecken.",
+ "tags": [
+  "Relativitätstheorie",
+  "Myonen",
+  "Zeitdilatation",
+  "Längenkontraktion",
+  "Halbwertszeit",
+  "Höhenstrahlung",
+  "Experiment"
+ ],
+ "dauerMin": 60
+}
